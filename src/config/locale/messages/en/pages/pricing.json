@@ -1,0 +1,288 @@
+{
+  "metadata": {
+    "title": "Credits and subscriptions | MemeReel",
+    "description": "Compare one-time credits and recurring plans for AI image and video generation."
+  },
+  "page": {
+    "title": "Credits and subscriptions",
+    "sections": {
+      "pricing": {
+        "id": "pricing",
+        "title": "Credits for every kind of project",
+        "description": "Compare one-time credits and recurring plans for AI image and video generation.",
+        "groups": [
+          {
+            "name": "monthly",
+            "title": "Monthly",
+            "is_featured": true
+          },
+          {
+            "name": "yearly",
+            "title": "Annually",
+            "label": "save 20%"
+          },
+          {
+            "name": "once",
+            "title": "Pay Once"
+          }
+        ],
+        "items": [
+          {
+            "title": "Starter",
+            "description": "Recurring credit allowance",
+            "features": [
+              "Image and video generation"
+            ],
+            "interval": "month",
+            "amount": 990,
+            "currency": "USD",
+            "price": "$9.9",
+            "original_price": "",
+            "unit": " /mo",
+            "is_featured": false,
+            "button": {
+              "title": "Get Starter",
+              "url": "",
+              "icon": "RiFlashlightFill"
+            },
+            "product_id": "starter-monthly",
+            "product_name": "MemeReel Starter",
+            "credits": 90,
+            "valid_days": 30,
+            "group": "monthly",
+            "plan_name": "Starter"
+          },
+          {
+            "title": "Plus",
+            "description": "Recurring credit allowance",
+            "features": [
+              "Image and video generation"
+            ],
+            "interval": "month",
+            "amount": 1990,
+            "currency": "USD",
+            "price": "$19.9",
+            "original_price": "",
+            "unit": " /mo",
+            "is_featured": false,
+            "button": {
+              "title": "Get Plus",
+              "url": "",
+              "icon": "RiFlashlightFill"
+            },
+            "product_id": "plus-monthly",
+            "product_name": "MemeReel Plus",
+            "credits": 200,
+            "valid_days": 30,
+            "group": "monthly",
+            "plan_name": "Plus"
+          },
+          {
+            "title": "Pro",
+            "description": "Recurring credit allowance",
+            "features": [
+              "Image and video generation"
+            ],
+            "interval": "month",
+            "amount": 3990,
+            "currency": "USD",
+            "price": "$39.9",
+            "original_price": "",
+            "unit": " /mo",
+            "is_featured": true,
+            "button": {
+              "title": "Get Pro",
+              "url": "",
+              "icon": "RiFlashlightFill"
+            },
+            "product_id": "pro-monthly",
+            "product_name": "MemeReel Pro",
+            "credits": 500,
+            "valid_days": 30,
+            "group": "monthly",
+            "plan_name": "Pro"
+          },
+          {
+            "title": "Starter",
+            "description": "Recurring credit allowance",
+            "features": [
+              "Image and video generation"
+            ],
+            "interval": "year",
+            "amount": 9490,
+            "currency": "USD",
+            "price": "$94.9",
+            "original_price": "$118.8",
+            "unit": " /yr",
+            "is_featured": false,
+            "button": {
+              "title": "Get Starter",
+              "url": "",
+              "icon": "RiFlashlightFill"
+            },
+            "product_id": "starter-yearly",
+            "product_name": "MemeReel Starter",
+            "credits": 1080,
+            "valid_days": 365,
+            "group": "yearly",
+            "plan_name": "Starter"
+          },
+          {
+            "title": "Plus",
+            "description": "Recurring credit allowance",
+            "features": [
+              "Image and video generation"
+            ],
+            "interval": "year",
+            "amount": 18900,
+            "currency": "USD",
+            "price": "$189",
+            "original_price": "$238.8",
+            "unit": " /yr",
+            "is_featured": false,
+            "button": {
+              "title": "Get Plus",
+              "url": "",
+              "icon": "RiFlashlightFill"
+            },
+            "product_id": "plus-yearly",
+            "product_name": "MemeReel Plus",
+            "credits": 2400,
+            "valid_days": 365,
+            "group": "yearly",
+            "plan_name": "Plus"
+          },
+          {
+            "title": "Pro",
+            "description": "Recurring credit allowance",
+            "features": [
+              "Image and video generation"
+            ],
+            "interval": "year",
+            "amount": 37900,
+            "currency": "USD",
+            "price": "$379",
+            "original_price": "$478.8",
+            "unit": " /yr",
+            "is_featured": true,
+            "button": {
+              "title": "Get Pro",
+              "url": "",
+              "icon": "RiFlashlightFill"
+            },
+            "product_id": "pro-yearly",
+            "product_name": "MemeReel Pro",
+            "credits": 6000,
+            "valid_days": 365,
+            "group": "yearly",
+            "plan_name": "Pro"
+          },
+          {
+            "title": "Starter",
+            "description": "One-time credit pack",
+            "features": [
+              "Image and video generation"
+            ],
+            "interval": "one-time",
+            "amount": 990,
+            "currency": "USD",
+            "price": "$9.9",
+            "original_price": "",
+            "unit": " once",
+            "is_featured": false,
+            "button": {
+              "title": "Buy Starter",
+              "url": "",
+              "icon": "RiFlashlightFill"
+            },
+            "product_id": "credits-once-starter",
+            "product_name": "MemeReel Starter",
+            "credits": 90,
+            "valid_days": 0,
+            "group": "once",
+            "plan_name": "Starter"
+          },
+          {
+            "title": "Popular",
+            "description": "One-time credit pack",
+            "features": [
+              "Image and video generation"
+            ],
+            "interval": "one-time",
+            "amount": 1990,
+            "currency": "USD",
+            "price": "$19.9",
+            "original_price": "",
+            "unit": " once",
+            "is_featured": true,
+            "button": {
+              "title": "Buy Popular",
+              "url": "",
+              "icon": "RiFlashlightFill"
+            },
+            "product_id": "credits-once-popular",
+            "product_name": "MemeReel Popular",
+            "credits": 180,
+            "valid_days": 0,
+            "group": "once",
+            "plan_name": "Popular"
+          },
+          {
+            "title": "Creator",
+            "description": "One-time credit pack",
+            "features": [
+              "Image and video generation"
+            ],
+            "interval": "one-time",
+            "amount": 3990,
+            "currency": "USD",
+            "price": "$39.9",
+            "original_price": "",
+            "unit": " once",
+            "is_featured": false,
+            "button": {
+              "title": "Buy Creator",
+              "url": "",
+              "icon": "RiFlashlightFill"
+            },
+            "product_id": "credits-once-creator",
+            "product_name": "MemeReel Creator",
+            "credits": 480,
+            "valid_days": 0,
+            "group": "once",
+            "plan_name": "Creator"
+          },
+          {
+            "title": "Max",
+            "description": "One-time credit pack",
+            "features": [
+              "Image and video generation"
+            ],
+            "interval": "one-time",
+            "amount": 6990,
+            "currency": "USD",
+            "price": "$69.9",
+            "original_price": "",
+            "unit": " once",
+            "is_featured": false,
+            "button": {
+              "title": "Buy Max",
+              "url": "",
+              "icon": "RiFlashlightFill"
+            },
+            "product_id": "credits-once-max",
+            "product_name": "MemeReel Max",
+            "credits": 950,
+            "valid_days": 0,
+            "group": "once",
+            "plan_name": "Max"
+          }
+        ]
+      }
+    }
+  },
+  "messages": {
+    "current_plan": "Current Plan",
+    "processing": "Processing"
+  }
+}

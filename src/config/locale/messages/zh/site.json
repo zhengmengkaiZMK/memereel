@@ -1,0 +1,45 @@
+{
+  "navigation": "主导航",
+  "video": "视频工作室",
+  "image": "图像工作室",
+  "pricing": "定价",
+  "blog": "创作日志",
+  "activity": "生成记录",
+  "account": "账户",
+  "resources": "资源",
+  "docs": "使用指南",
+  "reference": "参考视频工作室",
+  "privacy": "隐私",
+  "terms": "条款",
+  "home": {
+    "title": "MemeReel · AI 视频与图像工作室",
+    "headline": "把脑洞做出来。",
+    "accent": "下一秒，开拍。",
+    "description": "在 MemeReel 使用文字、照片和支持的参考素材制作短片与图像。",
+    "cta": "制作视频",
+    "secondary": "制作图像",
+    "imageAlt": "黄色摄影棚里坐在迷你麦克风前的橘猫",
+    "caption": "创意示意图 · 深夜猫咪秀",
+    "workflows": "选择创作方式",
+    "motion": {
+      "title": "用文字或照片做视频",
+      "description": "描述想要的动作，或上传一张照片，再选择适合的模型。"
+    },
+    "still": {
+      "title": "把想法变成画面",
+      "description": "输入画面描述，或上传照片作为生成参考。"
+    },
+    "reference": {
+      "title": "用参考片段制作视频",
+      "description": "选择已配置的动作参考，再加入自己的照片。"
+    }
+  },
+  "subscriptions": {
+    "title": "MemeReel 订阅套餐",
+    "description": "比较适用于 AI 视频与图像的周期积分套餐。"
+  },
+  "referenceStudio": {
+    "title": "参考视频工作室 | MemeReel",
+    "description": "用已配置片段中的动作作为参考，制作以你上传的主体为主角的视频。"
+  }
+}

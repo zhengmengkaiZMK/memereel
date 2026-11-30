@@ -1,0 +1,288 @@
+{
+  "metadata": {
+    "title": "积分与订阅 | MemeReel",
+    "description": "比较适用于 AI 图像和视频生成的一次性积分包与订阅套餐。"
+  },
+  "page": {
+    "title": "积分与订阅",
+    "sections": {
+      "pricing": {
+        "id": "pricing",
+        "title": "为你的创作选择积分",
+        "description": "比较适用于 AI 图像和视频生成的一次性积分包与订阅套餐。",
+        "groups": [
+          {
+            "name": "monthly",
+            "title": "月付",
+            "is_featured": true
+          },
+          {
+            "name": "yearly",
+            "title": "年付",
+            "label": "省 20%"
+          },
+          {
+            "name": "once",
+            "title": "一次性"
+          }
+        ],
+        "items": [
+          {
+            "title": "Starter",
+            "description": "周期性积分额度",
+            "features": [
+              "图像与视频生成"
+            ],
+            "interval": "month",
+            "amount": 990,
+            "currency": "USD",
+            "price": "$9.9",
+            "original_price": "",
+            "unit": " /月",
+            "is_featured": false,
+            "button": {
+              "title": "订阅 Starter",
+              "url": "",
+              "icon": "RiFlashlightFill"
+            },
+            "product_id": "starter-monthly",
+            "product_name": "MemeReel Starter",
+            "credits": 90,
+            "valid_days": 30,
+            "group": "monthly",
+            "plan_name": "Starter"
+          },
+          {
+            "title": "Plus",
+            "description": "周期性积分额度",
+            "features": [
+              "图像与视频生成"
+            ],
+            "interval": "month",
+            "amount": 1990,
+            "currency": "USD",
+            "price": "$19.9",
+            "original_price": "",
+            "unit": " /月",
+            "is_featured": false,
+            "button": {
+              "title": "订阅 Plus",
+              "url": "",
+              "icon": "RiFlashlightFill"
+            },
+            "product_id": "plus-monthly",
+            "product_name": "MemeReel Plus",
+            "credits": 200,
+            "valid_days": 30,
+            "group": "monthly",
+            "plan_name": "Plus"
+          },
+          {
+            "title": "Pro",
+            "description": "周期性积分额度",
+            "features": [
+              "图像与视频生成"
+            ],
+            "interval": "month",
+            "amount": 3990,
+            "currency": "USD",
+            "price": "$39.9",
+            "original_price": "",
+            "unit": " /月",
+            "is_featured": true,
+            "button": {
+              "title": "订阅 Pro",
+              "url": "",
+              "icon": "RiFlashlightFill"
+            },
+            "product_id": "pro-monthly",
+            "product_name": "MemeReel Pro",
+            "credits": 500,
+            "valid_days": 30,
+            "group": "monthly",
+            "plan_name": "Pro"
+          },
+          {
+            "title": "Starter",
+            "description": "周期性积分额度",
+            "features": [
+              "图像与视频生成"
+            ],
+            "interval": "year",
+            "amount": 9490,
+            "currency": "USD",
+            "price": "$94.9",
+            "original_price": "$118.8",
+            "unit": " /年",
+            "is_featured": false,
+            "button": {
+              "title": "订阅 Starter",
+              "url": "",
+              "icon": "RiFlashlightFill"
+            },
+            "product_id": "starter-yearly",
+            "product_name": "MemeReel Starter",
+            "credits": 1080,
+            "valid_days": 365,
+            "group": "yearly",
+            "plan_name": "Starter"
+          },
+          {
+            "title": "Plus",
+            "description": "周期性积分额度",
+            "features": [
+              "图像与视频生成"
+            ],
+            "interval": "year",
+            "amount": 18900,
+            "currency": "USD",
+            "price": "$189",
+            "original_price": "$238.8",
+            "unit": " /年",
+            "is_featured": false,
+            "button": {
+              "title": "订阅 Plus",
+              "url": "",
+              "icon": "RiFlashlightFill"
+            },
+            "product_id": "plus-yearly",
+            "product_name": "MemeReel Plus",
+            "credits": 2400,
+            "valid_days": 365,
+            "group": "yearly",
+            "plan_name": "Plus"
+          },
+          {
+            "title": "Pro",
+            "description": "周期性积分额度",
+            "features": [
+              "图像与视频生成"
+            ],
+            "interval": "year",
+            "amount": 37900,
+            "currency": "USD",
+            "price": "$379",
+            "original_price": "$478.8",
+            "unit": " /年",
+            "is_featured": true,
+            "button": {
+              "title": "订阅 Pro",
+              "url": "",
+              "icon": "RiFlashlightFill"
+            },
+            "product_id": "pro-yearly",
+            "product_name": "MemeReel Pro",
+            "credits": 6000,
+            "valid_days": 365,
+            "group": "yearly",
+            "plan_name": "Pro"
+          },
+          {
+            "title": "Starter",
+            "description": "一次性积分包",
+            "features": [
+              "图像与视频生成"
+            ],
+            "interval": "one-time",
+            "amount": 990,
+            "currency": "USD",
+            "price": "$9.9",
+            "original_price": "",
+            "unit": " 一次性",
+            "is_featured": false,
+            "button": {
+              "title": "购买 Starter",
+              "url": "",
+              "icon": "RiFlashlightFill"
+            },
+            "product_id": "credits-once-starter",
+            "product_name": "MemeReel Starter",
+            "credits": 90,
+            "valid_days": 0,
+            "group": "once",
+            "plan_name": "Starter"
+          },
+          {
+            "title": "Popular",
+            "description": "一次性积分包",
+            "features": [
+              "图像与视频生成"
+            ],
+            "interval": "one-time",
+            "amount": 1990,
+            "currency": "USD",
+            "price": "$19.9",
+            "original_price": "",
+            "unit": " 一次性",
+            "is_featured": true,
+            "button": {
+              "title": "购买 Popular",
+              "url": "",
+              "icon": "RiFlashlightFill"
+            },
+            "product_id": "credits-once-popular",
+            "product_name": "MemeReel Popular",
+            "credits": 180,
+            "valid_days": 0,
+            "group": "once",
+            "plan_name": "Popular"
+          },
+          {
+            "title": "Creator",
+            "description": "一次性积分包",
+            "features": [
+              "图像与视频生成"
+            ],
+            "interval": "one-time",
+            "amount": 3990,
+            "currency": "USD",
+            "price": "$39.9",
+            "original_price": "",
+            "unit": " 一次性",
+            "is_featured": false,
+            "button": {
+              "title": "购买 Creator",
+              "url": "",
+              "icon": "RiFlashlightFill"
+            },
+            "product_id": "credits-once-creator",
+            "product_name": "MemeReel Creator",
+            "credits": 480,
+            "valid_days": 0,
+            "group": "once",
+            "plan_name": "Creator"
+          },
+          {
+            "title": "Max",
+            "description": "一次性积分包",
+            "features": [
+              "图像与视频生成"
+            ],
+            "interval": "one-time",
+            "amount": 6990,
+            "currency": "USD",
+            "price": "$69.9",
+            "original_price": "",
+            "unit": " 一次性",
+            "is_featured": false,
+            "button": {
+              "title": "购买 Max",
+              "url": "",
+              "icon": "RiFlashlightFill"
+            },
+            "product_id": "credits-once-max",
+            "product_name": "MemeReel Max",
+            "credits": 950,
+            "valid_days": 0,
+            "group": "once",
+            "plan_name": "Max"
+          }
+        ]
+      }
+    }
+  },
+  "messages": {
+    "current_plan": "当前方案",
+    "processing": "处理中"
+  }
+}

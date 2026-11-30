@@ -1,0 +1,17 @@
+.next
+.vercel
+.vscode
+.wrangler
+data
+debug
+node_modules
+.cursorrules
+.git
+vercel.json
+wrangler.toml
+.local
+.open-next
+.source
+.env*
+!.env.example
+.dev.vars*

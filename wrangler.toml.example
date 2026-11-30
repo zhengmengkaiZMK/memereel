@@ -1,0 +1,37 @@
+name = "memereel"
+main = ".open-next/worker.js"
+compatibility_date = "2025-03-01"
+compatibility_flags = ["nodejs_compat"]
+upload_source_maps = false
+workers_dev = false
+routes = [{ pattern = "www.memereel.io", custom_domain = true }]
+
+[placement]
+mode = "smart"
+
+[assets]
+binding = "ASSETS"
+directory = ".open-next/assets"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "memereel-db"
+# Set this to the ID of the new project's D1 database before deployment.
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "src/config/db/migrations_d1"
+
+[[r2_buckets]]
+binding = "NEXT_INC_CACHE_R2_BUCKET"
+bucket_name = "memereel-cache"
+
+[observability]
+enabled = true
+
+[vars]
+NEXT_PUBLIC_APP_URL = "https://www.memereel.io"
+NEXT_PUBLIC_APP_NAME = "MemeReel"
+NEXT_PUBLIC_THEME = "default"
+NEXT_PUBLIC_APPEARANCE = "system"
+DATABASE_PROVIDER = "d1"
+DB_SINGLETON_ENABLED = "true"
+DB_MAX_CONNECTIONS = "1"

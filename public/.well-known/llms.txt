@@ -1,0 +1,16 @@
+# MemeReel
+
+> MemeReel is an AI workspace for making short videos and expressive images from text, photos, and supported visual references.
+
+## Creation tools
+
+- [Video Studio](https://www.memereel.io/ai-video-generator): Create short videos from a prompt or a source photo with compatible models.
+- [Image Studio](https://www.memereel.io/ai-image-generator): Generate an image from text or use a photo as a reference.
+- [Reference Studio](https://www.memereel.io/reference-studio): Choose a configured motion clip and add your own photos.
+
+## Product information
+
+- [Usage guide](https://www.memereel.io/docs)
+- [Credits and pricing](https://www.memereel.io/pricing)
+- [Subscriptions](https://www.memereel.io/subscribe)
+- [MemeReel Journal](https://www.memereel.io/blog)

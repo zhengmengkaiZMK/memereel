@@ -1,0 +1,22 @@
+{
+  "metadata": {
+    "title": "The MemeReel Journal | MemeReel",
+    "description": "Practical notes on planning short scenes, preparing photos, and working with AI media."
+  },
+  "page": {
+    "title": "The MemeReel Journal",
+    "sections": {
+      "blog": {
+        "id": "blog",
+        "title": "The MemeReel Journal",
+        "description": "Practical notes on planning short scenes, preparing photos, and working with AI media."
+      }
+    }
+  },
+  "messages": {
+    "all": "All",
+    "no_content": "No Content",
+    "crumb": "Blog",
+    "toc": "Table of Contents"
+  }
+}

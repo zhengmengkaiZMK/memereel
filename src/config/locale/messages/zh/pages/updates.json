@@ -1,0 +1,16 @@
+{
+  "metadata": {
+    "title": "版本动态 | MemeReel",
+    "description": "记录 MemeReel 工作室和生成工具的更新。"
+  },
+  "page": {
+    "sections": {
+      "updates": {
+        "id": "updates",
+        "title": "版本动态",
+        "description": "记录 MemeReel 工作室和生成工具的更新。"
+      }
+    },
+    "title": "版本动态"
+  }
+}

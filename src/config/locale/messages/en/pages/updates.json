@@ -1,0 +1,16 @@
+{
+  "metadata": {
+    "title": "Release notes | MemeReel",
+    "description": "Changes to the MemeReel workspace and generation tools."
+  },
+  "page": {
+    "sections": {
+      "updates": {
+        "id": "updates",
+        "title": "Release notes",
+        "description": "Changes to the MemeReel workspace and generation tools."
+      }
+    },
+    "title": "Release notes"
+  }
+}

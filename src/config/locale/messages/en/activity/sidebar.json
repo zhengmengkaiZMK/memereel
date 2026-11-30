@@ -1,0 +1,35 @@
+{
+  "title": "Activity",
+  "nav": {
+    "items": [
+      {
+        "title": "AI Tasks",
+        "url": "/activity/ai-tasks",
+        "icon": "RiTaskLine"
+      }
+    ]
+  },
+  "top_nav": {
+    "items": [
+      {
+        "title": "Activity",
+        "url": "/activity",
+        "icon": "Activity"
+      },
+      {
+        "title": "Credits",
+        "url": "/credits",
+        "icon": "Coins"
+      },
+      {
+        "title": "Settings",
+        "url": "/settings",
+        "icon": "Settings"
+      }
+    ]
+  },
+  "support": {
+    "label": "Need help? Contact support",
+    "email": "support@memereel.io"
+  }
+}

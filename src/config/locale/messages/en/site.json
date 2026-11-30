@@ -1,0 +1,45 @@
+{
+  "navigation": "Main navigation",
+  "video": "Video Studio",
+  "image": "Image Studio",
+  "pricing": "Pricing",
+  "blog": "Journal",
+  "activity": "Generation history",
+  "account": "Account",
+  "resources": "Resources",
+  "docs": "Guide",
+  "reference": "Reference Studio",
+  "privacy": "Privacy",
+  "terms": "Terms",
+  "home": {
+    "title": "MemeReel — AI Video and Image Studio",
+    "headline": "Make the bit.",
+    "accent": "Roll the clip.",
+    "description": "Make short videos and expressive images from text, photos, and supported visual references in MemeReel.",
+    "cta": "Create a video",
+    "secondary": "Create an image",
+    "imageAlt": "An orange cat at a miniature microphone against a yellow studio backdrop",
+    "caption": "Concept still · Late-night cat",
+    "workflows": "Pick a way to create",
+    "motion": {
+      "title": "Video from text or photos",
+      "description": "Describe the action or start with a photo. Choose a model for your scene."
+    },
+    "still": {
+      "title": "Image from an idea",
+      "description": "Write an image prompt or upload a photo to guide the result."
+    },
+    "reference": {
+      "title": "Video from a reference",
+      "description": "Choose a configured motion reference and add your own photos."
+    }
+  },
+  "subscriptions": {
+    "title": "MemeReel subscriptions",
+    "description": "Compare recurring credit allowances for AI videos and images."
+  },
+  "referenceStudio": {
+    "title": "Reference Video Studio | MemeReel",
+    "description": "Use the motion in a configured clip as a guide for a video featuring your own subject."
+  }
+}
