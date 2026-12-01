@@ -8,11 +8,10 @@
     "demoClip": "示例视频",
     "trendClip": "精选视频"
   },
-  "weekly": {
-    "title": "本周流行趋势",
-    "description": "挑一个你喜欢的短视频玩法，拍成自己的版本。",
-    "demoDescription": "本周社交平台趋势核验期间，可以先看看这些模板预览。",
-    "all": "查看全部趋势"
+  "editorial": {
+    "title": "梗视频编辑精选",
+    "description": "浏览 Demo 模板预览，挑一个玩法试做自己的版本。",
+    "all": "查看全部精选"
   },
   "steps": {
     "title": "制作流程",
@@ -35,8 +34,7 @@
     "description": "选择模板，上传照片，即可生成你自己的版本。",
     "pick": "视频模板",
     "loading": "正在加载视频生成器…",
-    "featured": "精选视频模板",
-    "trending": "本周热门视频"
+    "featured": "精选视频模板"
   },
   "suggested": {
     "title": "发现更多视频模板",
@@ -49,16 +47,14 @@
     "action": "开始创作"
   },
   "trends": {
-    "title": "最新趋势",
-    "description": "看看最近收录了哪些梗视频，以及哪些玩法有最高的已记录播放量。",
-    "latestTitle": "最新爆火",
-    "latestDescription": "近期收录的视频优先显示。已核验条目会链接到社交平台原帖，并显示收录日期、核验日期及可查到的公开播放量。",
-    "popularTitle": "历史最热",
-    "popularDescription": "按来源帖子的已记录播放量排序。播放量为记录当时的平台数据，会随时间变化。",
-    "demo": "标有「示例」的是模板预览。来源原帖和播放量核实后会显示在这里。",
+    "title": "梗视频编辑精选",
+    "description": "按创作玩法挑选的梗视频 Demo 模板，包含舞蹈、游戏风格和日常恶搞。",
+    "demo": "这些 Demo 展示模板的场景和动作。选题由编辑挑选，展示顺序按目录编排。",
+    "picksTitle": "值得一试的模板",
+    "picksDescription": "打开模板查看照片要求、生成设置和创作建议。",
     "metadata": {
-      "title": "最新趋势 | MemeReel",
-      "description": "看看最近收录了哪些梗视频，以及哪些玩法有最高的已记录播放量。"
+      "title": "梗视频编辑精选｜MemeReel",
+      "description": "按创作玩法挑选的梗视频 Demo 模板，包含舞蹈、游戏风格和日常恶搞。"
     }
   },
   "library": {
@@ -82,8 +78,8 @@
   "search": "搜索视频模板",
   "categoryLabel": "模板分类",
   "sort": "模板排序",
-  "sortLatest": "最近收录",
-  "sortPopular": "播放量最高",
+  "sortLatest": "按目录排列",
+  "sortPopular": "按已记录播放量",
   "results": "共 {count, number} 个模板",
   "empty": "没有找到符合条件的模板。",
   "previewName": "预览{name}",
@@ -94,7 +90,7 @@
   "added": "收录日期",
   "checked": "核验日期",
   "unavailable": "待核实",
-  "sampleCard": "示例 · 来源和播放量待补充",
+  "sampleCard": "Demo · 模板预览",
   "categories": {
     "all": "全部",
     "pets": "宠物",
@@ -317,8 +313,8 @@
         "answer": "可以。选择适合宠物的模板，再上传一张能清楚看到宠物脸部的照片。"
       },
       {
-        "question": "新趋势的更新速度有多快？",
-        "answer": "我们会在核对来源视频、准备好模板后收录新趋势。可查到的收录和核验日期会显示在趋势页。"
+        "question": "多久会更新精选模板？",
+        "answer": "模板准备好后会加入目录。可以在编辑精选查看适合试做的 Demo。"
       },
       {
         "question": "制作梗视频需要什么技术技能？",
@@ -349,6 +345,7 @@
     "what": "什么是{name}模板？",
     "how": "如何制作你的{name}视频？",
     "uploadStep": "选一张照片",
+    "photoRequirements": "上传一张 JPG、PNG 或 WebP，文件不超过 10 MB，宽和高都至少 300 像素。",
     "settingsStep": "设置成片参数",
     "generateStep": "生成并检查成片",
     "source": "查看 {platform} 原帖",
@@ -369,6 +366,8 @@
     "settingsAnswer": "可以先用模板的 {aspect} 画幅，再从生成器提供的选项中挑选模型、清晰度和时长。模板已内置提示词，提交前可以看到当前设置需要多少积分。",
     "generateAnswer": "点击「生成视频」，等成片出现后先完整看一遍，满意再下载。",
     "next": "想试试你的{name}版本？",
-    "beats": "样片里可以留意的三个画面"
+    "beats": "样片里可以留意的三个画面",
+    "previewDisclosure": "当前展示的是模板 Demo，用于参考场景和动作。输出的角色细节和构图会随照片与模型变化。",
+    "requirements": "浏览和预览无需登录。生成前需登录，提交时按生成器显示的报价扣积分。任务确认失败或取消后，退回该次任务扣除的积分。"
   }
 }

@@ -21,6 +21,8 @@ export async function generateMetadata({ params }: Props) {
     title: data.title || undefined,
     description: data.description || undefined,
     canonicalUrl: `/p/${data.slug}`,
+    noIndex: true,
+    follow: true,
   })({ params });
 }
 

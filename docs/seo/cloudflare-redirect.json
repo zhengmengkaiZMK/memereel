@@ -1,0 +1,14 @@
+{
+  "description": "MemeReel apex and HTTP to HTTPS www",
+  "expression": "(http.host eq \"memereel.io\") or (http.host eq \"www.memereel.io\" and not ssl)",
+  "action": "redirect",
+  "action_parameters": {
+    "from_value": {
+      "status_code": 308,
+      "target_url": {
+        "expression": "concat(\"https://www.memereel.io\", raw.http.request.uri.path)"
+      },
+      "preserve_query_string": true
+    }
+  }
+}

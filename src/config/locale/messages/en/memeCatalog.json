@@ -8,11 +8,10 @@
     "demoClip": "Demo reel",
     "trendClip": "Featured clip"
   },
-  "weekly": {
-    "title": "Trending this week",
-    "description": "Find a short-video format you want to put your own spin on.",
-    "demoDescription": "Browse template previews while we verify this week’s social trends.",
-    "all": "See all trends"
+  "editorial": {
+    "title": "Editor’s picks",
+    "description": "Explore demo previews and choose a format for your own meme video.",
+    "all": "See all picks"
   },
   "steps": {
     "title": "How it works",
@@ -35,8 +34,7 @@
     "description": "Pick a template, upload a photo, and generate your version.",
     "pick": "Video template",
     "loading": "Loading the video generator…",
-    "featured": "Featured templates",
-    "trending": "Trending this week"
+    "featured": "Featured templates"
   },
   "suggested": {
     "title": "Find your next template",
@@ -49,16 +47,14 @@
     "action": "Start creating"
   },
   "trends": {
-    "title": "Latest Trends",
-    "description": "Browse newly collected meme formats and the clips with the most recorded views.",
-    "latestTitle": "Latest viral videos",
-    "latestDescription": "Newly collected clips appear first. Each verified entry links to its original social post and shows when we added it, when it was checked, and the publicly reported views when available.",
-    "popularTitle": "Most popular of all time",
-    "popularDescription": "Ranked by the recorded view count of a source post. Counts are snapshots from the listed platform and can change over time.",
-    "demo": "Entries marked “Demo” are template previews. We display verified source posts and view counts as they become available.",
+    "title": "Meme Video Editor’s Picks",
+    "description": "Browse handpicked meme video demos, from dances and game-inspired scenes to everyday comedy.",
+    "demo": "These demos illustrate template scenes and motion. The selection and order are editorial.",
+    "picksTitle": "Templates to try",
+    "picksDescription": "Open a template for photo requirements, generation settings, and tips.",
     "metadata": {
-      "title": "Latest Trends | MemeReel",
-      "description": "Browse newly collected meme formats and the clips with the most recorded views."
+      "title": "Meme Video Editor’s Picks | MemeReel",
+      "description": "Browse handpicked meme video demos, from dances and game-inspired scenes to everyday comedy."
     }
   },
   "library": {
@@ -82,8 +78,8 @@
   "search": "Search templates",
   "categoryLabel": "Template categories",
   "sort": "Sort templates",
-  "sortLatest": "Recently added",
-  "sortPopular": "Most viewed",
+  "sortLatest": "Catalog order",
+  "sortPopular": "By recorded source views",
   "results": "{count, plural, one {# template} other {# templates}}",
   "empty": "No templates match your search.",
   "previewName": "Preview {name}",
@@ -94,7 +90,7 @@
   "added": "Added",
   "checked": "Last checked",
   "unavailable": "Pending verification",
-  "sampleCard": "Demo · source and views pending",
+  "sampleCard": "Demo · template preview",
   "categories": {
     "all": "All",
     "pets": "Pets",
@@ -317,8 +313,8 @@
         "answer": "Yes. Try a pet-friendly template and use a sharp photo that clearly shows your pet’s face."
       },
       {
-        "question": "How often are new trends added?",
-        "answer": "We add trends after reviewing their source clips and preparing templates. The trends page shows collection and verification dates when available."
+        "question": "How often are new templates added?",
+        "answer": "Templates are added as they are ready. Editor’s Picks highlights demos you can try."
       },
       {
         "question": "What technical skills do I need?",
@@ -349,6 +345,7 @@
     "what": "What is the {name} template?",
     "how": "Make your own {name} video",
     "uploadStep": "Choose a photo",
+    "photoRequirements": "Use one JPG, PNG or WebP photo, up to 10 MB and at least 300 pixels on each side.",
     "settingsStep": "Set up your video",
     "generateStep": "Generate and check the result",
     "source": "View the {platform} post",
@@ -369,6 +366,8 @@
     "settingsAnswer": "Start with the template’s {aspect} framing. Choose the model, duration and resolution from the available options. The template supplies the prompt and the generator shows your credit quote before you submit.",
     "generateAnswer": "Click Generate Video. When the result appears, watch it through before downloading.",
     "next": "Ready to make your {name} video?",
-    "beats": "What to watch for in the preview"
+    "beats": "What to watch for in the preview",
+    "previewDisclosure": "The template demo illustrates the scene and motion. Character details and framing in your output vary with the photo and model.",
+    "requirements": "Browse and preview without an account. To generate, sign in and confirm the credit quote shown before you submit. Credits deducted for a task are returned when it is recorded as failed or canceled."
   }
 }

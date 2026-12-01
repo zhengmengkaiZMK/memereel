@@ -11,6 +11,7 @@ async function response(
   const headers = new Headers({
     'Cache-Control': 'private, no-store',
     'X-Content-Type-Options': 'nosniff',
+    'X-Robots-Tag': 'noindex, nofollow, nosnippet',
     'Referrer-Policy': 'no-referrer',
   });
   if (!object) return new Response(null, { status: 404, headers });

@@ -11,18 +11,29 @@ import { DynamicPage } from '@/shared/types/blocks/landing';
 
 export const revalidate = 3600;
 
-export const generateMetadata = getMetadata({
+const blogMetadata = {
   metadataKey: 'pages.blog.metadata',
   canonicalUrl: '/blog',
-});
+};
+
+type BlogPageProps = {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<{ page?: number; pageSize?: number }>;
+};
+
+export async function generateMetadata({ params, searchParams }: BlogPageProps) {
+  const { page, pageSize } = await searchParams;
+  return getMetadata({
+    ...blogMetadata,
+    noIndex: page !== undefined || pageSize !== undefined,
+    follow: true,
+  })({ params });
+}
 
 export default async function BlogPage({
   params,
   searchParams,
-}: {
-  params: Promise<{ locale: string }>;
-  searchParams: Promise<{ page?: number; pageSize?: number }>;
-}) {
+}: BlogPageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
 

@@ -2,7 +2,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { MusicGenerator } from '@/shared/blocks/generator';
 import { getMetadata } from '@/shared/lib/seo';
 
-export const generateMetadata = getMetadata({ metadataKey: 'ai.music.metadata', canonicalUrl: '/ai-music-generator' });
+export const generateMetadata = getMetadata({ metadataKey: 'ai.music.metadata', canonicalUrl: '/ai-music-generator', noIndex: true, follow: true });
 
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

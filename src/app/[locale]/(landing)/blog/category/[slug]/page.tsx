@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 import { getThemePage } from '@/core/theme';
-import { envConfigs } from '@/config';
+import { localizedSiteUrl } from '@/shared/lib/seo';
 import {
   PostType as DBPostType,
   getPosts,
@@ -52,11 +52,9 @@ export async function generateMetadata({
     title: `${label} | ${t('title')}`,
     description: t('description'),
     alternates: {
-      canonical:
-        locale !== envConfigs.locale
-          ? `${envConfigs.app_url}/${locale}/blog/category/${decodedSlug}`
-          : `${envConfigs.app_url}/blog/category/${decodedSlug}`,
+      canonical: localizedSiteUrl(`/blog/category/${encodeURIComponent(decodedSlug)}`, locale),
     },
+    robots: { index: false, follow: true },
   };
 }
 

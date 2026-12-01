@@ -12,15 +12,15 @@
   "privacy": "隐私",
   "terms": "条款",
   "home": {
-    "title": "MemeReel｜在线快速生成属于你的社交媒体爆火梗视频",
-    "headline": "在线快速生成属于你自己的",
-    "accent": "社交媒体爆火梗视频",
-    "description": "无需提示词，无需编辑。选一个你喜欢的爆火梗视频，上传你的照片，点击生成，即可做出自己的梗视频版本。",
+    "title": "AI 梗视频生成器｜用照片制作梗视频 | MemeReel",
+    "headline": "用你的照片",
+    "accent": "生成 AI 梗视频",
+    "description": "选一个梗视频模板，上传一张照片，生成并下载你的梗视频。使用模板无需写提示词或剪辑。",
     "cta": "立即创作",
     "secondary": "查看模板",
     "metadata": {
-      "title": "MemeReel｜在线快速生成属于你的社交媒体爆火梗视频",
-      "description": "无需提示词，无需编辑。选一个你喜欢的爆火梗视频，上传你的照片，点击生成，即可做出自己的梗视频版本。"
+      "title": "AI 梗视频生成器｜用照片制作梗视频 | MemeReel",
+      "description": "选一个梗视频模板，上传一张照片，生成并下载你的梗视频。使用模板无需写提示词或剪辑。"
     }
   },
   "subscriptions": {
@@ -31,7 +31,7 @@
     "title": "参考视频工作室 | MemeReel",
     "description": "用已配置片段中的动作作为参考，制作以你上传的主体为主角的视频。"
   },
-  "trends": "最新趋势",
+  "trends": "编辑精选",
   "templates": "全部模板",
   "influencer": "AI 网红",
   "menu": "打开菜单",

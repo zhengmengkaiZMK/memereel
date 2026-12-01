@@ -171,8 +171,8 @@ export async function getPost({
   slug: string;
   locale: string;
   postPrefix?: string;
-}): Promise<BlogPostType | null> {
-  let post: BlogPostType | null = null;
+}): Promise<(BlogPostType & { fromCms?: true }) | null> {
+  let post: (BlogPostType & { fromCms?: true }) | null = null;
 
   try {
     // get post from database
@@ -188,6 +188,7 @@ export async function getPost({
       const toc = content ? generateTOC(content) : undefined;
 
       post = {
+        fromCms: true,
         id: postData.id,
         slug: postData.slug,
         title: postData.title || '',

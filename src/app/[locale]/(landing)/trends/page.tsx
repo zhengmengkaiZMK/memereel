@@ -1,6 +1,5 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
-import { rankTemplates } from '@/shared/blocks/memereel/catalog';
 import { loadCatalog } from '@/shared/blocks/memereel/catalog-data';
 import { TemplateGrid } from '@/shared/blocks/memereel/template-library';
 import { getMetadata } from '@/shared/lib/seo';
@@ -19,32 +18,20 @@ export default async function TrendsPage({
     getTranslations('memeCatalog.trends'),
     loadCatalog(locale),
   ]);
-  const latest = rankTemplates(catalog, 'latest').slice(0, 9);
-  const popular = rankTemplates(catalog, 'popular').slice(0, 9);
 
   return (
     <main className="meme-wrap">
       <div className="meme-intro">
         <h1>{t('title')}</h1>
         <p>{t('description')}</p>
-        {(latest.some((item) => !item.trend) ||
-          popular.some((item) => !item.trend)) && (
-          <p className="meme-editorial-note">{t('demo')}</p>
-        )}
+        <p className="meme-editorial-note">{t('demo')}</p>
       </div>
-      <section className="meme-section" aria-labelledby="newest-trends">
+      <section className="meme-section" aria-labelledby="editorial-picks">
         <div className="meme-section-heading">
-          <h2 id="newest-trends">{t('latestTitle')}</h2>
-          <p>{t('latestDescription')}</p>
+          <h2 id="editorial-picks">{t('picksTitle')}</h2>
+          <p>{t('picksDescription')}</p>
         </div>
-        <TemplateGrid templates={latest} editorial />
-      </section>
-      <section className="meme-section" aria-labelledby="popular-trends">
-        <div className="meme-section-heading">
-          <h2 id="popular-trends">{t('popularTitle')}</h2>
-          <p>{t('popularDescription')}</p>
-        </div>
-        <TemplateGrid templates={popular} editorial />
+        <TemplateGrid templates={catalog.slice(0, 9)} editorial />
       </section>
     </main>
   );

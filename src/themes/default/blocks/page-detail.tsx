@@ -7,7 +7,7 @@ import '@/config/style/docs.css';
 
 export async function PageDetail({ post }: { post: PostType }) {
   return (
-    <section id={post.id}>
+    <main id={post.id}>
       <div className="py-24 md:py-32">
         <div className="mx-auto w-full max-w-4xl px-6 md:px-8">
           <div className="mt-16 text-center">
@@ -43,6 +43,6 @@ export async function PageDetail({ post }: { post: PostType }) {
           </div>
         </div>
       </div>
-    </section>
+    </main>
   );
 }

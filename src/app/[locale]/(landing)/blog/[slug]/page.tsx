@@ -3,7 +3,8 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 import { getThemePage } from '@/core/theme';
 import { envConfigs } from '@/config';
-import { getLanguageAlternates } from '@/shared/lib/seo';
+import { isIndexableBlogArticle } from '@/shared/lib/indexable-pages';
+import { getLanguageAlternates, localizedSiteUrl } from '@/shared/lib/seo';
 import { getPost } from '@/shared/models/post';
 import { DynamicPage } from '@/shared/types/blocks/landing';
 
@@ -17,16 +18,15 @@ export async function generateMetadata({
   const { locale, slug } = await params;
   const t = await getTranslations('pages.blog.metadata');
 
-  const canonicalUrl =
-    locale !== envConfigs.locale
-      ? `${envConfigs.app_url}/${locale}/blog/${slug}`
-      : `${envConfigs.app_url}/blog/${slug}`;
+  const path = `/blog/${slug}`;
+  const canonicalUrl = localizedSiteUrl(path, locale);
 
   const post = await getPost({ slug, locale });
   if (!post) {
     notFound();
   }
 
+  const indexable = !post.fromCms && isIndexableBlogArticle(slug);
   const ogImage = new URL(post.image || envConfigs.app_preview_image, envConfigs.app_url).href;
   const isoDate = post.published_at || undefined;
 
@@ -35,8 +35,9 @@ export async function generateMetadata({
     description: post.description,
     alternates: {
       canonical: canonicalUrl,
-      languages: getLanguageAlternates(canonicalUrl),
+      languages: indexable ? getLanguageAlternates(path) : undefined,
     },
+    robots: { index: indexable, follow: true },
     openGraph: {
       type: 'article' as const,
       url: canonicalUrl,
@@ -72,10 +73,7 @@ export default async function BlogDetailPage({
   }
 
   // Article JSON-LD for search engines and AI answer engines (SEO + GEO)
-  const postUrl =
-    locale !== envConfigs.locale
-      ? `${envConfigs.app_url}/${locale}/blog/${slug}`
-      : `${envConfigs.app_url}/blog/${slug}`;
+  const postUrl = localizedSiteUrl(`/blog/${slug}`, locale);
   const isoDate = post.published_at || undefined;
   const modifiedDate = post.updated_at || isoDate;
   const articleJsonLd = {

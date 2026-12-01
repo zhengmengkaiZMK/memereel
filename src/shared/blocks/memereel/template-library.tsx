@@ -56,7 +56,9 @@ function TemplateCard({ template, editorial }: TemplateCardProps) {
         </Link>
       </div>
       <div className="meme-template-body">
-        <h3>{title}</h3>
+        <h3>
+          <Link href={templatePath(id)} prefetch={false}>{title}</Link>
+        </h3>
         <p>{description}</p>
         {editorial &&
           (trend ? (
@@ -142,9 +144,10 @@ export function TemplateLibrary({
     'all'
   );
   const [query, setQuery] = useState('');
-  const [sort, setSort] = useState<'latest' | 'popular'>('latest');
+  const [sort, setSort] = useState<'catalog' | 'popular'>('catalog');
   const needle = query.trim().toLocaleLowerCase();
-  const matches = rankTemplates(templates, sort).filter(
+  const sorted = sort === 'popular' ? rankTemplates(templates, 'popular') : templates;
+  const matches = sorted.filter(
     (template) =>
       (category === 'all' || template.category === category) &&
       [
@@ -187,10 +190,10 @@ export function TemplateLibrary({
           aria-label={t('sort')}
           value={sort}
           onChange={(event) =>
-            setSort(event.target.value === 'popular' ? 'popular' : 'latest')
+            setSort(event.target.value === 'popular' ? 'popular' : 'catalog')
           }
         >
-          <option value="latest">{t('sortLatest')}</option>
+          <option value="catalog">{t('sortLatest')}</option>
           <option value="popular">{t('sortPopular')}</option>
         </select>
       </div>

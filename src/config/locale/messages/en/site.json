@@ -12,15 +12,15 @@
   "privacy": "Privacy",
   "terms": "Terms",
   "home": {
-    "title": "MemeReel | Make Your Own Viral Meme Videos Online",
-    "headline": "Make your own",
-    "accent": "viral meme videos.",
-    "description": "Pick a meme video you love, add your photo, and hit Generate to make your own version for social media. No prompts or editing needed.",
+    "title": "AI Meme Video Generator – Turn Photos into Meme Videos | MemeReel",
+    "headline": "Turn your photo into",
+    "accent": "an AI meme video.",
+    "description": "Choose a meme video template, upload a photo, then generate and download your own meme video. Templates come with the setup for each scene.",
     "cta": "Create now",
     "secondary": "Browse templates",
     "metadata": {
-      "title": "MemeReel | Make Your Own Viral Meme Videos Online",
-      "description": "Pick a meme video you love, add your photo, and hit Generate to make your own version for social media. No prompts or editing needed."
+      "title": "AI Meme Video Generator – Turn Photos into Meme Videos | MemeReel",
+      "description": "Choose a meme video template, upload a photo, then generate and download your own meme video. Templates come with the setup for each scene."
     }
   },
   "subscriptions": {
@@ -31,7 +31,7 @@
     "title": "Reference Video Studio | MemeReel",
     "description": "Use the motion in a configured clip as a guide for a video featuring your own subject."
   },
-  "trends": "Latest Trends",
+  "trends": "Editor’s Picks",
   "templates": "All Templates",
   "influencer": "AI Influencer",
   "menu": "Open menu",

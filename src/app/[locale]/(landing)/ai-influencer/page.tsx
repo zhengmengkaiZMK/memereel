@@ -7,6 +7,8 @@ import { getMetadata } from '@/shared/lib/seo';
 export const generateMetadata = getMetadata({
   metadataKey: 'memeCatalog.influencer.metadata',
   canonicalUrl: '/ai-influencer',
+  noIndex: true,
+  follow: true,
 });
 
 export default async function InfluencerPage({

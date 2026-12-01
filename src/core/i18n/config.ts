@@ -12,4 +12,5 @@ export const routing = defineRouting({
   defaultLocale,
   localePrefix,
   localeDetection,
+  alternateLinks: false, // Page metadata advertises only published translations.
 });

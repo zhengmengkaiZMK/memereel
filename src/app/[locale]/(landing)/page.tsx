@@ -6,7 +6,6 @@ import { envConfigs } from '@/config';
 import {
   featuredTemplateIds,
   featuredTemplatePoster,
-  rankTemplates,
 } from '@/shared/blocks/memereel/catalog';
 import { loadCatalog } from '@/shared/blocks/memereel/catalog-data';
 import { HeroReel } from '@/shared/blocks/memereel/hero-reel';
@@ -36,25 +35,11 @@ export default async function HomePage({ params }: HomePageProps) {
     getTranslations('memeCatalog'),
     loadCatalog(locale),
   ]);
-  const ranked = rankTemplates(catalog, 'latest');
-  const now = Date.now();
-  const weekly = ranked
-    .filter(({ trend }) => {
-      if (!trend) return false;
-      const age = now - Date.parse(trend.addedAt);
-      return age >= 0 && age < 7 * 24 * 60 * 60 * 1000;
-    })
-    .slice(0, 4);
-  const featured = featuredTemplateIds.map(
-    (id) => catalog.find((item) => item.id === id)!
-  );
-  const weeklyIds = new Set(weekly.map(({ id }) => id));
-  const quickPickIds = [
-    ...weekly,
-    ...ranked.filter(({ id }) => !weeklyIds.has(id)),
-  ]
-    .slice(0, 6)
-    .map(({ id }) => id);
+  const featured = featuredTemplateIds
+    .map((id) => catalog.find((item) => item.id === id))
+    .filter((item) => item !== undefined);
+  const editorialPicks = catalog.slice(0, 4);
+  const quickPickIds = catalog.slice(0, 6).map(({ id }) => id);
   const origin = envConfigs.app_url;
   const schema = {
     '@context': 'https://schema.org',
@@ -86,7 +71,7 @@ export default async function HomePage({ params }: HomePageProps) {
         }}
       />
       <section className="meme-wrap meme-hero">
-        <HeroReel clips={weekly.length ? weekly.slice(0, 3) : featured} />
+        <HeroReel clips={featured} />
         <div className="meme-hero-copy">
           <h1>
             {t('headline')} <em>{t('accent')}</em>
@@ -106,24 +91,18 @@ export default async function HomePage({ params }: HomePageProps) {
       </section>
       <section
         className="meme-wrap meme-section"
-        aria-labelledby="weekly-trends"
+        aria-labelledby="editorial-picks"
       >
         <div className="meme-section-heading meme-section-heading-row">
           <div>
-            <h2 id="weekly-trends">{copy('weekly.title')}</h2>
-            <p>
-              {copy(
-                weekly.length ? 'weekly.description' : 'weekly.demoDescription'
-              )}
-            </p>
+            <h2 id="editorial-picks">{copy('editorial.title')}</h2>
+            <p>{copy('editorial.description')}</p>
           </div>
           <Link className="meme-text-link" href="/trends">
-            {copy('weekly.all')} <ArrowRight size={17} />
+            {copy('editorial.all')} <ArrowRight size={17} />
           </Link>
         </div>
-        <TemplateGrid
-          templates={weekly.length ? weekly : catalog.slice(0, 4)}
-        />
+        <TemplateGrid templates={editorialPicks} editorial />
       </section>
       <HowItWorks />
       <section
@@ -138,9 +117,7 @@ export default async function HomePage({ params }: HomePageProps) {
         <HomeGeneratorSlot
           templates={catalog}
           featuredIds={quickPickIds}
-          featuredLabel={copy(
-            weekly.length ? 'generator.trending' : 'generator.featured'
-          )}
+          featuredLabel={copy('generator.featured')}
           loading={copy('generator.loading')}
         />
       </section>

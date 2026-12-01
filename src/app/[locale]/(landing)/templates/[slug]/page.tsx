@@ -76,7 +76,6 @@ export default async function TemplatePage({ params }: RouteProps) {
   const libraryUrl = getLanguageAlternates('/templates')[locale];
   const title = t('detail.title', { name });
   const image = new URL(template.posterLarge, envConfigs.app_url).href;
-  const videoId = `${url}#preview-video`;
   const breadcrumbs = {
     '@type': 'BreadcrumbList',
     '@id': `${url}#breadcrumbs`,
@@ -99,25 +98,10 @@ export default async function TemplatePage({ params }: RouteProps) {
     inLanguage: locale,
     primaryImageOfPage: image,
     breadcrumb: { '@id': breadcrumbs['@id'] },
-    ...(template.trend?.videoPublishedAt ? { video: { '@id': videoId } } : {}),
   };
-  const videos = template.trend?.videoPublishedAt
-    ? [
-        {
-          '@type': 'VideoObject',
-          '@id': videoId,
-          name: title,
-          description: copy.summary,
-          thumbnailUrl: [image],
-          uploadDate: template.trend.videoPublishedAt,
-          contentUrl: new URL(template.video, envConfigs.app_url).href,
-          ...(template.duration ? { duration: `PT${template.duration}S` } : {}),
-        },
-      ]
-    : [];
   const schema = {
     '@context': 'https://schema.org',
-    '@graph': [page, breadcrumbs, ...videos],
+    '@graph': [page, breadcrumbs],
   };
 
   return (
@@ -163,6 +147,7 @@ export default async function TemplatePage({ params }: RouteProps) {
           <section aria-labelledby="template-overview">
             <h2 id="template-overview">{t('detail.what', { name })}</h2>
             <p>{copy.scene}</p>
+            <p className="meme-editorial-note">{t('detail.previewDisclosure')}</p>
             <dl className="meme-detail-facts">
               <div>
                 <dt>{t('detail.aspect')}</dt>
@@ -227,6 +212,7 @@ export default async function TemplatePage({ params }: RouteProps) {
               <li>
                 <h3>{t('detail.uploadStep')}</h3>
                 <p>{copy.photo}</p>
+                <p>{t('detail.photoRequirements')}</p>
               </li>
               <li>
                 <h3>{t('detail.settingsStep')}</h3>
@@ -239,6 +225,10 @@ export default async function TemplatePage({ params }: RouteProps) {
               <li>
                 <h3>{t('detail.generateStep')}</h3>
                 <p>{t('detail.generateAnswer')}</p>
+                <p>{t('detail.requirements')}</p>
+                <Link className="meme-text-link" href="/pricing#credits">
+                  {t('detail.pricingLink')} <ArrowUpRight size={16} aria-hidden="true" />
+                </Link>
                 <p>{copy.review}</p>
               </li>
             </ol>

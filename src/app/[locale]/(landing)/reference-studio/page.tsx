@@ -4,7 +4,7 @@ import { Link } from '@/core/i18n/navigation';
 import { ReferenceStudio } from '@/shared/blocks/reference-studio/studio';
 import { getMetadata } from '@/shared/lib/seo';
 
-export const generateMetadata = getMetadata({ metadataKey: 'site.referenceStudio', canonicalUrl: '/reference-studio' });
+export const generateMetadata = getMetadata({ metadataKey: 'site.referenceStudio', canonicalUrl: '/reference-studio', noIndex: true, follow: true });
 
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

@@ -115,7 +115,12 @@ export async function middleware(request: NextRequest, event: NextFetchEvent) {
       // Add the current path (including search params) as callback - use relative path for multi-language support
       const callbackPath = pathWithoutLocale + request.nextUrl.search;
       signInUrl.searchParams.set('callbackUrl', callbackPath);
-      return NextResponse.redirect(signInUrl);
+      return NextResponse.redirect(signInUrl, {
+        headers: {
+          'Cache-Control': 'private, no-store',
+          'X-Robots-Tag': 'noindex, nofollow',
+        },
+      });
     }
 
     // For admin routes, we need to check RBAC permissions
@@ -126,7 +131,6 @@ export async function middleware(request: NextRequest, event: NextFetchEvent) {
   }
 
   intlResponse.headers.set('x-pathname', request.nextUrl.pathname);
-  intlResponse.headers.set('x-url', request.url);
 
   // Remove Set-Cookie from public pages to allow caching
   // We exclude admin, settings, activity, and auth pages from this behavior

@@ -14,6 +14,7 @@ export function getMetadata(
     imageUrl?: string;
     appName?: string;
     noIndex?: boolean;
+    follow?: boolean;
   } = {}
 ) {
   return async function generateMetadata({
@@ -47,10 +48,8 @@ export function getMetadata(
     }
 
     // canonical url
-    const canonicalUrl = await getCanonicalUrl(
-      options.canonicalUrl || '',
-      locale || ''
-    );
+    const path = options.canonicalUrl || '/';
+    const canonicalUrl = getCanonicalUrl(path, locale);
 
     const title =
       passedMetadata.title || translatedMetadata.title || defaultMetadata.title;
@@ -88,7 +87,9 @@ export function getMetadata(
         defaultMetadata.keywords,
       alternates: {
         canonical: canonicalUrl,
-        languages: getLanguageAlternates(options.canonicalUrl || '/'),
+        languages: options.noIndex
+          ? undefined
+          : getLanguageAlternates(path),
       },
 
       openGraph: {
@@ -111,7 +112,7 @@ export function getMetadata(
 
       robots: {
         index: options.noIndex ? false : true,
-        follow: options.noIndex ? false : true,
+        follow: options.follow ?? !options.noIndex,
       },
     };
   };
@@ -119,31 +120,18 @@ export function getMetadata(
 
 const defaultMetadataKey = 'common.metadata';
 
-// build hreflang alternates for all supported locales
-export function getLanguageAlternates(canonicalUrl: string): Record<string, string> {
-  let path = canonicalUrl;
-  if (!path.startsWith('http')) {
-    if (!path.startsWith('/')) {
-      path = `/${path}`;
-    }
-  } else {
-    // full url: reduce to path portion
-    try {
-      const url = new URL(path);
-      path = url.pathname;
-    } catch {
-      path = '/';
-    }
-  }
-  if (path.length > 1 && path.endsWith('/')) {
-    path = path.slice(0, -1);
-  }
+export function localizedSiteUrl(path: string, locale: string) {
+  const prefix = locale === defaultLocale ? '' : `/${locale}`;
+  const suffix = path === '/' ? '' : path.replace(/\/+$/, '');
+  return new URL(`${prefix}${suffix}` || '/', envConfigs.app_url).href;
+}
 
-  const languages: Record<string, string> = {};
-  for (const loc of locales) {
-    languages[loc] = `${envConfigs.app_url}${loc === defaultLocale ? '' : `/${loc}`}${path}`;
-  }
-  languages['x-default'] = `${envConfigs.app_url}${path}`;
+export function getLanguageAlternates(canonicalUrl: string): Record<string, string> {
+  const path = new URL(canonicalUrl, envConfigs.app_url).pathname;
+  const languages = Object.fromEntries(
+    locales.map((locale) => [locale, localizedSiteUrl(path, locale)])
+  );
+  if (languages[defaultLocale]) languages['x-default'] = languages[defaultLocale];
   return languages;
 }
 
@@ -158,32 +146,15 @@ async function getTranslatedMetadata(metadataKey: string, locale: string) {
   };
 }
 
-async function getCanonicalUrl(canonicalUrl: string, locale: string) {
-  if (!canonicalUrl) {
-    canonicalUrl = '/';
+function getCanonicalUrl(path: string, locale: string) {
+  if (!path.startsWith('http')) {
+    return localizedSiteUrl(path.startsWith('/') ? path : `/${path}`, locale);
   }
-
-    if (canonicalUrl.startsWith('http')) {
-    // full url — production must not publish localhost or plain http
-    if (process.env.NODE_ENV === 'production') {
-      if (canonicalUrl.includes('localhost') || canonicalUrl.startsWith('http://')) {
-        throw new Error(`Refusing non-production canonical URL "${canonicalUrl}".`);
-      }
-    }
-  } else {
-    // relative path
-    if (!canonicalUrl.startsWith('/')) {
-      canonicalUrl = `/${canonicalUrl}`;
-    }
-
-    canonicalUrl = `${envConfigs.app_url}${
-      !locale || locale === defaultLocale ? '' : `/${locale}`
-    }${canonicalUrl}`;
-
-    if (locale !== defaultLocale && canonicalUrl.endsWith('/')) {
-      canonicalUrl = canonicalUrl.slice(0, -1);
-    }
+  if (
+    process.env.NODE_ENV === 'production' &&
+    new URL(path).origin !== envConfigs.app_url
+  ) {
+    throw new Error(`Refusing canonical URL outside the site: "${path}".`);
   }
-
-  return canonicalUrl;
+  return path;
 }
