@@ -7,7 +7,7 @@ import {
   falVideoFiles,
   isFalVideoTask,
 } from '@/shared/services/private-fal-videos';
-import { hasPermission } from '@/shared/services/rbac';
+import { hasAllPermissions } from '@/shared/services/rbac';
 
 export const dynamic = 'force-dynamic';
 
@@ -45,7 +45,10 @@ async function handle(
     const adminView = new URL(request.url).searchParams.get('admin') === '1';
     if (
       !adminView ||
-      !(await hasPermission(user.id, PERMISSIONS.AITASKS_READ))
+      !(await hasAllPermissions(user.id, [
+        PERMISSIONS.ADMIN_ACCESS,
+        PERMISSIONS.AITASKS_READ,
+      ]))
     ) {
       return empty(404);
     }
