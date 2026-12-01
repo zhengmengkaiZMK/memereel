@@ -1,6 +1,7 @@
 import { getUuid } from '@/shared/lib/hash';
 
 import { saveFiles } from '.';
+import { privateFalVideoAcl } from './fal-video-cdn';
 import {
   AIConfigs,
   AIFile,
@@ -73,6 +74,12 @@ export class FalProvider implements AIProvider {
       'Content-Type': 'application/json',
       Authorization: `Key ${this.configs.apiKey}`,
     };
+
+    if (mediaType === AIMediaType.VIDEO) {
+      headers['X-Fal-Object-Lifecycle-Preference'] = JSON.stringify({
+        initial_acl: privateFalVideoAcl,
+      });
+    }
 
     const isValidCallbackUrl =
       callbackUrl &&
@@ -243,7 +250,7 @@ export class FalProvider implements AIProvider {
       }
     }
 
-    // save files to custom storage
+    // Custom image storage keeps its existing behavior. Videos stay on fal with private ACLs.
     if (taskStatus === AITaskStatus.SUCCESS && this.configs.customStorage) {
       // save images
       if (images && images.length > 0) {
@@ -268,36 +275,6 @@ export class FalProvider implements AIProvider {
                 const image = images[file.index];
                 if (image) {
                   image.imageUrl = file.url;
-                }
-              }
-            });
-          }
-        }
-      }
-
-      // save videos
-      if (videos && videos.length > 0) {
-        const filesToSave: AIFile[] = [];
-        videos.forEach((video, index) => {
-          if (video.videoUrl) {
-            filesToSave.push({
-              url: video.videoUrl,
-              contentType: 'video/mp4',
-              key: `fal/video/${getUuid()}.mp4`,
-              index: index,
-              type: 'video',
-            });
-          }
-        });
-
-        if (filesToSave.length > 0) {
-          const uploadedFiles = await saveFiles(filesToSave);
-          if (uploadedFiles) {
-            uploadedFiles.forEach((file: AIFile) => {
-              if (file && file.url && videos && file.index !== undefined) {
-                const video = videos[file.index];
-                if (video) {
-                  video.videoUrl = file.url;
                 }
               }
             });

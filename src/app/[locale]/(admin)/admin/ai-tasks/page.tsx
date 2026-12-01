@@ -8,6 +8,7 @@ import { Header, Main, MainHeader } from '@/shared/blocks/dashboard';
 import { TableCard } from '@/shared/blocks/table';
 import { getAITasks, getAITasksCount } from '@/shared/models/ai_task';
 import { refreshPendingAITasks } from '@/shared/services/ai';
+import { isFalVideoTask, privateFalVideoLinks } from '@/shared/services/private-fal-videos';
 import { Button, Crumb, Tab } from '@/shared/types/blocks/common';
 import { type Table } from '@/shared/types/blocks/table';
 
@@ -76,6 +77,15 @@ export default async function AiTasksPage({
         title: t('fields.result'),
         className: 'min-w-[240px]',
         callback: (item: any) => {
+          if (isFalVideoTask(item)) {
+            const video = privateFalVideoLinks(item)[0];
+            if (video) {
+              return <video src={`${video}?admin=1`} controls preload="metadata" className="w-56 rounded-md" />;
+            }
+            return GENERATING_STATUSES.includes(item.status)
+              ? <GeneratingVideoPlaceholder />
+              : '-';
+          }
           if (!item.taskResult) return '-';
           let result: any;
           try {

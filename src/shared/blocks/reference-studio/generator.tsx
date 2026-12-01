@@ -10,6 +10,7 @@ import { useAppContext } from '@/shared/contexts/app';
 import { useIsMobile } from '@/shared/hooks/use-mobile';
 import { getRelayModels, getTaskRelayModels, getFalReferenceModel, getFalWanReferenceModel, getFalKlingV4ReferenceModel, getBaiduSeedanceModel, BAIDU_SEEDANCE_MODEL } from '@/shared/lib/ai-models';
 import { track } from '@/shared/lib/analytics';
+import { isPrivateFalVideoPath, videoDownloadUrl } from '@/shared/lib/private-video-url';
 import { TemplateDef } from './templates';
 import { StarterPackDialog } from './starter-pack-dialog';
 import { getVideoGenerationCost, getOmniVideoCost, getFalReferenceVideoCost, getFalWanReferenceVideoCost, getFalKlingV4VideoCost, hasVideoPricingConfig } from '@/shared/lib/video-cost';
@@ -26,7 +27,7 @@ function urls(raw: string | null): string[] {
   try {
     const data = JSON.parse(raw || '{}');
     const output = data.videos ?? data.output ?? data.video ?? data.data ?? [];
-    return (Array.isArray(output) ? output : [output]).map((v: any) => typeof v === 'string' ? v : v?.url ?? v?.uri ?? v?.videoUrl ?? v?.src).filter((v: unknown): v is string => typeof v === 'string' && /^https?:\/\//.test(v));
+    return (Array.isArray(output) ? output : [output]).map((v: any) => typeof v === 'string' ? v : v?.url ?? v?.uri ?? v?.videoUrl ?? v?.src).filter((v: unknown): v is string => typeof v === 'string' && (/^https?:\/\//.test(v) || isPrivateFalVideoPath(v)));
   } catch { return []; }
 }
 // Sample-rail thumbnail: try the poster image first (site-hosted clips have
@@ -564,7 +565,7 @@ export function TemplateGenerator({
   async function download() {
     setDownloading(true);
     try {
-      const response = await fetch(`/api/proxy/file?url=${encodeURIComponent(result)}`);
+      const response = await fetch(videoDownloadUrl(result));
       if (!response.ok) throw new Error(text('Download failed. Please try again.', '下载失败，请重试。'));
       const url = URL.createObjectURL(await response.blob());
       const a = document.createElement('a'); a.href = url; a.download = `memereel-${template.id}.mp4`; a.click();

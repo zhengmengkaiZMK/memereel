@@ -4,12 +4,13 @@ import { getRelayModels, getTaskRelayModels, getFalReferenceModel, getFalWanRefe
 import { getAllConfigs } from '@/shared/models/config';
 import { getUuid } from '@/shared/lib/hash';
 import { canUse1080p } from '@/shared/lib/plan-entitlements';
-import { respData, respErr } from '@/shared/lib/resp';
+import { respErr } from '@/shared/lib/resp';
 import { createAITask, NewAITask } from '@/shared/models/ai_task';
 import { getRemainingCredits } from '@/shared/models/credit';
 import { getUserInfo } from '@/shared/models/user';
 import { getAIService } from '@/shared/services/ai';
 import { getVideoGenerationCost, getOmniVideoCost, getFalReferenceVideoCost, getFalWanReferenceVideoCost, getFalKlingV4VideoCost } from '@/shared/lib/video-cost';
+import { falVideoTaskResponse } from '@/shared/services/private-fal-videos';
 
 export async function POST(request: Request) {
   try {
@@ -545,7 +546,7 @@ export async function POST(request: Request) {
     };
     await createAITask(newAITask);
 
-    return respData(newAITask);
+    return falVideoTaskResponse(newAITask);
   } catch (e: any) {
     console.log('generate failed', e);
     return respErr(e.message);

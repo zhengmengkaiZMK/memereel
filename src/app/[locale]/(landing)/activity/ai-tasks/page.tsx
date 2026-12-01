@@ -11,6 +11,7 @@ import { TableCard } from '@/shared/blocks/table';
 import { AITask, getAITasks, getAITasksCount } from '@/shared/models/ai_task';
 import { getUserInfo } from '@/shared/models/user';
 import { refreshPendingAITasks } from '@/shared/services/ai';
+import { isFalVideoTask, privateFalVideoLinks } from '@/shared/services/private-fal-videos';
 import { Button } from '@/shared/types/blocks/common';
 import { type Table } from '@/shared/types/blocks/table';
 
@@ -142,7 +143,9 @@ export default async function AiTasksPage({
           const parsedInfo = parseTaskData(item.taskInfo);
           if (item.mediaType === 'image' || item.mediaType === 'video') {
             const primary = mediaUrls(parsedInfo, item.mediaType);
-            const urls = [...new Set(primary.length ? primary : mediaUrls(parseTaskData(item.taskResult), item.mediaType))];
+            const urls = isFalVideoTask(item)
+              ? privateFalVideoLinks(item)
+              : [...new Set(primary.length ? primary : mediaUrls(parseTaskData(item.taskResult), item.mediaType))];
             if (urls.length) {
               return <TaskMediaPreview urls={urls} mediaType={item.mediaType} />;
             }

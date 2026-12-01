@@ -33,6 +33,7 @@ import {
 } from '@/shared/components/ui/select';
 import { Tabs, TabsList, TabsTrigger } from '@/shared/components/ui/tabs';
 import { Textarea } from '@/shared/components/ui/textarea';
+import { videoDownloadUrl } from '@/shared/lib/private-video-url';
 import { useAppContext } from '@/shared/contexts/app';
 import { getRelayModels, getFalReferenceModel } from '@/shared/lib/ai-models';
 import { getFalReferenceVideoCost } from '@/shared/lib/video-cost';
@@ -658,10 +659,7 @@ export function VideoGenerator({
 
     try {
       setDownloadingVideoId(video.id);
-      // fetch video via proxy
-      const resp = await fetch(
-        `/api/proxy/file?url=${encodeURIComponent(video.url)}`
-      );
+      const resp = await fetch(videoDownloadUrl(video.url));
       if (!resp.ok) {
         throw new Error('Failed to fetch video');
       }

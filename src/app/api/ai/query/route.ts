@@ -1,4 +1,4 @@
-import { respData, respErr } from '@/shared/lib/resp';
+import { respErr } from '@/shared/lib/resp';
 import {
   findAITaskById,
   UpdateAITask,
@@ -6,6 +6,7 @@ import {
 } from '@/shared/models/ai_task';
 import { getUserInfo } from '@/shared/models/user';
 import { getAIService } from '@/shared/services/ai';
+import { falVideoTaskResponse, isFalVideoTask } from '@/shared/services/private-fal-videos';
 
 export async function POST(req: Request) {
   try {
@@ -32,7 +33,11 @@ export async function POST(req: Request) {
       if (['failed', 'canceled'].includes(task.status) && task.creditId) {
         await updateAITaskById(task.id, { status: task.status, creditId: task.creditId });
       }
-      return respData(task);
+      return falVideoTaskResponse(task);
+    }
+
+    if (isFalVideoTask(task) && task.status === 'success') {
+      return falVideoTaskResponse(task);
     }
 
     const aiService = await getAIService();
@@ -71,7 +76,7 @@ export async function POST(req: Request) {
     task.taskInfo = updateAITask.taskInfo || null;
     task.taskResult = updateAITask.taskResult || null;
 
-    return respData(task);
+    return falVideoTaskResponse(task);
   } catch (e: any) {
     console.log('ai query failed', e);
     return respErr(e.message);

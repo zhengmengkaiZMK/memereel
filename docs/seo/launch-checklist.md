@@ -13,13 +13,15 @@
 | 已改并验证 | 异常路径与私有站内入口 | 英中随机路径、无效模板 slug 都返回真实 404。匿名账号及后台入口跳转至登录，生成查询拒绝匿名访问，下载代理返回 401。用本地 R2 测试对象验证无签名、过期签名请求返回 404，有效签名返回 200，对象响应带私有缓存和禁止索引指令。生产 R2 管理域关闭且没有公有自定义域。 |
 | 已改并验证 | 媒体与结构化数据 | 首页、目录、两个代表模板和编辑精选的英中共十页在 390 CSS px 的 Chrome 移动端仿真中播放成功。此轮本地抽检 CLS 为 0，生产真实用户性能仍待采样。修复正式站原有的主题初始化脚本异常，复测浏览器未报告此错误。两支卡片视频分别为 116,709 和 68,371 字节。站点标记与可见品牌一致，模板面包屑与可见导航对应。工具页的 Demo 保留为可播放媒体。 |
 | 已改并验证 | 定价与隐私文案 | 核对积分报价、登录、失败或取消返还积分、可用的导出规格和站内历史记录。生产 R2 的 `input/` 前缀有 24 小时过期规则，取图签名有效期一小时。隐私页说明服务商保留设置独立，并给出数据查询或删除联系入口。 |
-| 已改待线上验证 | Cloudflare 裸域收口 | [单步跳转规则](./cloudflare-redirect.json) 已备好，等待站长确认并应用。正式站实测如下。 |
+| 已改并验证 | Cloudflare 裸域收口 | 站长已应用 [单步跳转规则](./cloudflare-redirect.json)。三个入口到 HTTPS `www` 均验证过单跳 308，保留路径与查询参数。首页和英中模板返回 200，未知路径返回 404。首轮 HTTPS 裸域个别请求超时，针对性复测通过。 |
 | 未改及原因 | WAF、限速、缓存规则 | 可读 Worker 和 R2 配置。Zone 的 DNS 记录、规则、HTTPS、Bot 和限速面板 API 返回 403，需要站长核对控制台。公开 `robots.txt` 返回 200，通用组允许两类搜索爬虫读取公开页面。 |
-| 未改及原因 | 已生成视频的供应商访问权限 | 站内访问需登录且任务查询校验所属账户。生产抽检一条 fal 成片，移除查询参数后，以匿名 HEAD 请求仍返回 `200 video/mp4`。这项是发布阻断。接入私有成片访问需要验证 fal ACL、现有历史和下载流程。完整链接未写入证据。 |
+| 已改并验证 | MemeReel 成片播放和下载权限 | 预览使用本地两账号、测试视频和模拟 fal 响应。本人能播放、下载和分段读取。匿名返回 401，其他普通账户返回 404。查询接口和生成记录使用站内链接。 |
+| 已改待线上验证 | 新 fal 成片的供应商访问权限 | 提交新视频任务时要求 fal 把输出设为私有。后端通过短时服务商凭证读取。前端接收经过账号授权的站内链接。真实 fal 生成复测须由站长明确批准。 |
+| 未改及原因 | 现有 fal 成片的供应商访问权限 | 生产只读检查有 1 条成功视频，原始直链匿名 HEAD 仍返回 `200 video/mp4`。已准备权限收回脚本，待确认生产切换窗口并提供同一 fal 账号的本地凭证。
 | 未改及原因 | 真实输入与生成结果配对 | 尚未提供确认可公开的输入及对应成片。页面当前清楚标为模板 Demo。站长确认授权后，把配对素材放在公开媒体的稳定路径，并说明使用的模板及输入。 |
 | 未改及原因 | 实际抓取、索引、引用、推荐 | 待生产发布后分别验证。现有匿名测试无法证明真实爬虫到访。 |
 
-### 生产域名与深链基线
+### 修改前的生产域名与深链基线
 
 下表为真实生产 HTTP 请求，测试未跟随重定向，不使用爬虫 User-Agent。请求包含一个正常首页、带 `utm_source` 的 Aura Farming 正式模板链接和一个随机不存在的路径。
 
@@ -56,11 +58,19 @@
 
 ## 站长确认与发布前阻断项
 
-1. **统一正式地址。** 在 Cloudflare 的 `memereel.io` Zone 核对 DNS → Records 中裸域的代理状态，以及 SSL/TLS → Edge Certificates 中覆盖裸域和 `www` 的证书。确认 `www` 的 Worker 自定义域保持可用。到 Rules → Redirect Rules 创建单条动态规则，配置见 [规则文件](./cloudflare-redirect.json)。检查与已有跳转的执行顺序，可先用临时 `307` 验证，再设为 `308`。已有全局跳转若会制造多跳，仅在对应规则上作必要调整。每个 HTTP 和非 `www` 入口须一步到同路径、同查询参数的 HTTPS `www`，有效页最终 200、未知路径最终 404。[Cloudflare 动态重定向](https://developers.cloudflare.com/rules/url-forwarding/single-redirects/settings/#dynamic-url-redirect)
+1. **复查正式地址。** 发布前再次验证裸域、HTTP `www` 到 HTTPS `www` 的 308。首页及模板深链应返回 200，未知路径应返回 404。每次跳转都应保留原路径和查询参数。需要排查时查看 Cloudflare 的 DNS、边缘证书和规则执行顺序。[Cloudflare 动态重定向](https://developers.cloudflare.com/rules/url-forwarding/single-redirects/settings/#dynamic-url-redirect)
 2. **核对爬虫与边缘访问。** 在 Cloudflare 的 Security → Analytics/Events、WAF/Custom Rules、Rate Limiting 和 Bot 设置核对公开入站请求。先检查真实记录中的拦截原因。确需例外时，仅对公开落地页和经过验证的来源修改误拦规则。用 Cloudflare Verified Bots 加官方身份校验，Googlebot 核对官方 IP 或正反向 DNS，OAI-SearchBot 核对官方 IP 范围。User-Agent 只用于筛选候选记录。训练爬虫 GPTBot 的策略由站长确认，ChatGPT-User 另记为用户发起的访问。[验证 Google 爬虫](https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests) · [OpenAI 爬虫说明](https://developers.openai.com/api/docs/bots) · [OAI-SearchBot IP 范围](https://openai.com/searchbot.json)
 3. **保留可审计字段。** 用 Zone 的安全事件排查拦截，查询成功访问时用可用的 HTTP 日志或 Logpush。限制到公开路径，只保留时间、无查询的路径、已验证类型、状态码、安全动作及原因。用来源 IP 完成验证后删去原始 IP。Worker 观测设置开启 `redact_query_string` 并用无害测试参数确认日志已省略 query。第三方分析设置需排除账户、历史、上传和签名路径。在 Clarity → Settings → Masking 遮蔽上传及成片容器，用测试素材复查录屏和网络请求。[Cloudflare HTTP 日志字段](https://developers.cloudflare.com/logs/logpush/logpush-job/datasets/zone/http_requests/) · [Worker 观测设置](https://developers.cloudflare.com/api/resources/workers/subresources/scripts/subresources/settings/methods/get/)
-4. **关闭成片直链的匿名读取。** 先在隔离环境验证 fal 输出的私有 ACL。用受控的服务器读取或私有 R2，站内播放与下载校验任务所属用户，兼顾历史任务与失效链接。用授权测试素材复测所有者能播放和下载、匿名访客及另一账户失败、原始供应商 URL 拒绝匿名。旧结果须逐项决定保留迁移或过期清理，避免影响生成记录。若素材仍能匿名读取，继续阻止发布。[fal 对成片 URL 的说明](https://fal.ai/docs/documentation/model-apis/faq#are-generated-file-urls-public)
+4. **完成 fal 成片权限切换。** 见下方「fal 成片上线检查」。站长明确批准后再发起真实测试任务。[fal 文件访问权限](https://fal.ai/docs/documentation/model-apis/file-access-controls)
 5. **确认对外信息和素材。** 核实 `support@memereel.io` 可收件及照片、成片和资料删除的正式政策。提供有授权的输入与实际输出配对。公开演示及社交账号只有在核对来源和授权后才列为官方资料。若以后恢复热榜，为每条核实来源原帖、平台、核验时间和用于排序的指标，将 Demo 保留为编辑内容。
+
+## fal 成片上线检查
+
+- 用 `pnpm exec tsx --test scripts/fal-video-privacy.test.ts` 检查输出权限请求、服务端令牌、断点读取和历史结果序列化。测试使用模拟 fal 响应。
+- 用 `pnpm exec tsx scripts/protect-fal-videos.ts` 只读盘点生产成片的匿名状态。脚本只输出任务及视频数量和 HTTP 状态。现有的公开直链会使检查返回非零。
+- 由站长批准生产切换窗口。以当前生产 Worker 使用的同一 fal 账号凭证，通过机密环境变量 `FAL_API_KEY` 执行 `pnpm exec tsx scripts/protect-fal-videos.ts --apply`。该操作修改**已有成片的文件权限**，保留视频和任务记录。切换需和支持私有成片的 Worker 版本一并协调，旧 Worker 无法播放已经收回公开权限的成片。
+- 脚本检查修改后的原始 CDN 地址拒绝匿名访问，并确认后端仍可读取。确认任务所属用户经过站内链接能播放、拖动进度并下载。匿名和其他普通账户应获取 401 或 404，已授权的任务管理人员通过后台入口可以访问。发布后再扫一次此前排队、随后才完成的旧任务。
+- 回退前优先保留有权读取私有成片的站内播放路由。回到缺少该路由的 Worker 会影响已收回公开权限的成片在站内播放。
 
 ## 重复测试、发布和回退
 
