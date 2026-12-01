@@ -51,15 +51,13 @@ export function hasVideoPricingConfig(configs?: Record<string, unknown>) {
 
 /**
  * Credit table shown on the homepage / pricing page. Computed with the Wan
- * 3.0 Reference billing formula (the model users actually pay for): unit
- * price from `fal_wan_reference_credits_per_second_{480p|720p|1080p}` plus
- * the configured reference-video input seconds — identical to what the
- * generation dialog charges, so the displayed table never drifts from real
- * billing when the admin edits per-second rates in the panel.
+ * 3.0 Reference billing formula. The displayed rate and video quote both use
+ * the same configured rate per output second. Reference footage is free.
  */
 export function getVideoCostTable(configs?: Record<string, unknown>) {
-  return (['480p', '720p', '1080p'] as const).map((resolution) => ({
+  return (Object.keys(FAL_WAN_REFERENCE_RATES) as VideoResolution[]).map((resolution) => ({
     resolution,
+    rate: getWanVideoRate(resolution, configs),
     costs: ([8, 12, 15, 30] as const).map((duration) => ({ duration, credits: getFalWanReferenceVideoCost(resolution, duration, configs) })),
   }));
 }
@@ -108,26 +106,31 @@ export function getFalReferenceVideoCost(
  * Per-second billing for the fal.ai Wan 3.0 Reference-to-Video model.
  * Billed by OUTPUT seconds only — the reference video is not charged to
  * users (the upstream input-second cost is absorbed by the admin, who
- * prices it into the per-second rates). Defaults are $0.05/s at 480p,
- * $0.10/s at 720p and $0.20/s at 1080p — at the default 12 credits/USD
- * rate that is 0.6 / 1.2 / 2.4 credits/s. Admins can override the
- * per-second credits via `fal_wan_reference_credits_per_second_{480p|720p|1080p}`.
+ * prices it into the per-second rates). The standard rates are 4, 5, and
+ * 6 credits/s for 480p, 720p, and 1080p, with optional admin overrides.
  * Durations follow the upstream schema: whole seconds from 2 to 30.
  */
 export const FAL_WAN_REFERENCE_VIDEO_MODEL = 'alibaba/wan-3.0/reference-to-video';
-const FAL_WAN_REFERENCE_RATES: Record<string, number> = { '480p': 0.6, '720p': 1.2, '1080p': 2.4 };
+const FAL_WAN_REFERENCE_RATES: Record<VideoResolution, number> = {
+  '480p': 4,
+  '720p': 5,
+  '1080p': 6,
+};
+
+function getWanVideoRate(resolution: VideoResolution, configs?: Record<string, unknown>) {
+  const configured = Number(configs?.[`fal_wan_reference_credits_per_second_${resolution}`]);
+  return Number.isFinite(configured) && configured > 0 ? configured : FAL_WAN_REFERENCE_RATES[resolution];
+}
 
 export function getFalWanReferenceVideoCost(
   resolution: string | undefined,
   duration: number | string | undefined,
   configs?: Record<string, unknown>
 ): number {
-  const r = ['480p', '720p', '1080p'].includes(resolution || '') ? resolution! : '720p';
-  const d = Number(duration);
-  if (!Number.isInteger(d) || d < 2 || d > 30) throw new Error('Unsupported video duration');
-  const rateConfigured = Number(configs?.[`fal_wan_reference_credits_per_second_${r}`]);
-  const unitPrice = Number.isFinite(rateConfigured) && rateConfigured > 0 ? rateConfigured : FAL_WAN_REFERENCE_RATES[r];
-  return Math.max(1, Math.ceil(unitPrice * d));
+  const tier = resolution === '480p' || resolution === '1080p' ? resolution : '720p';
+  const seconds = Number(duration);
+  if (!Number.isInteger(seconds) || seconds < 2 || seconds > 30) throw new Error('Unsupported video duration');
+  return Math.max(1, Math.ceil(getWanVideoRate(tier, configs) * seconds));
 }
 
 /**

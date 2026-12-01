@@ -1,5 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 
+import { applyPlanOverrides, CREDIT_PACK_PRODUCT_IDS } from '@/shared/lib/pricing-plans';
 import { getAllConfigs, type Configs } from '@/shared/models/config';
 import { PricingItem } from '@/shared/types/blocks/pricing';
 
@@ -7,18 +8,7 @@ export const CREDITS_TOPUP_PRODUCT_ID = 'credits_topup';
 
 export const DEFAULT_CREDITS_PER_USD = 12;
 
-// One-time credit packs sold on the pricing page. Separate from the
-// subscriber-only `credits_topup` custom amount.
-export const CREDIT_PACK_PRODUCT_IDS = [
-  'credits-once-starter',
-  'credits-once-popular',
-  'credits-once-creator',
-  'credits-once-max',
-] as const;
-
-export function isCreditPackProduct(productId: string) {
-  return (CREDIT_PACK_PRODUCT_IDS as readonly string[]).includes(productId);
-}
+export { isCreditPackProduct } from '@/shared/lib/pricing-plans';
 
 // plan settings editable in the admin backend (tab: payment, group: pricing)
 export const PLAN_SETTING_NAMES = [
@@ -31,29 +21,10 @@ export const PLAN_SETTING_NAMES = [
   ...CREDIT_PACK_PRODUCT_IDS,
 ] as const;
 
-export function planSettingName(productId: string, field: 'amount' | 'price' | 'credits') {
-  return `pricing_plan_${productId.replace(/-/g, '_')}_${field}`;
-}
-
 function toNumber(value: unknown): number | null {
   if (value === null || value === undefined || value === '') return null;
   const num = Number(value);
   return Number.isFinite(num) && num > 0 ? num : null;
-}
-
-function applyPlanOverrides(item: PricingItem, configs: Configs): PricingItem {
-  if (!item.product_id) return item;
-
-  const amount = toNumber(configs[planSettingName(item.product_id, 'amount')]);
-  const price = configs[planSettingName(item.product_id, 'price')];
-  const credits = toNumber(configs[planSettingName(item.product_id, 'credits')]);
-
-  return {
-    ...item,
-    ...(amount !== null ? { amount } : {}),
-    ...(price ? { price } : {}),
-    ...(credits !== null ? { credits } : {}),
-  };
 }
 
 /**

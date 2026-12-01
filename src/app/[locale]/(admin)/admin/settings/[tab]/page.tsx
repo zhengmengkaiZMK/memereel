@@ -65,7 +65,7 @@ export default async function SettingsPage({
     { title: t('edit.crumbs.settings'), is_active: true },
   ];
 
-  const tabs = await getSettingTabs(tab ?? 'auth');
+  const [tabs, workspace] = await Promise.all([getSettingTabs(tab), getTranslations('admin.sidebar.workspace')]);
 
   const handleSubmit = async (data: FormData, passby: any) => {
     'use server';
@@ -131,18 +131,20 @@ export default async function SettingsPage({
     };
   };
 
-  let forms: FormType[] = [];
+  const forms: { id: string; form: FormType }[] = [];
 
   settingGroups.forEach((group) => {
     if (group.tab !== tab) {
       return;
     }
 
-    forms.push({
+    const groupSettings = settings.filter((setting) => setting.group === group.name && setting.tab === tab);
+    if (groupSettings.length === 0) return;
+
+    const form: FormType = {
       title: group.title,
       description: group.description,
-      fields: settings
-        .filter((setting) => setting.group === group.name)
+      fields: groupSettings
         .map((setting) => ({
           name: setting.name,
           title: setting.title,
@@ -165,7 +167,8 @@ export default async function SettingsPage({
         },
         handler: handleSubmit as any,
       },
-    });
+    };
+    forms.push({ id: group.name, form });
   });
 
   return (
@@ -173,17 +176,26 @@ export default async function SettingsPage({
       <Header crumbs={crumbs} />
       <Main>
         <MainHeader title={t('edit.title')} tabs={tabs} />
-        {forms.map((form) => (
-          <FormCard
-            key={form.title}
-            title={form.title}
-            description={form.description}
-            form={form}
-            className="mb-8 md:max-w-xl"
-            defaultCollapsed={false}
-            collapsible={true}
-          />
-        ))}
+        <div className="meme-admin-settings">
+          {forms.length > 1 && (
+            <nav className="meme-admin-section-index" aria-label={workspace('sections')}>
+              <p>{workspace('sections')}</p>
+              {forms.map(({ id, form }) => <a key={id} href={`#${id}`}>{form.title}</a>)}
+            </nav>
+          )}
+          <div className="meme-admin-settings-forms">
+            {forms.map(({ id, form }) => (
+              <section id={id} key={id} aria-label={form.title}>
+                <FormCard
+                  title={form.title}
+                  description={form.description}
+                  form={form}
+                  collapsible
+                />
+              </section>
+            ))}
+          </div>
+        </div>
       </Main>
     </>
   );

@@ -1,0 +1,374 @@
+{
+  "hero": {
+    "select": "Show {name}",
+    "previous": "Previous clip",
+    "next": "Next clip",
+    "play": "Play background reel",
+    "pause": "Pause background reel",
+    "demoClip": "Demo reel",
+    "trendClip": "Featured clip"
+  },
+  "weekly": {
+    "title": "Trending this week",
+    "description": "Find a short-video format you want to put your own spin on.",
+    "demoDescription": "Browse template previews while we verify this week’s social trends.",
+    "all": "See all trends"
+  },
+  "steps": {
+    "title": "How it works",
+    "description": "From a photo to a short video in three steps.",
+    "pick": {
+      "title": "Pick a template",
+      "description": "Preview a clip and choose the scene you want to recreate."
+    },
+    "upload": {
+      "title": "Add your photo",
+      "description": "Choose a clear photo of yourself, a friend, or a pet."
+    },
+    "download": {
+      "title": "Generate and download",
+      "description": "MemeReel renders your version. Download it when it’s ready to share."
+    }
+  },
+  "generator": {
+    "title": "Create your meme video",
+    "description": "Pick a template, upload a photo, and generate your version.",
+    "pick": "Video template",
+    "loading": "Loading the video generator…",
+    "featured": "Featured templates",
+    "trending": "Trending this week"
+  },
+  "suggested": {
+    "title": "Find your next template",
+    "description": "Explore a different look, from cinematic scenes to pet videos.",
+    "all": "All templates"
+  },
+  "cta": {
+    "title": "Make your first meme video today",
+    "description": "Pick the clip, add a photo, and make it yours.",
+    "action": "Start creating"
+  },
+  "trends": {
+    "title": "Latest Trends",
+    "description": "Browse newly collected meme formats and the clips with the most recorded views.",
+    "latestTitle": "Latest viral videos",
+    "latestDescription": "Newly collected clips appear first. Each verified entry links to its original social post and shows when we added it, when it was checked, and the publicly reported views when available.",
+    "popularTitle": "Most popular of all time",
+    "popularDescription": "Ranked by the recorded view count of a source post. Counts are snapshots from the listed platform and can change over time.",
+    "demo": "Entries marked “Demo” are template previews. We display verified source posts and view counts as they become available.",
+    "metadata": {
+      "title": "Latest Trends | MemeReel",
+      "description": "Browse newly collected meme formats and the clips with the most recorded views."
+    }
+  },
+  "library": {
+    "title": "All Templates",
+    "description": "Preview a scene, add your own photo, and generate your take on it.",
+    "metadata": {
+      "title": "All Templates | MemeReel",
+      "description": "Preview a scene, add your own photo, and generate your take on it."
+    }
+  },
+  "influencer": {
+    "title": "AI Influencer",
+    "description": "Start with a character image, then cast that character in a short video.",
+    "image": "Create a character image",
+    "video": "Make a character video",
+    "metadata": {
+      "title": "AI Influencer | MemeReel",
+      "description": "Start with a character image, then cast that character in a short video."
+    }
+  },
+  "search": "Search templates",
+  "categoryLabel": "Template categories",
+  "sort": "Sort templates",
+  "sortLatest": "Recently added",
+  "sortPopular": "Most viewed",
+  "results": "{count, plural, one {# template} other {# templates}}",
+  "empty": "No templates match your search.",
+  "previewName": "Preview {name}",
+  "useTemplate": "Use template",
+  "useNamedTemplate": "Use {name} template",
+  "source": "Source",
+  "views": "Source views",
+  "added": "Added",
+  "checked": "Last checked",
+  "unavailable": "Pending verification",
+  "sampleCard": "Demo · source and views pending",
+  "categories": {
+    "all": "All",
+    "pets": "Pets",
+    "cinematic": "Cinematic",
+    "comedy": "Comedy",
+    "style": "Style",
+    "dance": "Dance",
+    "holiday": "Holiday"
+  },
+  "pricing": {
+    "title": "Credits for your next video",
+    "description": "Buy a one-time credit pack or choose a subscription for regular creation.",
+    "homeTitle": "Pricing",
+    "subsTitle": "Subscriptions",
+    "subsDescription": "Choose a monthly or annual credit allowance for your projects.",
+    "once": "One-time packs",
+    "subscription": "Subscriptions",
+    "details": "View all plans and payment options",
+    "credits": "{count, number} credits",
+    "videoCount": "About {count, plural, one {# video} other {# videos}} at the default 720p / 15 seconds ({baseline, number} credits per video). Longer templates cost more. See the generator button for the exact cost.",
+    "clipAccess": "Use the full template library",
+    "standard": "Up to 720p export on supported models",
+    "hd": "720p and 1080p export on supported models, with no MemeReel watermark",
+    "guideTitle": "Video generation pricing",
+    "guideDescription": "For the Wan reference model, billing depends on resolution and output length. Only output seconds are billed. Reference footage is free. Failed or canceled tasks return the credits used. Counts use the default 15-second 720p clip ({baseline, number} credits). The generator shows the exact cost before you submit.",
+    "resolution": "Resolution",
+    "creditsLabel": "Credits",
+    "estimate": "One-time credit pack comparison",
+    "faqTitle": "Credit pack questions",
+    "grantOnce": "{count, number} credits, one-time",
+    "grantMonth": "{count, number} credits each month",
+    "grantYear": "{count, number} credits each year",
+    "renderQueue": "Standard rendering queue",
+    "buyMore": "Buy more credits anytime",
+    "usageTitle": "Credits per output second",
+    "perSecond": "Credits per second",
+    "fifteenSecond": "15-second video",
+    "packGuide": "Prices are in US dollars. At 720p, one credit buys {seconds} seconds of output ({rate} credits per second, {baseline, number} per 15 seconds). Pack credits never expire. Failed or canceled generations return the credits used. Unused credits are ineligible for cash refunds.",
+    "packName": "Credit pack",
+    "priceUsd": "Price (USD)",
+    "estimateColumn": "720p / 15s videos",
+    "expiry": "Expiration",
+    "failed": "Failed generation",
+    "noExpiry": "Never expires",
+    "creditReturn": "Credits returned",
+    "listPrice": "List price",
+    "salePrice": "Now"
+  },
+  "items": {
+    "never-let-her-pay": {
+      "name": "Never Let Her Pay",
+      "description": "Go to absurd lengths to grab the bill before your date can."
+    },
+    "ba-ba-ba-dance": {
+      "name": "Ba Ba Ba Dance",
+      "description": "Hit the viral ba-ba-ba groove with a friend in the middle of the library."
+    },
+    "aura-farming": {
+      "name": "Aura Farming",
+      "description": "Stand on the bow of a racing dragon boat and farm some serious aura."
+    },
+    "gta-6-jet-ski-dog": {
+      "name": "GTA 6 Jet Ski Dog",
+      "description": "Cruise the Vice City coast on a jet ski with a goggled-up good boy."
+    },
+    "santa-nice-list": {
+      "name": "Santa's Nice List",
+      "description": "Santa checks his snow globe and finds you on the nice list."
+    },
+    "flower-bouquet-with-face": {
+      "name": "Flower Bouquet With Faces",
+      "description": "A bouquet where every bloom is your face. Weird, sweet and very shareable."
+    },
+    "grandpa-handles-dinner": {
+      "name": "Grandpa Said He'd Handle Dinner",
+      "description": "POV: grandpa takes charge of dinner and brings out a giant fish."
+    },
+    "first-time-fancy-cafe": {
+      "name": "First Time in a Fancy Cafe",
+      "description": "POV: your first visit to a minimalist cafe and you don't know where to sit."
+    },
+    "hotel-lobby": {
+      "name": "Hotel Lobby",
+      "description": "Two friends, one hanging mic and a bold orange set. Serve the duet."
+    },
+    "365-elevator-trend": {
+      "name": "365 Elevator Trend",
+      "description": "Two people, one elevator, and a then-vs-now moment set to the 365 sound."
+    },
+    "twilight-baseball-scene": {
+      "name": "Twilight Baseball Scene",
+      "description": "Step into the moody stormy-field baseball scene from the vampire saga."
+    },
+    "sasha-la-catrina": {
+      "name": "Sasha La Catrina",
+      "description": "Hide your face, then reveal a full Day of the Dead Catrina look."
+    },
+    "dance-with-santa": {
+      "name": "Dance With Santa",
+      "description": "Dress up and dance side by side with Santa in front of the tree."
+    },
+    "bicep-heart": {
+      "name": "Bicep Heart",
+      "description": "Flex both biceps and fold them into a heart. Strong and sweet."
+    },
+    "gta-6-style": {
+      "name": "GTA 6 Style",
+      "description": "Star in your own GTA 6 trailer, with convertibles, speedboats and neon sunsets."
+    },
+    "hand-of-god": {
+      "name": "Hand of God",
+      "description": "Giant golden hands reach down from the sky and lift you into the light."
+    },
+    "tiktok-dance": {
+      "name": "TikTok Dance",
+      "description": "Nail the trending TikTok routine in a mirrored dance studio."
+    },
+    "vossi-bop-dance": {
+      "name": "Vossi Bop Dance",
+      "description": "Do the Vossi Bop in your school uniform on a bridge at sunset."
+    },
+    "pimpwalk-entrance": {
+      "name": "Pimpwalk Entrance",
+      "description": "Make the most dramatic entrance through a backstage door."
+    },
+    "wassup-in-a-minute": {
+      "name": "Wassup in a Minute",
+      "description": "Turn into an anime character fanning out a stack of cash."
+    },
+    "alors-on-danse": {
+      "name": "Alors On Danse",
+      "description": "Someone hits play on the laptop and the whole crew starts dancing."
+    },
+    "bby-wow-dance": {
+      "name": "Bby Wow Dance",
+      "description": "Turn up at the party and steal the spotlight with the bby wow moves."
+    },
+    "bulin-47": {
+      "name": "Bulin 47",
+      "description": "Jump into the red-lit club crowd when the Bulin 47 beat drops."
+    },
+    "burning-bridges": {
+      "name": "Burning Bridges",
+      "description": "Lead the office party sing-along like it's your last day on the job."
+    },
+    "charlie-brown-christmas": {
+      "name": "Charlie Brown Christmas",
+      "description": "Turn your selfie into a hand-drawn holiday cartoon on a snowy rooftop."
+    },
+    "gangstas-paradise": {
+      "name": "Gangsta's Paradise",
+      "description": "Belt out Gangsta's Paradise in a dark castle hall with a hooded choir."
+    },
+    "give-it-all": {
+      "name": "Give It All",
+      "description": "Take the mic outside a neon theater and give it everything you've got."
+    },
+    "gta-5-goodbye": {
+      "name": "GTA 5 Goodbye",
+      "description": "A cinematic sunset farewell with your crew, straight out of Los Santos."
+    },
+    "hit-the-road-dude": {
+      "name": "Hit the Road Dude",
+      "description": "Lean out of the truck window and tell them to hit the road."
+    },
+    "huss-huss-huss": {
+      "name": "Huss Huss Huss",
+      "description": "Jump, spin and clap to the Huss Huss Huss sound with a friend."
+    },
+    "nostalgia": {
+      "name": "NostalgIA",
+      "description": "POV: you finally get to star in that chocolate commercial from your childhood."
+    },
+    "ozil-goal": {
+      "name": "Ozil Goal",
+      "description": "Dribble past the keeper and slot home a goal under the stadium lights."
+    },
+    "pedra-do-sal": {
+      "name": "Pedra do Sal",
+      "description": "Dance through the packed Pedra do Sal street party in Rio."
+    },
+    "tiny-desk-outstanding": {
+      "name": "Tiny Desk Outstanding",
+      "description": "React like a legend behind the Tiny Desk. Simply outstanding."
+    },
+    "window-peeper": {
+      "name": "Window Peeper",
+      "description": "Catch someone eating alone through the window, then they spot you."
+    }
+  },
+  "faq": {
+    "title": "Frequently asked questions",
+    "items": [
+      {
+        "question": "What is a viral meme video?",
+        "answer": "It’s a short video built around a recognizable joke, sound, camera move, or format that people remix and share on social media."
+      },
+      {
+        "question": "Is it free to generate a video with MemeReel?",
+        "answer": "You can browse and preview templates for free. Generation uses credits, including any promotional credits available on your account."
+      },
+      {
+        "question": "Do I need to write my own prompts?",
+        "answer": "Choose a template and add your photo. Each template comes with its own instructions for the selected scene."
+      },
+      {
+        "question": "How is the price calculated?",
+        "answer": "The model, resolution, and output length determine the credit cost. The generator displays the quote before you submit."
+      },
+      {
+        "question": "Will I get a refund if generation fails?",
+        "answer": "MemeReel returns the credits deducted for a task when it is recorded as failed or canceled."
+      },
+      {
+        "question": "Does MemeReel store private data such as my photos?",
+        "answer": "MemeReel uses storage and AI providers to process uploads and return results. Photos are sent to the configured provider for generating your video. See our <privacy>privacy notice</privacy> for details."
+      },
+      {
+        "question": "Can I make a video with my dog or cat?",
+        "answer": "Yes. Try a pet-friendly template and use a sharp photo that clearly shows your pet’s face."
+      },
+      {
+        "question": "How often are new trends added?",
+        "answer": "We add trends after reviewing their source clips and preparing templates. The trends page shows collection and verification dates when available."
+      },
+      {
+        "question": "What technical skills do I need?",
+        "answer": "If you can upload a photo, you can use MemeReel. The template handles the setup, and the generator offers simple controls for output settings."
+      },
+      {
+        "question": "Can I download my generated video?",
+        "answer": "Yes. Download a successful video from the result panel or open the video from your generation history."
+      },
+      {
+        "question": "Can I cancel a one-time credit pack?",
+        "answer": "A one-time pack has no recurring charge. If you bought a pack by mistake, contact support about your purchase."
+      },
+      {
+        "question": "Do unused credits expire?",
+        "answer": "One-time pack credits have no expiry. Subscription credits follow the billing period, and other grants may have their own expiry date."
+      }
+    ]
+  },
+  "openTemplate": "Open {name} template",
+  "detail": {
+    "title": "{name} AI Video Template",
+    "metaTitle": "{name} AI Video Template | MemeReel",
+    "aspect": "Template aspect ratio",
+    "previewLength": "Preview duration",
+    "duration": "{seconds}s",
+    "photoCount": "Required photos",
+    "what": "What is the {name} template?",
+    "how": "Make your own {name} video",
+    "uploadStep": "Choose a photo",
+    "settingsStep": "Set up your video",
+    "generateStep": "Generate and check the result",
+    "source": "View the {platform} post",
+    "views": "{count, number} reported views",
+    "related": "Related video templates",
+    "pricing": "How are credits calculated?",
+    "pricingAnswer": "The cost depends on the generation model, output duration and resolution. Check the live credit quote in the generator for the settings you selected. The price guide explains how credits work.",
+    "pricingLink": "See credit pricing",
+    "contents": "On this page",
+    "navOverview": "The scene",
+    "navHow": "How to make it",
+    "navFaq": "Common questions",
+    "guide": "{name} template guide",
+    "create": "Use this template",
+    "context": "Why the scene works",
+    "ideas": "Make it your own",
+    "faq": "{name} FAQ",
+    "settingsAnswer": "Start with the template’s {aspect} framing. Choose the model, duration and resolution from the available options. The template supplies the prompt and the generator shows your credit quote before you submit.",
+    "generateAnswer": "Click Generate Video. When the result appears, watch it through before downloading.",
+    "next": "Ready to make your {name} video?",
+    "beats": "What to watch for in the preview"
+  }
+}

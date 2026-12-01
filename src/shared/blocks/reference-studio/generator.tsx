@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Camera, Download, Volume2, VolumeX } from 'lucide-react';
+import { Download, ImagePlus, Play, Sparkles, Volume2, VolumeX } from 'lucide-react';
 import { useLocale } from 'next-intl';
 import { Link, useRouter } from '@/core/i18n/navigation';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/shared/components/ui/dialog';
@@ -42,7 +42,27 @@ function SampleThumb({ video, poster }: { video: string; poster: string }) {
   }
   return <img src={poster} alt="" aria-hidden="true" onError={() => setPosterBroken(true)} />;
 }
-export function TemplateGenerator({ template, open, onOpenChange, allowPromptEdit = false, preferModel, embedded = false }: { template: TemplateDef; open: boolean; onOpenChange: (open: boolean) => void; allowPromptEdit?: boolean; preferModel?: string; embedded?: boolean }) {
+type TemplateGeneratorProps = Readonly<{
+  template: TemplateDef;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  allowPromptEdit?: boolean;
+  preferModel?: string;
+  embedded?: boolean;
+  preferReference?: boolean;
+  onBusyChange?: (busy: boolean) => void;
+}>;
+
+export function TemplateGenerator({
+  template,
+  open,
+  onOpenChange,
+  allowPromptEdit = false,
+  preferModel,
+  embedded = false,
+  preferReference = false,
+  onBusyChange,
+}: TemplateGeneratorProps) {
   const zh = useLocale() === 'zh';
   const text = (en: string, cn: string) => zh ? cn : en;
   const { user, configs, configsStatus, fetchConfigs, setIsShowSignModal, fetchUserCredits, isCheckSign } = useAppContext();
@@ -110,12 +130,22 @@ export function TemplateGenerator({ template, open, onOpenChange, allowPromptEdi
   // relay source was disabled after checking), fall back to the full list so
   // the dialog stays usable — the generate route still enforces the list
   const gatedModels = models.filter((m) => familyAllowedModels.includes(m.value));
-  const allowedModels = gatedModels.length ? gatedModels : models;
+  const referenceModels = [...falWanList, ...falV4List, ...baiduSeedanceList, ...falRefList];
+  const availableModels = gatedModels.length ? gatedModels : models;
+  const hasMotionReference = !!(activeVariant?.video || configs[`viral_family_reference_video_${family}`]?.trim() || template.referenceVideo);
+  const photoModels = availableModels.filter((candidate) =>
+    !referenceModels.some((reference) => reference.value === candidate.value && reference.provider === candidate.provider)
+  );
+  const allowedModels = preferReference && !hasMotionReference && photoModels.length ? photoModels : availableModels;
+  const preferredReference = preferReference && hasMotionReference
+    ? referenceModels.find((reference) => allowedModels.includes(reference))
+    : undefined;
   const [selected, setSelected] = useState('');
   const selectedModel = allowedModels.find((m) => `${m.provider}:${m.value}` === selected);
   const model = selectedModel
     ?? (preferModel ? allowedModels.find((m) => m.value.toLowerCase() === preferModel.toLowerCase()) : undefined)
     ?? (familyDefaultModel ? allowedModels.find((m) => m.value === familyDefaultModel) : undefined)
+    ?? preferredReference
     ?? allowedModels.find((m) => m.value === 'grok-imagine-video-1.5')
     ?? allowedModels[0];
   const unsupported1080 = model?.value === 'grok-imagine-video-1.5';
@@ -144,13 +174,19 @@ export function TemplateGenerator({ template, open, onOpenChange, allowPromptEdi
         : isOmni
           ? ['360p', '720p', '1080p']
           : model!.value.toLowerCase() === 'minimax-h3' ? ['768P', '2K'] : ['720p'];
-  const durationOptions =
-    activeVariant?.duration
-      ? [activeVariant.duration]
-      :
-    (isFalV4 || isBaiduSeedance
+  const preferredDuration = template.preferredDuration ?? 8;
+  const wanDurations = preferredDuration >= 2 && preferredDuration <= 15
+    ? [...new Set([5, 10, 15, preferredDuration])].sort((a, b) => a - b)
+    : [5, 10, 15];
+  const durationOptions = activeVariant?.duration
+    ? [activeVariant.duration]
+    : isFalV4 || isBaiduSeedance
       ? [5, 10, 15, 20, 30]
-      : isFalWan ? [5, 10, 15] : isFalRef ? [3, 5, 8, 10, 12, 15] : isOmni ? [4, 6, 8, 10] : [8, 12, 15]);
+      : isFalWan
+        ? wanDurations
+        : isFalRef
+          ? (model.provider === 'baidu' ? [3, 5, 8] : [3, 5, 8, 10, 12, 15])
+          : isOmni ? [4, 6, 8, 10] : [8, 12, 15];
   const ratioOptions = (isFalWan || isBaiduSeedance)
     ? ['adaptive', '16:9', '9:16', '1:1']
     : isFalRef || isFalV4 ? ['auto', '16:9', '9:16', '1:1'] : isOmni ? ['16:9', '9:16'] : ['16:9', '9:16', '1:1'];
@@ -159,14 +195,11 @@ export function TemplateGenerator({ template, open, onOpenChange, allowPromptEdi
   // family-level admin config: all templates of a family share one prompt and
   // one reference video (per studio workflow);
   // `family` and the model-gating parse live above (before the model list)
-  const familyRefVideo = (configs[`viral_family_reference_video_${family}`] as string | undefined)?.trim() || '';
+  const familyRefVideo = (configs[`viral_family_reference_video_${family}`] as string | undefined)?.trim() || template.referenceVideo || '';
   const familyRefAudio = (configs[`viral_family_reference_audio_${family}`] as string | undefined)?.trim() || '';
   // admin switch: allow the user to pick model-generated audio for Wan 3.0
   // (off = reference audio or no audio only)
   const wanAllowGenerated = configs.fal_wan_reference_allow_generated_audio !== 'false';
-  // TEMP DEBUG (remove after testing): request-payload viewer state
-  const [debugOpen, setDebugOpen] = useState(false);
-  const [debugPayload, setDebugPayload] = useState('');
   const effectivePrompt = (configs[`viral_family_prompt_${family}`] as string | undefined)?.trim() || template.prompt;
   // active variant overrides: the selected slot's reference video wins over
   // the legacy single-video setting; its prompt falls back to the family
@@ -188,8 +221,8 @@ export function TemplateGenerator({ template, open, onOpenChange, allowPromptEdi
   // the video poster means the first paint is a real frame (~40KB image)
   // instead of a dark gradient — critical on mobile, where iOS Low Power
   // Mode blocks autoplay/preload and left users staring at an empty box.
-  const posterOf = (videoPath: string) => videoPath.replace(/\.mp4$/, '-poster.jpg');
-  const activePoster = activePreviewVideo ? posterOf(activePreviewVideo) : null;
+  const posterOf = (videoPath: string) => videoPath.replace(/\.mp4(?=\?|$)/, '-poster.jpg');
+  const activePoster = activeVariant ? posterOf(activeVariant.video) : template.poster ?? (activePreviewVideo ? posterOf(activePreviewVideo) : null);
   // how many upload cards show right now: the selected variant's photo
   // count when it has one, otherwise the template's own slot count
   const slotCount = activeVariant?.slots || maxSlots;
@@ -225,6 +258,7 @@ export function TemplateGenerator({ template, open, onOpenChange, allowPromptEdi
     document.getElementById('generator')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }, [fetchUserCredits]);
   const [uploading, setUploading] = useState<boolean[]>(defaultImages.map(() => false));
+  const [draggingSlot, setDraggingSlot] = useState<number | null>(null);
   // per-slot pixel size recorded at upload time — used by the Kling v4
   // pre-flight check so image-spec failures surface before credits are spent
   const [imageMeta, setImageMeta] = useState<Record<number, ImageMeta>>({});
@@ -240,18 +274,16 @@ export function TemplateGenerator({ template, open, onOpenChange, allowPromptEdi
   const prompt = allowPromptEdit && promptDraft.trim() ? promptDraft.trim() : effectiveVariantPrompt;
   const [ratio, setRatio] = useState(template.aspectRatio ?? '9:16');
   const [resolution, setResolution] = useState('720p');
-  const [duration, setDuration] = useState(activeVariant?.duration || 8);
-  // switching multi-video sample: lock the duration to the new sample's own
-  useEffect(() => {
-    if (activeVariant?.duration) setDuration(activeVariant.duration);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [variantIdx, isMultiVideo]);
+  const [duration, setDuration] = useState<number | null>(null);
   // transient-safe values: while switching models the state may briefly hold the
   // previous model's tier (the reset effects run after render) — cost functions
   // throw on invalid tiers, so always compute from clamped values, never in-render raw state
   const activeRatio = ratioOptions.includes(ratio) ? ratio : ratioOptions[0];
   const activeResolution = resolutionOptions.includes(resolution) ? resolution : resolutionOptions[0];
-  const activeDuration = durationOptions.includes(duration) ? duration : durationOptions[0];
+  const requestedDuration = duration ?? preferredDuration;
+  const activeDuration = durationOptions.reduce((closest, value) =>
+    Math.abs(value - requestedDuration) < Math.abs(closest - requestedDuration) ? value : closest
+  );
   useEffect(() => {
     if (model && !resolutionOptions.includes(resolution)) setResolution(resolutionOptions[0]);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -266,10 +298,6 @@ export function TemplateGenerator({ template, open, onOpenChange, allowPromptEdi
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [hdAllowed, resolution, model?.provider, model?.value]);
-  useEffect(() => {
-    if (model && !durationOptions.includes(duration)) setDuration(durationOptions[0]);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [model?.provider, model?.value]);
   const costTier = activeResolution === '768P' ? '720p' : activeResolution === '2K' ? '1080p' : activeResolution;
   const costCredits = isFalRef
     ? getFalReferenceVideoCost(activeDuration, configs)
@@ -299,13 +327,16 @@ export function TemplateGenerator({ template, open, onOpenChange, allowPromptEdi
   // - the server falls back the same way, so client and charge still agree.
   const creditState: 'pending' | 'known' | 'unavailable' =
     configsStatus === 'ready'
-      ? hasVideoPricingConfig(configs)
+      ? (preferReference || hasVideoPricingConfig(configs))
         ? 'known'
         : 'unavailable'
       : configsStatus === 'error'
         ? 'unavailable'
         : 'pending';
   const [busy, setBusy] = useState(false);
+  useEffect(() => {
+    onBusyChange?.(busy || uploading.some(Boolean));
+  }, [busy, onBusyChange, uploading]);
   const [task, setTask] = useState<{ id: string; start: number } | null>(null);
   const [progress, setProgress] = useState(0);
   const [stage, setStage] = useState<'uploading' | 'pending' | 'processing' | null>(null);
@@ -353,7 +384,7 @@ export function TemplateGenerator({ template, open, onOpenChange, allowPromptEdi
         if (Date.now() - task.start > 900000) throw new Error(text('Timed out. Check your task history before retrying.', '等待超时，请先在生成记录中查看任务，避免重复扣费。'));
         const response = await fetch('/api/ai/query', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ taskId: task.id }) });
         const payload = await response.json();
-        if (!response.ok || payload.code !== 0) throw new Error(payload.message || 'Query failed');
+        if (!response.ok || payload.code !== 0) throw new Error(preferReference ? text('Unable to check progress. Open your generation history for updates.', '暂时无法查询进度，请在生成记录中查看。') : payload.message || 'Query failed');
         if (cancelled) return;
         const data = payload.data;
         if (data.status === 'pending') { setStage((s) => (s === 'processing' ? s : 'pending')); setProgress((p) => Math.max(p, 30)); }
@@ -410,7 +441,7 @@ export function TemplateGenerator({ template, open, onOpenChange, allowPromptEdi
       const body = new FormData(); body.append('files', file);
       const response = await fetch('/api/storage/upload-image', { method: 'POST', body });
       const payload = await response.json();
-      if (!response.ok || payload.code !== 0 || !payload.data?.urls?.[0]) throw new Error(payload.message || 'Upload failed');
+      if (!response.ok || payload.code !== 0 || !payload.data?.urls?.[0]) throw new Error(text('Upload failed. Please try again.', '上传失败，请重试。'));
       setImages((s) => s.map((v, i) => i === index ? payload.data.urls[0] : v));
       setCustom((s) => s.map((v, i) => i === index ? true : v));
       track('upload_photo', { template: family, slot: index + 1 });
@@ -426,7 +457,7 @@ export function TemplateGenerator({ template, open, onOpenChange, allowPromptEdi
     const body = new FormData(); body.append('files', file);
     const response = await fetch('/api/storage/upload-image', { method: 'POST', body });
     const payload = await response.json();
-    if (!response.ok || payload.code !== 0 || !payload.data?.urls?.[0]) throw new Error(payload.message || 'Upload failed');
+    if (!response.ok || payload.code !== 0 || !payload.data?.urls?.[0]) throw new Error(text('Upload failed. Please try again.', '上传失败，请重试。'));
     uploadedCache.current[src] = payload.data.urls[0];
     return payload.data.urls[0];
   }
@@ -434,6 +465,10 @@ export function TemplateGenerator({ template, open, onOpenChange, allowPromptEdi
     // 1) must be signed in — reuse the framework sign modal
     if (!user) { track('signup_wall', { template: family, surface: 'generator' }); if (!embedded) onOpenChange(false); setIsShowSignModal(true); return; }
     if (lock.current || !model) return;
+    if (preferReference && creditState !== 'known') {
+      setError(text('Credit pricing is unavailable. Reload before generating.', '积分价格暂不可用，请刷新后再生成。'));
+      return;
+    }
     // 2) credits / plan check — not enough: send the user to the pricing page
     if ((user.credits?.remainingCredits ?? 0) < costCredits) {
       track('insufficient_credits', {
@@ -451,10 +486,16 @@ export function TemplateGenerator({ template, open, onOpenChange, allowPromptEdi
       return;
     }
     if (unsupported1080 && activeResolution === '1080p') { setError(text('This model supports up to 720p. Choose another model for 1080p.', '当前模型最高支持 720p，1080p 请切换其他模型。')); return; }
-    if (!hdAllowed && isHdTier(activeResolution)) { setError(text('1080p export is available on the Popular plan and above — your plan supports 480p and 720p.', '1080p 导出为 Popular 及以上方案权益，当前方案支持 480p 和 720p。')); return; }
+    if (!hdAllowed && isHdTier(activeResolution)) { setError(text('1080p export is available with a one-time credit pack or a Plus or Pro subscription.', '一次性积分包、Plus 和 Pro 订阅支持 1080p 导出。')); return; }
     const usable = images.slice(0, slotCount);
     const input = single ? usable.slice(0, 1) : usable;
     if (!input.length || input.some((v) => !v)) { setError(text('Please upload the reference images.', '请先上传参考图片。')); return; }
+    if ((isFalRef || isFalWan || isFalV4 || isBaiduSeedance) && !refVideo) {
+      setError(text('This template has no reference video configured yet. Please try again later.', '该模板尚未配置参考视频，请稍后再试。'));
+      return;
+    }
+    lock.current = true;
+    setBusy(true);
     // Image pre-flight for every model: upstream (Kling, and photo-to-video
     // models generally) rejects photos with a side under 300px or an aspect
     // ratio outside 0.4–2.5. Those failures otherwise reach the user only as
@@ -473,21 +514,16 @@ export function TemplateGenerator({ template, open, onOpenChange, allowPromptEdi
         if (issues.length) problems.push({ slot: i + 1, issues });
       }
       if (problems.length) {
+        lock.current = false;
+        setBusy(false);
         setImageIssues(problems);
         setImageWarnOpen(true);
         track('image_rejected_precheck', { template: family, count: problems.length });
         return;
       }
     }
-    // 2b) reference models (Kling / Wan / Baidu Seedance): the family's
-    // admin-configured reference video (multi-video sample or single-video
-    // setting) is required — never fall back to a built-in clip silently
-    if ((isFalRef || isFalWan || isFalV4 || isBaiduSeedance) && !refVideo) {
-      setError(text('This template has no reference video configured yet. Please try again later.', '该模板尚未配置参考视频，请稍后再试。'));
-      return;
-    }
     // 3) all checks passed — start generation
-    lock.current = true; setBusy(true); setError(''); setResult('');
+    setError(''); setResult('');
     setProgress(8); setStage('uploading');
     try {
       const resolved = await Promise.all(input.map((v) => ensureUploadable(v!)));
@@ -505,7 +541,7 @@ export function TemplateGenerator({ template, open, onOpenChange, allowPromptEdi
       if (!body) throw new Error('No model selected');
       const response = await fetch('/api/ai/generate', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
       const payload = await response.json();
-      if (!response.ok || payload.code !== 0 || !payload.data?.id) throw new Error(payload.message || 'Generation failed');
+      if (!response.ok || payload.code !== 0 || !payload.data?.id) throw new Error(preferReference ? text('Unable to submit this video. Please try again.', '本次视频未能提交，请重试。') : payload.message || 'Generation failed');
       track('generate_submit', {
         template: family,
         model: model.value,
@@ -550,7 +586,7 @@ export function TemplateGenerator({ template, open, onOpenChange, allowPromptEdi
     setDownloading(true);
     try {
       const response = await fetch(`/api/proxy/file?url=${encodeURIComponent(result)}`);
-      if (!response.ok) throw new Error('Download failed');
+      if (!response.ok) throw new Error(text('Download failed. Please try again.', '下载失败，请重试。'));
       const url = URL.createObjectURL(await response.blob());
       const a = document.createElement('a'); a.href = url; a.download = `memereel-${template.id}.mp4`; a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
@@ -576,17 +612,176 @@ export function TemplateGenerator({ template, open, onOpenChange, allowPromptEdi
       ))}
     </div>
   ) : null;
-  const panel = <div className="gen-modal">
-    <div className={`gen-left${sampleRail ? ' mv' : ''}`}>{embedded ? <h2>{template.name[zh ? 1 : 0]}</h2> : <DialogTitle>{template.name[zh ? 1 : 0]}</DialogTitle>}<div className={sampleRail ? 'mv-wrap' : undefined}>{sampleRail}<div className="gp-video">{result ? <video ref={resultRef} src={result} controls autoPlay playsInline /> : activePreviewVideo ? <LazyVideo ref={previewRef} src={activePreviewVideo} poster={activePoster ?? undefined} priority muted={previewMuted} loop style={{ background: `linear-gradient(135deg, ${template.colors[0]}, ${template.colors[1]})` }}/> : <div className="gp-placeholder" style={{ width: '100%', height: '100%', minHeight: 380, display: 'grid', placeItems: 'center', background: `linear-gradient(135deg, ${template.colors[0]}, ${template.colors[1]})` }} role="img" aria-label={text('Preview media not available yet', '预览媒体暂未提供')}><span style={{ color: '#fff', background: '#0008', padding: '8px 14px', borderRadius: 8 }}>{text('Preview coming soon', '预览即将提供')}</span></div>}{!result && <><span className="gp-badge">{activeVariant ? `${text('REFERENCE VIDEO', '参考视频')}${activeVariant.label ? ` · ${activeVariant.label}` : ''}` : previewVideo ? text('TEMPLATE PREVIEW', '模板示意') : text('PREVIEW COMING SOON', '预览待上线')}</span>{(previewVideo || activeVariant) && <span className="gp-sound" role="button" tabIndex={0} aria-label={previewMuted ? text('Unmute video', '开启声音') : text('Mute video', '关闭声音')} onClick={togglePreviewSound} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') togglePreviewSound(); }}>{previewMuted ? <VolumeX size={15}/> : <Volume2 size={15}/>}</span>}</>}</div>{sampleRail && !result && <p className="mv-hint">{text('Your photos replace the people in the sample — its motion, camera and sound are kept.', '你的照片会替换样本中的人物，动作、镜头和声音都会保留。')}</p>}</div>{result && <div className="result-actions"><button className="btn btn-primary" disabled={downloading} onClick={download}><Download size={16}/>{text('Download', '下载视频')}</button></div>}</div>
-    <div className="gen-right"><p className="g-label">{text('Upload Image', '上传照片')}</p><fieldset disabled={busy} className="border-0 p-0"><div className="up-row">{Array.from({ length: slotCount }).map((_, index) => <label key={index} className={`up-card ${images[index] ? 'upfilled' : ''}`} style={single && index > 0 ? { opacity: .4, pointerEvents: 'none' } : undefined}><input className="sr-only" type="file" accept="image/jpeg,image/png,image/webp" disabled={uploading[index] || (single && index === 1)} onChange={(e) => { void upload(e.target.files?.[0], index); e.target.value = ''; }}/><div className="up-ph">{images[index] ? <img src={images[index]!} alt={text('Reference image', '参考图片')}/> : (template.uploadHints?.[index] ?? template.uploadHint) ? <><img className="up-hint" src={(template.uploadHints?.[index] ?? template.uploadHint)!} alt={text('Example photo — upload one like this', '示例照片——传一张类似的')}/><span className="up-hint-tag">{text('Example', '示例')}</span></> : <Camera size={28}/>}</div><span className="up-txt"><b>{single ? text('Reference image', '参考图片') : text('Photo ' + (index + 1), '照片 ' + (index + 1))}</b><small>{uploading[index] ? text('Uploading…', '上传中…') : images[index] ? (custom[index] ? text('uploaded · tap to replace', '已上传 · 点击更换') : text('template cast · tap to replace', '模板角色 · 点击更换')) : text('tap to upload', '点击上传')}</small></span></label>)}</div>
-    {allowPromptEdit && <div className="prompt-edit"><p className="g-label">{text('Prompt', '文字提示词')}</p><textarea className="prompt-input" rows={4} value={promptDraft} onChange={(e) => setPromptDraft(e.target.value)} placeholder={text('Describe the scene or how to cast your photo — the template prompt is pre-filled.', '描述场景或如何使用你的照片——已预填模板提示词。')}/><p className="notice">{text('The template prompt is pre-filled. Add casting notes like "put my dad in the suit as the main dancer".', '已预填模板提示词，可追加说明，例如"把照片里的爸爸换成领舞者、穿上西装"。')}</p></div>}
-    {((isFalRef || (isFalWan && (familyRefAudio || wanAllowGenerated)))) && <div className="param-row"><div className="seg" aria-label={text('Audio', '音频')}><button type="button" aria-pressed={keepAudio} className={keepAudio ? 'sel' : ''} onClick={() => setKeepAudio((v) => !v)}>{keepAudio ? (isFalWan ? (familyRefAudio ? text('Use reference audio', '使用参考音频') : text('Generate audio', '生成音频')) : text('Keep original audio', '保留参考视频原声')) : text('No audio', '不带原声')}</button></div></div>}
-    <div className="param-row"><div className="seg" aria-label={text('Aspect ratio', '画幅比例')}>{ratioOptions.map((v) => <button key={v} aria-pressed={activeRatio === v} className={activeRatio === v ? 'sel' : ''} onClick={() => { setRatio(v); }}>{v === 'adaptive' ? text('auto', '自动') : v}</button>)}</div><div className="seg" aria-label={text('Resolution', '分辨率')}>{resolutionOptions.map((v) => { const hdLocked = isHdTier(v) && !hdAllowed; const modelLocked = !isTaskRelay && v === '1080p' && unsupported1080; return <button key={v} disabled={hdLocked || modelLocked} title={hdLocked ? text('1080p is available on the Popular plan and above', '1080p 为 Popular 及以上方案权益') : modelLocked ? text('This model supports up to 720p', '此模型最高支持720p') : undefined} aria-pressed={activeResolution === v} className={activeResolution === v ? 'sel' : ''} onClick={() => setResolution(v)}>{v}</button>; })}</div><div className="seg" aria-label={text('Duration', '视频时长')}>{durationOptions.map((v) => <button key={v} aria-pressed={activeDuration === v} className={activeDuration === v ? 'sel' : ''} onClick={() => setDuration(v)}>{text(`${v}s`, `${v} 秒`)}</button>)}</div></div>
-    {configs.viral_show_model_selector !== 'false' && <details className="advanced"><summary>{text('Model', '模型')}</summary><label>{text('Model', '模型')}<select value={model ? `${model.provider}:${model.value}` : ''} onChange={(e) => setSelected(e.target.value)}>{allowedModels.map((m) => <option key={`${m.provider}:${m.value}`} value={`${m.provider}:${m.value}`}>{m.label}</option>)}</select></label></details>}</fieldset>
-    <button className="btn-gen" disabled={busy || checkingAccount || uploading.some(Boolean) || !model || !prompt.trim()} onClick={generate}>{checkingAccount ? text('Checking account…', '登录状态检查中…') : busy ? liveLabel(text('Generating…', '生成中…')) : text('Generate', '立即生成')}</button><p className="gen-hint">{text('Minimum image resolution: 300×300 or above', '图片分辨率最低要求 300×300 以上')}</p>{busy && (() => { const label = stage === 'uploading' ? text('Uploading reference photos…', '正在上传参考照片…') : stage === 'pending' ? text('Waiting in queue…', '排队等待模型…') : text('Generating your video…', '正在生成视频…'); return <div className="gen-progress" role="status"><div className="gp-row"><span>{liveLabel(label)}</span><b>{Math.round(progress)}%</b></div><Progress value={progress} className="gp-bar"/><p className="gp-hint">{text('Generation time varies by model and queue. Check your history for progress.', '生成时间取决于模型和排队情况，也可在生成记录中查看进度。')}</p></div>; })()}<p className="credits" data-state={creditState}>{creditState === 'known' ? <>{text(`This generation = ${costCredits} credits`, `本次生成 = ${costCredits} 积分`)}{family === 'baba_dance' && ` · ${text('the full video is 30s — the Popular credit pack is recommended', '本视频完整版共 30s，建议购买 Popular 积分包')}`}{user && ` · ${text('Balance', '余额')} ${user.credits?.remainingCredits ?? 0}`}</> : creditState === 'pending' ? text('Calculating credits…', '积分计算中…') : text('Credit settings didn’t load — the charge shows in My generations', '积分配置加载失败——实际扣费以「生成记录」为准')}</p>{!model && <p className="error">{text('No image-to-video model configured.', '尚未配置图生视频模型。')}</p>}{error && <p role="alert" className="error">{error}</p>}<div className="result-actions"><Link className="btn btn-outline" href="/activity/ai-tasks">{text('My generations', '生成记录')}</Link><Link className="btn btn-outline" href="/pricing">{text('Get credits', '购买积分')}</Link></div>
-    {configs.debug_show_request_payload === 'true' && <div className="result-actions"><button type="button" className="btn btn-outline" style={{ fontSize: 12, opacity: .7 }} onClick={() => { if (debugOpen) { setDebugOpen(false); return; } setDebugPayload(JSON.stringify(buildPayload(images.slice(0, slotCount).filter(Boolean) as string[]), null, 2)); setDebugOpen(true); }}>{text('Debug: request payload', '调试：查看 Request 参数')}</button></div>}
-    {configs.debug_show_request_payload === 'true' && debugOpen && <pre style={{ maxHeight: 260, overflow: 'auto', fontSize: 11, lineHeight: 1.5, background: 'rgba(127,127,127,.12)', padding: '8px 10px', borderRadius: 8, whiteSpace: 'pre-wrap', wordBreak: 'break-all', textAlign: 'left', margin: 0 }}>{debugPayload}</pre>}
-    </div></div>;
+  const title = template.name[zh ? 1 : 0];
+  const showAudio = isFalRef || (isFalWan && (familyRefAudio || wanAllowGenerated));
+  const parameterRows: { label: string; options: { value: string | number; label: string; active: boolean; disabled?: boolean; title?: string; select: () => void }[] }[] = [
+    {
+      label: text('Aspect ratio', '画幅比例'),
+      options: ratioOptions.map((value) => ({
+        value, label: value === 'adaptive' || value === 'auto' ? text('Auto', '自动') : value,
+        active: activeRatio === value, select: () => setRatio(value),
+      })),
+    },
+    {
+      label: text('Resolution', '清晰度'),
+      options: resolutionOptions.map((value) => {
+        const locked = isHdTier(value) && !hdAllowed;
+        return {
+          value, label: value, active: activeResolution === value,
+          disabled: locked || (!isTaskRelay && value === '1080p' && unsupported1080),
+          title: locked ? text('Available with a credit pack or Plus or Pro', '一次性积分包、Plus 或 Pro 可用') : undefined,
+          select: () => setResolution(value),
+        };
+      }),
+    },
+    {
+      label: text('Duration', '时长'),
+      options: durationOptions.map((value) => ({
+        value, label: text(`${value}s`, `${value} 秒`), active: activeDuration === value,
+        select: () => setDuration(value),
+      })),
+    },
+  ];
+  const stageLabel = stage === 'uploading' ? text('Uploading reference photos…', '正在上传参考照片…')
+    : stage === 'pending' ? text('Waiting in queue…', '排队等待模型…') : text('Generating your video…', '正在生成视频…');
+
+  const panel = (
+    <div className="gen-modal">
+      <div className="meme-studio-inputs">
+        <fieldset disabled={busy} className="meme-studio-upload">
+          <legend className="meme-studio-legend">{text('Upload your photo', '上传照片')}</legend>
+          <div className="up-row">
+            {Array.from({ length: single ? 1 : slotCount }).map((_, index) => {
+              const hint = template.uploadHints?.[index] ?? template.uploadHint;
+              return <label
+                key={index}
+                className={images[index] ? 'up-card upfilled' : 'up-card'}
+                data-dragging={draggingSlot === index || undefined}
+                onDragOver={(event) => {
+                  if (!event.dataTransfer.types.includes('Files')) return;
+                  event.preventDefault();
+                  if (!busy && !uploading[index]) setDraggingSlot(index);
+                }}
+                onDragLeave={(event) => {
+                  if (!(event.relatedTarget instanceof Node) || !event.currentTarget.contains(event.relatedTarget)) {
+                    setDraggingSlot(null);
+                  }
+                }}
+                onDrop={(event) => {
+                  event.preventDefault();
+                  setDraggingSlot(null);
+                  if (!busy && !uploading[index]) void upload(event.dataTransfer.files[0], index);
+                }}
+              >
+                <input className="sr-only" type="file" accept="image/jpeg,image/png,image/webp" disabled={uploading[index]} onChange={(event) => { void upload(event.target.files?.[0], index); event.target.value = ''; }} />
+                <span className="up-ph">
+                  {images[index] ? <img src={images[index]!} alt={text('Reference photo', '参考照片')} /> : hint ? <img src={hint} alt={text('Example photo', '示例照片')} /> : <ImagePlus size={27} aria-hidden="true" />}
+                </span>
+                <span className="up-txt">
+                  <b>{slotCount === 1 ? text('Select a photo', '选择照片') : text(`Photo ${index + 1}`, `照片 ${index + 1}`)}</b>
+                  <small>{uploading[index] ? text('Uploading…', '上传中…') : images[index] ? text('Uploaded. Click to replace.', '已上传，点击更换。') : text('Click or drop a photo here', '点击或拖入照片')}</small>
+                </span>
+              </label>;
+            })}
+          </div>
+          <p className="gen-hint">{text('JPG, PNG or WebP · Up to 10 MB · Minimum 300 × 300', 'JPG、PNG 或 WebP · 最大 10 MB · 至少 300 × 300 像素')}</p>
+          {allowPromptEdit && (
+            <label className="meme-studio-model">
+              {text('Prompt', '提示词')}
+              <textarea value={promptDraft} rows={4} onChange={(event) => setPromptDraft(event.target.value)} />
+            </label>
+          )}
+        </fieldset>
+        <fieldset disabled={busy} className="meme-studio-settings">
+          <legend className="meme-studio-legend">{text('Video settings', '视频参数')}</legend>
+          <div className="meme-studio-parameter-grid">
+          {parameterRows.map(({ label, options }) => (
+            <div key={label} className="meme-studio-option-row">
+              <span>{label}</span>
+              <div className="meme-studio-options" role="group" aria-label={label}>
+                {options.map((option) => (
+                  <button
+                    key={option.value}
+                    type="button"
+                    aria-pressed={option.active}
+                    disabled={option.disabled}
+                    title={option.title}
+                    onClick={option.select}
+                  >{option.label}</button>
+                ))}
+              </div>
+            </div>
+          ))}
+          </div>
+          {configs.viral_show_model_selector !== 'false' && (
+            <label className="meme-studio-model">
+              {text('Model', '生成模型')}
+              <select value={model ? `${model.provider}:${model.value}` : ''} onChange={(event) => setSelected(event.target.value)}>
+                {allowedModels.map((item) => <option key={`${item.provider}:${item.value}`} value={`${item.provider}:${item.value}`}>{item.label}</option>)}
+              </select>
+            </label>
+          )}
+          {showAudio && (
+            <div className="meme-studio-option-row">
+              <span>{text('Audio', '音频')}</span>
+              <div className="meme-studio-options" role="group" aria-label={text('Audio', '音频')}>
+                <button type="button" aria-pressed={keepAudio} onClick={() => setKeepAudio(true)}>
+                  {isFalWan && !familyRefAudio ? text('Generate audio', '生成音频') : text('Reference audio', '参考音频')}
+                </button>
+                <button type="button" aria-pressed={!keepAudio} onClick={() => setKeepAudio(false)}>{text('Mute', '静音')}</button>
+              </div>
+            </div>
+          )}
+        </fieldset>
+        <div className="meme-studio-actions">
+          <button className="btn-gen" type="button" disabled={busy || checkingAccount || uploading.some(Boolean) || (preferReference && creditState !== 'known') || !model || !prompt.trim()} onClick={generate}>
+            <Sparkles size={17} aria-hidden="true" /> {checkingAccount ? text('Checking account…', '登录状态检查中…') : busy ? liveLabel(text('Generating…', '生成中…')) : text('Generate video', '生成视频')}
+          </button>
+          <p className="credits" data-state={creditState} aria-live="polite">
+            {creditState === 'known' ? <>{text(`${costCredits} credits per generation`, `本次生成需要 ${costCredits} 积分`)}{user && ` · ${text('Balance', '余额')} ${user.credits?.remainingCredits ?? 0}`}</>
+              : creditState === 'pending' ? text('Calculating credits…', '积分计算中…') : text('Credit pricing is unavailable.', '积分价格暂不可用。')}
+          </p>
+          {busy && stage && <div className="gen-progress" role="status"><div className="gp-row"><span>{liveLabel(stageLabel)}</span><b>{Math.round(progress)}%</b></div><Progress value={progress} /></div>}
+          {error && <p role="alert" className="error">{error}</p>}
+          <div className="result-actions">
+            <Link className="btn btn-outline" href="/activity/ai-tasks">{text('Generation history', '生成记录')}</Link>
+            <Link className="btn btn-outline" href="/pricing">{text('Get credits', '购买积分')}</Link>
+          </div>
+          {configs.debug_show_request_payload === 'true' && (
+            <details className="meme-studio-debug">
+              <summary>{text('Debug request payload', '调试请求参数')}</summary>
+              <pre>{JSON.stringify(buildPayload(images.slice(0, slotCount).filter(Boolean) as string[]), null, 2)}</pre>
+            </details>
+          )}
+        </div>
+      </div>
+      <div className="meme-studio-preview">
+        <div className="meme-studio-preview-title">
+          {embedded ? <h2>{title}</h2> : <DialogTitle>{title}</DialogTitle>}
+          <span>{result ? text('Your result', '生成结果') : text('Template preview', '模板预览')}</span>
+        </div>
+        {sampleRail}
+        <div className="gp-video">
+          {result ? (
+            <video ref={resultRef} src={result} controls autoPlay playsInline aria-label={text('Generated video', '生成的视频')} />
+          ) : activePreviewVideo ? (
+            <LazyVideo ref={previewRef} src={activePreviewVideo} poster={activePoster ?? undefined} priority muted={previewMuted} controls ariaLabel={title} />
+          ) : <div className="meme-studio-placeholder">{text('Preview coming soon', '预览即将提供')}</div>}
+        </div>
+        {!result && activePreviewVideo && (
+          <div className="meme-studio-preview-actions">
+            <button type="button" onClick={() => previewRef.current?.playFromGesture({ muted: previewMuted })}>
+              <Play size={15} aria-hidden="true" /> {text('Play preview', '播放预览')}
+            </button>
+            <button type="button" aria-label={previewMuted ? text('Unmute preview', '开启预览声音') : text('Mute preview', '关闭预览声音')} onClick={togglePreviewSound}>
+              {previewMuted ? <VolumeX size={17} aria-hidden="true" /> : <Volume2 size={17} aria-hidden="true" />}
+            </button>
+          </div>
+        )}
+        {result && <div className="result-actions"><button className="btn btn-primary" disabled={downloading} onClick={download}><Download size={16} />{text('Download', '下载视频')}</button></div>}
+      </div>
+    </div>
+  );
   const starter = (
     <StarterPackDialog
       open={showStarterPack}

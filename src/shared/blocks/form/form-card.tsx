@@ -1,4 +1,4 @@
-import { Fragment, useState } from 'react';
+import { Fragment, useId, useState } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 
 import { Link } from '@/core/i18n/navigation';
@@ -43,6 +43,7 @@ export function FormCard({
   defaultCollapsed?: boolean;
 }) {
   const [isCollapsed, setIsCollapsed] = useState(defaultCollapsed);
+  const contentId = useId();
 
   return (
     <Card className={cn(className)}>
@@ -80,7 +81,10 @@ export function FormCard({
               <Button
                 variant="ghost"
                 size="icon-sm"
-                onClick={() => setIsCollapsed(!isCollapsed)}
+                aria-expanded={!isCollapsed}
+                aria-controls={contentId}
+                aria-label={title}
+                onClick={() => setIsCollapsed((previous) => !previous)}
               >
                 {isCollapsed ? (
                   <ChevronDown className="size-4" />
@@ -94,7 +98,7 @@ export function FormCard({
       )}
 
       {form && (
-        <CardContent className={cn(collapsible && isCollapsed && 'hidden')}>
+        <CardContent id={contentId} className={cn(collapsible && isCollapsed && 'hidden')}>
           <Form {...form} />
         </CardContent>
       )}

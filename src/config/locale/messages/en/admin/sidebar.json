@@ -12,99 +12,95 @@
   },
   "main_navs": [
     {
-      "title": "System",
       "items": [
         {
-          "title": "Users & Permissions",
-          "icon": "User",
-          "is_expand": true,
-          "children": [
-            {
-              "title": "Users",
-              "url": "/admin/users",
-              "icon": "User"
-            },
-            {
-              "title": "Roles",
-              "url": "/admin/roles",
-              "icon": "Users"
-            },
-            {
-              "title": "Permissions",
-              "url": "/admin/permissions",
-              "icon": "ShieldCheck"
-            }
-          ]
-        },
-        {
-          "title": "Pages & Content",
-          "icon": "FileText",
-          "children": [
-            {
-              "title": "Categories",
-              "icon": "Folder",
-              "url": "/admin/categories"
-            },
-            {
-              "title": "Posts",
-              "icon": "FileText",
-              "url": "/admin/posts"
-            }
-          ]
-        },
-        {
-          "title": "Payments & Credits",
-          "icon": "DollarSign",
-          "children": [
-            {
-              "title": "Payments",
-              "url": "/admin/payments",
-              "icon": "DollarSign"
-            },
-            {
-              "title": "Subscriptions",
-              "url": "/admin/subscriptions",
-              "icon": "CreditCard"
-            },
-            {
-              "title": "Credits",
-              "url": "/admin/credits",
-              "icon": "Coins"
-            }
-          ]
+          "title": "Overview",
+          "url": "/admin",
+          "icon": "LayoutDashboard"
         }
       ]
     },
     {
-      "title": "Business",
+      "title": "Studio & Content",
       "items": [
         {
-          "title": "AI Tasks",
+          "title": "AI tasks",
           "url": "/admin/ai-tasks",
           "icon": "Brain"
         },
         {
-          "title": "AI Chats",
+          "title": "AI chats",
           "url": "/admin/chats",
           "icon": "MessageCircle"
+        },
+        {
+          "title": "Posts",
+          "url": "/admin/posts",
+          "icon": "FileText"
+        },
+        {
+          "title": "Categories",
+          "url": "/admin/categories",
+          "icon": "Folder"
+        }
+      ]
+    },
+    {
+      "title": "Payments & Credits",
+      "items": [
+        {
+          "title": "Payments",
+          "url": "/admin/payments",
+          "icon": "DollarSign"
+        },
+        {
+          "title": "Subscriptions",
+          "url": "/admin/subscriptions",
+          "icon": "CreditCard"
+        },
+        {
+          "title": "Credits",
+          "url": "/admin/credits",
+          "icon": "Coins"
+        }
+      ]
+    },
+    {
+      "title": "Users & Permissions",
+      "items": [
+        {
+          "title": "Users",
+          "url": "/admin/users",
+          "icon": "User"
+        },
+        {
+          "title": "Roles",
+          "url": "/admin/roles",
+          "icon": "Users"
+        },
+        {
+          "title": "Permissions",
+          "url": "/admin/permissions",
+          "icon": "ShieldCheck"
+        }
+      ]
+    },
+    {
+      "title": "System",
+      "items": [
+        {
+          "title": "Settings",
+          "url": "/admin/settings/general",
+          "icon": "Settings"
+        },
+        {
+          "title": "API keys",
+          "url": "/admin/apikeys",
+          "icon": "Key"
         }
       ]
     }
   ],
-  "bottom_nav": {
-    "items": [
-      {
-        "title": "Settings",
-        "url": "/admin/settings/general",
-        "icon": "Settings"
-      },
-      {
-        "title": "API Keys",
-        "url": "/admin/apikeys",
-        "icon": "Key"
-      }
-    ]
-  },
   "user": {
     "nav": {
       "items": [
@@ -124,51 +120,21 @@
     "nav": {
       "items": [
         {
-          "title": "Templates",
-          "url": "/reference-studio",
-          "icon": "LayoutGrid",
-          "target": "_blank"
-        },
-        {
-          "title": "Pricing",
-          "url": "/subscribe",
-          "icon": "CreditCard",
-          "target": "_blank"
-        },
-        {
-          "title": "Video Generator",
-          "url": "/ai-video-generator",
-          "icon": "Video",
-          "target": "_blank"
-        },
-        {
-          "title": "Template Guide",
-          "url": "/hotel-lobby-ai-template",
-          "icon": "BookOpen",
-          "target": "_blank"
-        },
-        {
-          "title": "FAQ",
-          "url": "/#faq",
-          "icon": "HelpCircle",
-          "target": "_blank"
-        },
-        {
-          "title": "Privacy Policy",
-          "url": "/privacy-policy",
-          "icon": "Shield",
-          "target": "_blank"
-        },
-        {
-          "title": "Terms of Service",
-          "url": "/terms-of-service",
-          "icon": "FileText",
+          "title": "View site",
+          "url": "/",
+          "icon": "ExternalLink",
           "target": "_blank"
         }
       ]
-    },
-    "show_theme": true,
-    "show_locale": false
+    }
   },
-  "variant": "sidebar"
+  "variant": "sidebar",
+  "workspace": {
+    "overview": "Overview",
+    "admin": "Administration",
+    "description": "Manage generations, content, payments, and access from one workspace.",
+    "site": "View site",
+    "sections": "On this page",
+    "empty": "Your role has no additional management sections."
+  }
 }

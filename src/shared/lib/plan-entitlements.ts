@@ -2,22 +2,8 @@ import { and, eq, gt, inArray, isNull, or } from 'drizzle-orm';
 
 import { db } from '@/core/db';
 import { credit, order } from '@/config/db/schema';
+import { isCreditPackProduct } from '@/shared/lib/pricing-plans';
 import { getCurrentSubscription } from '@/shared/models/subscription';
-
-/**
- * Resolution entitlement: which users may export at 1080p.
- *
- * Pricing promises 720p & 1080p for Popular/Creator/Max packs and Plus/Pro
- * plans; Starter-tier products (starter monthly/yearly subscription and the
- * credits-once-starter pack) promise 480p & 720p only. Users without any paid
- * entitlement (free / gift credits) are capped at 480p/720p as well — the
- * not-enough-credits dialog upsells the Popular pack which unlocks 1080p.
- */
-const HD_PACK_PRODUCT_IDS = [
-  'credits-once-popular',
-  'credits-once-creator',
-  'credits-once-max',
-];
 
 function isStarterSubscription(paymentProductId?: string | null, planName?: string | null) {
   const productId = (paymentProductId || '').toLowerCase();
@@ -58,10 +44,7 @@ export async function canUse1080p(userId: string): Promise<boolean> {
         .select({ productId: order.productId })
         .from(order)
         .where(inArray(order.orderNo, orderNos));
-      const hasHdPack = orders.some(
-        (o: { productId: string | null }) =>
-          HD_PACK_PRODUCT_IDS.includes((o.productId || '').toLowerCase())
-      );
+      const hasHdPack = orders.some(({ productId }) => isCreditPackProduct(productId?.toLowerCase() || ''));
       if (hasHdPack) return true;
     }
 

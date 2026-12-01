@@ -1,5 +1,5 @@
 import { Link } from '@/core/i18n/navigation';
-import { LazyImage } from '@/shared/blocks/common';
+import { BrandMark } from '@/shared/blocks/memereel/brand-mark';
 import { Badge } from '@/shared/components/ui/badge';
 import {
   SidebarHeader as SidebarHeaderComponent,
@@ -24,15 +24,10 @@ export function SidebarHeader({ header }: { header: SidebarHeaderType }) {
             >
               {header.brand && (
                 <Link href={header.brand.url || ''}>
-                  {header.brand.logo && (
-                    <img
-                      src={header.brand.logo.src}
-                      alt={header.brand.logo.alt || ''}
-                      className="h-auto w-8 shrink-0 rounded-md"
-                    />
-                  )}
-                  <div className="relative text-base font-semibold">
-                    {header.brand.title}
+                  <BrandMark className="meme-brand-mark" />
+                  <div className="meme-admin-brand relative min-w-0 text-base font-semibold">
+                    <span>{header.brand.title}</span>
+                    {header.brand.description && <small>{header.brand.description}</small>}
                     {header.version && (
                       <Badge
                         variant="secondary"

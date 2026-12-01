@@ -10,6 +10,7 @@ import {
   PaymentProvider,
   PaymentSession,
   PaymentStatus,
+  PaymentType,
   SubscriptionCycleType,
   SubscriptionInfo,
   SubscriptionStatus,
@@ -52,6 +53,22 @@ export class CreemProvider implements PaymentProvider {
     try {
       if (!order.productId) {
         throw new Error('productId is required');
+      }
+
+      // Creem bills from the mapped product, so check its fixed price before
+      // opening a one-time checkout at the amount quoted by MemeReel.
+      if (order.type === PaymentType.ONE_TIME && order.price) {
+        const product = await this.makeRequest(
+          `/v1/products?product_id=${encodeURIComponent(order.productId)}`,
+          'GET'
+        );
+        if (
+          product.billing_type !== 'onetime' ||
+          product.price !== order.price.amount ||
+          String(product.currency).toLowerCase() !== order.price.currency.toLowerCase()
+        ) {
+          throw new Error('Creem product price does not match the selected credit pack. Please choose another payment method.');
+        }
       }
 
       // build payment payload

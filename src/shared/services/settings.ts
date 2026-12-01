@@ -1,5 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 
+import { catalogFamilies } from '@/shared/blocks/memereel/catalog';
+import { CREDIT_PACK_PRODUCT_IDS, planSettingName } from '@/shared/lib/pricing-plans';
 import { Tab } from '@/shared/types/blocks/common';
 
 export interface Setting {
@@ -108,10 +110,11 @@ function referenceSettings(): Setting[] {
     ['models', 'Available models / 可用模型', 'checkbox'],
     ['default_model', 'Default model / 默认模型', 'select'],
   ] as const;
-  return Object.keys(MULTI_VIDEO_FAMILIES).flatMap((family) =>
+  const labels = { ...catalogFamilies, ...MULTI_VIDEO_FAMILY_LABELS };
+  return Object.keys(labels).flatMap((family) =>
     fields.map(([field, label, type]) => ({
       name: 'viral_family_' + field + '_' + family,
-      title: MULTI_VIDEO_FAMILY_LABELS[family] + ' · ' + label,
+      title: labels[family] + ' · ' + label,
       type,
       group: 'viral_templates',
       tab: 'ai',
@@ -258,8 +261,19 @@ export async function getSettingGroups() {
     {
       name: 'pricing',
       title: t('groups.pricing'),
-      description:
-        '套餐金额、赠送积分、一次性积分套餐与积分加购汇率。留空的字段使用代码内置默认值，修改后前台与实际收款金额同步生效。一次性积分套餐不改变月付/年付会员，也不改变仅订阅用户可用的自定义积分加购。',
+      description: t('pricingDescriptions.packs'),
+      tab: 'payment',
+    },
+    {
+      name: 'subscription_pricing',
+      title: t('groups.subscription_pricing'),
+      description: t('pricingDescriptions.subscriptions'),
+      tab: 'payment',
+    },
+    {
+      name: 'credit_topups',
+      title: t('groups.credit_topups'),
+      description: t('pricingDescriptions.topups'),
       tab: 'payment',
     },
     {
@@ -473,6 +487,16 @@ export async function getSettings() {
   const settings: Setting[] = [
     ...referenceSettings(),
     ...multiVideoSettings(),
+    {
+      name: 'meme_trend_metadata',
+      title: 'Trend source data / 趋势来源数据',
+      type: 'textarea',
+      group: 'viral_templates',
+      tab: 'ai',
+      attributes: { rows: 8 },
+      placeholder: '{"late-night-cat":{"platform":"TikTok","source":"https://www.tiktok.com/...","views":1000,"addedAt":"2026-11-30","checkedAt":"2026-11-30"}}',
+      tip: 'JSON keyed by template slug. Use an HTTPS source URL and YYYY-MM-DD dates. views, checkedAt and the actual preview videoPublishedAt are optional. / 按模板标识填写 JSON。来源须使用 HTTPS，日期格式为 YYYY-MM-DD。播放量、核验日期及预览视频的实际发布日期可选。',
+    },
     {
       name: 'app_name',
       title: 'App Name',
@@ -703,7 +727,7 @@ export async function getSettings() {
       value: 1990,
       placeholder: '1990',
       tip: 'Plus 月付套餐实际收款金额，单位为美分：1990 = $19.90。留空或为 0 时使用代码内置价格。修改后前台显示与 Stripe 实际收款金额同步生效。',
-      group: 'pricing',
+      group: 'subscription_pricing',
       tab: 'payment',
     },
     {
@@ -713,7 +737,7 @@ export async function getSettings() {
       value: '$19.9',
       placeholder: '$19.9',
       tip: '前台套餐卡片上显示的价格文本。',
-      group: 'pricing',
+      group: 'subscription_pricing',
       tab: 'payment',
     },
     {
@@ -723,7 +747,7 @@ export async function getSettings() {
       value: 200,
       placeholder: '200',
       tip: '支付成功后发放的积分数。',
-      group: 'pricing',
+      group: 'subscription_pricing',
       tab: 'payment',
     },
     {
@@ -733,7 +757,7 @@ export async function getSettings() {
       value: 3990,
       placeholder: '3990',
       tip: 'Pro 月付套餐实际收款金额，单位为美分：3990 = $39.90。',
-      group: 'pricing',
+      group: 'subscription_pricing',
       tab: 'payment',
     },
     {
@@ -743,7 +767,7 @@ export async function getSettings() {
       value: '$39.9',
       placeholder: '$39.9',
       tip: '前台套餐卡片上显示的价格文本。',
-      group: 'pricing',
+      group: 'subscription_pricing',
       tab: 'payment',
     },
     {
@@ -753,7 +777,7 @@ export async function getSettings() {
       value: 500,
       placeholder: '500',
       tip: '支付成功后发放的积分数。',
-      group: 'pricing',
+      group: 'subscription_pricing',
       tab: 'payment',
     },
     {
@@ -763,7 +787,7 @@ export async function getSettings() {
       value: 18900,
       placeholder: '18900',
       tip: 'Plus 年付套餐实际收款金额，单位为美分：18900 = $189.00。',
-      group: 'pricing',
+      group: 'subscription_pricing',
       tab: 'payment',
     },
     {
@@ -773,7 +797,7 @@ export async function getSettings() {
       value: '$189',
       placeholder: '$189',
       tip: '前台套餐卡片上显示的价格文本。',
-      group: 'pricing',
+      group: 'subscription_pricing',
       tab: 'payment',
     },
     {
@@ -783,7 +807,7 @@ export async function getSettings() {
       value: 2400,
       placeholder: '2400',
       tip: '支付成功后发放的积分数。',
-      group: 'pricing',
+      group: 'subscription_pricing',
       tab: 'payment',
     },
     {
@@ -793,7 +817,7 @@ export async function getSettings() {
       value: 37900,
       placeholder: '37900',
       tip: 'Pro 年付套餐实际收款金额，单位为美分：37900 = $379.00。',
-      group: 'pricing',
+      group: 'subscription_pricing',
       tab: 'payment',
     },
     {
@@ -803,7 +827,7 @@ export async function getSettings() {
       value: '$379',
       placeholder: '$379',
       tip: '前台套餐卡片上显示的价格文本。',
-      group: 'pricing',
+      group: 'subscription_pricing',
       tab: 'payment',
     },
     {
@@ -813,7 +837,7 @@ export async function getSettings() {
       value: 6000,
       placeholder: '6000',
       tip: '支付成功后发放的积分数。',
-      group: 'pricing',
+      group: 'subscription_pricing',
       tab: 'payment',
     },
     {
@@ -823,16 +847,6 @@ export async function getSettings() {
       value: 990,
       placeholder: '990',
       tip: '价格页 Pay Once 的 Starter 套餐实际收款，单位为美分：990 = $9.90。留空或为 0 时使用代码内置价格。只影响这一档一次性积分，不改变月付/年付会员和自定义积分加购。',
-      group: 'pricing',
-      tab: 'payment',
-    },
-    {
-      name: 'pricing_plan_credits_once_starter_price',
-      title: '一次性 Starter 显示价格',
-      type: 'text',
-      value: '$9.9',
-      placeholder: '$9.9',
-      tip: '价格页 Starter 一次性套餐卡片上显示的价格文本。改金额时请一并修改。',
       group: 'pricing',
       tab: 'payment',
     },
@@ -850,19 +864,9 @@ export async function getSettings() {
       name: 'pricing_plan_credits_once_popular_amount',
       title: '一次性 Popular 金额（美分）',
       type: 'number',
-      value: 1990,
-      placeholder: '1990',
-      tip: '价格页 Pay Once 的 Popular 套餐实际收款，单位为美分：1990 = $19.90。',
-      group: 'pricing',
-      tab: 'payment',
-    },
-    {
-      name: 'pricing_plan_credits_once_popular_price',
-      title: '一次性 Popular 显示价格',
-      type: 'text',
-      value: '$19.9',
-      placeholder: '$19.9',
-      tip: '价格页 Popular 一次性套餐卡片上显示的价格文本。改金额时请一并修改。',
+      value: 1600,
+      placeholder: '1600',
+      tip: '价格页 Pay Once 的 Popular 套餐实际收款，单位为美分：1600 = $16.00。',
       group: 'pricing',
       tab: 'payment',
     },
@@ -880,19 +884,9 @@ export async function getSettings() {
       name: 'pricing_plan_credits_once_creator_amount',
       title: '一次性 Creator 金额（美分）',
       type: 'number',
-      value: 3990,
-      placeholder: '3990',
-      tip: '价格页 Pay Once 的 Creator 套餐实际收款，单位为美分：3990 = $39.90。',
-      group: 'pricing',
-      tab: 'payment',
-    },
-    {
-      name: 'pricing_plan_credits_once_creator_price',
-      title: '一次性 Creator 显示价格',
-      type: 'text',
-      value: '$39.9',
-      placeholder: '$39.9',
-      tip: '价格页 Creator 一次性套餐卡片上显示的价格文本。改金额时请一并修改。',
+      value: 2800,
+      placeholder: '2800',
+      tip: '价格页 Pay Once 的 Creator 套餐实际收款，单位为美分：2800 = $28.00。',
       group: 'pricing',
       tab: 'payment',
     },
@@ -917,16 +911,6 @@ export async function getSettings() {
       tab: 'payment',
     },
     {
-      name: 'pricing_plan_credits_once_max_price',
-      title: '一次性 Max 显示价格',
-      type: 'text',
-      value: '$69.9',
-      placeholder: '$69.9',
-      tip: '价格页 Max 一次性套餐卡片上显示的价格文本。改金额时请一并修改。',
-      group: 'pricing',
-      tab: 'payment',
-    },
-    {
       name: 'pricing_plan_credits_once_max_credits',
       title: '一次性 Max 积分',
       type: 'number',
@@ -943,7 +927,7 @@ export async function getSettings() {
       value: 12,
       placeholder: '12',
       tip: '用户单独购买积分时的汇率：1 美元 = N 积分。默认 12。改完立即对新的加购订单生效。注意：若后台已保存过该配置，以已保存值为准。',
-      group: 'pricing',
+      group: 'credit_topups',
       tab: 'payment',
     },
     ...(['480p', '720p', '1080p'] as const).flatMap((resolution) => ([8, 12, 15, 30] as const).map((duration) => ({
@@ -1515,31 +1499,31 @@ export async function getSettings() {
       name: 'fal_wan_reference_credits_per_second_480p',
       title: '480p 每秒积分 / Credits Per Second (480p)',
       type: 'text',
-      value: '0.6',
-      placeholder: '0.6',
+      value: '4',
+      placeholder: '4',
       group: 'wan_business',
       tab: 'ai',
-      tip: '480p 输出按秒计费单价。默认 0.6 积分/秒（上游 $0.05/秒 × 12 积分/美元），可自行调整。',
+      tip: '480p 输出按秒计费单价。默认 4 积分/秒，参考视频不计费，可自行调整。',
     },
     {
       name: 'fal_wan_reference_credits_per_second_720p',
       title: '720p 每秒积分 / Credits Per Second (720p)',
       type: 'text',
-      value: '1.2',
-      placeholder: '1.2',
+      value: '5',
+      placeholder: '5',
       group: 'wan_business',
       tab: 'ai',
-      tip: '720p 输出按秒计费单价。默认 1.2 积分/秒（上游 $0.10/秒 × 12 积分/美元），可自行调整。',
+      tip: '720p 输出按秒计费单价。默认 5 积分/秒，参考视频不计费，可自行调整。',
     },
     {
       name: 'fal_wan_reference_credits_per_second_1080p',
       title: '1080p 每秒积分 / Credits Per Second (1080p)',
       type: 'text',
-      value: '2.4',
-      placeholder: '2.4',
+      value: '6',
+      placeholder: '6',
       group: 'wan_business',
       tab: 'ai',
-      tip: '1080p 输出按秒计费单价。默认 2.4 积分/秒（上游 $0.20/秒 × 12 积分/美元），可自行调整。',
+      tip: '1080p 输出按秒计费单价。默认 6 积分/秒，参考视频不计费，可自行调整。',
     },
     {
       name: 'fal_kling_v4_enabled',
@@ -1838,6 +1822,10 @@ export const publicSettingNames = [
   'select_payment_enabled',
   'default_payment_provider',
   'pricing_credits_per_usd',
+  ...CREDIT_PACK_PRODUCT_IDS.flatMap((id) => [
+    planSettingName(id, 'amount'),
+    planSettingName(id, 'credits'),
+  ]),
   ...(['480p', '720p', '1080p'] as const).flatMap((resolution) => ([8, 12, 15, 30] as const).map((duration) => `video_cost_${resolution}_${duration}`)),
   'stripe_enabled',
   'creem_enabled',

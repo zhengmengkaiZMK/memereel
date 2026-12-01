@@ -1,0 +1,434 @@
+import { z } from 'zod';
+
+import type { TemplateDef } from '@/shared/blocks/reference-studio/templates';
+
+export const categories = [
+  'pets',
+  'cinematic',
+  'comedy',
+  'style',
+  'dance',
+  'holiday',
+] as const;
+type Category = (typeof categories)[number];
+
+const templates = [
+  {
+    id: 'never-let-her-pay',
+    category: 'comedy',
+    duration: 11,
+    aspectRatio: '9:16',
+    prompt:
+      'Cast the uploaded subject as a date who will never let their partner pay. Follow them through a cozy restaurant as they rush to intercept the bill in increasingly dramatic ways.',
+  },
+  {
+    id: 'ba-ba-ba-dance',
+    category: 'dance',
+    duration: 30,
+    aspectRatio: '9:16',
+    prompt:
+      'Recreate the viral Ba Ba Ba dance with the uploaded subject in a modern library. Match the bouncy footwork, finger points and arm swings of the reference in a single handheld shot.',
+  },
+  {
+    id: 'aura-farming',
+    category: 'dance',
+    duration: 10,
+    aspectRatio: '9:16',
+    prompt:
+      'Place the uploaded subject on the bow of a racing dragon boat. They dance calmly with smooth arm waves while the rowers paddle behind them on bright open water.',
+  },
+  {
+    id: 'gta-6-jet-ski-dog',
+    category: 'pets',
+    duration: 8,
+    aspectRatio: '9:16',
+    prompt:
+      'Render the uploaded subject in a GTA 6 game-art style, riding a jet ski along a sunny Miami coastline with a dog in goggles on board. Spray and skyline glide past.',
+  },
+  {
+    id: 'santa-nice-list',
+    category: 'holiday',
+    duration: 9,
+    aspectRatio: '9:16',
+    prompt:
+      'Show Santa Claus holding a glowing snow globe in a festive room. Zoom into the globe to reveal the uploaded subject inside, smiling as the snow swirls around them.',
+  },
+  {
+    id: 'flower-bouquet-with-face',
+    category: 'comedy',
+    duration: 15,
+    aspectRatio: '9:16',
+    prompt:
+      "Make a wrapped flower bouquet where each blossom is the uploaded subject's face. The faces turn, blink and smile at the camera against a soft pink backdrop.",
+  },
+  {
+    id: 'grandpa-handles-dinner',
+    category: 'comedy',
+    duration: 10,
+    aspectRatio: '9:16',
+    prompt:
+      'Cast the uploaded subject as a buff grandpa in a modern kitchen who proudly handles dinner by slapping a giant whole fish onto the counter. Keep the caption-style POV framing.',
+  },
+  {
+    id: 'first-time-fancy-cafe',
+    category: 'comedy',
+    duration: 15,
+    aspectRatio: '9:16',
+    prompt:
+      'Put the uploaded subject in a minimalist concrete cafe, awkwardly perched on a tiny wall seat with a coffee while a stylish guest sits nearby. Keep the deadpan POV humor.',
+  },
+  {
+    id: 'hotel-lobby',
+    category: 'style',
+    duration: 10,
+    aspectRatio: '16:9',
+    prompt:
+      'Put the uploaded subject in a black leather outfit with sunglasses on a bold orange set with a hanging studio microphone. They trade lines with a partner in a stylish duet.',
+  },
+  {
+    id: '365-elevator-trend',
+    category: 'cinematic',
+    duration: 14,
+    aspectRatio: '16:9',
+    prompt:
+      'Place the uploaded subject in a dim steel elevator beside another passenger. Recreate the 365 elevator trend with subtle glances and a then-vs-now reveal under cool fluorescent light.',
+  },
+  {
+    id: 'twilight-baseball-scene',
+    category: 'cinematic',
+    duration: 15,
+    aspectRatio: '16:9',
+    prompt:
+      'Put the uploaded subject in vintage baseball gear on a misty field at dusk under a blue-green film grade. Recreate the playful swagger of the famous twilight baseball scene.',
+  },
+  {
+    id: 'sasha-la-catrina',
+    category: 'style',
+    duration: 10,
+    aspectRatio: '9:16',
+    prompt:
+      'Show the uploaded subject covering their face in front of a marigold altar. They lower their hands to reveal full Catrina sugar-skull makeup, a top hat and a bow tie.',
+  },
+  {
+    id: 'dance-with-santa',
+    category: 'holiday',
+    duration: 15,
+    aspectRatio: '9:16',
+    prompt:
+      'Place the uploaded subject in an elegant outfit next to Santa Claus in front of a decorated Christmas tree. They dance a playful routine together on a red carpet.',
+  },
+  {
+    id: 'bicep-heart',
+    category: 'comedy',
+    duration: 7,
+    aspectRatio: '9:16',
+    prompt:
+      'Show the uploaded subject against a clean grey studio wall. They flex one bicep, then the other, and bring both arms together overhead into a heart shape.',
+  },
+  {
+    id: 'gta-6-style',
+    category: 'cinematic',
+    duration: 12,
+    aspectRatio: '9:16',
+    prompt:
+      'Render the uploaded subject in a GTA 6 trailer art style. Cut between a convertible at sunset, a speedboat through the swamp and a rooftop with a helicopter overhead.',
+  },
+  {
+    id: 'hand-of-god',
+    category: 'cinematic',
+    duration: 10,
+    aspectRatio: '9:16',
+    prompt:
+      'Place the uploaded subject on a seaside path. Giant golden hands descend from glowing clouds, transform their outfit into a flowing white gown and lift them into the air.',
+  },
+  {
+    id: 'tiktok-dance',
+    category: 'dance',
+    duration: 11,
+    aspectRatio: '9:16',
+    prompt:
+      'Put the uploaded subject in a pastel suit in a mirrored dance studio. They perform the trending TikTok dance routine with sharp, playful moves.',
+  },
+  {
+    id: 'vossi-bop-dance',
+    category: 'dance',
+    duration: 9,
+    aspectRatio: '9:16',
+    prompt:
+      'Show the uploaded subject in a white shirt and striped tie on a city bridge at golden hour. They do the Vossi Bop dance with loose shoulders and a confident grin.',
+  },
+  {
+    id: 'pimpwalk-entrance',
+    category: 'comedy',
+    duration: 11,
+    aspectRatio: '9:16',
+    prompt:
+      'Cast the uploaded subject making a slow, swaggering pimpwalk entrance through a backstage door while a friend bows dramatically to welcome them.',
+  },
+  {
+    id: 'wassup-in-a-minute',
+    category: 'style',
+    duration: 7,
+    aspectRatio: '9:16',
+    prompt:
+      'Transform the uploaded subject into a stylish anime character in a puffer jacket on a clean white background. They bob to the beat while fanning a stack of cash.',
+  },
+  {
+    id: 'alors-on-danse',
+    category: 'dance',
+    duration: 30,
+    aspectRatio: '16:9',
+    prompt:
+      'Cast the uploaded subject in a bright white studio next to a laptop and keyboard. When the beat drops they jump into the Alors On Danse groove with the people around them.',
+  },
+  {
+    id: 'bby-wow-dance',
+    category: 'dance',
+    duration: 7,
+    aspectRatio: '9:16',
+    prompt:
+      'Put the uploaded subject on a crowded party dance floor under pink and magenta lights. They perform the bby wow dance moves straight to camera as guests dance behind them.',
+  },
+  {
+    id: 'bulin-47',
+    category: 'dance',
+    duration: 15,
+    aspectRatio: '9:16',
+    prompt:
+      'Place the uploaded subject in a packed nightclub under deep red lights. Phones are up as they hype the crowd and dance to the Bulin 47 beat in a handheld shot.',
+  },
+  {
+    id: 'burning-bridges',
+    category: 'comedy',
+    duration: 8,
+    aspectRatio: '16:9',
+    prompt:
+      'Cast the uploaded subject as the boss leading an office party sing-along in a hotel ballroom. Coworkers in suits clap and sway around them as they raise a mug and toast.',
+  },
+  {
+    id: 'charlie-brown-christmas',
+    category: 'holiday',
+    duration: 8,
+    aspectRatio: '9:16',
+    prompt:
+      'Start with a selfie of the uploaded subject, then transform them into a classic hand-drawn holiday cartoon standing on a red doghouse roof in a snowy winter scene.',
+  },
+  {
+    id: 'gangstas-paradise',
+    category: 'cinematic',
+    duration: 30,
+    aspectRatio: '16:9',
+    prompt:
+      'Cast the uploaded subject in a long black cloak singing into a microphone in a dark gothic castle hall. A choir of hooded figures stands behind them in cold blue light.',
+  },
+  {
+    id: 'give-it-all',
+    category: 'cinematic',
+    duration: 15,
+    aspectRatio: '9:16',
+    prompt:
+      'Put the uploaded subject at a vintage microphone outside a neon-lit theater at night. They sing with full emotion while a crowd gathers and cheers around them.',
+  },
+  {
+    id: 'gta-5-goodbye',
+    category: 'cinematic',
+    duration: 31,
+    aspectRatio: '9:16',
+    prompt:
+      'Render the uploaded subject in GTA 5 game-cinematic style. Open on a phone in hand, then cut to a golden-hour farewell with friends on a palm-lined Los Santos street.',
+  },
+  {
+    id: 'hit-the-road-dude',
+    category: 'comedy',
+    duration: 12,
+    aspectRatio: '9:16',
+    prompt:
+      'Cast the uploaded subject leaning out of a white pickup truck window. They react with exaggerated outrage and shout the hit the road line straight at the camera.',
+  },
+  {
+    id: 'huss-huss-huss',
+    category: 'dance',
+    duration: 18,
+    aspectRatio: '9:16',
+    prompt:
+      'Show the uploaded subject in a cozy living room dancing beside a friend. They jump high, spin and clap in sync with the Huss Huss Huss routine.',
+  },
+  {
+    id: 'nostalgia',
+    category: 'comedy',
+    duration: 9,
+    aspectRatio: '9:16',
+    prompt:
+      'Cast the uploaded subject as the lead of a retro chocolate bar TV commercial. They bite into the bar with exaggerated delight as playful ad graphics pop on screen.',
+  },
+  {
+    id: 'ozil-goal',
+    category: 'cinematic',
+    duration: 14,
+    aspectRatio: '9:16',
+    prompt:
+      'Put the uploaded subject in a football kit on a floodlit pitch. They dribble past a diving goalkeeper and calmly roll the ball into the net in a single tracking shot.',
+  },
+  {
+    id: 'pedra-do-sal',
+    category: 'dance',
+    duration: 15,
+    aspectRatio: '9:16',
+    prompt:
+      'Place the uploaded subject in the middle of a packed night street party in Rio under bright lights. They dance and wave to the camera as the crowd moves around them.',
+  },
+  {
+    id: 'tiny-desk-outstanding',
+    category: 'comedy',
+    duration: 15,
+    aspectRatio: '1:1',
+    prompt:
+      'Cast the uploaded subject in sunglasses and a beanie at a cluttered Tiny Desk office set. They lean in to the camera with a delighted, knowing reaction.',
+  },
+  {
+    id: 'window-peeper',
+    category: 'comedy',
+    duration: 15,
+    aspectRatio: '9:16',
+    prompt:
+      'Frame the uploaded subject through a restaurant window at night, eating alone. They slowly notice the camera watching, freeze, then react to being caught.',
+  },
+] as const satisfies readonly {
+  id: string;
+  category: Category;
+  duration: number;
+  aspectRatio: '9:16' | '16:9' | '1:1';
+  prompt: string;
+}[];
+
+export type TemplateId = (typeof templates)[number]['id'];
+const templateSlug = (id: TemplateId) => `${id}-ai-template`;
+export const templateSlugs = templates.map(({ id }) => templateSlug(id));
+
+export function templatePath(id: TemplateId) {
+  return `/templates/${templateSlug(id)}`;
+}
+
+const trendDetails = z.object({
+  platform: z.string().trim().min(1),
+  source: z.url({ protocol: /^https$/ }),
+  views: z.number().int().nonnegative().optional(),
+  addedAt: z.iso.date(),
+  checkedAt: z.iso.date().optional(),
+  videoPublishedAt: z.iso.date().optional(),
+});
+
+type TrendDetails = z.infer<typeof trendDetails>;
+
+export interface CatalogTemplate {
+  id: TemplateId;
+  category: Category;
+  name: readonly [string, string];
+  description: string;
+  /** Small WebP cover (short side 480px) for cards and thumbnails. */
+  poster: string;
+  /** Larger WebP cover (short side 720px) shown while a video loads. */
+  posterLarge: string;
+  video: string;
+  heroVideo: string;
+  duration?: number;
+  trend?: TrendDetails;
+  generator: TemplateDef;
+}
+
+export const catalogFamilies = Object.fromEntries(
+  templates.map(({ id }) => [id.replaceAll('-', '_'), id])
+);
+
+type Translator = (key: string) => string;
+
+export function getMemeCatalog({
+  configs,
+  appUrl,
+  en,
+  zh,
+  locale,
+}: {
+  configs: Record<string, string>;
+  appUrl: string;
+  en: Translator;
+  zh: Translator;
+  locale: string;
+}): CatalogTemplate[] {
+  let trends: Record<string, unknown> = {};
+  try {
+    const raw = JSON.parse(configs.meme_trend_metadata || '{}');
+    if (raw && typeof raw === 'object' && !Array.isArray(raw)) trends = raw;
+  } catch {
+    // A malformed optional editorial setting leaves the demo catalog usable.
+  }
+
+  const t = locale === 'zh' ? zh : en;
+  return templates.map(({ id, category, prompt, duration, aspectRatio }) => {
+    const family = id.replaceAll('-', '_');
+    const base = `/media/templates/${id}`;
+    const poster = `${base}.webp`;
+    const posterLarge = `${base}-large.webp`;
+    const sampleVideo = `${base}.mp4`;
+    const configuredVideo =
+      configs[`viral_family_reference_video_${family}`]?.trim();
+    const video = configuredVideo || sampleVideo;
+    const featured = featuredTemplateIds.some((featuredId) => featuredId === id);
+    const heroVideo = configuredVideo ? video : `${base}-${featured ? 'hero' : 'card'}.mp4`;
+    const referenceVideo = appUrl.startsWith('https://')
+      ? new URL(sampleVideo, appUrl).href
+      : undefined;
+    const name = [en(`items.${id}.name`), zh(`items.${id}.name`)] as const;
+    const entry = trendDetails.safeParse(trends[id]);
+
+    return {
+      id,
+      category,
+      name,
+      description: t(`items.${id}.description`),
+      poster,
+      posterLarge,
+      video,
+      heroVideo,
+      duration: configuredVideo ? undefined : duration,
+      trend: entry.success ? entry.data : undefined,
+      generator: {
+        id,
+        family,
+        name,
+        colors: ['#191820', '#22212A'],
+        prompt,
+        poster: posterLarge,
+        previewVideo: video,
+        referenceVideo,
+        aspectRatio,
+        preferredDuration: duration,
+        slots: 1,
+      },
+    };
+  });
+}
+
+export const featuredTemplateIds = [
+  '365-elevator-trend',
+  'twilight-baseball-scene',
+  'burning-bridges',
+] as const;
+
+export const featuredTemplatePoster = `/media/templates/${featuredTemplateIds[0]}-large.webp`;
+
+// Default "popular" order until real view counts are recorded: catalog order.
+const demoHistory: TemplateId[] = templates.map(({ id }) => id);
+
+export function rankTemplates(
+  catalog: CatalogTemplate[],
+  order: 'latest' | 'popular'
+) {
+  return [...catalog].sort((a, b) => {
+    if (order === 'latest') {
+      return (b.trend?.addedAt ?? '').localeCompare(a.trend?.addedAt ?? '');
+    }
+    const difference = (b.trend?.views ?? -1) - (a.trend?.views ?? -1);
+    return difference || demoHistory.indexOf(a.id) - demoHistory.indexOf(b.id);
+  });
+}

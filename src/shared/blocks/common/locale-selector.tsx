@@ -36,7 +36,7 @@ export function LocaleSelector({
       // Update localStorage to sync with locale detector
       cacheSet('locale', value);
       const query = searchParams?.toString?.() ?? '';
-      const href = query ? `${pathname}?${query}` : pathname;
+      const href = `${pathname}${query ? `?${query}` : ''}${window.location.hash}`;
       router.push(href, {
         locale: value,
       });

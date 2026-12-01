@@ -38,14 +38,19 @@ export function SignUser({
   isScrolled,
   signButtonSize = 'sm',
   userNav,
+  keepReturnLocation = false,
 }: {
   isScrolled?: boolean;
   signButtonSize?: 'default' | 'sm' | 'lg' | 'icon';
   userNav?: UserNav;
+  keepReturnLocation?: boolean;
 }) {
   const t = useTranslations('common.sign');
   const router = useRouter();
   const pathname = usePathname();
+  const callbackUrl = keepReturnLocation && typeof window !== 'undefined'
+    ? `${pathname || '/'}${window.location.search}${window.location.hash}`
+    : pathname || '/';
   const isMobile = useIsMobile();
 
   const [mounted, setMounted] = useState(false);
@@ -253,17 +258,16 @@ export function SignUser({
       ) : (
         <div className="flex w-full flex-col space-y-3 sm:flex-row sm:gap-3 sm:space-y-0 md:w-fit">
           <Button
-            asChild
             size={signButtonSize}
             className={cn(
-              'border-foreground/10 ml-4 cursor-pointer ring-0',
+              'border-foreground/10 cursor-pointer ring-0',
               isScrolled && 'lg:hidden'
             )}
             onClick={() => setIsShowSignModal(true)}
           >
-            <span>{t('sign_in_title')}</span>
+            {t('sign_in_title')}
           </Button>
-          <SignModal callbackUrl={pathname || '/'} />
+          <SignModal callbackUrl={callbackUrl} />
         </div>
       )}
     </>

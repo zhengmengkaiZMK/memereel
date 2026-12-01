@@ -4,7 +4,9 @@
     "google_auth": "Google Auth",
     "github_auth": "Github Auth",
     "basic_payment": "Basic Payment",
-    "pricing": "Pricing & Credit Rate",
+    "pricing": "One-time credit packs",
+    "subscription_pricing": "Subscription pricing",
+    "credit_topups": "Credit top-ups",
     "stripe": "Stripe",
     "creem": "Creem",
     "paypal": "Paypal",
@@ -28,6 +30,11 @@
     "appinfo": "App Info",
     "user_role": "User Role",
     "top_banner": "Top Banner"
+  },
+  "pricingDescriptions": {
+    "packs": "Set the checkout amount in cents and the number of credits for each pack. The displayed price follows the checkout amount.",
+    "subscriptions": "Set the amount and credit grant for each monthly and annual subscription. Leave fields blank to use the built-in defaults.",
+    "topups": "Set the credits granted per US dollar for subscription top-ups."
   },
   "edit": {
     "title": "Settings",

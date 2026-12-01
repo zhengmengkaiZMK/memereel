@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { useLocale } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 
 import { Button } from '@/shared/components/ui/button';
@@ -23,6 +23,8 @@ import {
 import { useAppContext } from '@/shared/contexts/app';
 import { useMediaQuery } from '@/shared/hooks/use-media-query';
 import { getCookie } from '@/shared/lib/cookie';
+import { applyPlanOverrides, getPackDiscount } from '@/shared/lib/pricing-plans';
+import type { PricingItem } from '@/shared/types/blocks/pricing';
 
 
 type PackId = 'popular' | 'starter';
@@ -50,23 +52,21 @@ export function StarterPackDialog({
   const [loading, setLoading] = useState(false);
   const [selected, setSelected] = useState<PackId>('popular');
   const isDesktop = useMediaQuery('(min-width: 768px)');
-  const packs: Record<
-    PackId,
-    { name: string; price: string; original: string; badge: string; credits: number; note: string }
-  > = {
-    popular: pricedPack(
-      'Popular',
-      configs.pricing_plan_credits_once_popular_price || '$19.9',
-      Number(configs.pricing_plan_credits_once_popular_credits) || 180,
-      t('Supports 720p & 1080p video generation', '支持生成 720p、1080p 视频')
-    ),
-    starter: pricedPack(
-      'Starter',
-      configs.pricing_plan_credits_once_starter_price || '$9.9',
-      Number(configs.pricing_plan_credits_once_starter_credits) || 90,
-      t('Only supports 480p & 720p video generation', '仅支持生成 480p、720p 视频')
-    ),
-  };
+  const pricing = useTranslations('pages.pricing');
+  const items = pricing.raw('page.sections.pricing.items') as PricingItem[];
+  function getPack(id: PackId) {
+    const item = applyPlanOverrides(items.find((plan) => plan.product_id === PACK_PRODUCT_IDS[id])!, configs);
+    const discount = getPackDiscount(item);
+    return {
+      name: item.title ?? id,
+      price: item.price ?? '',
+      original: item.original_price ?? '',
+      badge: discount ? pricing('messages.discount', { percent: discount }) : '',
+      credits: item.credits ?? 0,
+      note: t('Supports 720p and 1080p on compatible models', '支持的模型可导出 720p 和 1080p'),
+    };
+  }
+  const packs = { popular: getPack('popular'), starter: getPack('starter') };
 
   async function buy() {
     if (!user) {
@@ -176,10 +176,6 @@ export function StarterPackDialog({
       </DrawerContent>
     </Drawer>
   );
-}
-
-function pricedPack(name: string, price: string, credits: number, note: string) {
-  return { name, price, credits, note, original: "", badge: "" };
 }
 
 function PackChoices({

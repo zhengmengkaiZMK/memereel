@@ -1,49 +1,148 @@
+import { ArrowRight } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 
 import { Link } from '@/core/i18n/navigation';
 import { TopupCard } from '@/shared/blocks/reference-studio/topup';
 import { getVideoCostTable } from '@/shared/lib/video-cost';
+import { videoYieldFromCredits } from '@/shared/lib/video-yield';
 import { getAllConfigs } from '@/shared/models/config';
 import { getCurrentSubscription } from '@/shared/models/subscription';
 import { getUserInfo } from '@/shared/models/user';
 import { getCreditsPerUsd, getPricingPlans } from '@/shared/services/pricing';
 import { Pricing } from '@/themes/default/blocks/pricing';
 
-export async function PricingView({ locale, subscriptions = false }: { locale: string; subscriptions?: boolean }) {
-  const t = await getTranslations('pages.pricing');
-  const zh = locale === 'zh';
-  const tr = (en: string, cn: string) => zh ? cn : en;
-  const [allPlans, configs, user] = await Promise.all([getPricingPlans(locale), getAllConfigs(), getUserInfo()]);
-  const currentSubscription = user ? await getCurrentSubscription(user.id) : undefined;
-  const items = allPlans
-    .filter((item) => subscriptions ? item.interval !== 'one-time' : item.interval === 'one-time')
-    .map((item) => ({
-      ...item,
-      features: [tr(item.credits + ' credits', item.credits + ' 积分'), ...(item.features ?? [])],
-    }));
-  const groups = t.raw('page.sections.pricing.groups').filter((group: { name: string }) => subscriptions ? group.name !== 'once' : group.name === 'once');
-  const rate = getCreditsPerUsd(configs);
-  const table = getVideoCostTable(configs);
+import { CreditGuide } from './credit-guide';
+import { CreateCallout, MemeFaq } from './home-sections';
 
-  return (
-    <main className="meme-wrap">
-      <div className="meme-intro">
-        <h1>{subscriptions ? tr('Subscriptions', '订阅套餐') : tr('Credits for your next idea', '为下一次创作准备积分')}</h1>
-        <p>{subscriptions ? tr('Choose a recurring credit allowance for your projects.', '选择适合创作频率的周期积分额度。') : tr('Buy credits once and use them when you create. Compare recurring plans if you generate regularly.', '购买一次，按需消耗积分。经常创作也可以选择订阅套餐。')}</p>
-        <Link className="meme-button meme-button-plain" href={subscriptions ? '/pricing' : '/subscribe'}>
-          {subscriptions ? tr('See credit packs', '查看一次性积分包') : tr('See subscriptions', '查看订阅套餐')}
+type PricingViewProps = Readonly<{
+  locale: string;
+  mode?: 'home' | 'pricing' | 'subscriptions';
+}>;
+
+export async function PricingView({
+  locale,
+  mode = 'pricing',
+}: PricingViewProps) {
+  const home = mode === 'home';
+  const subscriptions = mode === 'subscriptions';
+  const [t, pricing, allPlans, configs, user] = await Promise.all([
+    getTranslations('memeCatalog.pricing'),
+    getTranslations('pages.pricing'),
+    getPricingPlans(locale),
+    getAllConfigs(true),
+    home ? undefined : getUserInfo(),
+  ]);
+  const currentSubscription = user
+    ? await getCurrentSubscription(user.id)
+    : undefined;
+  const table = getVideoCostTable(configs);
+  const packs = allPlans.filter((item) => item.interval === 'one-time');
+  const items = allPlans
+    .filter((item) =>
+      home
+        ? item.interval === 'one-time'
+        : !subscriptions || item.interval !== 'one-time'
+    )
+    .map((item) => {
+      const credits = item.credits ?? 0;
+      const { baselineCost, atBaseline } = videoYieldFromCredits(
+        credits,
+        table
+      );
+      const once = item.interval === 'one-time';
+
+      return {
+        ...item,
+        features: [
+          t(
+            once
+              ? 'grantOnce'
+              : item.interval === 'year'
+                ? 'grantYear'
+                : 'grantMonth',
+            { count: credits }
+          ),
+          t('videoCount', { count: atBaseline, baseline: baselineCost }),
+          t('clipAccess'),
+          t(
+            once || !item.product_id.startsWith('starter-') ? 'hd' : 'standard'
+          ),
+          ...(once ? [t('renderQueue'), t('buyMore')] : []),
+        ],
+      };
+    });
+  const pricingSection = pricing.raw('page.sections.pricing');
+  const groups = (pricingSection.groups as { name: string; title: string }[])
+    .filter(({ name }) =>
+      home ? name === 'once' : !subscriptions || name !== 'once'
+    )
+    .sort((a, b) => Number(b.name === 'once') - Number(a.name === 'once'));
+
+  const heading = home ? (
+    <div className="meme-section-heading meme-heading-center">
+      <h2 id="plans-title">{t('homeTitle')}</h2>
+    </div>
+  ) : (
+    <div className="meme-intro meme-heading-center">
+      <h1 id="plans-title">{t(subscriptions ? 'subsTitle' : 'title')}</h1>
+      <p>{t(subscriptions ? 'subsDescription' : 'description')}</p>
+      {subscriptions && (
+        <Link className="meme-text-link" href="/pricing">
+          {t('once')} <ArrowRight size={16} />
         </Link>
-      </div>
-      <Pricing section={{ ...t.raw('page.sections.pricing'), title: '', description: '', groups, items }} currentSubscription={currentSubscription ?? undefined} className="meme-pricing" />
-      <section className="meme-section" id="credits">
-        <h2>{tr('How credits are used', '积分如何使用')}</h2>
-        <p className="my-4">{tr('The generator quotes credits for your model, duration, and resolution before submission.', '提交前，生成器会根据模型、时长和分辨率显示所需积分。')}</p>
-        <details className="mb-5">
-          <summary>{tr('Standard video credit table', '标准视频积分表')}</summary>
-          <pre className="mt-3 whitespace-pre-wrap">{table.map(({ resolution, costs }) => `${resolution} – ${costs.map(({ duration, credits }) => `${duration}s / ${credits}`).join(' · ')}`).join('\n')}</pre>
-        </details>
-        {currentSubscription && <TopupCard rate={rate} hasSubscription />}
-      </section>
-    </main>
+      )}
+    </div>
   );
+
+  const content = (
+    <>
+      <section
+        className={`meme-wrap ${home ? 'meme-section' : 'meme-pricing-page'}`}
+        aria-labelledby="plans-title"
+      >
+        {heading}
+        <Pricing
+          section={{
+            ...pricingSection,
+            title: '',
+            description: '',
+            groups,
+            items,
+          }}
+          currentSubscription={currentSubscription ?? undefined}
+          initialGroup={subscriptions ? undefined : 'once'}
+          className="meme-pricing"
+        />
+      </section>
+      <section
+        className="meme-wrap meme-section"
+        id="credits"
+        aria-labelledby="credit-guide"
+      >
+        <div className="meme-section-heading">
+          <h2 id="credit-guide">{t('guideTitle')}</h2>
+        </div>
+        <CreditGuide table={table} packs={packs} />
+        <div className="meme-pricing-more">
+          <Link
+            className="meme-text-link"
+            href={home || subscriptions ? '/pricing' : '#pricing'}
+          >
+            {t('details')} <ArrowRight size={16} />
+          </Link>
+        </div>
+        {currentSubscription && (
+          <TopupCard rate={getCreditsPerUsd(configs)} hasSubscription />
+        )}
+      </section>
+      {!home && (
+        <>
+          <MemeFaq pricing />
+          <CreateCallout />
+        </>
+      )}
+    </>
+  );
+
+  return home ? content : <main>{content}</main>;
 }

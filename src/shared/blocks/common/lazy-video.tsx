@@ -16,13 +16,18 @@ import {
 import { Volume2, VolumeX } from 'lucide-react';
 import { flushSync } from 'react-dom';
 
-const ROOT_MARGIN_PX = 200;
 const MOBILE_MAX_PX = 767;
+const CARD_START_TIMEOUT_MS = 9_000;
 
 type Player = {
   id: string;
   priority: boolean;
-  near: boolean;
+  card: boolean;
+  intersecting: boolean;
+  finished: boolean;
+  failed: boolean;
+  lastTurn: number;
+  timer?: ReturnType<typeof setTimeout>;
   visible: boolean;
   forced: boolean;
   forcedAt: number;
@@ -36,6 +41,7 @@ type Player = {
 const players = new Map<string, Player>();
 let listening = false;
 let scheduled = false;
+let cardTurn = 0;
 
 type NetInfo = {
   saveData?: boolean;
@@ -57,38 +63,34 @@ export function mediaHold(): boolean {
 
 function playbackLimit(): number {
   if (typeof window === 'undefined') return 1;
-  return window.matchMedia(`(max-width: ${MOBILE_MAX_PX}px)`).matches ? 1 : 3;
+  return window.matchMedia(`(max-width: ${MOBILE_MAX_PX}px)`).matches ? 1 : 2;
 }
 
 function refreshGeometry() {
   if (typeof window === 'undefined') return;
   const vh = window.innerHeight;
+  const vw = window.innerWidth;
   for (const player of players.values()) {
     const el = player.el();
     if (!el || !el.isConnected) {
-      player.near = false;
       player.visible = false;
       player.dist = Number.POSITIVE_INFINITY;
       continue;
     }
     const rect = el.getBoundingClientRect();
     if (rect.width === 0 && rect.height === 0) {
-      player.near = false;
       player.visible = false;
       player.dist = Number.POSITIVE_INFINITY;
       continue;
     }
-    player.visible = rect.bottom > 0 && rect.top < vh;
-    player.near =
-      rect.bottom > -ROOT_MARGIN_PX && rect.top < vh + ROOT_MARGIN_PX;
+    player.visible =
+      player.intersecting &&
+      rect.bottom > 0 &&
+      rect.top < vh &&
+      rect.right > 0 &&
+      rect.left < vw;
     player.dist = Math.abs(rect.top + rect.height / 2 - vh / 2);
   }
-}
-
-function rank(player: Player): number {
-  const priorityBoost = player.priority && player.visible ? -1_000_000 : 0;
-  const visibleBoost = player.visible ? 0 : 100_000;
-  return priorityBoost + visibleBoost + player.dist;
 }
 
 function reconcile() {
@@ -99,12 +101,24 @@ function reconcile() {
     (player) => player.el()?.isConnected
   );
   const eligible = list.filter(
-    (player) => player.near && (player.forced || !hold)
+    (player) =>
+      !document.hidden &&
+      player.visible &&
+      !player.failed &&
+      (player.forced || !hold)
   );
   eligible.sort((a, b) => {
     if (a.forced !== b.forced) return a.forced ? -1 : 1;
     if (a.forced && b.forced) return b.forcedAt - a.forcedAt;
-    return rank(a) - rank(b);
+    if (a.priority !== b.priority) return a.priority ? -1 : 1;
+    if (a.card && b.card) {
+      // Finish each assigned clip before giving the slot to the least recently shown card.
+      const aPlaying = a.attached && !a.finished;
+      const bPlaying = b.attached && !b.finished;
+      if (aPlaying !== bPlaying) return aPlaying ? -1 : 1;
+      if (a.lastTurn !== b.lastTurn) return a.lastTurn - b.lastTurn;
+    }
+    return a.dist - b.dist;
   });
   const chosen = new Set(eligible.slice(0, limit).map((player) => player.id));
   for (const player of list) {
@@ -112,8 +126,37 @@ function reconcile() {
     player.allowed = on;
     if (player.attached !== on) {
       player.attached = on;
+      player.finished = false;
       player.setAttached(on);
+      if (on && player.card) watchCardStart(player);
+      else clearTimeout(player.timer);
     }
+  }
+}
+
+function watchCardStart(player: Player) {
+  clearTimeout(player.timer);
+  player.timer = setTimeout(
+    () => finishCardTurn(player),
+    CARD_START_TIMEOUT_MS
+  );
+}
+
+function finishCardTurn(player: Player, failed = false) {
+  if (!player.card || !player.attached) return;
+  clearTimeout(player.timer);
+  player.lastTurn = ++cardTurn;
+  player.finished = true;
+  player.failed = failed;
+  player.forced = false;
+  reconcile();
+
+  if (player.attached) {
+    player.finished = false;
+    // With no waiting card, replay the current clip without reloading it.
+    const el = player.el();
+    if (el?.ended) void el.play().catch(() => {});
+    watchCardStart(player);
   }
 }
 
@@ -134,6 +177,7 @@ function ensureListeners() {
     capture: true,
   });
   window.addEventListener('resize', scheduleReconcile);
+  document.addEventListener('visibilitychange', scheduleReconcile);
   window
     .matchMedia(`(max-width: ${MOBILE_MAX_PX}px)`)
     .addEventListener('change', scheduleReconcile);
@@ -168,7 +212,11 @@ export function cardPreviewSrc(src: string): string {
   const queryAt = src.indexOf('?');
   const path = queryAt === -1 ? src : src.slice(0, queryAt);
   const query = queryAt === -1 ? '' : src.slice(queryAt);
-  if (!path.startsWith('/templates/') || !path.endsWith('.mp4')) return src;
+  if (
+    !(path.startsWith('/templates/') || path.startsWith('/media/templates/')) ||
+    !path.endsWith('.mp4')
+  )
+    return src;
   if (path.endsWith('-card.mp4')) return src;
   return `${path.slice(0, -4)}-card.mp4${query}`;
 }
@@ -191,6 +239,8 @@ type LazyVideoProps = {
   sound?: boolean;
   muted?: boolean;
   loop?: boolean;
+  controls?: boolean;
+  ariaLabel?: string;
   ref?: Ref<LazyVideoHandle>;
 };
 
@@ -226,6 +276,8 @@ const ActiveLazyVideo = forwardRef<
     sound = false,
     muted: mutedProp,
     loop = true,
+    controls = false,
+    ariaLabel,
   },
   forwarded
 ) {
@@ -238,8 +290,7 @@ const ActiveLazyVideo = forwardRef<
   const [frameReady, setFrameReady] = useState(false);
   const muted = mutedProp ?? mutedState;
   const card = quality === 'card';
-  const mediaSrc =
-    src && card && !useCanonical ? cardPreviewSrc(src) : src;
+  const mediaSrc = src && card && !useCanonical ? cardPreviewSrc(src) : src;
   const mutedRef = useRef(muted);
   const wasAttached = useRef(false);
   mutedRef.current = muted;
@@ -259,7 +310,7 @@ const ActiveLazyVideo = forwardRef<
     if (player) {
       player.forced = true;
       player.forcedAt = performance.now();
-      player.near = true;
+      player.intersecting = true;
       player.visible = true;
       player.allowed = true;
       player.attached = true;
@@ -309,7 +360,11 @@ const ActiveLazyVideo = forwardRef<
     const player: Player = {
       id,
       priority,
-      near: false,
+      card,
+      intersecting: false,
+      finished: false,
+      failed: false,
+      lastTurn: 0,
       visible: false,
       forced: false,
       forcedAt: 0,
@@ -324,11 +379,14 @@ const ActiveLazyVideo = forwardRef<
     players.set(id, player);
     ensureListeners();
     const el = ref.current;
-    const observer = new IntersectionObserver(() => scheduleReconcile(), {
-      root: null,
-      rootMargin: `${ROOT_MARGIN_PX}px 0px`,
-      threshold: [0, 0.25, 0.5, 0.75, 1],
-    });
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        player.intersecting =
+          entry.isIntersecting && (!card || entry.intersectionRatio >= 0.06);
+        scheduleReconcile();
+      },
+      { threshold: card ? [0, 0.06] : 0 }
+    );
     const resize = new ResizeObserver(() => scheduleReconcile());
     if (el) {
       observer.observe(el);
@@ -339,11 +397,12 @@ const ActiveLazyVideo = forwardRef<
       mounted.current = false;
       observer.disconnect();
       resize.disconnect();
+      clearTimeout(player.timer);
       players.delete(id);
       release(ref.current);
       queueMicrotask(reconcile);
     };
-  }, [id, priority]);
+  }, [id, priority, card, src]);
 
   useEffect(() => {
     const el = ref.current;
@@ -362,11 +421,7 @@ const ActiveLazyVideo = forwardRef<
       el.pause();
       return;
     }
-    if (
-      !el.paused &&
-      el.readyState >= 2 &&
-      el.getAttribute('src') === mediaSrc
-    )
+    if (!el.paused && el.readyState >= 2 && el.getAttribute('src') === mediaSrc)
       return;
     const attempt = el.play();
     if (attempt) {
@@ -401,13 +456,24 @@ const ActiveLazyVideo = forwardRef<
   };
 
   const active = attached && !!mediaSrc;
-  const showStill = card && !!poster && !frameReady;
+  const showStill = card && !!poster && (!active || !frameReady);
   const onMediaError = () => {
-    if (!card || useCanonical || !src) return;
-    const el = ref.current;
-    if (!el || el.getAttribute('src') !== cardPreviewSrc(src)) return;
-    setFrameReady(false);
-    setUseCanonical(true);
+    const player = players.get(id);
+    if (
+      !card ||
+      !player?.attached ||
+      !src ||
+      ref.current?.getAttribute('src') !== mediaSrc
+    )
+      return;
+    const preview = cardPreviewSrc(src);
+    if (!useCanonical && preview !== src) {
+      setFrameReady(false);
+      setUseCanonical(true);
+      watchCardStart(player);
+    } else {
+      finishCardTurn(player, true);
+    }
   };
   let soundControl: ReactNode = null;
   if (sound) {
@@ -435,14 +501,28 @@ const ActiveLazyVideo = forwardRef<
         src={active ? mediaSrc : undefined}
         poster={card ? undefined : poster}
         muted={muted}
-        loop={loop}
+        loop={loop && !card}
         playsInline
         autoPlay={active}
+        controls={controls && active}
+        aria-label={ariaLabel}
+        aria-hidden={card || undefined}
         preload={active && priority ? 'auto' : 'none'}
         style={style}
         onClick={onVideoClick}
         onPlaying={() => {
-          if (card) setFrameReady(true);
+          const player = players.get(id);
+          if (!card || !player?.attached) return;
+          clearTimeout(player.timer);
+          setFrameReady(true);
+        }}
+        onWaiting={() => {
+          const player = players.get(id);
+          if (card && player?.attached) watchCardStart(player);
+        }}
+        onEnded={() => {
+          const player = players.get(id);
+          if (player) finishCardTurn(player);
         }}
         onError={onMediaError}
       />

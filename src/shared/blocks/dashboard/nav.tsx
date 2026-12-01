@@ -1,9 +1,8 @@
 'use client';
 
-import { useEffect, useState } from 'react';
 import { ChevronRight } from 'lucide-react';
 
-import { Link, usePathname, useRouter } from '@/core/i18n/navigation';
+import { Link, usePathname } from '@/core/i18n/navigation';
 import { SmartIcon } from '@/shared/blocks/common/smart-icon';
 import {
   Collapsible,
@@ -20,106 +19,108 @@ import {
   SidebarMenuSub,
   SidebarMenuSubButton,
   SidebarMenuSubItem,
+  useSidebar,
 } from '@/shared/components/ui/sidebar';
-import { NavItem, type Nav as NavType } from '@/shared/types/blocks/common';
+import type { NavItem, Nav as NavType } from '@/shared/types/blocks/common';
 
 export function Nav({ nav, className }: { nav: NavType; className?: string }) {
   const pathname = usePathname();
-  const router = useRouter();
-  const [mounted, setMounted] = useState(false);
+  const { isMobile, setOpenMobile } = useSidebar();
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  function isActive(item: NavItem) {
+    const url = item.url;
+    if (item.is_active || url === pathname) return true;
+    if (url === '/admin/settings/general')
+      return pathname.startsWith('/admin/settings/');
+    return (
+      !!url && url !== '/admin' && url !== '/' && pathname.startsWith(url + '/')
+    );
+  }
+
+  function closeOnMobile() {
+    if (isMobile) setOpenMobile(false);
+  }
 
   return (
     <SidebarGroup className={className}>
-      <SidebarGroupContent className="mt-0 flex flex-col gap-2">
-        {nav.title && <SidebarGroupLabel>{nav.title}</SidebarGroupLabel>}
+      {nav.title && <SidebarGroupLabel>{nav.title}</SidebarGroupLabel>}
+      <SidebarGroupContent>
         <SidebarMenu>
-          {nav.items.map((item: NavItem | undefined) => (
-            <Collapsible
-              key={item?.title || item?.title || ''}
-              asChild
-              defaultOpen={item?.is_expand || false}
-              className="group/collapsible"
-            >
-              <SidebarMenuItem>
-                {item?.children ? (
-                  <CollapsibleTrigger asChild>
-                    <SidebarMenuButton
-                      tooltip={item?.title}
-                      className={`${
-                        item?.is_active ||
-                        (mounted &&
-                          item?.url &&
-                          pathname.startsWith(item?.url as string))
-                          ? 'bg-sidebar-accent text-sidebar-accent-foreground hover:bg-sidebar-accent/90 hover:text-sidebar-accent-foreground active:bg-sidebar-accent/90 active:text-sidebar-accent-foreground min-w-8 duration-200 ease-linear'
-                          : ''
-                      }`}
-                    >
-                      {item?.icon && <SmartIcon name={item.icon as string} />}
-                      <span>{item?.title || ''}</span>
-                      <ChevronRight className="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
-                    </SidebarMenuButton>
-                  </CollapsibleTrigger>
+          {nav.items.map((item) => {
+            const active = isActive(item);
+            const content = (
+              <>
+                {typeof item.icon === 'string' ? (
+                  <SmartIcon name={item.icon} aria-hidden="true" />
                 ) : (
+                  item.icon
+                )}
+                <span>{item.title}</span>
+              </>
+            );
+            if (!item.children?.length) {
+              return (
+                <SidebarMenuItem key={item.url || item.title}>
                   <SidebarMenuButton
                     asChild
-                    tooltip={item?.title}
-                    className={`${
-                      item?.is_active ||
-                      (mounted &&
-                        item?.url &&
-                        pathname.startsWith(item?.url as string))
-                        ? 'bg-sidebar-accent text-sidebar-accent-foreground hover:bg-sidebar-accent/90 hover:text-sidebar-accent-foreground active:bg-sidebar-accent/90 active:text-sidebar-accent-foreground min-w-8 duration-200 ease-linear'
-                        : ''
-                    }`}
+                    tooltip={item.title}
+                    isActive={active}
                   >
                     <Link
-                      href={item?.url as string}
-                      target={item?.target as string}
+                      href={item.url || '/'}
+                      target={item.target}
+                      aria-current={active ? 'page' : undefined}
+                      onClick={closeOnMobile}
                     >
-                      {item?.icon && <SmartIcon name={item.icon as string} />}
-                      <span>{item?.title || ''}</span>
+                      {content}
                     </Link>
                   </SidebarMenuButton>
-                )}
-                {item?.children && (
+                </SidebarMenuItem>
+              );
+            }
+
+            const hasActiveChild = item.children.some(isActive);
+            return (
+              <Collapsible
+                key={item.url || item.title}
+                asChild
+                defaultOpen={item.is_expand || hasActiveChild}
+                className="group/collapsible"
+              >
+                <SidebarMenuItem>
+                  <CollapsibleTrigger asChild>
+                    <SidebarMenuButton
+                      tooltip={item.title}
+                      isActive={active || hasActiveChild}
+                    >
+                      {content}
+                      <ChevronRight className="ml-auto transition-transform group-data-[state=open]/collapsible:rotate-90" />
+                    </SidebarMenuButton>
+                  </CollapsibleTrigger>
                   <CollapsibleContent>
                     <SidebarMenuSub>
-                      {item.children?.map((subItem: NavItem) => (
-                        <SidebarMenuSubItem
-                          key={subItem.title || subItem.title}
-                        >
+                      {item.children.map((entry) => (
+                        <SidebarMenuSubItem key={entry.url || entry.title}>
                           <SidebarMenuSubButton
                             asChild
-                            className={`${
-                              subItem.is_active ||
-                              (mounted &&
-                                pathname.endsWith(subItem.url as string))
-                                ? 'bg-sidebar-accent text-sidebar-accent-foreground hover:bg-sidebar-accent/90 hover:text-sidebar-accent-foreground active:bg-sidebar-accent/90 active:text-sidebar-accent-foreground min-w-8 duration-200 ease-linear'
-                                : ''
-                            }`}
+                            isActive={isActive(entry)}
                           >
                             <Link
-                              href={subItem.url as string}
-                              target={subItem.target as string}
+                              href={entry.url || '/'}
+                              target={entry.target}
+                              onClick={closeOnMobile}
                             >
-                              {/* {subItem.icon && (
-                                <SmartIcon name={subItem.icon as string} />
-                              )} */}
-                              <span className="px-2">{subItem.title}</span>
+                              {entry.title}
                             </Link>
                           </SidebarMenuSubButton>
                         </SidebarMenuSubItem>
                       ))}
                     </SidebarMenuSub>
                   </CollapsibleContent>
-                )}
-              </SidebarMenuItem>
-            </Collapsible>
-          ))}
+                </SidebarMenuItem>
+              </Collapsible>
+            );
+          })}
         </SidebarMenu>
       </SidebarGroupContent>
     </SidebarGroup>

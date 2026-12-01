@@ -1,5 +1,6 @@
 import '@/config/style/global.css';
 import '@/config/style/memereel.css';
+import '@/config/style/memereel-admin.css';
 
 import localFont from 'next/font/local';
 import { notFound } from 'next/navigation';
@@ -32,6 +33,14 @@ const inter = localFont({
   variable: '--font-sans',
   display: 'swap',
   preload: true,
+});
+
+const manrope = localFont({
+  src: '../../fonts/manrope-latin.woff2',
+  weight: '600 800',
+  variable: '--font-meme-headline',
+  display: 'swap',
+  preload: false,
 });
 
 const merriweather = localFont({
@@ -135,11 +144,12 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
-      className={`${inter.variable} ${merriweather.variable} ${jetbrainsMono.variable}`}
+      className={`${inter.variable} ${manrope.variable} ${merriweather.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <head>
         <link rel="icon" href={envConfigs.app_favicon} />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
         {adsMetaTags}
@@ -159,12 +169,12 @@ export default async function LocaleLayout({
       </head>
       <body suppressHydrationWarning className="overflow-x-hidden">
         <NextTopLoader
-          color="#a02f66"
+          color="var(--meme-accent)"
           initialPosition={0.08}
           crawlSpeed={200}
           height={3}
           crawl={true}
-          showSpinner={true}
+          showSpinner={false}
           easing="ease"
           speed={200}
         />

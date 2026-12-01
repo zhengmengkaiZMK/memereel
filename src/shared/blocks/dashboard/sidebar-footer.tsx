@@ -17,10 +17,10 @@ export function SidebarFooter({ footer }: { footer: SidebarFooterType }) {
   return (
     <>
       {open ? (
-        <div className="mx-auto flex w-full items-center justify-start gap-x-4 border-t px-4 py-3">
+        <div data-slot="dashboard-sidebar-links" className="mx-auto flex w-full items-center justify-start gap-x-4 border-t px-4 py-3">
           {footer.nav?.items?.map((item: NavItem, idx: number) => (
             <div className="hover:text-primary cursor-pointer" key={idx}>
-              <Link href={item.url || ''} target={item.target || '_self'}>
+              <Link href={item.url || ''} target={item.target || '_self'} className="flex items-center gap-2">
                 {item.icon && (
                   <SmartIcon
                     name={item.icon as string}
@@ -28,11 +28,12 @@ export function SidebarFooter({ footer }: { footer: SidebarFooterType }) {
                     size={20}
                   />
                 )}
+                {item.title}
               </Link>
             </div>
           ))}
 
-          <div className="flex-1"></div>
+          {(footer.show_theme || footer.show_locale) && <div className="flex-1" />}
 
           {(footer.show_theme || footer.show_locale) && (
             <Separator orientation="vertical" className="h-4" />

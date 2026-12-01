@@ -4,7 +4,9 @@
     "google_auth": "Google认证",
     "github_auth": "Github认证",
     "basic_payment": "基础支付",
-    "pricing": "套餐定价与积分汇率",
+    "pricing": "一次性积分包",
+    "subscription_pricing": "订阅套餐定价",
+    "credit_topups": "积分加购",
     "stripe": "Stripe",
     "creem": "Creem",
     "paypal": "Paypal",
@@ -28,6 +30,11 @@
     "appinfo": "应用信息",
     "user_role": "用户角色",
     "top_banner": "顶部横幅"
+  },
+  "pricingDescriptions": {
+    "packs": "按美分设置每个积分包的结算金额和发放积分。前台显示价格会随结算金额更新。",
+    "subscriptions": "设置月付和年付套餐的结算金额和发放积分。留空时使用内置默认值。",
+    "topups": "设置订阅用户每加购 1 美元可获得的积分数。"
   },
   "edit": {
     "title": "设置",

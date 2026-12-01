@@ -2,8 +2,9 @@ import { getTranslations } from 'next-intl/server';
 
 import { Video } from 'lucide-react';
 
+import { Link } from '@/core/i18n/navigation';
 import { AITaskStatus } from '@/extensions/ai';
-import { AudioPlayer, Empty } from '@/shared/blocks/common';
+import { AudioPlayer } from '@/shared/blocks/common';
 import { AITasksAutoRefresh } from '@/shared/blocks/common/task-auto-refresh';
 import { TaskMediaPreview } from '@/shared/blocks/common/task-media-preview';
 import { TableCard } from '@/shared/blocks/table';
@@ -104,7 +105,13 @@ export default async function AiTasksPage({
 
   const user = await getUserInfo();
   if (!user) {
-    return <Empty message="no auth" />;
+    const [site, sign] = await Promise.all([getTranslations('site'), getTranslations('common.sign')]);
+    return (
+      <section className="meme-empty">
+        <p>{site('signInHistory')}</p>
+        <Link className="meme-button mt-4" href="/sign-in?callbackUrl=%2Factivity%2Fai-tasks">{sign('sign_in_title')}</Link>
+      </section>
+    );
   }
 
   const t = await getTranslations('activity.ai-tasks');

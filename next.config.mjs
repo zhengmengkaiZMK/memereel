@@ -85,6 +85,16 @@ const nextConfig = {
         ],
       },
       {
+        // Keep Next.js previews consistent with Cloudflare's public/_headers.
+        source: '/media/templates/:path*',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=86400, stale-while-revalidate=604800',
+          },
+        ],
+      },
+      {
         // Allow OAuth popups to retain window.opener after cross-origin navigation
         source: '/:path*',
         headers: [

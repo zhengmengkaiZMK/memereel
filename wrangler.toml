@@ -16,8 +16,7 @@ directory = ".open-next/assets"
 [[d1_databases]]
 binding = "DB"
 database_name = "memereel-db"
-# Set this to the ID of the new project's D1 database before deployment.
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "4e4a8ce4-3206-41e0-8704-492de907ef03"
 migrations_dir = "src/config/db/migrations_d1"
 
 [[r2_buckets]]

@@ -13,6 +13,7 @@ import {
   Card,
   CardContent,
   CardDescription,
+  CardFooter,
   CardHeader,
   CardTitle,
 } from '@/shared/components/ui/card';
@@ -25,8 +26,9 @@ import {
 } from '@/shared/components/ui/select';
 import { Tabs, TabsList, TabsTrigger } from '@/shared/components/ui/tabs';
 import { useAppContext } from '@/shared/contexts/app';
-import { getCookie } from '@/shared/lib/cookie';
 import { track } from '@/shared/lib/analytics';
+import { getCookie } from '@/shared/lib/cookie';
+import { getPackDiscount } from '@/shared/lib/pricing-plans';
 import { cn } from '@/shared/lib/utils';
 import { Subscription } from '@/shared/models/subscription';
 import {
@@ -81,10 +83,12 @@ export function Pricing({
   section,
   className,
   currentSubscription,
+  initialGroup,
 }: {
   section: PricingType;
   className?: string;
   currentSubscription?: Subscription;
+  initialGroup?: string;
 }) {
   const locale = useLocale();
   const t = useTranslations('pages.pricing.messages');
@@ -107,7 +111,10 @@ export function Pricing({
     const featuredGroup = section.groups?.find((g) => g.is_featured);
     // If no featured group exists, fall back to the first group
     return (
-      currentItem?.group || featuredGroup?.name || section.groups?.[0]?.name
+      initialGroup ||
+      currentItem?.group ||
+      featuredGroup?.name ||
+      section.groups?.[0]?.name
     );
   });
 
@@ -335,30 +342,42 @@ export function Pricing({
     }
   }, [section.items]);
 
-  const visibleItems = section.items?.filter((item) => !item.group || item.group === group) ?? [];
-  const columns = ['grid-cols-1', 'md:grid-cols-2', 'md:grid-cols-3', 'md:grid-cols-2 xl:grid-cols-4'];
-  const gridClass = columns[Math.max(0, Math.min(visibleItems.length, columns.length) - 1)];
+  const visibleItems =
+    section.items?.filter((item) => !item.group || item.group === group) ?? [];
+  const groupDescription = section.groups?.find(
+    (item) => item.name === group
+  )?.description;
+  const columns = [
+    'grid-cols-1',
+    'md:grid-cols-2',
+    'md:grid-cols-3',
+    'md:grid-cols-2 xl:grid-cols-4',
+  ];
+  const gridClass =
+    columns[Math.max(0, Math.min(visibleItems.length, columns.length) - 1)];
 
   return (
     <section
       id={section.id}
       className={cn('py-24 md:py-36', section.className, className)}
     >
-      {(section.title || section.description || section.sr_only_title) && <div className="mx-auto mb-12 px-4 text-center md:px-8">
-        {section.sr_only_title && (
-          <h1 className="sr-only">{section.sr_only_title}</h1>
-        )}
-        <h2 className="mb-6 text-3xl font-bold text-pretty lg:text-4xl">
-          {section.title}
-        </h2>
-        <p className="text-muted-foreground mx-auto mb-4 max-w-xl lg:max-w-none lg:text-lg">
-          {section.description}
-        </p>
-      </div>}
+      {(section.title || section.description || section.sr_only_title) && (
+        <div className="mx-auto mb-12 px-4 text-center md:px-8">
+          {section.sr_only_title && (
+            <h1 className="sr-only">{section.sr_only_title}</h1>
+          )}
+          <h2 className="mb-6 text-3xl font-bold text-pretty lg:text-4xl">
+            {section.title}
+          </h2>
+          <p className="text-muted-foreground mx-auto mb-4 max-w-xl lg:max-w-none lg:text-lg">
+            {section.description}
+          </p>
+        </div>
+      )}
 
       <div className="container">
         {section.groups && section.groups.length > 1 && (
-          <div className="mx-auto mt-8 mb-16 flex w-full justify-center md:max-w-lg">
+          <div className="meme-plan-tabs mx-auto mt-5 mb-4 flex w-full justify-center">
             <Tabs value={group} onValueChange={setGroup} className="">
               <TabsList>
                 {section.groups.map((item, i) => {
@@ -376,10 +395,12 @@ export function Pricing({
           </div>
         )}
 
-        <div
-          className={cn('mx-auto grid w-full gap-6', gridClass)}
-        >
-          {section.items?.map((item: PricingItem, idx) => {
+        {groupDescription && (
+          <p className="meme-plan-note">{groupDescription}</p>
+        )}
+
+        <div className={cn('mx-auto grid w-full gap-6', gridClass)}>
+          {section.items?.map((item: PricingItem) => {
             if (item.group && item.group !== group) {
               return null;
             }
@@ -398,40 +419,33 @@ export function Pricing({
             const selectedCurrency =
               currencyState?.selectedCurrency || item.currency;
             const currencies = getCurrenciesFromItem(item);
+            const discount = getPackDiscount(displayedItem);
 
             return (
-              <Card key={idx} className="relative">
+              <Card
+                key={item.product_id}
+                className="relative"
+                data-featured={item.is_featured || undefined}
+              >
                 {item.label && (
-                  <span className="absolute inset-x-0 -top-3 mx-auto flex h-6 w-fit items-center rounded-full bg-linear-to-br/increasing from-purple-400 to-amber-300 px-3 py-1 text-xs font-medium text-amber-950 ring-1 ring-white/20 ring-offset-1 ring-offset-gray-950/5 ring-inset">
-                    {item.label}
-                  </span>
+                  <span className="meme-plan-featured">{item.label}</span>
                 )}
-
                 <CardHeader>
-                  <CardTitle className="font-medium">
-                    <h3 className="text-sm font-medium">{item.title}</h3>
-                  </CardTitle>
-
-                  <div className="my-3 flex items-baseline gap-2">
-                    {displayedItem.original_price && (
-                      <span className="text-muted-foreground text-sm line-through">
-                        {displayedItem.original_price}
+                  <CardTitle className="meme-plan-name">
+                    <h3>{item.title}</h3>
+                    {discount > 0 && (
+                      <span className="meme-plan-discount">
+                        {t('discount', { percent: discount })}
                       </span>
                     )}
+                  </CardTitle>
 
-                    <div className="my-3 block text-2xl font-semibold">
-                      <span className="text-primary">
-                        {displayedItem.price}
-                      </span>{' '}
-                      {displayedItem.unit ? (
-                        <span className="text-muted-foreground text-sm font-normal">
-                          {displayedItem.unit}
-                        </span>
-                      ) : (
-                        ''
-                      )}
-                    </div>
-
+                  <div className="meme-plan-price">
+                    <strong>{displayedItem.price}</strong>
+                    {displayedItem.original_price && (
+                      <del>{displayedItem.original_price}</del>
+                    )}
+                    {displayedItem.unit && <span>{displayedItem.unit}</span>}
                     {currencies.length > 1 && (
                       <Select
                         value={selectedCurrency}
@@ -460,34 +474,51 @@ export function Pricing({
                     )}
                   </div>
 
-                  <CardDescription className="text-sm">
-                    {item.description}
-                  </CardDescription>
+                  {item.interval === 'one-time' && (
+                    <span className="meme-plan-credits">
+                      {t('credits_badge', { count: item.credits ?? 0 })}
+                    </span>
+                  )}
+                  {item.description && (
+                    <CardDescription>{item.description}</CardDescription>
+                  )}
                   {item.tip && (
                     <span className="text-muted-foreground text-sm">
                       {item.tip}
                     </span>
                   )}
+                </CardHeader>
 
+                <CardContent className="space-y-4">
+                  <hr className="border-dashed" />
+
+                  {item.features_title && (
+                    <p className="text-sm font-medium">{item.features_title}</p>
+                  )}
+                  <ul className="list-outside space-y-3 text-sm">
+                    {item.features?.map((item, index) => (
+                      <li key={index} className="flex items-start gap-2">
+                        <Check className="mt-1 size-3" />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </CardContent>
+                <CardFooter className="mt-auto">
                   {isCurrentPlan ? (
                     <Button
                       variant="outline"
                       className="mt-4 h-9 w-full px-4 py-2"
                       disabled
                     >
-                      <span className="hidden text-sm md:block">
-                        {t('current_plan')}
-                      </span>
+                      <span className="text-sm">{t('current_plan')}</span>
                     </Button>
                   ) : (
                     <Button
                       onClick={() => handlePayment(item)}
                       disabled={isLoading}
-                      className={cn(
-                        'focus-visible:ring-ring inline-flex items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap transition-colors focus-visible:ring-1 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50',
-                        'mt-4 h-9 w-full px-4 py-2',
-                        'bg-primary text-primary-foreground hover:bg-primary/90 border-[0.5px] border-white/25 shadow-md shadow-black/20'
-                      )}
+                      variant={item.is_featured ? 'default' : 'outline'}
+                      className="h-10 w-full"
                     >
                       {isLoading && item.product_id === productId ? (
                         <>
@@ -507,23 +538,7 @@ export function Pricing({
                       )}
                     </Button>
                   )}
-                </CardHeader>
-
-                <CardContent className="space-y-4">
-                  <hr className="border-dashed" />
-
-                  {item.features_title && (
-                    <p className="text-sm font-medium">{item.features_title}</p>
-                  )}
-                  <ul className="list-outside space-y-3 text-sm">
-                    {item.features?.map((item, index) => (
-                      <li key={index} className="flex items-center gap-2">
-                        <Check className="size-3" />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </CardContent>
+                </CardFooter>
               </Card>
             );
           })}

@@ -18,6 +18,7 @@ export const localeMessagesRootPath = '@/config/locale/messages';
 export const localeMessagesPaths = [
   'common',
   'site',
+  'memeCatalog',
   'landing',
   'showcases',
   'blog',

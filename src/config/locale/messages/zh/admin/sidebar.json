@@ -12,74 +12,19 @@
   },
   "main_navs": [
     {
-      "title": "系统",
       "items": [
         {
-          "title": "用户与权限",
-          "icon": "User",
-          "is_expand": true,
-          "children": [
-            {
-              "title": "用户",
-              "url": "/admin/users",
-              "icon": "User"
-            },
-            {
-              "title": "角色",
-              "url": "/admin/roles",
-              "icon": "Users"
-            },
-            {
-              "title": "权限",
-              "url": "/admin/permissions",
-              "icon": "ShieldCheck"
-            }
-          ]
-        },
-        {
-          "title": "页面与内容",
-          "icon": "FileText",
-          "children": [
-            {
-              "title": "分类",
-              "icon": "Folder",
-              "url": "/admin/categories"
-            },
-            {
-              "title": "文章",
-              "icon": "FileText",
-              "url": "/admin/posts"
-            }
-          ]
-        },
-        {
-          "title": "支付与积分",
-          "icon": "DollarSign",
-          "children": [
-            {
-              "title": "支付",
-              "url": "/admin/payments",
-              "icon": "DollarSign"
-            },
-            {
-              "title": "订阅",
-              "url": "/admin/subscriptions",
-              "icon": "CreditCard"
-            },
-            {
-              "title": "积分",
-              "url": "/admin/credits",
-              "icon": "Coins"
-            }
-          ]
+          "title": "后台概览",
+          "url": "/admin",
+          "icon": "LayoutDashboard"
         }
       ]
     },
     {
-      "title": "业务",
+      "title": "创作与内容",
       "items": [
         {
-          "title": "AI任务",
+          "title": "生成任务",
           "url": "/admin/ai-tasks",
           "icon": "Brain"
         },
@@ -87,24 +32,75 @@
           "title": "AI 对话",
           "url": "/admin/chats",
           "icon": "MessageCircle"
+        },
+        {
+          "title": "文章",
+          "url": "/admin/posts",
+          "icon": "FileText"
+        },
+        {
+          "title": "内容分类",
+          "url": "/admin/categories",
+          "icon": "Folder"
+        }
+      ]
+    },
+    {
+      "title": "支付与积分",
+      "items": [
+        {
+          "title": "支付订单",
+          "url": "/admin/payments",
+          "icon": "DollarSign"
+        },
+        {
+          "title": "订阅",
+          "url": "/admin/subscriptions",
+          "icon": "CreditCard"
+        },
+        {
+          "title": "积分",
+          "url": "/admin/credits",
+          "icon": "Coins"
+        }
+      ]
+    },
+    {
+      "title": "用户与权限",
+      "items": [
+        {
+          "title": "用户",
+          "url": "/admin/users",
+          "icon": "User"
+        },
+        {
+          "title": "角色",
+          "url": "/admin/roles",
+          "icon": "Users"
+        },
+        {
+          "title": "权限",
+          "url": "/admin/permissions",
+          "icon": "ShieldCheck"
+        }
+      ]
+    },
+    {
+      "title": "系统管理",
+      "items": [
+        {
+          "title": "系统设置",
+          "url": "/admin/settings/general",
+          "icon": "Settings"
+        },
+        {
+          "title": "API 密钥",
+          "url": "/admin/apikeys",
+          "icon": "Key"
         }
       ]
     }
   ],
-  "bottom_nav": {
-    "items": [
-      {
-        "title": "设置",
-        "url": "/admin/settings/general",
-        "icon": "Settings"
-      },
-      {
-        "title": "API密钥",
-        "url": "/admin/apikeys",
-        "icon": "Key"
-      }
-    ]
-  },
   "user": {
     "nav": {
       "items": [
@@ -124,51 +120,21 @@
     "nav": {
       "items": [
         {
-          "title": "模板",
-          "url": "/reference-studio",
-          "icon": "LayoutGrid",
-          "target": "_blank"
-        },
-        {
-          "title": "定价",
-          "url": "/subscribe",
-          "icon": "CreditCard",
-          "target": "_blank"
-        },
-        {
-          "title": "视频生成器",
-          "url": "/ai-video-generator",
-          "icon": "Video",
-          "target": "_blank"
-        },
-        {
-          "title": "模板指南",
-          "url": "/hotel-lobby-ai-template",
-          "icon": "BookOpen",
-          "target": "_blank"
-        },
-        {
-          "title": "常见问题",
-          "url": "/#faq",
-          "icon": "HelpCircle",
-          "target": "_blank"
-        },
-        {
-          "title": "隐私政策",
-          "url": "/privacy-policy",
-          "icon": "Shield",
-          "target": "_blank"
-        },
-        {
-          "title": "服务条款",
-          "url": "/terms-of-service",
-          "icon": "FileText",
+          "title": "查看网站",
+          "url": "/",
+          "icon": "ExternalLink",
           "target": "_blank"
         }
       ]
-    },
-    "show_theme": true,
-    "show_locale": false
+    }
   },
-  "variant": "sidebar"
+  "variant": "sidebar",
+  "workspace": {
+    "overview": "后台概览",
+    "admin": "管理后台",
+    "description": "在这里管理生成任务、网站内容、支付与访问权限。",
+    "site": "查看网站",
+    "sections": "本页设置",
+    "empty": "当前角色没有其他可用的管理模块。"
+  }
 }

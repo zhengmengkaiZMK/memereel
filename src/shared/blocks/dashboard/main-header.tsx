@@ -28,34 +28,38 @@ export function MainHeader({
   actions?: ButtonType[];
 }) {
   return (
-    <div className="flex flex-col">
-      <div className="mb-6 flex items-center justify-between">
+    <div className="flex flex-col" data-slot="dashboard-main-header">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3" data-slot="dashboard-title-row">
         <div className="flex flex-col gap-2">
-          <h2 className="text-2xl font-bold tracking-tight">{title || ''}</h2>
-          <p className="text-muted-foreground">{description || ''}</p>
+          {title && <h1 className="text-2xl font-bold tracking-tight">{title}</h1>}
+          {description && <p className="text-muted-foreground">{description}</p>}
         </div>
-        <div>
-          {actions?.map((action, idx) => (
-            <Link
-              key={idx}
-              href={action.url || ''}
-              target={action.target || '_self'}
-            >
+        {actions?.length ? (
+          <div className="flex flex-wrap items-center gap-2">
+            {actions.map((action, idx) => (
               <Button
+                key={idx}
+                asChild={!!action.url}
                 onClick={action.onClick}
                 variant={action.variant || 'default'}
                 size={action.size || 'sm'}
               >
-                {action.icon && <SmartIcon name={action.icon as string} />}
-                {action.title}
+                {action.url ? (
+                  <Link href={action.url} target={action.target || '_self'}>
+                    {action.icon && <SmartIcon name={action.icon as string} />}
+                    {action.title}
+                  </Link>
+                ) : (
+                  <>{action.icon && <SmartIcon name={action.icon as string} />}{action.title}</>
+                )}
               </Button>
-            </Link>
-          ))}
-        </div>
+            ))}
+          </div>
+        ) : null}
       </div>
       {tabs && tabs.length > 0 ? <Tabs tabs={tabs} /> : null}
       {(search || filters) && (
-        <div className="mb-6 flex justify-start gap-2">
+        <div data-slot="dashboard-toolbar" className="mb-6 flex flex-wrap justify-start gap-2">
           {search && <Search search={search} />}
           {filters && filters.length > 0
             ? filters.map((filter) => (

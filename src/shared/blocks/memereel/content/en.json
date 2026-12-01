@@ -1,0 +1,1262 @@
+{
+  "never-let-her-pay": {
+    "summary": "Turn one portrait into a Never Let Her Pay dinner sketch in which a polite offer to cover the check turns into a full-on race.",
+    "scene": "At a warmly lit restaurant, a diner notices the check arriving and tries to get to it before their date. The table, the server and the other diner give the lead's quick reaction something to play against. The MemeReel version casts your photo as the person treating a routine payment like a last-second sporting event.",
+    "context": "The series works because most people know the small negotiation that happens when the bill lands. The gesture becomes funny once the lead takes it far more seriously than anyone else. Viewers can follow the whole dynamic through who notices the check and who moves first, even if their phone is muted.",
+    "photo": "Pick a sharp portrait with both eyes and the shoulders visible. An eye-level shot with a composed expression fits the setup well. Use a portrait of one person, and avoid pictures where a menu, glass, phone or another face blocks their outline.",
+    "review": "Look for the bill or the server's hand in the frame before the lead moves. If the handoff is unclear, keep the table and the people around it visible and choose an output length that leaves a little time for the moment to register.",
+    "idea": "Send the result to the friend who always starts the payment argument. A caption about splitting the bill by one cent sets up a much smaller problem than the lead seems to think they are solving.",
+    "faq": [
+      {
+        "question": "Does my photo need to be taken at a restaurant?",
+        "answer": "Any clearly lit portrait is a reasonable starting point. The template supplies the restaurant and its table action."
+      },
+      {
+        "question": "Can I choose who plays the other diner?",
+        "answer": "The current generator takes one photo for the lead. It generates the other people as part of the scene."
+      },
+      {
+        "question": "What should still make sense with the sound off?",
+        "answer": "You should be able to see where the check comes from, recognize who notices it and understand why the lead reaches for it."
+      }
+    ],
+    "beats": [
+      {
+        "title": "Set the table",
+        "description": "Hold on the two diners long enough for the table to feel like a date before the payment becomes the subject."
+      },
+      {
+        "title": "Spot the handoff",
+        "description": "Watch the space between the server's hand and the nearest diner. The check gives the viewer an obvious place to look."
+      },
+      {
+        "title": "Play the interception",
+        "description": "The lead's reach is the joke. Keep the other diner's position visible so there is somebody to beat to the check."
+      }
+    ]
+  },
+  "ba-ba-ba-dance": {
+    "summary": "Make a Ba Ba Ba Dance video from one photo, with bouncy steps, quick pointing gestures and a two-person setup in a library.",
+    "scene": "The preview puts two figures in front of tall bookshelves and lets their footwork and pointing carry the scene. Wide framing keeps shoulders and feet in view as the moves repeat. Your upload supplies the featured dancer, with the nearby performer and library setting providing context for the routine.",
+    "context": "The ordinary location is half the joke. A library usually suggests stillness and quiet, so the sudden commitment to a tightly timed dance is enough to catch attention. The repeated gesture gives viewers a move they can spot again on a second watch or imitate in a response clip.",
+    "photo": "Use an upright, full-body photo if you have one. Keep the head, fingers and shoes visible, ideally in clothing that stands out from the wall. A clear waist-up shot can also help cast the face, but offers the model fewer cues for the lower body.",
+    "review": "Check one repeated movement at a time. Do the knees visibly shift before the point, and can you tell which arm is leading? If the wrists or shoes fall outside the frame, return to the vertical framing and use a roomier source image.",
+    "idea": "Try using the video as a reveal for the quietest person in your group chat. A caption about what happens when the library closes gives the set a purpose without naming every move.",
+    "faq": [
+      {
+        "question": "Do I need to film myself doing the Ba Ba Ba routine?",
+        "answer": "A still photo is enough for this template. The generator uses the template to stage the dance."
+      },
+      {
+        "question": "Can I upload a second dancer?",
+        "answer": "The current MemeReel generator has one photo slot. The preview includes a second performer to show how the dance is staged."
+      },
+      {
+        "question": "Will my video always be as long as the library preview?",
+        "answer": "The sample demonstrates a longer routine. Your output uses the duration available on the model you select, so a shorter cut may only show part of the sequence."
+      }
+    ],
+    "beats": [
+      {
+        "title": "Establish the pair",
+        "description": "The tall shelves and two starting positions make the library setup readable before the first step."
+      },
+      {
+        "title": "Catch the point",
+        "description": "The direction of the fingers cuts through the bigger arm movements. Follow where each arm goes after the weight shift."
+      },
+      {
+        "title": "Watch a full repeat",
+        "description": "One clean repeat is enough to show the routine's rhythm. Retaining the feet lets a viewer try a step along with it."
+      }
+    ]
+  },
+  "aura-farming": {
+    "summary": "Use one photo to join the Aura Farming boat dance, staying casually on the bow while the crew paddles at racing speed.",
+    "scene": "The Aura Farming preview follows a racer from the side and keeps the dancer at its leading edge. The crew's fast strokes establish speed while the featured person claps and sweeps their arms without breaking composure. Leave enough of the boat and the water in view for both kinds of motion to register.",
+    "context": "The boat-racing clip behind the meme comes from Pacu Jalur, a tradition in Riau, Indonesia. The dancer at the bow has a role within the race itself. Online, the dancer's calm became a visual shorthand for effortless confidence. The original setting explains why the posture looks so striking in the first place.",
+    "photo": "Start with one standing portrait, ideally taken from waist height or eye level. A distinct outline and visible elbows give the generator more information for the arm motions. Choose an image in which the face stays clear without someone else holding or leaning against the subject.",
+    "review": "Look at the distance between the dancer and the first row of paddlers. Keeping both visible sells the joke. If the face is indistinct at that distance, use a sharper photo with even light rather than filling the whole frame with a close-up.",
+    "idea": "Use the scene to introduce someone who stays calm when everyone around them is rushing. A line about a group assignment due in five minutes can make the contrast immediately personal.",
+    "faq": [
+      {
+        "question": "What does aura farming mean in this meme?",
+        "answer": "It is a playful way to describe gaining an air of coolness. Here it comes from how relaxed the bow dancer seems amid a fast race."
+      },
+      {
+        "question": "Is Pacu Jalur a real event?",
+        "answer": "Yes. It is a longboat racing tradition from Riau, Indonesia, with specific roles for the crew and dancer. The AI video is a creative reenactment."
+      },
+      {
+        "question": "Do I need a photo of myself on a boat?",
+        "answer": "A normal upright portrait works. The template places the subject at the bow and supplies the crew, boat and race setting."
+      }
+    ],
+    "beats": [
+      {
+        "title": "Find the bow",
+        "description": "The boat entering from the side shows you where the front is and how quickly the crew is moving."
+      },
+      {
+        "title": "Read the paddle rhythm",
+        "description": "Watch the rowers together before looking at the dancer. Their shared pace makes the relaxed gesture stand out."
+      },
+      {
+        "title": "Stay with the lead",
+        "description": "The close view works best when the edge of the boat remains visible under the dancer's feet."
+      }
+    ]
+  },
+  "gta-6-jet-ski-dog": {
+    "summary": "Cast one rider in a GTA 6-inspired jet ski clip featuring a coastal skyline, open water and a dog in goggles.",
+    "scene": "The jet ski crosses bright water against a distant city. At first it can read as a regular vacation shot, then the framing draws attention to the dog riding up front. The animal's upright pose and visible goggles make it feel as though it belongs in a deliberately over-the-top game trailer.",
+    "context": "This template borrows the look of a stylized coastal getaway and uses it for a small character gag. The wide stretch of sky and water makes the frame feel open, but the action is clustered close to the rider and dog. That balance makes the passenger reveal more useful than adding another stunt or camera cut.",
+    "photo": "Use a photo of the intended rider with the face and upper torso visible. Leave some space around the arms and avoid a helmet, heavy sunglasses or a tight side profile. The reference gives the model the waterfront and the animal, so a plain photo taken on land is a good starting point.",
+    "review": "Check the moment the dog is easiest to see. Both the goggles and the rider's face should be legible on a phone. If spray or the edge of the frame hides the passenger, choose the vertical template framing and give the clip time to show the pair together.",
+    "idea": "Make the dog the star of a fake vacation update. A caption about who chose the itinerary gives viewers a reason to look at the passenger as soon as the jet ski arrives.",
+    "faq": [
+      {
+        "question": "Can I upload a photo for my own dog as well as the rider?",
+        "answer": "This version has one upload slot for the lead. The dog is part of the scene, and its breed or markings cannot be set separately in the generator."
+      },
+      {
+        "question": "Do I need any GTA 6 gameplay footage?",
+        "answer": "The template provides the style and action cues. You only need the photo you want to cast."
+      },
+      {
+        "question": "Is this actual footage from Grand Theft Auto VI?",
+        "answer": "This is a fan-style AI creation featuring your subject. It is separate from any game capture or official trailer."
+      }
+    ],
+    "beats": [
+      {
+        "title": "Start with open water",
+        "description": "The wake and skyline establish the ride before you can clearly identify who is on board."
+      },
+      {
+        "title": "Find the goggles",
+        "description": "The dog is close to the rider in the frame. The goggles are the detail that turns it from background into a passenger."
+      },
+      {
+        "title": "Hold the two-shot",
+        "description": "Let the rider and dog share the clearest part of the frame for a beat before the water takes over again."
+      }
+    ]
+  },
+  "santa-nice-list": {
+    "summary": "Put a familiar face inside Santa’s snow globe in a Christmas Nice List reveal made from one photo.",
+    "scene": "The preview opens on Santa holding a clear globe among Christmas decorations. As the globe becomes the focus, a figure appears inside it. The dark gloves and red suit establish where to look, while the curved glass and snow turn the reveal into a miniature Christmas scene.",
+    "context": "Snow globes already train viewers to look closely for a detail at their center. Seeing a familiar face inside makes the clip feel personal even when the background is identical. It is a useful holiday greeting for someone who likes a surprise but would never sit through a long montage.",
+    "photo": "Choose one centered, evenly lit photo with an expression that will still read at thumbnail size. A grin, raised eyebrow or direct look works better here than a crowded image. Use a photo you have permission to share, particularly for a child's portrait.",
+    "review": "Watch the reveal at phone size and pause when Santa presents the globe. Check that the face stays identifiable between reflections and snow. A stronger source image uses soft light across the face and less detail behind the head.",
+    "idea": "Try sharing it after a family poll about who should make the nice list. A tiny title naming the person after the reveal preserves the moment of recognition for anyone who has not guessed yet.",
+    "faq": [
+      {
+        "question": "Does this template use a scroll or a snow globe?",
+        "answer": "This MemeReel version uses the globe. Santa sets up the joke by presenting the globe and the face inside delivers the reveal."
+      },
+      {
+        "question": "Can I include everyone in my family in a single reveal?",
+        "answer": "There is one lead-photo slot. For a family greeting, generate one reveal per person and put them together in an editor."
+      },
+      {
+        "question": "Will Santa say a name that I type in?",
+        "answer": "This template has no name or dialogue field. You can put a name in the post caption or add it after downloading."
+      }
+    ],
+    "beats": [
+      {
+        "title": "Recognize Santa",
+        "description": "Holiday decorations and the red suit settle the scene before the viewer is asked to look closer."
+      },
+      {
+        "title": "Follow the glass",
+        "description": "Santa presents the globe around the center. The circular shape tells the eye where the surprise will happen."
+      },
+      {
+        "title": "Find the face",
+        "description": "As the person appears inside, their expression needs to read even while the snow and reflections remain visible."
+      }
+    ]
+  },
+  "flower-bouquet-with-face": {
+    "summary": "Make a flower bouquet meme that reveals the same familiar face across several blossoms in pink gift-wrap framing.",
+    "scene": "At the beginning, the bouquet looks like a standard bunch of flowers against a pink backdrop. Then the blossoms turn into small, repeated heads with the same haircut and facial features. The paper wrapping stays in place so the viewer can still read the object as a bouquet while working out what has changed.",
+    "context": "The first look sells the gift and the second sells the joke. Because the same face appears at different heights, the eye tends to jump from one to another to see which moves first. A recognizable expression does more for the joke than making every flower very large.",
+    "photo": "Choose one straight-on headshot with a clear jawline, eyes and hairline. Soft light and an uncluttered background help when the features get small. Avoid portraits with fingers by the face, hair covering one eye or other people cutting into the crop.",
+    "review": "Review both the normal bouquet and its transformed version. If the paper or outer blossoms are cut off, the viewer may see only a cluster of faces. Use a frame that keeps the wrapping and enough pink background around the bouquet.",
+    "idea": "Send it as a digital gift to a friend who always asks for flowers. Let the video reveal the joke, then use a short message to explain what occasion the bouquet is celebrating.",
+    "faq": [
+      {
+        "question": "Do I need a different photo for each flower?",
+        "answer": "One photo is enough. This effect repeats the person across multiple blossoms."
+      },
+      {
+        "question": "Can I choose the flower species or the number of heads?",
+        "answer": "Those details come from the template and the render. The generator has no separate controls for species, head count or placement."
+      },
+      {
+        "question": "Will the video include a custom greeting?",
+        "answer": "The template focuses on the bouquet reveal. Add names or greetings in the caption or in an editor if you need exact text."
+      }
+    ],
+    "beats": [
+      {
+        "title": "See the gift first",
+        "description": "The intact flower heads and gift wrap establish the object. A recognizable bouquet gives the transformation somewhere to start."
+      },
+      {
+        "title": "Count the faces",
+        "description": "They are arranged at different heights where the flowers were. Watching the outer blossoms can make the swap easier to catch."
+      },
+      {
+        "title": "Keep the paper in shot",
+        "description": "The wrapper is what ties several small faces back to a single gift. It is useful context for the thumbnail too."
+      }
+    ]
+  },
+  "grandpa-handles-dinner": {
+    "summary": "Use one portrait to star in Grandpa Said He’d Handle Dinner, the kitchen POV meme that takes a simple promise much too seriously.",
+    "scene": "The setup is a familiar kitchen and a big promise about dinner. Your subject plays the cook, who gives a whole fish an outsized, theatrical entrance on the counter. In the preview, the counter and the space around it make the cook look as if they are performing for an audience in their own home.",
+    "context": "The joke hinges on answering a modest question with a much bigger gesture than anyone asked for. The whole fish shows what sort of dinner you are getting before the audience needs an explanation. Keeping a straight face and giving that prop some room make the contrast easier to read on mute.",
+    "photo": "Start with a front-facing photo that shows the face and upper body. Arms near the sides leave a clearer outline than arms folded across the chest. Use even light, especially if the subject has a beard or wears glasses that you want to remain recognizable.",
+    "review": "Check whether the fish and the cook are visible in the same shot. If the torso fills the frame, the countertop action loses its setup. Leave room above the worktop and check that the face remains recognizable during the largest movement.",
+    "idea": "Make this a reaction to somebody volunteering to cook on a group trip. One short POV line about an ordinary meal sets up the fish reveal without giving away what the cook is about to do.",
+    "faq": [
+      {
+        "question": "Does the person in my photo need to be a grandfather?",
+        "answer": "Any clear portrait can supply the face for the cook. Grandpa is a role in the sketch."
+      },
+      {
+        "question": "Do I need to supply a picture of a fish?",
+        "answer": "The reference supplies the kitchen and its main prop. The upload is for the featured person."
+      },
+      {
+        "question": "Can I guarantee that my own caption appears in the video?",
+        "answer": "The preview may contain a POV line. For exact wording, add your caption to the downloaded result or enter it when posting."
+      }
+    ],
+    "beats": [
+      {
+        "title": "Set up the kitchen",
+        "description": "The counter separates the cook from the viewer and puts the whole fish in reach."
+      },
+      {
+        "title": "Follow the fish",
+        "description": "Look where it travels across the worktop. The size of the prop explains why the gestures are so exaggerated."
+      },
+      {
+        "title": "Catch the cook's reaction",
+        "description": "Look back up at the cook after the biggest move. Their composure makes it feel like this was the plan all along."
+      }
+    ]
+  },
+  "first-time-fancy-cafe": {
+    "summary": "Turn a portrait into a First Time in a Fancy Cafe video, where the seats and tables are just ambiguous enough to embarrass the newcomer.",
+    "scene": "The preview takes place in a bare concrete cafe with small fixtures beside the wall. One customer treats an unlikely surface as a seat and holds a drink as if everything is perfectly normal. A second guest makes the scene read like an ordinary visit until you notice how the first person is sitting.",
+    "context": "The architecture does most of the setup. The more plausible the cafe looks at first, the funnier it is when the counter, ledge and chair become hard to tell apart. A straight face is part of the performance. If the actor looks embarrassed from the first frame, viewers have less to discover.",
+    "photo": "Look for an eye-level photo with the face, hands and upper body visible. An everyday outfit works well because the setting supplies the expensive-looking details. Skip a drink-in-front-of-face selfie even if it was taken at a cafe.",
+    "review": "Check the edge supporting the person and the distance to the other guest. A close-up of a coffee cup or face alone can remove the mistake that the whole sketch depends on. If a result repositions the ledge, keep the room in view when evaluating whether it still reads as a seat.",
+    "idea": "Try it as a reply to a friend who picks cafes by the furniture. A line such as “I ordered before I figured out where to sit” gives viewers a clue without telling them exactly where to look.",
+    "faq": [
+      {
+        "question": "Does the upload need to show me sitting?",
+        "answer": "A clear standing or waist-up portrait can work. The template creates the seated action."
+      },
+      {
+        "question": "Can I upload two friends for both cafe roles?",
+        "answer": "You can cast one person in this version. The template supplies the other guest."
+      },
+      {
+        "question": "Do I need the meme’s original audio?",
+        "answer": "The seating mix-up is readable on mute. If you want a particular track, check what is available in the platform’s music library when you post."
+      }
+    ],
+    "beats": [
+      {
+        "title": "Read the room",
+        "description": "The plain wall and sparse furniture establish an environment where the seating is genuinely ambiguous."
+      },
+      {
+        "title": "Notice the visitor",
+        "description": "The coffee makes the first customer look like they are settling in for a perfectly ordinary break."
+      },
+      {
+        "title": "Compare the two guests",
+        "description": "The second person's position gives viewers a second way to read the furniture and realize why the first pose is funny."
+      }
+    ]
+  },
+  "hotel-lobby": {
+    "summary": "Put one portrait on an orange soundstage for Hotel Lobby, a wide-format duet built around a hanging microphone and slick stagewear.",
+    "scene": "Two performers share a bare orange set. The wide shots establish how each stands in relation to the microphone, then closer views make the hand-offs and gestures easier to read. MemeReel uses your photo for the featured performer and generates the partner within the scene.",
+    "context": "There is very little scenery to compete with the pair. The dark outfits separate from the orange, and the microphone hanging between the two gives every turn of the shoulders a purpose. That simplicity makes a small shift in posture read like an answer from one performer to the other.",
+    "photo": "Upload a portrait with a clear face and shoulders. If the original photo includes dark glasses, consider a second photo that shows the eyes, then let the stage outfit supply its own glasses. A plain background helps distinguish the jaw and hairstyle from the dark styling.",
+    "review": "Check a wide moment for two stable silhouettes, then look at a closer moment to see whether it is clear who is performing. If one person or the microphone disappears in a crop, use the template's wide frame to keep the exchange readable.",
+    "idea": "Try casting the friend who answers nearly every group-chat message. Add a caption that treats the two performers as people taking turns on the same unnecessarily important announcement.",
+    "faq": [
+      {
+        "question": "Can I provide two portraits for the Hotel Lobby duet?",
+        "answer": "This edition takes one upload. The featured person is based on your photo and the partner is part of the generated set."
+      },
+      {
+        "question": "Do I need to record a vocal or lip-sync first?",
+        "answer": "A clear photo is the only required media upload for this version. Check the output audio before sharing if matching a specific track matters to you."
+      },
+      {
+        "question": "Is the preview supposed to be widescreen?",
+        "answer": "Yes. Its composition leaves room for both performers and the gap around the hanging mic."
+      }
+    ],
+    "beats": [
+      {
+        "title": "Open on the orange set",
+        "description": "A clean wide view locates both performers and the hanging mic between them."
+      },
+      {
+        "title": "Follow the handoff",
+        "description": "Shoulder turns and directed gestures show when one performer has the floor and when the other is answering."
+      },
+      {
+        "title": "Hold the pair during the closer view",
+        "description": "The close frame still needs both bodies and a little room around the mic for their exchange to read."
+      }
+    ]
+  },
+  "365-elevator-trend": {
+    "summary": "Make a 365 Elevator Trend video from one photo, with a cool-lit steel lift, a second passenger and an awkwardly coordinated moment.",
+    "scene": "The doors and rectangular overhead lights give the preview a fixed, front-facing frame. One person is already inside. Once another passenger joins them, small changes in where they look and how they stand become the action. The MemeReel version uses your photo for the featured passenger.",
+    "context": "This is a casting joke made for a very small space. An ordinary glance can carry a lot of weight when both figures are facing the same camera in a lift. The audience can imagine an entire relationship between the two from how much distance they keep and when they finally look forward.",
+    "photo": "A sharp head-and-shoulders portrait with both eyes visible helps preserve these little expressions. Pick one with light across the face and minimal background reflections. A photo from inside an actual elevator can work, but cropped faces and dark overhead shadows are harder to use.",
+    "review": "Watch for the moment when the two figures first share the space. The doors and some room between the passengers help set up the exchange. If the personalities are hard to tell apart, change to a source photo with a more distinctive hairline or facial outline.",
+    "idea": "Use the video for a story about two people who somehow always arrive at the same time. The elevator is the payoff, so a caption about their conflicting schedules can do the rest.",
+    "faq": [
+      {
+        "question": "Is this the elevator scene from the film 365 Days?",
+        "answer": "This page covers the short-form 365 Elevator duet setup. Its recognizable staging is a fixed view of two people sharing a metal elevator."
+      },
+      {
+        "question": "Can I choose both elevator passengers?",
+        "answer": "The current template uses one input portrait. The model generates the other passenger as part of the scene."
+      },
+      {
+        "question": "Should I force a vertical crop for social media?",
+        "answer": "Start with the template's wide composition. If you later make a vertical crop, check that it still keeps both faces and enough of the door to establish the elevator."
+      }
+    ],
+    "beats": [
+      {
+        "title": "Meet the first passenger",
+        "description": "The overhead light and metal panels make the first person's waiting position clear."
+      },
+      {
+        "title": "Let the second person enter",
+        "description": "An arriving figure changes the balance of the frame even before they turn toward the camera."
+      },
+      {
+        "title": "Read the pause",
+        "description": "Hold on both passengers for the awkward beat. The distance between them is part of the performance."
+      }
+    ]
+  },
+  "twilight-baseball-scene": {
+    "summary": "Use one portrait to enter a Twilight-inspired baseball scene with striped uniforms, an overcast field and cinematic slow-burn energy.",
+    "scene": "The preview stages players on a subdued, wooded field with bats and vintage-looking jerseys. The cold grade and deliberate looks turn a pickup game into a dramatic entrance. Your portrait supplies one featured character while the other players establish the team and the scale of the field.",
+    "context": "The reference point is the Cullens' vampire baseball scene from Twilight. Its charm comes from treating a familiar sport as an excuse for heightened style and atmosphere. MemeReel’s fan-style scene draws on the uniform, light and ensemble staging to communicate that premise with a new face.",
+    "photo": "Pick a photo that shows a clear hairline and both shoulders. An open stance and plain clothes give the model enough reference for the generated uniform. A hat already pulled down over the eyes can make a dark scene even harder to read.",
+    "review": "Check two things before posting: can you still recognize the main face under the cool light, and can you tell what sport is being played? Keep the bat or uniform in view with the field. A version cropped tightly to the face can read as a generic moody portrait.",
+    "idea": "Use this as the team-introduction shot for a low-stakes event such as a family game night. A serious title about the starting lineup makes the theatrical poses feel wonderfully disproportionate.",
+    "faq": [
+      {
+        "question": "Do I upload a baseball video?",
+        "answer": "One portrait is enough to cast the lead. The field, uniform and action are staged by the template."
+      },
+      {
+        "question": "Does the generator add the film’s soundtrack?",
+        "answer": "Check the generated audio separately. The scene works visually, and any track added at posting should come from a source you are allowed to use."
+      },
+      {
+        "question": "Is this an official Twilight video?",
+        "answer": "It is a fan-style AI scene inspired by the baseball setup. The official film clip is available separately through The Twilight Saga."
+      }
+    ],
+    "beats": [
+      {
+        "title": "Read the team colors",
+        "description": "Striped uniforms and cool light introduce the players before the big movements start."
+      },
+      {
+        "title": "Find a bat",
+        "description": "Look for the player holding the bat and the space they have to move. It gives a dramatic stance a recognizably ordinary purpose."
+      },
+      {
+        "title": "Keep the field visible",
+        "description": "The slight haze and the surrounding trees distinguish the scene from a close-up in costume."
+      }
+    ]
+  },
+  "sasha-la-catrina": {
+    "summary": "Create a Sasha La Catrina transformation from one portrait, with a hands-down reveal, marigold colors and elaborate skull makeup.",
+    "scene": "In the preview, the person faces the viewer with their hands up against a warm orange display. The covered face holds the opening beat. As the hands shift, the face makeup and formal costume are revealed together, turning a familiar silhouette into a stylized Catrina portrait.",
+    "context": "The transformation draws on the visual language associated with Mexico's Día de Muertos. The holiday commemorates deceased relatives and loved ones, and the flowers and altar-like setting are part of that context. When sharing the AI effect, naming the tradition gives those details more meaning than treating the scene as a generic scare.",
+    "photo": "Look for a centered portrait with both eyes, the full hairline and the space around the cheeks visible. For the first try, use a source with little face decoration so you can tell what the generated makeup changes. Leave space above the head for a hat or hair styling.",
+    "review": "Judge the output after the hands move away. The outlines around both eyes and the face should read as makeup on the same person. If the reveal looks muddled, try a photo with softer light and fewer existing shadows on either cheek.",
+    "idea": "Try sharing a still-to-video reveal with a caption that identifies the Catrina look and explains which details you picked out, such as the flowers or formal jacket. The moment when the face is uncovered is the natural point for a thumbnail.",
+    "faq": [
+      {
+        "question": "Do I have to wear Catrina makeup in my photo?",
+        "answer": "A clear everyday portrait works. The template creates the makeup and styling during the transformation."
+      },
+      {
+        "question": "Can I choose an individual makeup design?",
+        "answer": "This generator uses a preset scene. Color and costume details can vary between results and have no separate design fields here."
+      },
+      {
+        "question": "Is the look intended as a Halloween filter?",
+        "answer": "The look references the Catrina imagery associated with Día de Muertos, a Mexican tradition of remembrance. The AI transformation uses some of its recognizable visual elements."
+      }
+    ],
+    "beats": [
+      {
+        "title": "Hold the covered face",
+        "description": "The hands give viewers time to take in the warm flowers and outfit silhouette."
+      },
+      {
+        "title": "Watch both hands move",
+        "description": "The first clear view of the eyes makes the transformation legible. Give that movement time to finish."
+      },
+      {
+        "title": "Look at the full styling",
+        "description": "The jacket and details above the head belong to the reveal alongside the makeup."
+      }
+    ]
+  },
+  "dance-with-santa": {
+    "summary": "Make a Dance With Santa video from one photo and join a short Christmas routine next to Santa and a decorated tree.",
+    "scene": "This preview stages two dancers side by side on a red carpet. Santa's outfit and the Christmas lights explain the occasion as soon as the first step starts. Your upload casts the other dancer, whose movement, posture and timing make the clip feel like a small performance for the camera.",
+    "context": "The contrast is between the formality of a holiday portrait and how quickly everyone starts dancing. Seeing the tree and both figures makes the transition easy to understand without a caption. The best moment to share is often when the two performers hit a step together.",
+    "photo": "Use a standing photo with the shoulders and upper body clear. A full-body photo with visible shoes is useful if you have one. Pick a naturally lit image and save the formal clothes for the generated scene unless you already have a clean photo in an outfit you like.",
+    "review": "Look for a few beats with space between the dancers and the tree behind them. If a crop cuts off the feet or puts the two figures on top of each other, use the standard vertical frame and choose a source photo with a clear body outline.",
+    "idea": "Post it as a holiday party invitation or send it to the person who never leaves the dance floor. A message about who is leading the dance gives Santa something to do beyond appearing in the frame.",
+    "faq": [
+      {
+        "question": "Do I need a Santa costume in my photo?",
+        "answer": "Any suitable standing portrait works for the guest dancer. Santa appears as part of the generated scene."
+      },
+      {
+        "question": "Can I use a group photo to cast three dancers?",
+        "answer": "The current generator casts one featured person next to Santa. For a group greeting, make clips separately and put them together."
+      },
+      {
+        "question": "How does this differ from Santa’s Nice List?",
+        "answer": "Dance With Santa is a side-by-side routine. The Nice List template is a reveal inside a snow globe, so it works better for a close-up reaction."
+      }
+    ],
+    "beats": [
+      {
+        "title": "Establish the Christmas set",
+        "description": "The tree and red carpet tell viewers why Santa is here before anyone takes a step."
+      },
+      {
+        "title": "Watch the dancers in parallel",
+        "description": "Give both performers room to move. Their side-by-side timing is the point of the shot."
+      },
+      {
+        "title": "Catch the shared beat",
+        "description": "Find the point where the two movements make a pair. That is a good moment to start a short loop."
+      }
+    ]
+  },
+  "bicep-heart": {
+    "summary": "Turn one photo into a Bicep Heart video in which a gym-style flex resolves into a small, affectionate gesture.",
+    "scene": "The Bicep Heart preview opens with the subject upright against a plain wall. A lifted arm establishes the flex, then the hands and forearms come into play to turn the posture into a heart. The neutral set makes the change in meaning easier to catch than it would be in a crowded gym.",
+    "context": "This works as both a reaction and a simple little performance. The familiar strength pose makes people expect a boast, so the switch to a heart feels more personal. The silhouette of the gesture is the main event, and the face supplies the attitude.",
+    "photo": "Choose a waist-up or full-body photo with both shoulders visible. Keep a margin around the upper arms and look for a background that contrasts with the shirt. Photos cropped at the top of the head or elbow give little room for the two poses.",
+    "review": "Check the flex and the ending separately. See whether the arm is clear in the first pose and the heart is readable in the last. If the hands blend into the shirt or drop out of the crop, a higher-contrast, roomier photo can help.",
+    "idea": "Use it to thank a training partner or congratulate someone who reached a small milestone. Let the first pose play out before revealing the name or message in your caption.",
+    "faq": [
+      {
+        "question": "Do I need to pose with my arms in a heart?",
+        "answer": "The template supplies the movement. A relaxed pose with the arms distinguishable from the body is a good starting point."
+      },
+      {
+        "question": "Does my photo need to show muscles clearly?",
+        "answer": "A distinct arm silhouette matters more for recognizing the gesture. An everyday photo with a visible upper body works."
+      },
+      {
+        "question": "Can I make it with no audio?",
+        "answer": "Use a mute option where your selected model offers one. The gesture is designed to be understandable from the image alone."
+      }
+    ],
+    "beats": [
+      {
+        "title": "Look for the first flex",
+        "description": "The plain background makes the raised arm easy to separate from the torso."
+      },
+      {
+        "title": "Watch the second hand",
+        "description": "Its movement changes what the posture means. Keep the forearms visible as they come together."
+      },
+      {
+        "title": "Read the heart",
+        "description": "Give the last shape a moment to register before cutting away or adding text."
+      }
+    ]
+  },
+  "gta-6-style": {
+    "summary": "Cast one portrait in a GTA 6-inspired coastal montage that moves from sunset cars and neon streets to a speedboat on open water.",
+    "scene": "The first few shots in the preview move quickly between a convertible, a character portrait under neon and a boat tracing a wake. The palm trees and changing light make the cuts feel like parts of the same world. Your photo gives the sequence a lead viewers can recognize as the locations change.",
+    "context": "Think of this as a brief fan-made character introduction. Each shot adds a different piece of information, from where the character lives to how they get around. Keeping one recognizable hairstyle, face or silhouette through those changes is what makes the sequence feel like a trailer for a character rather than a stack of scenery.",
+    "photo": "Choose a well-lit portrait with an unobstructed face and distinctive hair or clothing outline. Images with severe color filters can be harder to recognize again under sunset and neon. The background in the source photo can be plain.",
+    "review": "Check identity across shots with different lighting. If the face reads clearly in one shot and disappears in another, try a cleaner portrait before changing output settings. When choosing a shorter duration, watch for whether it still includes an introduction and at least one location change.",
+    "idea": "Use it to announce a weekend trip like the reveal of a new game character. For a smaller joke centered on one vehicle and passenger, the Jet Ski Dog template keeps the focus on a single moment.",
+    "faq": [
+      {
+        "question": "Is this a GTA 6 character editor?",
+        "answer": "This generator makes a short AI video inspired by trailer imagery. It does not create a character for use inside a game."
+      },
+      {
+        "question": "Do I have to upload pictures of the cars and boats?",
+        "answer": "One portrait is the input. The template supplies the vehicles, coastline and city imagery."
+      },
+      {
+        "question": "Will the montage have exactly the same shots as the preview?",
+        "answer": "The preview shows the idea and visual pacing. The model, duration and render can affect which shots and details carry through."
+      }
+    ],
+    "beats": [
+      {
+        "title": "Introduce the driver",
+        "description": "The convertible and palms establish how the character enters the coastal world."
+      },
+      {
+        "title": "Meet the lead under neon",
+        "description": "The lighting and closer distance make it a good moment to check face continuity."
+      },
+      {
+        "title": "Change the pace on water",
+        "description": "The wake supplies movement on a new scale. Retain part of the shoreline to make the location change obvious."
+      }
+    ]
+  },
+  "hand-of-god": {
+    "summary": "Turn one portrait into a Hand of God video where golden hands descend over a seaside path, the outfit changes and the subject rises into the light.",
+    "scene": "The clip starts with someone walking at ground level. Light gathers above the path and two oversized hands enter around the subject. The bright transition gives way to a flowing pale outfit. As the body lifts, the walkway and palms show just how far the scene has shifted from its ordinary opening.",
+    "context": "The effect depends on revealing the impossible one step at a time. A familiar walk gives viewers a baseline, the hands signal something is about to happen and the ground dropping away confirms the lift. A clear reaction from the person ties the three moments together. The sequence makes sense as a fantasy transformation without a spoken explanation.",
+    "photo": "Upload one eye-level photo of one person, with both eyes, the hairline and at least part of the arms visible. A centered waist-up or standing photo usually fits this setup. Flat light on the face gives the model cleaner detail before it introduces gold light and bright highlights.",
+    "review": "Check the result at normal phone size in the opening, at the flash and during the rise. If the face vanishes in the light, try a brighter but evenly exposed source. If the lift is hard to read, preserve the vertical frame and choose a supported duration that gives the last moment room to finish.",
+    "idea": "Use it as a playful exit from an ordinary situation. For example, a caption about leaving after hearing one more question lets the path set up the scene while the hands provide the visual reply.",
+    "faq": [
+      {
+        "question": "Does Hand of God need a full-body photo?",
+        "answer": "A clear waist-up portrait is enough to start. A full-body shot can help if it also keeps the face sharp and shows the person in an upright pose."
+      },
+      {
+        "question": "Will the outfit stay the same after the flash?",
+        "answer": "A clothing change is part of this effect. Expect a pale, flowing look in the reveal, with details that can vary between renders."
+      },
+      {
+        "question": "How do I keep the golden hands from being cropped?",
+        "answer": "Start with the template's vertical frame and keep some room above the head. When reviewing the result, check that both hands and the person remain visible during the lift."
+      }
+    ],
+    "beats": [
+      {
+        "title": "Start at ground level",
+        "description": "Watch the ordinary pace of the walk. The height of the palms and the path help you measure what changes later."
+      },
+      {
+        "title": "Watch the hands close in",
+        "description": "The gold hands become visible on either side of the subject. The flash connects that entrance to the outfit change."
+      },
+      {
+        "title": "Look for feet lifting",
+        "description": "When the dress and feet rise away from the path, the vertical space is doing most of the storytelling."
+      }
+    ]
+  },
+  "tiktok-dance": {
+    "summary": "Turn a standing portrait into an AI TikTok Dance video with a front-facing studio routine and room to see the footwork.",
+    "scene": "The preview has an indoor dance floor, warm lighting and a view that backs away enough for full-body movement. The featured dancer uses quick changes of stance, compact hand gestures and turns. A clear floor line helps viewers tell which movements come from the dancer and which come from camera repositioning.",
+    "context": "The appeal is the feeling of seeing someone you know commit to an actual routine. A simple rehearsal-room setting gives the audience most of the frame to study the movement. It suits a short dance challenge because viewers can pick out a gesture without knowing the entire sequence.",
+    "photo": "Use a standing photo with a clear head and as much of the body as you can show. Keep the shoes and fingers well inside the frame, and pick a background that separates from the outfit. A mirror selfie with the phone over the face gives the generator less to work with.",
+    "review": "Check a turn and a forward-facing beat. If you can identify the subject in both, the photo has carried into movement well. If the hands vanish outside the crop, start again from a wider source photo and keep the default vertical aspect ratio.",
+    "idea": "Send the video as a mock audition for a dance crew. Let viewers try to copy one recognizable gesture, then ask them to show their version rather than explaining every step in the caption.",
+    "faq": [
+      {
+        "question": "Can I point this generator at any TikTok dance link?",
+        "answer": "This page uses the studio routine shown in its preview. It does not accept a TikTok link as a custom motion source."
+      },
+      {
+        "question": "Does this generate a video inside TikTok?",
+        "answer": "MemeReel creates a downloadable video. You choose where to share it after reviewing the result."
+      },
+      {
+        "question": "Do I need a TikTok account to make the video?",
+        "answer": "The creation happens in MemeReel. A TikTok account is only relevant if you decide to post there."
+      }
+    ],
+    "beats": [
+      {
+        "title": "Locate the floor",
+        "description": "The warm room and floor line give the eye a fixed reference before the dancer moves."
+      },
+      {
+        "title": "Read the front-facing gestures",
+        "description": "Watch where the arms and knees go together. The shot is wide enough to make a stance change visible."
+      },
+      {
+        "title": "Track the turn",
+        "description": "The shoulders and face should come back into view with the action still centered on the same dancer."
+      }
+    ]
+  },
+  "vossi-bop-dance": {
+    "summary": "Make a Vossi Bop Dance clip from one portrait, with relaxed shoulder movement and a casual outdoor bridge setting.",
+    "scene": "A dancer in a light shirt and tie turns, shifts weight and checks the camera on an open walkway. The daylight and simple background make the body language easy to follow. The scene leaves more room for the head and shoulder groove than for big jumps or elaborate footwork.",
+    "context": "The title refers to the dance and to Stormzy’s track of the same name. This particular template takes the recognizable laid-back rhythm into an everyday setting. A tie on someone dancing outdoors creates a small visual contradiction that suits a group chat reaction or a casual dance comparison.",
+    "photo": "Pick a clear standing image with both shoulders and a visible neckline. Photos taken at eye level work well, especially with a clean background behind the hair. Avoid an extreme side angle if you want the change from facing away to facing the camera to stay readable.",
+    "review": "Review the short section in which the lead turns and starts the groove. Keep part of the bridge and enough of the torso in frame to show the weight shift. If the shirt blends into a bright sky, try a portrait with stronger contrast around the face.",
+    "idea": "Treat the scene as an end-of-day transition. A caption about clocking out puts the shirt and tie into context and lets the unexpectedly relaxed move be the reveal.",
+    "faq": [
+      {
+        "question": "Is the bridge scene the official Vossi Bop music video?",
+        "answer": "The official Stormzy video is a separate release. This template is an outdoor AI dance interpretation that casts your portrait in the preview’s setup."
+      },
+      {
+        "question": "Will the generated video automatically contain the original song?",
+        "answer": "Check the result and the audio choices available for your model. If you need a specific track, use a licensed option when sharing."
+      },
+      {
+        "question": "Should I upload a full-body shot?",
+        "answer": "A full-body or roomy waist-up photo works. This variation particularly benefits from clear shoulders and an unobstructed neckline."
+      }
+    ],
+    "beats": [
+      {
+        "title": "Start on the bridge",
+        "description": "The rail and sky leave a roomy background for the lead to turn inside."
+      },
+      {
+        "title": "Follow the shoulders",
+        "description": "The white shirt and tie make a relaxed shoulder shift easier to see from a distance."
+      },
+      {
+        "title": "Catch the glance",
+        "description": "When the lead looks toward the camera, the short gesture feels directed at the viewer."
+      }
+    ]
+  },
+  "pimpwalk-entrance": {
+    "summary": "Turn one upright portrait into a Pimpwalk Entrance sketch with a waiting host, a doorway and a deliberately confident walk-in.",
+    "scene": "The preview turns an ordinary storefront doorway into a place to make a memorable entrance. Someone is already waiting near the threshold, leaving another figure to step through and take over the frame. The styling and pace make a mundane arrival feel as if it has been rehearsed.",
+    "context": "The doorway gives the audience a moment to guess who is arriving. The person waiting there can draw attention to the reveal, while the lead sets the tone by moving slowly enough for viewers to take in the posture. The contrast works even if everyone involved is taking the entrance completely seriously.",
+    "photo": "Choose a straight standing portrait with a visible head and shoulders, or a full-body photo if available. Give the sides of the body a little breathing room. Strong head tilt and crowded party snapshots make it harder to tell which outline belongs to the person entering.",
+    "review": "Look for a readable threshold and a clear first step. If the video starts too close to the subject, viewers may miss the reason the host is waiting. Keep enough time in the chosen output for a brief pause and the actual entrance.",
+    "idea": "Use it to announce a friend who always arrives last, or to introduce the person hosting an ordinary game night. A caption that treats the visitor like a celebrity will match the staging.",
+    "faq": [
+      {
+        "question": "Can I choose the person who waits by the door?",
+        "answer": "The current version has one upload slot for the arriving lead. The waiting person is supplied by the scene."
+      },
+      {
+        "question": "Was the source portrait supposed to show walking?",
+        "answer": "A clear still photo is enough. Give the model a readable body outline so it can stage the walk."
+      },
+      {
+        "question": "Does the joke work in a square edit?",
+        "answer": "It can if the doorway, host and lead remain distinct. Preview the vertical composition first and check the start of the clip before cropping."
+      }
+    ],
+    "beats": [
+      {
+        "title": "Notice who is waiting",
+        "description": "The person near the threshold establishes a reason to watch the doorway."
+      },
+      {
+        "title": "Spot the first step",
+        "description": "The lead comes through the opening at an unhurried pace, with enough room to see the change in posture."
+      },
+      {
+        "title": "Leave the host in frame",
+        "description": "The waiting person's response gives the entrance someone to play against."
+      }
+    ]
+  },
+  "wassup-in-a-minute": {
+    "summary": "Make a Wassup in a Minute anime-style edit from one photo, with a white backdrop, a puffer jacket and a swaying money-fan pose.",
+    "scene": "The preview translates a portrait into an illustrated character against open white space. The figure rocks through small steps while holding the fan of bills. Without much scenery, the changing angle of the prop and shoulders is what keeps the short loop interesting.",
+    "context": "The clean background makes the visual style obvious even in a thumbnail. In the clip itself, a cheeky expression or recognizable hairstyle helps the illustration still feel like the person you uploaded. That link between source and finished character is the main reason to try another photo if the first render looks generic.",
+    "photo": "Pick a well-lit, front-facing portrait with clear hair and brows. You can use a plain outfit because the scene supplies its own styling. Avoid beauty filters that blur the outline or already make several faces look alike.",
+    "review": "Compare the face to the source during a moment when it is turned toward the viewer. Check that the hand and money fan stay in view. If the character is difficult to recognize, use a sharper reference photo before prioritizing more detail in the clothing.",
+    "idea": "Try making a reaction to a very small payday or a friend finally replying to a long-forgotten message. The clean background leaves room to add one line of text near the edge after download if you want it.",
+    "faq": [
+      {
+        "question": "Is this a still anime filter?",
+        "answer": "It creates a moving video. The stylized portrait has a short body sway and prop movement that are visible over time."
+      },
+      {
+        "question": "Do I need to hold cash in the photo?",
+        "answer": "The bills are a prop supplied by the template. Upload the person you want to recognize in the character."
+      },
+      {
+        "question": "Is the finished video a minute long?",
+        "answer": "A minute is part of the meme’s title. The clip uses the output duration supported by the generator settings."
+      }
+    ],
+    "beats": [
+      {
+        "title": "Read the illustrated outline",
+        "description": "The jacket and hair stand clearly against the plain white backdrop."
+      },
+      {
+        "title": "Follow the money fan",
+        "description": "The prop changes angle as the character sways. Its position gives the viewer something to follow through the small repeated movement."
+      },
+      {
+        "title": "Check the expression",
+        "description": "As the character turns toward the viewer, the face can be compared with the original portrait."
+      }
+    ]
+  },
+  "alors-on-danse": {
+    "summary": "Use one photo to join the Alors On Danse studio sketch, where a quiet session around a laptop turns into a group groove.",
+    "scene": "The preview sits a laptop and music setup in a bright white room. One figure is preoccupied with the equipment while another brings energy into the frame. The moment the posture changes is the reason to watch through the quiet setup. MemeReel uses your photo as the featured performer.",
+    "context": "Knowing the title of Stromae’s song helps place the dance, but the setup can be read visually. A person who seems focused on working suddenly joins in. The laptop and the other performer keep that change readable and give a much clearer story than a single dancer already moving when the video begins.",
+    "photo": "Choose a waist-up or standing portrait with clear shoulders and elbows. Simple lighting and clothing that does not disappear into white work well for this set. Take a moment to check that the face is visible even if you use a photo with a cap.",
+    "review": "Review the opening and the first unmistakable groove. If you select a short output, make sure it still gives both beats time to happen. The widescreen framing is a useful starting point because the people and the laptop share the width.",
+    "idea": "Use it to dramatize an editing session that turns into a party as soon as someone finds the right track. Set up the work in the caption and leave the beat change for the video.",
+    "faq": [
+      {
+        "question": "Can I cast both people at the laptop?",
+        "answer": "MemeReel’s current version takes one portrait for the lead. Additional performers are part of the scene."
+      },
+      {
+        "question": "Do I need a keyboard or laptop in my photo?",
+        "answer": "The studio supplies the equipment. A standing or waist-up photo with a clear face is enough."
+      },
+      {
+        "question": "Does the output duration match the full preview?",
+        "answer": "The preview shows an extended routine. Your generated clip uses the duration supported by the model and setting you select."
+      }
+    ],
+    "beats": [
+      {
+        "title": "Show the work",
+        "description": "The laptop and cables make the bright room feel like a place for making music."
+      },
+      {
+        "title": "Shift attention to the second performer",
+        "description": "A raised arm or change of stance pulls the eye away from the desk before everyone follows the rhythm."
+      },
+      {
+        "title": "Keep the setup through the switch",
+        "description": "Leaving the equipment in frame gives the dancing a visible contrast with what the figures were doing before."
+      }
+    ]
+  },
+  "bby-wow-dance": {
+    "summary": "Make a Bby Wow party dance video from one portrait, with a walk toward the camera and a deadpan beat under pink lighting.",
+    "scene": "A party crowd fills the back of the shot while the lead walks closer to the camera. The gesture near the mouth and the held look interrupt the flow of people dancing behind them. In this MemeReel scene, your photo becomes the lead in that brief, deliberately awkward moment.",
+    "context": "The title comes from KAROL G’s “BbY WOW,” recorded with Judeline and rusowsky. In this take on the dance trend, a party snack suddenly seems like the most important thing in the room. The approaching figure creates anticipation, the small gesture makes the pause feel conspicuous and the background keeps moving.",
+    "photo": "Start from a bright, neutral portrait with both eyes and the lower face clear. A dark club selfie can already contain the same colored shadows the template is about to add. If you want a strong expression in the close part of the shot, pick a photo taken from near eye level.",
+    "review": "Check that the hand does not hide the whole face during the pause, and that people are still visible behind the main subject. A clip that opens immediately on the stare can lose the sense of someone walking toward you through a party.",
+    "idea": "Use it to make a reaction about leaving the party after getting the good snack. Keep the caption away from the eyes and hands so the expression can do the work.",
+    "faq": [
+      {
+        "question": "Can I choose the food or change the party scene?",
+        "answer": "The gesture and setting are preset for this template. Specific props and details can vary from one generated result to the next."
+      },
+      {
+        "question": "Does the photo need to be taken at a real party?",
+        "answer": "No special setting is required. A clear portrait taken in daylight can be easier to use than a low-light party photo."
+      },
+      {
+        "question": "How is this different from the TikTok studio dance?",
+        "answer": "This clip uses an approach, a reaction and a crowded room. The studio dance template gives more of the screen to continuous full-body movement."
+      }
+    ],
+    "beats": [
+      {
+        "title": "Start inside the party",
+        "description": "Leave enough people and furniture in the opening to establish the room before the lead steps closer."
+      },
+      {
+        "title": "Find the tiny gesture",
+        "description": "The hand near the mouth matters because the camera is already looking at the face."
+      },
+      {
+        "title": "Hold the reaction",
+        "description": "Leave just enough time after the gesture to notice how serious the expression is while the room keeps moving."
+      }
+    ]
+  },
+  "bulin-47": {
+    "summary": "Use one portrait for a Bulin 47-style freestyle scene, with a crowd pressing in, red club lighting and movement close to the camera.",
+    "scene": "In this preview, the lead is surrounded by people in a dim red room. Faces and phones at the edges frame the performer while the camera catches short hand gestures and changes of stance. The result plays like a moment somebody caught inside the crowd.",
+    "context": "The room is what makes the performer look as if they are holding an audience. If the frame shows only the person, it loses that sense of a live set. A moving foreground and small gaps in the crowd give viewers new places to look without having to cut away from the lead.",
+    "photo": "Choose a sharp portrait taken in neutral, even light. Make sure that the eyes, mouth and shoulders are visible. An existing red filter or a strong backlight can erase features before the scene applies another layer of color.",
+    "review": "Review the darkest moment you would use as a thumbnail. If you cannot identify the face, switch to a photo with brighter frontal light. Leave a few people or a raised phone near the edge of the frame so the lead reads as part of a room.",
+    "idea": "Use it as an exaggerated intro for someone who takes over the room when their song comes on. A simple name in the accompanying post gives the crowd a clear person to be there for.",
+    "faq": [
+      {
+        "question": "Does this generate a performance by Bulin 47?",
+        "answer": "The clip is an AI freestyle setup named for the reference. It casts the person in your photo as the lead in a new scene."
+      },
+      {
+        "question": "Does the original song come with the video?",
+        "answer": "Audio depends on the selected model and template configuration. Verify the result before using it, especially if you intend to add a specific track."
+      },
+      {
+        "question": "Should I brighten an already dark portrait before uploading?",
+        "answer": "A well-exposed original is a better first choice. Lifting a very dark or blurry picture may still leave the face without enough detail."
+      }
+    ],
+    "beats": [
+      {
+        "title": "Enter the crowd",
+        "description": "Moving shoulders in the foreground create the feeling of watching from a few feet away."
+      },
+      {
+        "title": "Find the performer",
+        "description": "Look for the clearest face as the lead gestures inside the red light."
+      },
+      {
+        "title": "Notice the raised phones",
+        "description": "They show somebody is watching the performance. Keeping one near the edge of frame helps convey the size of the room."
+      }
+    ]
+  },
+  "burning-bridges": {
+    "summary": "Turn one portrait into the lead of a Burning Bridges office party, with suited coworkers joining an unexpectedly committed performance.",
+    "scene": "A group in office clothes gathers in a function room. People drift behind the lead with drinks and gestures while the lead moves right toward the camera. The preview stays wide enough to show a familiar office gathering turning into a small ensemble performance.",
+    "context": "Viewers expect a toast or a few polite words in that setting. Instead, the lead performs straight to camera and everyone behind seems ready to join. The mismatch between office dress and party confidence makes it an easy reaction for a team chat after an ordinary work milestone.",
+    "photo": "Use a photo where the face, hairline and both shoulders separate clearly from the background. A clean headshot is enough for the lead, but a little more of the torso can help the forward gestures. You can start in everyday clothes and leave the office costume to the scene.",
+    "review": "Watch what the people behind the lead do when the lead comes forward. If a portrait crop leaves out the coworkers, the performance can read as a solo. Try the wide template aspect ratio and make sure the main face is readable when a hand passes near the camera.",
+    "idea": "Use it for a fake office victory parade when a shared spreadsheet finally works. A caption that names the small achievement gives the crowd's unexpectedly enthusiastic response its own punchline.",
+    "faq": [
+      {
+        "question": "Do I need a real office photo?",
+        "answer": "One portrait is the input. The function room, coworkers and office-party atmosphere are supplied by the template."
+      },
+      {
+        "question": "Can I provide photos for the coworkers?",
+        "answer": "This edition has one upload slot for the featured person. It generates the coworkers as part of the group."
+      },
+      {
+        "question": "What makes this different from Hotel Lobby?",
+        "answer": "Burning Bridges uses a crowd and an office gathering. Hotel Lobby concentrates on two performers sharing a hanging mic on a sparse orange stage."
+      }
+    ],
+    "beats": [
+      {
+        "title": "Read the office dress",
+        "description": "The shirts, ties and group of coworkers set up what looks like a normal work gathering."
+      },
+      {
+        "title": "Catch the lead moving forward",
+        "description": "The moment a hand comes toward camera is when the performance feels aimed at the viewer."
+      },
+      {
+        "title": "Check the background response",
+        "description": "The scene stays funny when viewers can tell whether the rest of the group is watching, dancing or simply carrying on."
+      }
+    ]
+  },
+  "charlie-brown-christmas": {
+    "summary": "Turn a portrait into a Charlie Brown Christmas-inspired cartoon, with a photo-to-drawing reveal, winter colors and a red doghouse.",
+    "scene": "The preview starts by showing a recognizable photo. The picture then gives way to a round-faced, simply outlined character against a snowy scene. Details such as the subject's glasses or hairstyle connect the opening image to the drawing, and the bright red roof gives the winter backdrop a fixed point.",
+    "context": "The template takes its holiday reference from the world of Peanuts and A Charlie Brown Christmas. The format is satisfying because viewers can compare two versions of the same face in one small scene. The simpler the result, the more important it is to carry over one feature people recognize.",
+    "photo": "Choose a sharp, front-facing photo with visible hair and whatever feature you want to keep, such as glasses or a distinctive fringe. An evenly lit picture makes it easier to read the edges the drawing will simplify. Leave room above the hair instead of cutting it at the top.",
+    "review": "Pause both before and after the redraw. Check that the glasses, hair or expression still make the character identifiable. If the holiday setting matters, keep the snowy space and roof in the result rather than cropping the drawing like a profile picture.",
+    "idea": "Turn the two stages into a digital Christmas card by sharing the opening image as the cover. Add a short greeting in the post so the drawing can remain the surprise.",
+    "faq": [
+      {
+        "question": "Is this part of the original Peanuts holiday special?",
+        "answer": "The output is a fan-inspired AI transformation of your own portrait. Peanuts publishes information about the original holiday special separately."
+      },
+      {
+        "question": "Can glasses stay on the character?",
+        "answer": "Use a photo where the shape and frame of the glasses are easy to see. The redraw can carry them through, although details vary by result."
+      },
+      {
+        "question": "Will it include music from the TV special?",
+        "answer": "Check the audio that comes with your chosen generation. Use a licensed track if you want to add a specific piece of music when posting."
+      }
+    ],
+    "beats": [
+      {
+        "title": "Recognize the original photo",
+        "description": "Look for the key feature you expect to see again, such as the glasses, hair or shape of the face."
+      },
+      {
+        "title": "Watch the redraw",
+        "description": "As the photo gives way to the cartoon, check which lines carry the likeness from one image to the next."
+      },
+      {
+        "title": "Locate the red roof",
+        "description": "The snow and doghouse make the new drawing feel like a winter scene with a familiar setting."
+      }
+    ]
+  },
+  "gangstas-paradise": {
+    "summary": "Create a Gangsta’s Paradise performance clip from one photo, with a cloaked lead, a microphone and a choir in a blue-lit hall.",
+    "scene": "This MemeReel version puts the main performer in a dark, vaulted space. A group of figures behind the lead makes it look like an ensemble, while the microphone and closer views establish where to look. The cold lighting and dark costume turn a familiar performance setup into a fantasy scene.",
+    "context": "The appeal is the collision between a modern vocal performance and a hall that looks as if it belongs to another genre. The room supplies the drama and the supporting group adds a sense of scale. A clear face at the center stops all that atmosphere from overwhelming the actual performer.",
+    "photo": "Use an evenly lit portrait with the jaw, shoulders and shape of the hair visible. Details in an already shadowed face can disappear again when the scene gives it a dark costume. A source with a relaxed mouth and no hand over the chin is easier to use for a singing pose.",
+    "review": "Check a wide shot for the choir, then see whether the featured face reads in the closer moment. If the lead disappears into the costume, start with a more evenly lit photo. Keep the wide composition if the room and choir are part of the joke.",
+    "idea": "Try it as a reaction to a mundane task that somehow turned into a long quest. A caption about submitting a weekly report can be enough to set up the wildly serious staging.",
+    "faq": [
+      {
+        "question": "Which Gangsta’s Paradise setting does this page use?",
+        "answer": "This template uses a gothic, blue-lit hall with an ensemble behind the lead. It is a performance scene rather than a general music-video editor."
+      },
+      {
+        "question": "Can I upload another singer or my own recording?",
+        "answer": "The published setup takes one image for the lead. It has no custom voice recording field."
+      },
+      {
+        "question": "Does the template supply rights to the original track?",
+        "answer": "If you choose to use the original song, use a track offered under your posting platform’s licensing terms. Audio options in the generator vary by model."
+      }
+    ],
+    "beats": [
+      {
+        "title": "Explore the room",
+        "description": "The size of the hall and rows of dark figures show why the lead feels part of a big performance."
+      },
+      {
+        "title": "Locate the main voice",
+        "description": "The mic, face and direction of the cloak lead the eye to the center as the performer turns."
+      },
+      {
+        "title": "Read the blue light",
+        "description": "Cool light outlines the silhouettes. Check the face in a closer shot so the mood does not take over the whole image."
+      }
+    ]
+  },
+  "give-it-all": {
+    "summary": "Put a familiar face under the hanging mic in Give It All, a nighttime performance clip framed by marquee lights and a close crowd.",
+    "scene": "The preview looks like a public set caught at street level. The performer is close enough for viewers to follow their face and hands, with people around the mic and warm signs behind. It feels less like a polished studio take and more like a crowd forming around a good moment.",
+    "context": "The hanging mic gives the performer a fixed point inside a busy image. Key gestures can pull away from it and come back, so viewers can read the performance from the body even with the volume down. The surrounding crowd helps explain why the lead is giving it so much energy.",
+    "photo": "Choose a clear portrait with the mouth, chin and cheeks unobscured. A photo with a hand, cup or mic already in front of the lips offers less usable detail. A little visible shoulder area can also help when the generated performer turns.",
+    "review": "Check whether the lead and mic are both easy to locate as the camera follows the performance. If a gesture or another person keeps blocking the face, pick a cleaner source shot and make sure the bright marquee does not become the only thing visible at phone size.",
+    "idea": "Use it to introduce a friend who volunteers first for karaoke. Let the setting sell that they have a crowd, then name the event or occasion in the caption.",
+    "faq": [
+      {
+        "question": "Do I need to have a microphone in my photo?",
+        "answer": "A clean portrait works on its own. The mic, lights and crowd belong to the template."
+      },
+      {
+        "question": "Can I upload custom lyrics?",
+        "answer": "This generator uses a preset performance scene and has no lyrics field. Add custom text to your caption or put it into the downloaded video separately."
+      },
+      {
+        "question": "How is this different from the Bulin 47 template?",
+        "answer": "Give It All centers on a hanging mic and a street-side stage. Bulin 47 focuses on a tight club crowd under red lighting."
+      }
+    ],
+    "beats": [
+      {
+        "title": "Find the hanging mic",
+        "description": "It marks the spot where the performer belongs even as people move around them."
+      },
+      {
+        "title": "Watch the hand gestures",
+        "description": "The lead sometimes plays to the room and sometimes toward the mic, so look where their shoulders point."
+      },
+      {
+        "title": "Check the audience edge",
+        "description": "A couple of visible reactions establish an impromptu show much faster than an isolated face shot."
+      }
+    ]
+  },
+  "gta-5-goodbye": {
+    "summary": "Create a GTA 5 Goodbye tribute from one portrait, with an old crew at sunset and the feel of leaving a familiar game world behind.",
+    "scene": "The preview returns to a warm coastal setting where several characters meet and say goodbye. The soft light and pauses make the characters more important than the surroundings, even when vehicles and water appear. Your upload casts the central person in that farewell.",
+    "context": "This fan format works as a goodbye to a period of time as much as to a game. Viewers can bring their own memories to a brief meeting, the sunset and the final separation. Letting the figures share the frame for a moment gives the farewell a clearer reason than opening immediately on someone driving away.",
+    "photo": "Choose one front-facing or slight three-quarter portrait with both eyes and a distinctive hairstyle visible. That makes the main role easier to recognize through wider group views and warmer light. Avoid a photo where a friend’s face or shoulder overlaps the person's head.",
+    "review": "The sample is longer than some models allow. If you choose a shorter output, look for at least one moment where the lead is visibly with the group and one where they begin to part. If there is only a portrait under sunset light, the idea of leaving might get lost.",
+    "idea": "Use it to close a chapter, such as the end of a shared gaming night or the last day in a favorite place. A date or one line about a real memory can make the detail feel specific to the people watching.",
+    "faq": [
+      {
+        "question": "Is this clip footage from Grand Theft Auto V?",
+        "answer": "It is a GTA V-inspired AI tribute. The generated characters and scenes are separate from the game's official footage."
+      },
+      {
+        "question": "Does it require an exact 30-second render?",
+        "answer": "The preview is an extended example. The generator uses the durations supported by the chosen model, and shorter cuts may leave out some story beats."
+      },
+      {
+        "question": "Can everyone in the crew come from my photos?",
+        "answer": "The generator uses one lead portrait. Other characters are part of the farewell setup."
+      }
+    ],
+    "beats": [
+      {
+        "title": "Place the crew at sunset",
+        "description": "Seeing familiar-looking figures together is the first clue that this is about a relationship, even before they speak or move."
+      },
+      {
+        "title": "Check the close moments",
+        "description": "Hands, steps and small reactions make the goodbye personal. Look for a beat that connects the lead to the group."
+      },
+      {
+        "title": "Follow the departure",
+        "description": "Keep a visible change in distance, position or location so the ending feels like a departure."
+      }
+    ]
+  },
+  "hit-the-road-dude": {
+    "summary": "Use one photo to make a Hit the Road Dude reaction video, starring as the person leaning out of a white pickup’s window.",
+    "scene": "The truck window does the work of a stage frame. The lead leans into it, holds for a beat, then makes a much bigger expression than the ordinary roadside setup suggests. The preview stays close enough for the interruption to feel as though it is directed at whoever is watching.",
+    "context": "The joke travels well because it does not need much of a backstory. A short setup in your caption can tell people what the driver is reacting to. The look and the movement out of the window can then answer the caption without anyone needing to explain the rest of the scene.",
+    "photo": "Choose a head-and-shoulders portrait with the jaw, mouth and eyes all visible. Neutral light and a slightly open pose make it easier to recognize the face when it turns. Avoid a hand over the lower face or strong reflections from an actual car window.",
+    "review": "Watch the waiting beat and the reaction at normal speed. Keep enough of the pickup and its window to tell where the person is leaning from. If the mouth is hard to read when the reaction peaks, try a clearer face photo without facial obstructions.",
+    "idea": "Send it as a reply to a friend suggesting an unnecessarily long detour. A caption about the driver seeing one more change to the route gives the listener their part without changing the scene.",
+    "faq": [
+      {
+        "question": "Do I need access to a pickup truck?",
+        "answer": "The truck and window come from the template. Upload one photo of the person you want to cast as the driver."
+      },
+      {
+        "question": "Can I tell the driver exactly what to say?",
+        "answer": "This page has no custom line or voice field. If you need exact wording, use a timed subtitle or your own permitted audio after download."
+      },
+      {
+        "question": "Can the reaction work with the sound off?",
+        "answer": "Yes, if the expression and window remain visible. A short caption can explain what prompted the reaction."
+      }
+    ],
+    "beats": [
+      {
+        "title": "Show the white truck",
+        "description": "The window frame puts the driver in context right away, even if you only watch the top half of the shot."
+      },
+      {
+        "title": "Wait a beat",
+        "description": "The expression lands more clearly after there is time to register who is looking out of the cab."
+      },
+      {
+        "title": "Catch the reaction",
+        "description": "Keep the mouth and eyes readable during the sharpest motion. The vehicle can still be visible around the face."
+      }
+    ]
+  },
+  "huss-huss-huss": {
+    "summary": "Cast one portrait in the Huss Huss Huss dance, a living-room duo routine with energetic jumps, turns and claps.",
+    "scene": "At the start the pair have enough room to establish their positions. The routine progresses from moves close to the floor into a noticeably bigger airborne beat, then returns to the two-person framing. Your image is used for the featured dancer.",
+    "context": "The home setting makes the scale of the jumps feel surprising. Viewers see furniture and expect a small routine, then have to follow a much bigger move. Keeping both performers in view makes it possible to see when they work together and where the lead departs from the rhythm.",
+    "photo": "Use a standing full-body photo if you have one, with room above the hair and below the feet. Pick a shot with both arms separate from the torso and one clearly identifiable subject. A tidy background helps the outline remain distinct during turns.",
+    "review": "Check the highest motion and the nearest return to the floor. If the head or feet disappear, use a wider source photo and keep the vertical frame. If the result is short, prioritize seeing one whole jump or turn over seeing a fragment of every step.",
+    "idea": "Try it as the answer to someone asking whether you are having a quiet night in. It helps if the caption sets the expectation before viewers see who is dancing beside the sofa.",
+    "faq": [
+      {
+        "question": "Can I upload my dance partner’s photo too?",
+        "answer": "This edition uses one photo for the featured dancer. The other dancer belongs to the generated scene."
+      },
+      {
+        "question": "Do I have to recreate the jumps in my source photo?",
+        "answer": "An upright still image is enough. There is no need to perform or film the routine to use this generator."
+      },
+      {
+        "question": "How much headroom should I leave?",
+        "answer": "Show the complete head and leave a visible margin above it. Watch the finished jump on a phone to check the frame still contains the person."
+      }
+    ],
+    "beats": [
+      {
+        "title": "Fix the two starting positions",
+        "description": "The living-room furniture makes it easy to see where each dancer stands."
+      },
+      {
+        "title": "Watch the jump against the room",
+        "description": "The height is clear when the floor and the lead's feet are both visible before takeoff."
+      },
+      {
+        "title": "Find the return to rhythm",
+        "description": "Watch for the landing or clap that brings the two-person scene back together."
+      }
+    ]
+  },
+  "nostalgia": {
+    "summary": "Make a NostalgIA video from one portrait, casting yourself in a retro chocolate ad with big reactions and old television-style framing.",
+    "scene": "The preview uses a small ad-like frame and a product close to the performer. The lead presents it, interacts with the snack and looks unusually delighted for the size of the moment. Pauses, bright product details and expressive close-ups make it feel like a commercial you half remember.",
+    "context": "The joke is less about the product than how completely advertising once asked a performer to believe in it. The tighter ad frame and big reaction make a familiar face look as if it belongs in an old campaign. An otherwise ordinary object becomes memorable because the whole picture insists that it is exciting.",
+    "photo": "Select a well-lit face photo with a visible mouth, chin and hands if possible. Photos taken on a phone are fine. Avoid a prop already covering the lips or an intense vintage filter that paints over the face the template needs to recognize.",
+    "review": "Review the product beat and the biggest expression. If both come at once and you only see the prop, switch to an image with a clearer profile or keep more breathing room around the face. The inset framing in the preview is part of the ad treatment.",
+    "idea": "Use it to make a mock commercial for an inside joke, such as the snacks from a school trip. A caption naming the place or year can give the retro styling a memory to attach to.",
+    "faq": [
+      {
+        "question": "Do I need to upload an old photograph?",
+        "answer": "A recent, clearly lit portrait works. The template adds the throwback look and commercial staging."
+      },
+      {
+        "question": "Can I replace the chocolate with my own brand?",
+        "answer": "There is no product or logo upload in this version. Treat the snack as scene dressing and use your own editor if exact branding is required."
+      },
+      {
+        "question": "Is a letterboxed preview a sign my portrait is too small?",
+        "answer": "A smaller inset image is part of this sample’s TV-ad look. The upload still needs to meet the size requirements shown by the generator."
+      }
+    ],
+    "beats": [
+      {
+        "title": "Notice the small TV frame",
+        "description": "The inset and ad composition tell you this is a commercial-style scene before the lead reaches for the snack."
+      },
+      {
+        "title": "Find the product beat",
+        "description": "The chocolate beside the face sets up the pitch. Look for the moment the prop is clear but the expression still reads."
+      },
+      {
+        "title": "Let the reaction finish",
+        "description": "Give the smile or surprised expression a moment to register before the next graphic or change in framing."
+      }
+    ]
+  },
+  "ozil-goal": {
+    "summary": "Take the leading role in an Özil Goal video from one photo, with a floodlit pitch, a keeper to beat and a composed finish.",
+    "scene": "The preview follows a player developing a chance under the stadium lights. It cuts the action around the player, the ball and the defenders. Your photo is used to cast the player taking the run, with the position of the goalkeeper and net helping make sense of each move.",
+    "context": "The title recalls Mesut Özil’s solo goal for Arsenal against Ludogorets in the 2016–17 Champions League. What makes that reference memorable is the composure after getting past the goalkeeper. In this template, a visible ball and well-spaced defenders can carry more of that story than a dramatic close-up of the lead.",
+    "photo": "Use a standing photo with a clear face and some visible shoulders or torso. A sports kit is optional. If you only have a full-body picture, use one where the face is still distinct enough to recognize in the portrait preview.",
+    "review": "Follow the ball between the lead, the keeper and the goal in the finished clip. If the run starts clearly but ends without a visible finish, choose a longer supported duration and keep enough pitch to see where the shot is headed.",
+    "idea": "Try it as a response to a tiny victory in five-a-side or a decisive move in a video game. Let the football action play before explaining what the imaginary highlights are actually celebrating.",
+    "faq": [
+      {
+        "question": "Does this recreate the exact match footage?",
+        "answer": "This is an AI football reenactment with a new lead. UEFA’s video shows the actual goal against Ludogorets."
+      },
+      {
+        "question": "Can I choose the team crest or stadium?",
+        "answer": "The scene supplies the kit and pitch. The generator does not offer separate controls for the club crest, opponent or venue."
+      },
+      {
+        "question": "What makes the finish recognizable?",
+        "answer": "Make sure the ball, keeper and goal remain visible. Getting past the keeper and keeping the finish calm are more important than any particular camera angle."
+      }
+    ],
+    "beats": [
+      {
+        "title": "Find the space ahead",
+        "description": "The run needs enough pitch around the player for the viewer to see where they are heading."
+      },
+      {
+        "title": "Watch the keeper commit",
+        "description": "The goalkeeper's movement gives the lead an obstacle and makes the next touch seem deliberate."
+      },
+      {
+        "title": "Keep the goal in view",
+        "description": "The direction of the final touch is clearer if the ball and the net remain visible together."
+      }
+    ]
+  },
+  "pedra-do-sal": {
+    "summary": "Use one portrait to make a Pedra do Sal-style street party video with a central dancer, bright night lights and a crowd moving around them.",
+    "scene": "The preview puts the viewer at the edge of a nighttime gathering. The main subject turns and dances near the camera as people continue to move behind them. The bright lights and crowded framing make this feel like a few seconds taken from a much bigger event.",
+    "context": "Pedra do Sal is a place in Rio de Janeiro with a history tied to Afro-Brazilian culture and samba gatherings. This AI scene draws on the feeling of being inside a street party there. The moving crowd matters because it lets the featured dancer react to a shared social space instead of performing against a blank set.",
+    "photo": "Pick a photo with an evenly lit face and a clear outline around the shoulders. A strong silhouette will still stand out when the scene adds bright bulbs and several people. Avoid a party photo in which another person is pressed against the lead's hair or face.",
+    "review": "Check the turn toward the camera and how much of the gathering remains visible. If one light overwhelms the face, try a more evenly lit source. If the setting matters to your story, leave a few people and some night atmosphere in the crop.",
+    "idea": "Use it to imagine the moment a quiet friend becomes the center of the dance floor. If you mention the real place, name Rio and the samba gathering tradition so viewers can distinguish the AI scene from a travel recording.",
+    "faq": [
+      {
+        "question": "Is this footage from a Pedra do Sal event?",
+        "answer": "The render is an AI street-party scene. Pedra do Sal itself is a real place in Rio with a distinct cultural history."
+      },
+      {
+        "question": "Do I need a night photo taken in Brazil?",
+        "answer": "Any clear portrait can work as the lead. The night setting is part of the template."
+      },
+      {
+        "question": "What should I leave in the background?",
+        "answer": "Keep some of the crowd and lights visible. Those elements explain that the dancer is part of a gathering."
+      }
+    ],
+    "beats": [
+      {
+        "title": "Locate the dancer near the camera",
+        "description": "Party lights and the crowd make the bright foreground easy to interpret."
+      },
+      {
+        "title": "Follow the turn",
+        "description": "The lead's glance or arm movement can separate them from everyone moving behind them."
+      },
+      {
+        "title": "Keep a little of the street",
+        "description": "Leaving a few people and light sources in frame gives the close shot a sense of place."
+      }
+    ]
+  },
+  "tiny-desk-outstanding": {
+    "summary": "Cast one portrait in a square Tiny Desk Outstanding-inspired performance, with a cluttered desk set and a knowing look toward the camera.",
+    "scene": "The preview feels deliberately close. The performer leans in wearing recognizable stage styling, with shelves, objects and other figures putting the face in the context of a small live session. The square composition concentrates attention on the expression without throwing away the busy background.",
+    "context": "The reference combines the intimacy of NPR Music’s Tiny Desk format with Charlie Wilson’s performance of “Outstanding,” a Gap Band song. The meme version is easy to play as a reaction. A look toward the viewer can read like a performer spotting somebody in the room who knows what the song means.",
+    "photo": "Use one close, evenly lit portrait with a sharp face. If you want the AI performer to be identifiable in a hat or glasses, start with enough visible eyes, nose and mouth in the source. Photos where several people overlap can make it harder to choose a lead.",
+    "review": "Review the lean toward the camera. Viewers should still recognize the person and see enough desk or shelf detail to tell that this is a small performance setup. Start with the square framing, and leave room before cropping it into a tall social layout.",
+    "idea": "Try it as a reaction to a minor achievement that deserves unexpectedly serious applause. A caption naming the achievement does more for this scene than covering the desk with extra graphics.",
+    "faq": [
+      {
+        "question": "Is this an NPR Tiny Desk Concert recording?",
+        "answer": "No. MemeReel makes an AI performance inspired by the format. NPR Music publishes the original Charlie Wilson concert separately."
+      },
+      {
+        "question": "Can I choose the rest of the band?",
+        "answer": "The generator uses one portrait for the featured performer. The surrounding people and set are part of the template."
+      },
+      {
+        "question": "Will my output include “Outstanding”?",
+        "answer": "Check your model’s audio options and listen to the result. If you want the actual track, look for an authorized option when you publish."
+      }
+    ],
+    "beats": [
+      {
+        "title": "Find the desk-side clues",
+        "description": "Shelves, props and people create the small-room concert feeling before the lead moves."
+      },
+      {
+        "title": "Watch the lean",
+        "description": "The face becomes easier to read as the performer comes closer or looks toward the lens."
+      },
+      {
+        "title": "Give the reaction room",
+        "description": "The square frame leaves background at both edges while keeping the viewer's attention on the expression."
+      }
+    ]
+  },
+  "window-peeper": {
+    "summary": "Make a Window Peeper video from one photo, revealing a diner behind a lit window who suddenly realizes they are being watched.",
+    "scene": "The shot begins at a distance with a nighttime building. It moves toward a bright window, where someone is quietly sitting at a table. Recognition arrives in stages: first which window to look at, then who is inside, then whether that person has noticed the camera.",
+    "context": "The format works because there are two reveals in one shot. For a moment the viewer is looking for a person, and the next moment the person seems to look back. The frame around the window marks a boundary between the public view and the private little activity, so even a mild reaction can feel funny.",
+    "photo": "Pick a sharp, front-facing head-and-shoulders image with visible eyes and mouth. Use a photo of yourself or a person who has agreed to be included. A face partially covered in the original is harder to recognize after the scene puts it behind glass.",
+    "review": "Watch the approach at phone size. The window and eating action should make sense before the person looks back. If the face is too small, try an evenly lit portrait with a clearer outline, and preserve the window frame so the distance still feels intentional.",
+    "idea": "Use it for a joke about being caught eating the leftovers you said you would save. Let the window become visible before the caption tells people what the diner is doing.",
+    "faq": [
+      {
+        "question": "Do I have to film through a real window?",
+        "answer": "The generator builds the setting and camera movement from the template. Upload just the portrait for the fictional scene."
+      },
+      {
+        "question": "Can I put several people behind the window?",
+        "answer": "This version casts one featured diner from one photo. There is no separate upload slot for others in the room."
+      },
+      {
+        "question": "What if the opening is too dark?",
+        "answer": "It is a nighttime setup, so a bright window helps guide the eye. Use a clear source photo and check the approach at normal phone brightness before deciding where to crop."
+      }
+    ],
+    "beats": [
+      {
+        "title": "Scan the building",
+        "description": "The dark windows help one lit opening stand out, giving the camera a believable destination."
+      },
+      {
+        "title": "Find the person at the table",
+        "description": "The eating gesture establishes that the person was occupied before the camera got close."
+      },
+      {
+        "title": "Watch for the look back",
+        "description": "The shot changes meaning when the person notices the viewer. The window frame keeps the two sides of the joke visible."
+      }
+    ]
+  }
+}

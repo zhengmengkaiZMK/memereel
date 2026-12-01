@@ -8,12 +8,15 @@ import { Sidebar } from './sidebar';
 export function DashboardLayout({
   children,
   sidebar,
+  className,
 }: {
   children: ReactNode;
   sidebar: SidebarType;
+  className?: string;
 }) {
   return (
     <SidebarProvider
+      className={className}
       style={
         {
           '--sidebar-width': 'calc(var(--spacing) * 72)',

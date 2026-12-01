@@ -2,12 +2,14 @@ import type { MetadataRoute } from 'next';
 
 import { envConfigs } from '@/config';
 import { defaultLocale, locales } from '@/config/locale';
+import { templateSlugs } from '@/shared/blocks/memereel/catalog';
 import { getPosts, getPostsAndCategories, PostStatus, PostType } from '@/shared/models/post';
 
 export const dynamic = 'force-dynamic';
 
 const pages = [
   '/', '/ai-image-generator', '/ai-video-generator', '/ai-music-generator',
+  '/trends', '/templates', ...templateSlugs.map((slug) => `/templates/${slug}`), '/ai-influencer',
   '/reference-studio', '/pricing', '/subscribe', '/blog', '/docs',
   '/privacy-policy', '/terms-of-service', '/updates',
 ];

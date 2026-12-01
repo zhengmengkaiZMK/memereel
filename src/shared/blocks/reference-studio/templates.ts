@@ -5,8 +5,11 @@ export interface TemplateDef {
   colors: readonly [string, string];
   prompt: string;
   aspectRatio?: string;
+  preferredDuration?: number;
   slots?: 1 | 2 | 3 | 4;
   images?: readonly (string | null)[];
+  poster?: string;
+  referenceVideo?: string;
   previewVideo?: string | null;
   uploadHint?: string;
   uploadHints?: readonly (string | null)[];

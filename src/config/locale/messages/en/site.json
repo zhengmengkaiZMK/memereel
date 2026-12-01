@@ -3,8 +3,8 @@
   "video": "Video Studio",
   "image": "Image Studio",
   "pricing": "Pricing",
-  "blog": "Journal",
-  "activity": "Generation history",
+  "blog": "Blog",
+  "activity": "Generation History",
   "account": "Account",
   "resources": "Resources",
   "docs": "Guide",
@@ -12,26 +12,15 @@
   "privacy": "Privacy",
   "terms": "Terms",
   "home": {
-    "title": "MemeReel — AI Video and Image Studio",
-    "headline": "Make the bit.",
-    "accent": "Roll the clip.",
-    "description": "Make short videos and expressive images from text, photos, and supported visual references in MemeReel.",
-    "cta": "Create a video",
-    "secondary": "Create an image",
-    "imageAlt": "An orange cat at a miniature microphone against a yellow studio backdrop",
-    "caption": "Concept still · Late-night cat",
-    "workflows": "Pick a way to create",
-    "motion": {
-      "title": "Video from text or photos",
-      "description": "Describe the action or start with a photo. Choose a model for your scene."
-    },
-    "still": {
-      "title": "Image from an idea",
-      "description": "Write an image prompt or upload a photo to guide the result."
-    },
-    "reference": {
-      "title": "Video from a reference",
-      "description": "Choose a configured motion reference and add your own photos."
+    "title": "MemeReel | Make Your Own Viral Meme Videos Online",
+    "headline": "Make your own",
+    "accent": "viral meme videos.",
+    "description": "Pick a meme video you love, add your photo, and hit Generate to make your own version for social media. No prompts or editing needed.",
+    "cta": "Create now",
+    "secondary": "Browse templates",
+    "metadata": {
+      "title": "MemeReel | Make Your Own Viral Meme Videos Online",
+      "description": "Pick a meme video you love, add your photo, and hit Generate to make your own version for social media. No prompts or editing needed."
     }
   },
   "subscriptions": {
@@ -41,5 +30,10 @@
   "referenceStudio": {
     "title": "Reference Video Studio | MemeReel",
     "description": "Use the motion in a configured clip as a guide for a video featuring your own subject."
-  }
+  },
+  "trends": "Latest Trends",
+  "templates": "All Templates",
+  "influencer": "AI Influencer",
+  "menu": "Open menu",
+  "signInHistory": "Sign in to see your generation history."
 }

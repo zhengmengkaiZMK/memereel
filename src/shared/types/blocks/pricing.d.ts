@@ -26,6 +26,7 @@ export interface PricingItem {
   amount: number; // default price amount
   price?: string; // default price text
   original_price?: string; // default original price text
+  list_amount?: number; // regular price in minor currency units
   currencies?: PricingCurrency[]; // alternative currencies with different prices
 
   unit?: string;

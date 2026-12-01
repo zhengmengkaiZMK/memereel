@@ -1,0 +1,208 @@
+import type { TemplateId } from '../catalog';
+import englishDetails from './en.json';
+import chineseDetails from './zh.json';
+
+type TemplateDetail = {
+  summary: string;
+  scene: string;
+  beats: { title: string; description: string }[];
+  context: string;
+  photo: string;
+  review: string;
+  idea: string;
+  faq: { question: string; answer: string }[];
+};
+
+const details = {
+  en: englishDetails,
+  zh: chineseDetails,
+} satisfies Record<'en' | 'zh', Record<TemplateId, TemplateDetail>>;
+
+export function getTemplateDetail(
+  id: TemplateId,
+  locale: string
+): TemplateDetail {
+  return details[locale === 'zh' ? 'zh' : 'en'][id];
+}
+
+// Pick alternatives that share a setting, technique, or use for the finished clip.
+export const relatedTemplateIds = {
+  'never-let-her-pay': [
+    'first-time-fancy-cafe',
+    'grandpa-handles-dinner',
+    'window-peeper',
+  ],
+  'ba-ba-ba-dance': ['tiktok-dance', 'huss-huss-huss', 'alors-on-danse'],
+  'aura-farming': ['vossi-bop-dance', 'gta-6-jet-ski-dog', 'hand-of-god'],
+  'gta-6-jet-ski-dog': ['gta-6-style', 'gta-5-goodbye', 'aura-farming'],
+  'santa-nice-list': [
+    'dance-with-santa',
+    'charlie-brown-christmas',
+    'flower-bouquet-with-face',
+  ],
+  'flower-bouquet-with-face': [
+    'santa-nice-list',
+    'bicep-heart',
+    'charlie-brown-christmas',
+  ],
+  'grandpa-handles-dinner': [
+    'never-let-her-pay',
+    'first-time-fancy-cafe',
+    'nostalgia',
+  ],
+  'first-time-fancy-cafe': [
+    'never-let-her-pay',
+    'window-peeper',
+    'hit-the-road-dude',
+  ],
+  'hotel-lobby': ['give-it-all', 'gangstas-paradise', 'tiny-desk-outstanding'],
+  '365-elevator-trend': [
+    'pimpwalk-entrance',
+    'hotel-lobby',
+    'first-time-fancy-cafe',
+  ],
+  'twilight-baseball-scene': ['ozil-goal', 'gangstas-paradise', 'hand-of-god'],
+  'sasha-la-catrina': [
+    'hand-of-god',
+    'charlie-brown-christmas',
+    'wassup-in-a-minute',
+  ],
+  'dance-with-santa': [
+    'santa-nice-list',
+    'charlie-brown-christmas',
+    'huss-huss-huss',
+  ],
+  'bicep-heart': [
+    'flower-bouquet-with-face',
+    'vossi-bop-dance',
+    'tiktok-dance',
+  ],
+  'gta-6-style': [
+    'gta-6-jet-ski-dog',
+    'gta-5-goodbye',
+    'twilight-baseball-scene',
+  ],
+  'hand-of-god': [
+    'sasha-la-catrina',
+    'charlie-brown-christmas',
+    'aura-farming',
+  ],
+  'tiktok-dance': ['ba-ba-ba-dance', 'vossi-bop-dance', 'bby-wow-dance'],
+  'vossi-bop-dance': ['aura-farming', 'tiktok-dance', 'ba-ba-ba-dance'],
+  'pimpwalk-entrance': [
+    '365-elevator-trend',
+    'bby-wow-dance',
+    'hit-the-road-dude',
+  ],
+  'wassup-in-a-minute': [
+    'charlie-brown-christmas',
+    'sasha-la-catrina',
+    'bicep-heart',
+  ],
+  'alors-on-danse': ['ba-ba-ba-dance', 'hotel-lobby', 'burning-bridges'],
+  'bby-wow-dance': ['pedra-do-sal', 'bulin-47', 'pimpwalk-entrance'],
+  'bulin-47': ['give-it-all', 'pedra-do-sal', 'bby-wow-dance'],
+  'burning-bridges': ['alors-on-danse', 'tiny-desk-outstanding', 'hotel-lobby'],
+  'charlie-brown-christmas': [
+    'santa-nice-list',
+    'dance-with-santa',
+    'wassup-in-a-minute',
+  ],
+  'gangstas-paradise': [
+    'hotel-lobby',
+    'give-it-all',
+    'twilight-baseball-scene',
+  ],
+  'give-it-all': ['bulin-47', 'hotel-lobby', 'gangstas-paradise'],
+  'gta-5-goodbye': ['gta-6-style', 'gta-6-jet-ski-dog', 'nostalgia'],
+  'hit-the-road-dude': [
+    'window-peeper',
+    'pimpwalk-entrance',
+    'first-time-fancy-cafe',
+  ],
+  'huss-huss-huss': ['ba-ba-ba-dance', 'dance-with-santa', 'tiktok-dance'],
+  nostalgia: [
+    'charlie-brown-christmas',
+    'grandpa-handles-dinner',
+    'gta-5-goodbye',
+  ],
+  'ozil-goal': ['twilight-baseball-scene', 'aura-farming', 'gta-6-style'],
+  'pedra-do-sal': ['bulin-47', 'bby-wow-dance', 'aura-farming'],
+  'tiny-desk-outstanding': ['give-it-all', 'burning-bridges', 'hotel-lobby'],
+  'window-peeper': [
+    'hit-the-road-dude',
+    'first-time-fancy-cafe',
+    'never-let-her-pay',
+  ],
+} satisfies Record<TemplateId, readonly [TemplateId, TemplateId, TemplateId]>;
+
+// References for cultural and creative context. Social posts and view counts
+// come from the separate, verified trend records in the catalog.
+export const contextSources: Partial<
+  Record<TemplateId, { url: string; name: readonly [string, string] }>
+> = {
+  'aura-farming': {
+    url: 'https://www.indonesia.travel/us/en/travel-ideas/culture/mengenal-pacu-jalur-lomba-dayung-khas-riau-yang-sarat-makna',
+    name: [
+      'Indonesia Travel on Pacu Jalur',
+      '印度尼西亚旅游局：Pacu Jalur 赛舟传统',
+    ],
+  },
+  'twilight-baseball-scene': {
+    url: 'https://www.youtube.com/watch?v=7QSlfHImt3w',
+    name: [
+      'The Twilight Saga · Original baseball scene',
+      '《暮光之城》官方棒球片段',
+    ],
+  },
+  'sasha-la-catrina': {
+    url: 'https://ich.unesco.org/en/RL/day-of-the-dead-heritage-00054',
+    name: [
+      'UNESCO on Mexico’s Day of the Dead',
+      '联合国教科文组织：墨西哥亡灵节',
+    ],
+  },
+  'vossi-bop-dance': {
+    url: 'https://www.youtube.com/watch?v=9ClYy0MxsU0',
+    name: ['Stormzy · Official Vossi Bop video', 'Stormzy 官方《Vossi Bop》MV'],
+  },
+  'alors-on-danse': {
+    url: 'https://www.youtube.com/watch?v=VHoT4N43jK8',
+    name: [
+      'Stromae · Official Alors on danse video',
+      'Stromae 官方《Alors on danse》MV',
+    ],
+  },
+  'bby-wow-dance': {
+    url: 'https://music.apple.com/us/song/6796864754',
+    name: [
+      'KAROL G, Judeline and rusowsky · BbY WOW',
+      'KAROL G、Judeline 和 rusowsky 的《BbY WOW》',
+    ],
+  },
+  'charlie-brown-christmas': {
+    url: 'https://www.peanuts.com/classic-holiday-specials',
+    name: ['Peanuts · Classic Holiday Specials', 'Peanuts 官方节日特辑介绍'],
+  },
+  'ozil-goal': {
+    url: 'https://www.uefa.com/uefachampionsleague/history/video/0233-0e67a792c686-63636171ff4f-1000--watch-classic-ozil-goal-against-ludogorets/',
+    name: [
+      'UEFA · Özil’s goal against Ludogorets',
+      '欧足联：厄齐尔对卢多戈雷茨的进球',
+    ],
+  },
+  'pedra-do-sal': {
+    url: 'https://www.ccpar.rio/en/pedra-do-sal/',
+    name: [
+      'Rio de Janeiro · Pedra do Sal',
+      '里约热内卢：Pedra do Sal 历史介绍',
+    ],
+  },
+  'tiny-desk-outstanding': {
+    url: 'https://www.youtube.com/watch?v=J3jUEB7qmt8',
+    name: [
+      'NPR Music · Charlie Wilson: Tiny Desk Concert',
+      'NPR Music：查理·威尔逊 Tiny Desk 演出',
+    ],
+  },
+};

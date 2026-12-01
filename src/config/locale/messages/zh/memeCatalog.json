@@ -1,0 +1,374 @@
+{
+  "hero": {
+    "select": "查看{name}",
+    "previous": "上一段视频",
+    "next": "下一段视频",
+    "play": "播放背景视频",
+    "pause": "暂停背景视频",
+    "demoClip": "示例视频",
+    "trendClip": "精选视频"
+  },
+  "weekly": {
+    "title": "本周流行趋势",
+    "description": "挑一个你喜欢的短视频玩法，拍成自己的版本。",
+    "demoDescription": "本周社交平台趋势核验期间，可以先看看这些模板预览。",
+    "all": "查看全部趋势"
+  },
+  "steps": {
+    "title": "制作流程",
+    "description": "三步把一张照片变成一条短视频。",
+    "pick": {
+      "title": "选择模板",
+      "description": "先预览视频，再选一个想复刻的场景。"
+    },
+    "upload": {
+      "title": "上传照片",
+      "description": "选一张自己、朋友或宠物的清晰照片。"
+    },
+    "download": {
+      "title": "生成并下载",
+      "description": "MemeReel 会为你生成专属版本，完成后即可下载分享。"
+    }
+  },
+  "generator": {
+    "title": "生成你的梗视频",
+    "description": "选择模板，上传照片，即可生成你自己的版本。",
+    "pick": "视频模板",
+    "loading": "正在加载视频生成器…",
+    "featured": "精选视频模板",
+    "trending": "本周热门视频"
+  },
+  "suggested": {
+    "title": "发现更多视频模板",
+    "description": "从电影感场景到宠物短片，试试不同的玩法。",
+    "all": "查看全部模板"
+  },
+  "cta": {
+    "title": "现在就做出你的第一条梗视频",
+    "description": "选段视频，加一张照片，做成你自己的版本。",
+    "action": "开始创作"
+  },
+  "trends": {
+    "title": "最新趋势",
+    "description": "看看最近收录了哪些梗视频，以及哪些玩法有最高的已记录播放量。",
+    "latestTitle": "最新爆火",
+    "latestDescription": "近期收录的视频优先显示。已核验条目会链接到社交平台原帖，并显示收录日期、核验日期及可查到的公开播放量。",
+    "popularTitle": "历史最热",
+    "popularDescription": "按来源帖子的已记录播放量排序。播放量为记录当时的平台数据，会随时间变化。",
+    "demo": "标有「示例」的是模板预览。来源原帖和播放量核实后会显示在这里。",
+    "metadata": {
+      "title": "最新趋势 | MemeReel",
+      "description": "看看最近收录了哪些梗视频，以及哪些玩法有最高的已记录播放量。"
+    }
+  },
+  "library": {
+    "title": "全部模板",
+    "description": "预览你喜欢的场景，上传照片，生成自己的版本。",
+    "metadata": {
+      "title": "全部模板 | MemeReel",
+      "description": "预览你喜欢的场景，上传照片，生成自己的版本。"
+    }
+  },
+  "influencer": {
+    "title": "AI 网红",
+    "description": "先创作一张角色图片，再让这个角色出演短视频。",
+    "image": "创作角色图片",
+    "video": "生成角色视频",
+    "metadata": {
+      "title": "AI 网红 | MemeReel",
+      "description": "先创作一张角色图片，再让这个角色出演短视频。"
+    }
+  },
+  "search": "搜索视频模板",
+  "categoryLabel": "模板分类",
+  "sort": "模板排序",
+  "sortLatest": "最近收录",
+  "sortPopular": "播放量最高",
+  "results": "共 {count, number} 个模板",
+  "empty": "没有找到符合条件的模板。",
+  "previewName": "预览{name}",
+  "useTemplate": "使用模板",
+  "useNamedTemplate": "使用{name}模板",
+  "source": "原帖来源",
+  "views": "原帖播放量",
+  "added": "收录日期",
+  "checked": "核验日期",
+  "unavailable": "待核实",
+  "sampleCard": "示例 · 来源和播放量待补充",
+  "categories": {
+    "all": "全部",
+    "pets": "宠物",
+    "cinematic": "电影感",
+    "comedy": "搞笑",
+    "style": "变装",
+    "dance": "舞蹈",
+    "holiday": "节日"
+  },
+  "pricing": {
+    "title": "为下一条视频准备积分",
+    "description": "按需购买一次性积分包，或选择订阅，定期获得创作积分。",
+    "homeTitle": "定价",
+    "subsTitle": "订阅套餐",
+    "subsDescription": "选择适合创作频率的月付或年付积分套餐。",
+    "once": "一次性积分包",
+    "subscription": "订阅套餐",
+    "details": "查看全部套餐与支付选项",
+    "credits": "{count, number} 积分",
+    "videoCount": "按默认 720p / 15 秒（{baseline, number} 积分）大约 {count, number} 条。更长的模板更贵，以生成器按钮上的本次积分为准。",
+    "clipAccess": "可使用全部视频模板",
+    "standard": "支持的模型最高可导出 720p",
+    "hd": "支持的模型可导出 720p 和 1080p，无 MemeReel 水印",
+    "guideTitle": "视频生成计费",
+    "guideDescription": "以 Wan 参考模型为例，按清晰度和时长计费，只按输出秒数收费，参考视频不计费。任务失败或取消会退回积分。条数按默认 720p / 15 秒（{baseline, number} 积分）计算。更长的模板更贵，以生成器按钮上的本次积分为准。",
+    "resolution": "分辨率",
+    "creditsLabel": "积分",
+    "estimate": "一次性积分包对照",
+    "faqTitle": "积分包常见问题",
+    "grantOnce": "一次性 {count, number} 积分",
+    "grantMonth": "每月发放 {count, number} 积分",
+    "grantYear": "每年发放 {count, number} 积分",
+    "renderQueue": "标准渲染队列",
+    "buyMore": "积分不够可随时购买积分包",
+    "usageTitle": "按输出视频的每秒积分计费",
+    "perSecond": "每秒积分",
+    "fifteenSecond": "15 秒成片",
+    "packGuide": "一次性积分包以美元计价。720p 下 1 积分约等于 {seconds} 秒输出视频（每秒 {rate} 积分，15 秒 {baseline, number} 积分）。积分包不过期。生成失败或取消会退回本次积分。没用完的积分不按现金退款。",
+    "packName": "积分包",
+    "priceUsd": "价格（美元）",
+    "estimateColumn": "720p / 15 秒条数",
+    "expiry": "是否过期",
+    "failed": "生成失败",
+    "noExpiry": "不过期",
+    "creditReturn": "退回积分",
+    "listPrice": "原价",
+    "salePrice": "现价"
+  },
+  "items": {
+    "never-let-her-pay": {
+      "name": "绝不让她买单",
+      "description": "为了抢在约会对象前买单，花样百出到离谱。"
+    },
+    "ba-ba-ba-dance": {
+      "name": "Ba Ba Ba 舞",
+      "description": "在图书馆中间和朋友一起跳起爆火的 Ba Ba Ba 舞。"
+    },
+    "aura-farming": {
+      "name": "Aura Farming 船头舞",
+      "description": "站在飞驰的龙舟船头，淡定起舞，气场拉满。"
+    },
+    "gta-6-jet-ski-dog": {
+      "name": "GTA 6 摩托艇狗狗",
+      "description": "在罪恶都市海岸开摩托艇，副驾是戴护目镜的狗狗。"
+    },
+    "santa-nice-list": {
+      "name": "圣诞老人好孩子名单",
+      "description": "圣诞老人捧着水晶球，在里面看到了好孩子名单上的你。"
+    },
+    "flower-bouquet-with-face": {
+      "name": "人脸花束",
+      "description": "每一朵花都是你的脸，又怪又甜，特别适合转发。"
+    },
+    "grandpa-handles-dinner": {
+      "name": "爷爷说晚饭他来做",
+      "description": "POV：爷爷说晚饭交给他，结果搬出一整条巨型大鱼。"
+    },
+    "first-time-fancy-cafe": {
+      "name": "第一次去高级咖啡馆",
+      "description": "POV：第一次去极简风咖啡馆，连坐哪都不知道。"
+    },
+    "hotel-lobby": {
+      "name": "酒店大堂对唱",
+      "description": "两位好友、一支吊麦、一面橙色背景墙，来一段帅气对唱。"
+    },
+    "365-elevator-trend": {
+      "name": "365 电梯梗",
+      "description": "两个人、一部电梯，配上 365 音乐演一段“当年 vs 现在”。"
+    },
+    "twilight-baseball-scene": {
+      "name": "暮光之城棒球名场面",
+      "description": "走进《暮光之城》风暴球场打棒球的经典名场面。"
+    },
+    "sasha-la-catrina": {
+      "name": "Catrina 亡灵妆变装",
+      "description": "双手遮脸，再一秒变身完整的亡灵节 Catrina 妆容。"
+    },
+    "dance-with-santa": {
+      "name": "和圣诞老人跳舞",
+      "description": "盛装打扮，在圣诞树前和圣诞老人并肩跳舞。"
+    },
+    "bicep-heart": {
+      "name": "二头肌比心",
+      "description": "秀出二头肌，再合成一个爱心，又猛又甜。"
+    },
+    "gta-6-style": {
+      "name": "GTA 6 风格大片",
+      "description": "主演你自己的 GTA 6 预告片：敞篷车、快艇和霓虹日落。"
+    },
+    "hand-of-god": {
+      "name": "神之手",
+      "description": "巨大的金色神之手从天而降，把你托进光里。"
+    },
+    "tiktok-dance": {
+      "name": "TikTok 网红舞",
+      "description": "在镜面舞蹈室里跳出 TikTok 当下最火的舞步。"
+    },
+    "vossi-bop-dance": {
+      "name": "Vossi Bop 舞",
+      "description": "穿着校服在日落时分的桥上跳 Vossi Bop。"
+    },
+    "pimpwalk-entrance": {
+      "name": "Pimpwalk 霸气入场",
+      "description": "从后台门口来一场最夸张的霸气入场。"
+    },
+    "wassup-in-a-minute": {
+      "name": "Wassup 动漫变身",
+      "description": "一秒变成动漫角色，手里扇着一叠钞票。"
+    },
+    "alors-on-danse": {
+      "name": "Alors On Danse 律动",
+      "description": "一按下笔记本的播放键，全员跟着节奏跳起来。"
+    },
+    "bby-wow-dance": {
+      "name": "Bby Wow 派对舞",
+      "description": "在派对上跳起 Bby Wow，瞬间抢走全场焦点。"
+    },
+    "bulin-47": {
+      "name": "Bulin 47 夜店嗨",
+      "description": "Bulin 47 的鼓点一响，冲进红光夜店人群一起嗨。"
+    },
+    "burning-bridges": {
+      "name": "Burning Bridges 办公室派对",
+      "description": "像是上班最后一天一样，带头在办公室派对上大合唱。"
+    },
+    "charlie-brown-christmas": {
+      "name": "查理布朗圣诞滤镜",
+      "description": "把自拍变成手绘圣诞卡通，站在雪中的屋顶上。"
+    },
+    "gangstas-paradise": {
+      "name": "Gangsta's Paradise 魔法学院版",
+      "description": "在阴暗城堡大厅里高唱 Gangsta's Paradise，身后是兜帽合唱团。"
+    },
+    "give-it-all": {
+      "name": "Give It All 街头开唱",
+      "description": "在霓虹剧院门口抢过麦克风，全力开唱。"
+    },
+    "gta-5-goodbye": {
+      "name": "GTA 5 告别",
+      "description": "在洛圣都的夕阳下，和兄弟们来一场电影感告别。"
+    },
+    "hit-the-road-dude": {
+      "name": "Hit the Road Dude 车窗吼",
+      "description": "从皮卡车窗探出头，冲对方大喊“赶紧走人”。"
+    },
+    "huss-huss-huss": {
+      "name": "Huss Huss Huss 跳跳舞",
+      "description": "跟着 Huss Huss Huss 的节奏，和朋友一起跳跃转圈拍手。"
+    },
+    "nostalgia": {
+      "name": "怀旧广告 NostalgIA",
+      "description": "POV：终于能主演小时候那支巧克力广告了。"
+    },
+    "ozil-goal": {
+      "name": "厄齐尔式进球",
+      "description": "在球场灯光下晃过门将，轻松推射破门。"
+    },
+    "pedra-do-sal": {
+      "name": "Pedra do Sal 街头派对",
+      "description": "在里约 Pedra do Sal 人山人海的街头派对里跳舞。"
+    },
+    "tiny-desk-outstanding": {
+      "name": "Tiny Desk 名场面",
+      "description": "在 Tiny Desk 后面做出传奇般的反应：简直太出色了。"
+    },
+    "window-peeper": {
+      "name": "窗外偷看",
+      "description": "隔着窗户偷看别人独自吃饭，结果被发现了。"
+    }
+  },
+  "faq": {
+    "title": "常见问题",
+    "items": [
+      {
+        "question": "什么是病毒式梗视频？",
+        "answer": "它是一种容易被认出、模仿和分享的短视频。大家可以用同一个笑点、配乐、动作或镜头，做出自己的版本。"
+      },
+      {
+        "question": "MemeReel 的视频生成是免费的吗？",
+        "answer": "浏览和预览模板是免费的。生成视频会消耗积分，也可以使用账户里已有的活动赠送积分。"
+      },
+      {
+        "question": "我需要自己写一些提示语吗？",
+        "answer": "选好模板并上传照片就可以了。每个模板都已经为对应场景准备好了提示词。"
+      },
+      {
+        "question": "价格是如何计算的？",
+        "answer": "积分费用取决于模型、分辨率和输出时长。提交之前，生成器会显示本次所需积分。"
+      },
+      {
+        "question": "如果生成失败了会退款吗？",
+        "answer": "任务状态确认为失败或已取消后，系统会退回该次任务扣除的积分。"
+      },
+      {
+        "question": "网站会存储我的个人隐私数据吗？比如照片？",
+        "answer": "MemeReel 使用存储和 AI 服务处理上传素材并返回生成结果。上传的照片会交给已配置的 AI 服务处理。详情请见<privacy>隐私政策</privacy>。"
+      },
+      {
+        "question": "我可以用我的狗或猫做一个吗？",
+        "answer": "可以。选择适合宠物的模板，再上传一张能清楚看到宠物脸部的照片。"
+      },
+      {
+        "question": "新趋势的更新速度有多快？",
+        "answer": "我们会在核对来源视频、准备好模板后收录新趋势。可查到的收录和核验日期会显示在趋势页。"
+      },
+      {
+        "question": "制作梗视频需要什么技术技能？",
+        "answer": "会上传照片就可以。模板已设置好创作场景，也可以在生成器里调整简单的输出选项。"
+      },
+      {
+        "question": "我可以下载生成的视频吗？",
+        "answer": "可以。生成成功后可在结果区下载视频，也可以从生成记录里打开视频。"
+      },
+      {
+        "question": "一次性积分包可以取消吗？",
+        "answer": "一次性积分包没有续费。如果误购，可以联系客服咨询这笔订单。"
+      },
+      {
+        "question": "没用完的积分会过期吗？",
+        "answer": "一次性积分包的积分不会过期。订阅积分随账单周期更新，其他赠送积分可能有独立的有效期。"
+      }
+    ]
+  },
+  "openTemplate": "打开{name}模板",
+  "detail": {
+    "title": "{name} AI 视频模板",
+    "metaTitle": "{name} AI 视频模板｜MemeReel",
+    "aspect": "模板画幅",
+    "previewLength": "预览时长",
+    "duration": "{seconds} 秒",
+    "photoCount": "所需照片",
+    "what": "什么是{name}模板？",
+    "how": "如何制作你的{name}视频？",
+    "uploadStep": "选一张照片",
+    "settingsStep": "设置成片参数",
+    "generateStep": "生成并检查成片",
+    "source": "查看 {platform} 原帖",
+    "views": "已记录 {count, number} 次播放",
+    "related": "相关视频模板",
+    "pricing": "这条视频会消耗多少积分？",
+    "pricingAnswer": "所需积分随生成模型、输出时长和清晰度变化。请以生成器提交前显示的积分报价为准。积分计费规则可以在定价页查看。",
+    "pricingLink": "查看积分定价",
+    "contents": "本页目录",
+    "navOverview": "场景和梗点",
+    "navHow": "制作步骤",
+    "navFaq": "常见问题",
+    "guide": "{name}模板指南",
+    "create": "使用这个模板",
+    "context": "看懂这个梗",
+    "ideas": "给成片加点自己的创意",
+    "faq": "{name}常见问题",
+    "settingsAnswer": "可以先用模板的 {aspect} 画幅，再从生成器提供的选项中挑选模型、清晰度和时长。模板已内置提示词，提交前可以看到当前设置需要多少积分。",
+    "generateAnswer": "点击「生成视频」，等成片出现后先完整看一遍，满意再下载。",
+    "next": "想试试你的{name}版本？",
+    "beats": "样片里可以留意的三个画面"
+  }
+}
