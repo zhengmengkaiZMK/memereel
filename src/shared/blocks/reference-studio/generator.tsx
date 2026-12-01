@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Download, ImagePlus, Play, Sparkles, Volume2, VolumeX } from 'lucide-react';
+import { Download, ImagePlus, Play, Sparkles } from 'lucide-react';
 import { useLocale } from 'next-intl';
 import { Link, useRouter } from '@/core/i18n/navigation';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/shared/components/ui/dialog';
@@ -343,28 +343,7 @@ export function TemplateGenerator({
   const [result, setResult] = useState<string>('');
   const [error, setError] = useState('');
   const [downloading, setDownloading] = useState(false);
-  const [previewMuted, setPreviewMuted] = useState(true);
-  const previewMutedRef = useRef(true);
   const previewRef = useRef<LazyVideoHandle | null>(null);
-  const resultRef = useRef<HTMLVideoElement | null>(null);
-  // autoplay the finished video — browsers allow sound playback because the
-  // user clicked "Generate" (user activation); fall back to muted autoplay
-  // if the engine still refuses
-  useEffect(() => {
-    if (!result) return;
-    const el = resultRef.current;
-    if (!el) return;
-    el.play().catch(() => {
-      el.muted = true;
-      el.play().catch(() => {});
-    });
-  }, [result]);
-  const togglePreviewSound = () => {
-    const next = !previewMutedRef.current;
-    previewMutedRef.current = next;
-    setPreviewMuted(next);
-    previewRef.current?.playFromGesture({ muted: next });
-  };
   const lock = useRef(false);
   const creditsRef = useRef(fetchUserCredits);
   creditsRef.current = fetchUserCredits;
@@ -601,14 +580,19 @@ export function TemplateGenerator({
   // selected highlight — mirrors the reference layout (picker left, preview
   // right). Hidden when the family has fewer than 2 filled samples.
   const sampleRail = variants.length >= 2 ? (
-    <div className="mv-rail" role="listbox" aria-label={text('Pick a sample', '选择一个样本')}>
+    <div className="mv-rail" role="group" aria-label={text('Pick a sample', '选择一个样本')}>
       <p className="mv-title">{text('Pick a sample', '选择一个样本')}</p>
       {variants.map((v, i) => (
-        <button key={v.n} type="button" role="option" aria-selected={i === variantIdx} className={`mv-card ${i === variantIdx ? 'sel' : ''}`} onClick={() => { if (i !== variantIdx) { setVariantIdx(i); track('select_sample', { template: family, sample: v.label || v.n }); } }}>
-          <SampleThumb video={v.video} poster={posterOf(v.video)} />
+        <div key={v.n} className={`mv-card ${i === variantIdx ? 'sel' : ''}`}>
+          <div className="meme-sample-media">
+            <SampleThumb video={v.video} poster={posterOf(v.video)} />
+            <LazyVideo src={v.video} className="meme-on-demand-video" sound onDemand />
+          </div>
           {!!v.duration && <span className="mv-dur">{text(`${v.duration}s`, `${v.duration}秒`)}</span>}
-          <span className="mv-name">{v.label || text(`Sample ${v.n}`, `样本 ${v.n}`)}</span>
-        </button>
+          <button type="button" aria-pressed={i === variantIdx} className="mv-name" onClick={() => { if (i !== variantIdx) { setVariantIdx(i); track('select_sample', { template: family, sample: v.label || v.n }); } }}>
+            {v.label || text(`Sample ${v.n}`, `样本 ${v.n}`)}
+          </button>
+        </div>
       ))}
     </div>
   ) : null;
@@ -763,18 +747,15 @@ export function TemplateGenerator({
         {sampleRail}
         <div className="gp-video">
           {result ? (
-            <video ref={resultRef} src={result} controls autoPlay playsInline aria-label={text('Generated video', '生成的视频')} />
+            <LazyVideo key={result} src={result} priority sound controls loop={false} ariaLabel={text('Generated video', '生成的视频')} />
           ) : activePreviewVideo ? (
-            <LazyVideo ref={previewRef} src={activePreviewVideo} poster={activePoster ?? undefined} priority muted={previewMuted} controls ariaLabel={title} />
+            <LazyVideo key={activePreviewVideo} ref={previewRef} src={activePreviewVideo} poster={activePoster ?? undefined} priority sound controls ariaLabel={title} />
           ) : <div className="meme-studio-placeholder">{text('Preview coming soon', '预览即将提供')}</div>}
         </div>
         {!result && activePreviewVideo && (
           <div className="meme-studio-preview-actions">
-            <button type="button" onClick={() => previewRef.current?.playFromGesture({ muted: previewMuted })}>
+            <button type="button" onClick={() => previewRef.current?.playFromGesture()}>
               <Play size={15} aria-hidden="true" /> {text('Play preview', '播放预览')}
-            </button>
-            <button type="button" aria-label={previewMuted ? text('Unmute preview', '开启预览声音') : text('Mute preview', '关闭预览声音')} onClick={togglePreviewSound}>
-              {previewMuted ? <VolumeX size={17} aria-hidden="true" /> : <Volume2 size={17} aria-hidden="true" />}
             </button>
           </div>
         )}

@@ -5,6 +5,7 @@ import { useSearchParams } from 'next/navigation';
 import { Check } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 
+import { LazyVideo } from '@/shared/blocks/common/lazy-video';
 import { TemplateGenerator } from '@/shared/blocks/reference-studio/generator';
 
 import type { CatalogTemplate, TemplateId } from './catalog';
@@ -66,22 +67,15 @@ export function HomeGenerator({
         role="group"
         aria-labelledby={quickPickId}
       >
-        {featured.map(({ id, poster, name }) => (
-          <button
-            type="button"
-            disabled={busy}
-            aria-pressed={selected.id === id}
-            key={id}
-            onClick={() => selectTemplate(id)}
-          >
+        {featured.map(({ id, poster, name, video }) => (
+          <div className="meme-generation-card" key={id}>
             <span className="meme-generation-thumb">
-              <img
-                src={poster}
-                alt=""
-                width={160}
-                height={100}
-                loading="lazy"
-                decoding="async"
+              <LazyVideo
+                src={video}
+                poster={poster}
+                quality="card"
+                sound
+                onDemand
               />
               {selected.id === id && (
                 <span className="meme-generation-check">
@@ -89,10 +83,16 @@ export function HomeGenerator({
                 </span>
               )}
             </span>
-            <span className="meme-generation-template-name">
+            <button
+              className="meme-generation-template-name"
+              type="button"
+              disabled={busy}
+              aria-pressed={selected.id === id}
+              onClick={() => selectTemplate(id)}
+            >
               {name[zh ? 1 : 0]}
-            </span>
-          </button>
+            </button>
+          </div>
         ))}
       </div>
       <TemplateGenerator

@@ -1,10 +1,15 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 
-import { mediaHold } from '@/shared/blocks/common/lazy-video';
+import { LazyVideo, mediaHold } from '@/shared/blocks/common/lazy-video';
+import {
+  claimPreviewSound,
+  PreviewSoundButton,
+  releasePreviewSound,
+} from '@/shared/blocks/common/preview-sound';
 
 import type { CatalogTemplate } from './catalog';
 
@@ -35,13 +40,18 @@ export function HeroReel({ clips }: HeroReelProps) {
   const isChinese = useLocale() === 'zh';
   const [active, setActive] = useState(0);
   const [playing, setPlaying] = useState(false);
+  const [muted, setMuted] = useState(true);
   const [inView, setInView] = useState(false);
   const [ready, setReady] = useState(false);
   const media = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
+  const soundId = useId();
   const clip = clips[active] ?? clips[0];
   const next = clips[(active + 1) % clips.length];
   const prefetched = useRef(new Set<string>());
+  const mediaSrc = muted ? clip.heroVideo : clip.video;
+
+  useEffect(() => () => releasePreviewSound(soundId), [soundId]);
 
   useEffect(() => {
     const container = media.current;
@@ -75,16 +85,20 @@ export function HeroReel({ clips }: HeroReelProps) {
     if (!ready || !player) return;
     if (!inView || !playing) {
       player.pause();
+      if (!inView && !muted) {
+        releasePreviewSound(soundId);
+        player.muted = true;
+        setMuted(true);
+      }
       if (player.getAttribute('src')) {
         player.removeAttribute('src');
         player.load();
       }
       return;
     }
-    if (player.getAttribute('src') !== clip.heroVideo)
-      player.src = clip.heroVideo;
+    if (player.getAttribute('src') !== mediaSrc) player.src = mediaSrc;
     if (player.paused) void player.play().catch(() => {});
-  }, [ready, inView, playing, clip.heroVideo]);
+  }, [ready, inView, playing, mediaSrc, muted, soundId]);
 
   function prefetchNext() {
     if (!next || next.id === clip.id || mediaHold()) return;
@@ -97,16 +111,43 @@ export function HeroReel({ clips }: HeroReelProps) {
     document.head.appendChild(link);
   }
 
+  function muteHero() {
+    releasePreviewSound(soundId);
+    if (video.current) video.current.muted = true;
+    setMuted(true);
+  }
+
   function advance(step: number) {
+    muteHero();
     setActive((previous) => (previous + step + clips.length) % clips.length);
+  }
+
+  function toggleSound() {
+    if (!muted) {
+      muteHero();
+      return;
+    }
+    const player = video.current;
+    if (!player) return;
+    claimPreviewSound(soundId, muteHero);
+    player.muted = false;
+    if (player.getAttribute('src') !== clip.video) player.src = clip.video;
+    setMuted(false);
+    setPlaying(true);
+    void player.play().catch((error) => {
+      if (
+        error?.name !== 'AbortError' &&
+        player.getAttribute('src') === clip.video
+      )
+        muteHero();
+    });
   }
 
   function togglePlayback() {
     const player = video.current;
     if (!playing && player) {
-      player.muted = true;
-      if (player.getAttribute('src') !== clip.heroVideo)
-        player.src = clip.heroVideo;
+      player.muted = muted;
+      if (player.getAttribute('src') !== mediaSrc) player.src = mediaSrc;
       void player.play().catch(() => {});
     }
     setPlaying(!playing);
@@ -124,35 +165,44 @@ export function HeroReel({ clips }: HeroReelProps) {
           ref={video}
           data-initial-preview={clips[0].heroVideo}
           poster={clip.posterLarge}
-          muted
+          muted={muted}
           playsInline
           preload="none"
           suppressHydrationWarning
           onPlaying={prefetchNext}
           onEnded={() => advance(1)}
-          onError={() => setPlaying(false)}
+          onError={() => {
+            if (!muted) muteHero();
+            else setPlaying(false);
+          }}
         />
         <script dangerouslySetInnerHTML={{ __html: startVisiblePreview }} />
+      </div>
+      <div className="meme-hero-sound">
+        <PreviewSoundButton muted={muted} onToggle={toggleSound} />
       </div>
       <div className="meme-hero-reel">
         <div className="meme-filmstrip">
           {clips.map((item, index) => (
-            <button
-              key={item.id}
-              type="button"
-              className="meme-film-frame"
-              aria-pressed={index === active}
-              aria-label={t('select', { name: item.name[isChinese ? 1 : 0] })}
-              onClick={() => setActive(index)}
-            >
-              <img
-                src={item.poster}
-                alt=""
-                width={120}
-                height={80}
-                decoding="async"
+            <div className="meme-film-frame" key={item.id}>
+              <LazyVideo
+                src={item.video}
+                poster={item.poster}
+                quality="card"
+                sound
+                onDemand
               />
-            </button>
+              <button
+                type="button"
+                className="meme-film-select"
+                aria-pressed={index === active}
+                aria-label={t('select', { name: item.name[isChinese ? 1 : 0] })}
+                onClick={() => {
+                  muteHero();
+                  setActive(index);
+                }}
+              />
+            </div>
           ))}
         </div>
         <div className="meme-reel-controls">

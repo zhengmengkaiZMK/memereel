@@ -10,11 +10,15 @@ import {
   useState,
   type CSSProperties,
   type MouseEvent,
-  type ReactNode,
   type Ref,
 } from 'react';
-import { Volume2, VolumeX } from 'lucide-react';
 import { flushSync } from 'react-dom';
+
+import {
+  claimPreviewSound,
+  PreviewSoundButton,
+  releasePreviewSound,
+} from './preview-sound';
 
 const MOBILE_MAX_PX = 767;
 const CARD_START_TIMEOUT_MS = 9_000;
@@ -23,6 +27,7 @@ type Player = {
   id: string;
   priority: boolean;
   card: boolean;
+  onDemand: boolean;
   intersecting: boolean;
   finished: boolean;
   failed: boolean;
@@ -105,7 +110,7 @@ function reconcile() {
       !document.hidden &&
       player.visible &&
       !player.failed &&
-      (player.forced || !hold)
+      (player.forced || (!hold && !player.onDemand))
   );
   eligible.sort((a, b) => {
     if (a.forced !== b.forced) return a.forced ? -1 : 1;
@@ -235,8 +240,10 @@ type LazyVideoProps = {
   quality?: 'full' | 'card';
   /** Poster frame only. Never assigns src. Used for sample thumbnails. */
   posterOnly?: boolean;
-  /** Card mute chip. Stops the click from activating the parent card. */
+  /** Visible control for opt-in audio. Place outside links and buttons. */
   sound?: boolean;
+  /** Keep selection thumbnails on their covers until explicitly played. */
+  onDemand?: boolean;
   muted?: boolean;
   loop?: boolean;
   controls?: boolean;
@@ -274,6 +281,7 @@ const ActiveLazyVideo = forwardRef<
     priority = false,
     quality = 'full',
     sound = false,
+    onDemand = false,
     muted: mutedProp,
     loop = true,
     controls = false,
@@ -290,10 +298,21 @@ const ActiveLazyVideo = forwardRef<
   const [frameReady, setFrameReady] = useState(false);
   const muted = mutedProp ?? mutedState;
   const card = quality === 'card';
-  const mediaSrc = src && card && !useCanonical ? cardPreviewSrc(src) : src;
+  const mediaSrc =
+    src && card && !useCanonical && muted ? cardPreviewSrc(src) : src;
   const mutedRef = useRef(muted);
   const wasAttached = useRef(false);
   mutedRef.current = muted;
+
+  function mutePreview() {
+    releasePreviewSound(id);
+    mutedRef.current = true;
+    if (mutedProp === undefined) setMutedState(true);
+    if (ref.current) ref.current.muted = true;
+    const player = players.get(id);
+    if (player) player.forced = false;
+    scheduleReconcile();
+  }
 
   const bind = (node: HTMLVideoElement | null) => {
     ref.current = node;
@@ -306,6 +325,7 @@ const ActiveLazyVideo = forwardRef<
   };
 
   const playFromGesture = (opts?: { muted?: boolean }) => {
+    const nextMuted = opts?.muted ?? mutedRef.current;
     const player = players.get(id);
     if (player) {
       player.forced = true;
@@ -314,21 +334,33 @@ const ActiveLazyVideo = forwardRef<
       player.visible = true;
       player.allowed = true;
       player.attached = true;
+      player.failed = false;
+      if (card) watchCardStart(player);
     }
-    const nextMuted = opts?.muted ?? mutedRef.current;
+    if (sound && !nextMuted) claimPreviewSound(id, mutePreview);
     mutedRef.current = nextMuted;
     flushSync(() => {
       if (mutedProp === undefined) setMutedState(nextMuted);
       setAttached(true);
     });
     const el = ref.current;
-    if (!el || !mediaSrc) return;
+    const nextSrc =
+      src && card && nextMuted && !useCanonical ? cardPreviewSrc(src) : src;
+    if (!el || !nextSrc) return;
     el.muted = nextMuted;
     el.defaultMuted = nextMuted;
-    if (el.getAttribute('src') !== mediaSrc) el.src = mediaSrc;
+    if (!nextMuted && el.volume === 0) el.volume = 1;
+    if (el.getAttribute('src') !== nextSrc) el.src = nextSrc;
     const attempt = el.play();
     if (attempt) {
-      attempt.catch(() => {
+      attempt.catch((error) => {
+        if (
+          error?.name === 'AbortError' ||
+          el.getAttribute('src') !== nextSrc ||
+          mutedRef.current !== nextMuted
+        )
+          return;
+        if (sound) mutePreview();
         el.muted = true;
         el.defaultMuted = true;
         mutedRef.current = true;
@@ -361,6 +393,7 @@ const ActiveLazyVideo = forwardRef<
       id,
       priority,
       card,
+      onDemand,
       intersecting: false,
       finished: false,
       failed: false,
@@ -373,7 +406,9 @@ const ActiveLazyVideo = forwardRef<
       dist: Number.POSITIVE_INFINITY,
       el: () => ref.current,
       setAttached: (next) => {
-        if (mounted.current) setAttached(next);
+        if (!mounted.current) return;
+        if (!next && sound && !mutedRef.current) mutePreview();
+        setAttached(next);
       },
     };
     players.set(id, player);
@@ -399,10 +434,11 @@ const ActiveLazyVideo = forwardRef<
       resize.disconnect();
       clearTimeout(player.timer);
       players.delete(id);
+      releasePreviewSound(id);
       release(ref.current);
       queueMicrotask(reconcile);
     };
-  }, [id, priority, card, src]);
+  }, [id, priority, card, onDemand, sound, src]);
 
   useEffect(() => {
     const el = ref.current;
@@ -425,7 +461,9 @@ const ActiveLazyVideo = forwardRef<
       return;
     const attempt = el.play();
     if (attempt) {
-      attempt.catch(() => {
+      attempt.catch((error) => {
+        if (error?.name === 'AbortError' || el.getAttribute('src') !== mediaSrc)
+          return;
         el.muted = true;
         el.defaultMuted = true;
         void el.play().catch(() => {});
@@ -440,17 +478,8 @@ const ActiveLazyVideo = forwardRef<
     el.defaultMuted = muted;
   }, [muted]);
 
-  const toggleSound = (event: {
-    preventDefault: () => void;
-    stopPropagation: () => void;
-  }) => {
-    event.preventDefault();
-    event.stopPropagation();
-    playFromGesture({ muted: !mutedRef.current });
-  };
-
   const onVideoClick = (event: MouseEvent<HTMLVideoElement>) => {
-    if (!mediaHold()) return;
+    if (!mediaHold() || onDemand) return;
     if (event.currentTarget.closest('button, a')) return;
     playFromGesture({ muted: true });
   };
@@ -467,32 +496,15 @@ const ActiveLazyVideo = forwardRef<
     )
       return;
     const preview = cardPreviewSrc(src);
-    if (!useCanonical && preview !== src) {
+    if (muted && !useCanonical && preview !== src) {
       setFrameReady(false);
       setUseCanonical(true);
       watchCardStart(player);
     } else {
+      if (sound && !muted) mutePreview();
       finishCardTurn(player, true);
     }
   };
-  let soundControl: ReactNode = null;
-  if (sound) {
-    soundControl = (
-      <span
-        className="tv-sound"
-        role="button"
-        tabIndex={0}
-        aria-label={muted ? 'Unmute video' : 'Mute video'}
-        onClick={toggleSound}
-        onKeyDown={(event) => {
-          if (event.key === 'Enter' || event.key === ' ') toggleSound(event);
-        }}
-      >
-        {muted ? <VolumeX size={15} /> : <Volume2 size={15} />}
-      </span>
-    );
-  }
-
   return (
     <>
       <video
@@ -501,7 +513,7 @@ const ActiveLazyVideo = forwardRef<
         src={active ? mediaSrc : undefined}
         poster={card ? undefined : poster}
         muted={muted}
-        loop={loop && !card}
+        loop={loop && (!card || !muted)}
         playsInline
         autoPlay={active}
         controls={controls && active}
@@ -510,6 +522,23 @@ const ActiveLazyVideo = forwardRef<
         preload={active && priority ? 'auto' : 'none'}
         style={style}
         onClick={onVideoClick}
+        onVolumeChange={(event) => {
+          const el = event.currentTarget;
+          if (
+            !sound ||
+            !controls ||
+            mutedProp !== undefined ||
+            el.muted === mutedRef.current
+          )
+            return;
+          if (el.muted) {
+            mutePreview();
+          } else {
+            claimPreviewSound(id, mutePreview);
+            mutedRef.current = false;
+            setMutedState(false);
+          }
+        }}
         onPlaying={() => {
           const player = players.get(id);
           if (!card || !player?.attached) return;
@@ -538,7 +567,15 @@ const ActiveLazyVideo = forwardRef<
           style={style}
         />
       ) : null}
-      {soundControl}
+      {sound && (
+        <PreviewSoundButton
+          muted={muted}
+          onToggle={() => {
+            if (mutedRef.current) playFromGesture({ muted: false });
+            else mutePreview();
+          }}
+        />
+      )}
     </>
   );
 });

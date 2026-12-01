@@ -34,25 +34,27 @@ function TemplateCard({ template, editorial }: TemplateCardProps) {
 
   return (
     <article className="meme-template">
-      <Link
-        className="meme-template-media"
-        href={templatePath(id)}
-        aria-label={t('openTemplate', { name: title })}
-        prefetch={false}
-      >
-        <LazyVideo src={video} poster={poster} quality="card" muted />
-        <span className="meme-template-label">
-          {t(`categories.${category}`)}
-        </span>
-        {duration ? (
-          <span className="meme-template-duration">
-            0:{String(duration).padStart(2, '0')}
+      <div className="meme-template-media">
+        <LazyVideo src={video} poster={poster} quality="card" sound />
+        <Link
+          className="meme-template-open"
+          href={templatePath(id)}
+          aria-label={t('openTemplate', { name: title })}
+          prefetch={false}
+        >
+          <span className="meme-template-label">
+            {t(`categories.${category}`)}
           </span>
-        ) : null}
-        <span className="meme-template-play" aria-hidden="true">
-          <ArrowUpRight size={19} />
-        </span>
-      </Link>
+          {duration ? (
+            <span className="meme-template-duration">
+              0:{String(duration).padStart(2, '0')}
+            </span>
+          ) : null}
+          <span className="meme-template-play" aria-hidden="true">
+            <ArrowUpRight size={19} />
+          </span>
+        </Link>
+      </div>
       <div className="meme-template-body">
         <h3>{title}</h3>
         <p>{description}</p>

@@ -88,6 +88,28 @@ html:has(.meme-site, .meme-admin, .meme-auth) {
 .meme-text-link { display: inline-flex; width: fit-content; flex-shrink: 0; gap: .4rem; align-items: center; color: var(--meme-accent); font-weight: 700; font-size: .88rem; }
 .meme-text-link:hover { text-decoration: underline; text-underline-offset: .23em; }
 
+.meme-preview-sound {
+  position: absolute;
+  z-index: 3;
+  inset: auto auto .62rem .62rem;
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 1px solid #f6f5f24d;
+  border-radius: 50%;
+  background: #101015ed;
+  color: var(--meme-ink);
+  cursor: pointer;
+}
+.meme-preview-sound:hover, .meme-preview-sound[aria-pressed='true'] {
+  border-color: var(--meme-accent);
+  color: var(--meme-accent);
+}
+.meme-preview-sound:focus-visible { outline-offset: -2px; }
+.meme-hero-sound { display: contents; }
+.gp-video:has(video[controls]) .meme-preview-sound { bottom: 3.1rem; }
+
 .meme-hero { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: 1.8fr minmax(14rem, 1fr); align-items: end; gap: 1.8rem; min-height: clamp(26rem, 47vw, 33.5rem); padding: clamp(1.8rem, 5vw, 4.25rem); margin-top: 1.55rem; border: 1px solid var(--meme-line); border-radius: .95rem; background: var(--meme-panel); }
 .meme-hero-media { position: absolute; z-index: -2; inset: 0; background: var(--meme-panel); }
 .meme-hero-media::after { position: absolute; content: ''; inset: 0; background: linear-gradient(90deg, var(--meme-paper) 0%, #101015ef 20%, #1010156e 58%, #1010151c 100%), linear-gradient(0deg, #10101578, transparent 50%); }
@@ -102,10 +124,12 @@ html:has(.meme-site, .meme-admin, .meme-auth) {
 .meme-hero-copy > p { color: var(--meme-ink); }
 .meme-hero-reel { grid-column: 2; grid-row: 1; padding: .62rem; width: min(100%, 24rem); justify-self: end; background: #101015d9; border: 1px solid var(--meme-line); border-radius: .78rem; backdrop-filter: blur(10px); }
 .meme-filmstrip { display: flex; gap: .38rem; }
-.meme-film-frame { flex: 1 1 0; min-width: 0; overflow: hidden; border: 1px solid var(--meme-line); border-radius: .38rem; aspect-ratio: 1.5; }
-.meme-film-frame img { width: 100%; height: 100%; object-fit: cover; opacity: .72; }
-.meme-film-frame[aria-pressed='true'] { border-color: var(--meme-accent); }
-.meme-film-frame[aria-pressed='true'] img, .meme-film-frame:hover img { opacity: 1; }
+.meme-film-frame { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; border: 1px solid var(--meme-line); border-radius: .38rem; aspect-ratio: 1.5; }
+.meme-film-select { position: absolute; z-index: 2; inset: 0; cursor: pointer; }
+.meme-film-frame :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.meme-film-frame:has(.meme-film-select[aria-pressed='true']) { border-color: var(--meme-accent); }
+.meme-film-frame img { opacity: .8; }
+.meme-film-frame:has(.meme-film-select[aria-pressed='true']) img, .meme-film-frame:hover img { opacity: 1; }
 .meme-reel-controls, .meme-reel-controls > div { display: flex; gap: .22rem; align-items: center; }
 .meme-reel-controls { justify-content: space-between; min-height: 2.45rem; padding: .28rem .12rem 0; }
 .meme-reel-controls span { display: flex; gap: .36rem; align-items: baseline; font-size: .69rem; color: var(--meme-muted); }
@@ -134,13 +158,15 @@ html:has(.meme-site, .meme-admin, .meme-auth) {
 .meme-template-media { position: relative; isolation: isolate; width: 100%; aspect-ratio: 3 / 3.45; overflow: hidden; background: var(--meme-inset); cursor: pointer; }
 .meme-template-grid-trends .meme-template-media { aspect-ratio: 5 / 4; }
 .meme-template-media img { position: absolute; inset: 0; height: 100%; width: 100%; object-fit: contain; }
-.meme-template-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, #10101566, transparent 38%, transparent 62%, #1010159e); }
+.meme-template-media::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, #10101566, transparent 38%, transparent 62%, #1010159e); }
+.meme-template-open { position: absolute; z-index: 2; inset: 0; }
+.meme-template-open:focus-visible { outline-offset: -3px; }
 .meme-template-label, .meme-template-duration, .meme-template-play { position: absolute; z-index: 1; display: grid; place-items: center; background: #101015dc; color: var(--meme-ink); border-radius: .32rem; white-space: nowrap; }
 .meme-template-label, .meme-template-duration { top: .65rem; padding: .18rem .42rem; font-size: .7rem; }
 .meme-template-label { left: .65rem; color: var(--meme-accent); font-weight: 700; }
 .meme-template-duration { right: .65rem; font-family: var(--font-mono); }
 .meme-template-play { bottom: .62rem; right: .62rem; width: 2.4rem; height: 2.4rem; border-radius: 50%; color: var(--meme-accent); border: 1px solid #f6f5f23b; }
-.meme-template-media:hover .meme-template-play { background: var(--meme-accent); color: var(--meme-on-accent); }
+.meme-template-open:hover .meme-template-play { background: var(--meme-accent); color: var(--meme-on-accent); }
 .meme-template-body { flex: 1; display: flex; flex-direction: column; justify-content: start; padding: .9rem; }
 .meme-template-body h3 { font-family: var(--meme-heading); font-weight: 800; font-size: 1.045rem; line-height: 1.28; }
 .meme-template-body p { margin-block: .37rem .72rem; color: var(--meme-muted); font-size: .83rem; line-height: 1.55; }
@@ -237,6 +263,13 @@ html:has(.meme-site, .meme-admin, .meme-auth) {
 .reference-dialog .up-card { flex: 1; min-width: 5rem; text-align: center; background: var(--meme-inset); }
 .reference-dialog .up-card:hover, .reference-dialog .up-card:focus-within { border-color: var(--meme-accent); }
 .reference-dialog .mv-card img, .reference-dialog .mv-card video { max-width: 5rem; }
+.reference-dialog .mv-card { position: relative; }
+.meme-sample-media, .meme-history-media { position: relative; }
+.meme-history-sound { position: absolute; inset: .5rem .5rem auto; height: 8rem; pointer-events: none; }
+.meme-history-sound .meme-preview-sound { pointer-events: auto; }
+.reference-dialog .mv-name { text-align: start; }
+.meme-on-demand-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.meme-on-demand-video:not([src]) { visibility: hidden; }
 .reference-dialog .mv-card.sel, .reference-dialog .sel { border-color: var(--primary); color: var(--primary); }
 .reference-dialog .up-card img { width: 5rem; height: 5rem; object-fit: cover; border-radius: .35rem; }
 .reference-dialog .up-ph { min-height: 3.7rem; display: grid; place-items: center; color: var(--meme-accent); }
@@ -992,7 +1025,7 @@ html:has(.meme-site, .meme-admin, .meme-auth) {
   scrollbar-width: thin;
 }
 
-.meme-generation-featured > button {
+.meme-generation-card {
   position: relative;
   display: grid;
   min-width: 0;
@@ -1004,15 +1037,15 @@ html:has(.meme-site, .meme-admin, .meme-auth) {
   text-align: start;
 }
 
-.meme-generation-featured > button:hover:enabled {
+.meme-generation-card:has(.meme-generation-template-name:hover:enabled) {
   border-color: var(--meme-muted);
 }
 
-.meme-generation-featured > button[aria-pressed='true'] {
+.meme-generation-card:has(.meme-generation-template-name[aria-pressed='true']) {
   border-color: var(--meme-accent);
 }
 
-.meme-generation-featured > button:disabled {
+.meme-generation-card:has(.meme-generation-template-name:disabled) {
   opacity: .65;
 }
 
@@ -1025,10 +1058,32 @@ html:has(.meme-site, .meme-admin, .meme-auth) {
   background: var(--meme-inset);
 }
 
-.meme-generation-thumb img {
+.meme-generation-thumb :is(img, video) {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+
+.meme-generation-template-name::after, .reference-dialog .mv-name::after {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  content: '';
+}
+.meme-film-frame .meme-preview-sound,
+.meme-generation-thumb .meme-preview-sound,
+.meme-sample-media .meme-preview-sound {
+  inset: auto auto .18rem .18rem;
+  width: 1.68rem;
+  height: 1.68rem;
+}
+.meme-film-frame .meme-preview-sound svg,
+.meme-generation-thumb .meme-preview-sound svg,
+.meme-sample-media .meme-preview-sound svg {
+  width: .85rem;
+  height: .85rem;
 }
 
 .meme-generation-check {
@@ -1049,6 +1104,7 @@ html:has(.meme-site, .meme-admin, .meme-auth) {
   color: var(--meme-ink);
   font-size: .8rem;
   font-weight: 680;
+  text-align: start;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
