@@ -54,12 +54,22 @@ export class StripeProvider implements PaymentProvider {
     order: PaymentOrder;
   }): Promise<CheckoutSession> {
     try {
-      // check payment price
-      if (!order.price) {
-        throw new Error('price is required');
-      }
+      const quote = order.price;
+      if (!quote) throw new Error('price is required');
 
-      const lineItem = await this.getCheckoutLineItem(order);
+      // The server quote supplies the price to Stripe for each checkout.
+      const priceData: Stripe.Checkout.SessionCreateParams.LineItem.PriceData = {
+        currency: quote.currency,
+        unit_amount: quote.amount,
+        product_data: { name: order.description || '' },
+      };
+      if (order.type === PaymentType.SUBSCRIPTION) {
+        if (!order.plan) throw new Error('plan is required');
+        priceData.recurring = {
+          interval: order.plan
+            .interval as Stripe.Checkout.SessionCreateParams.LineItem.PriceData.Recurring.Interval,
+        };
+      }
 
       // set or create customer
       let customerId = '';
@@ -85,7 +95,7 @@ export class StripeProvider implements PaymentProvider {
       const sessionParams: Stripe.Checkout.SessionCreateParams = {
         mode:
           order.type === PaymentType.SUBSCRIPTION ? 'subscription' : 'payment',
-        line_items: [lineItem],
+        line_items: [{ price_data: priceData, quantity: 1 }],
       };
 
       // pre-set promotion code
@@ -104,7 +114,7 @@ export class StripeProvider implements PaymentProvider {
 
       // If currency is CNY, enable WeChat Pay and Alipay (only for one-time payments)
       // Note: WeChat Pay and Alipay through Stripe only supports one-time payments, not subscriptions
-      const currency = order.price.currency.toLowerCase();
+      const currency = quote.currency.toLowerCase();
       if (currency === 'cny' && order.type === PaymentType.ONE_TIME) {
         // Enable WeChat Pay and Alipay for CNY one-time payments
         sessionParams.payment_method_types = [];
@@ -176,49 +186,6 @@ export class StripeProvider implements PaymentProvider {
     } catch (error) {
       throw error;
     }
-  }
-
-  private async getCheckoutLineItem(
-    order: PaymentOrder
-  ): Promise<Stripe.Checkout.SessionCreateParams.LineItem> {
-    const quote = order.price;
-    if (!quote) throw new Error('price is required');
-    const isSubscription = order.type === PaymentType.SUBSCRIPTION;
-    if (isSubscription && !order.plan) throw new Error('plan is required');
-
-    if (order.productId) {
-      const price = await this.client.prices.retrieve(order.productId, {
-        expand: ['product'],
-      });
-      if (
-        !price.active ||
-        (typeof price.product === 'object' &&
-          ('deleted' in price.product || !price.product.active)) ||
-        price.unit_amount !== quote.amount ||
-        price.currency !== quote.currency.toLowerCase() ||
-        (isSubscription
-          ? price.type !== 'recurring' ||
-            price.recurring?.interval !== order.plan?.interval ||
-            price.recurring?.interval_count !== 1 ||
-            price.recurring?.usage_type !== 'licensed'
-          : price.type !== 'one_time')
-      ) {
-        throw new Error('Stripe Price does not match the selected plan');
-      }
-      return { price: price.id, quantity: 1 };
-    }
-
-    const priceData: Stripe.Checkout.SessionCreateParams.LineItem.PriceData = {
-      currency: quote.currency,
-      unit_amount: quote.amount,
-      product_data: { name: order.description || '' },
-    };
-    if (isSubscription) {
-      priceData.recurring = {
-        interval: order.plan!.interval as Stripe.Checkout.SessionCreateParams.LineItem.PriceData.Recurring.Interval,
-      };
-    }
-    return { price_data: priceData, quantity: 1 };
   }
 
   /**

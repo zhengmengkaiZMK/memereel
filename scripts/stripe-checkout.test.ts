@@ -8,43 +8,18 @@ import {
   PaymentInterval,
   PaymentType,
 } from '@/extensions/payment/types';
-import { getStripePriceId } from '@/shared/lib/stripe-prices';
 
-const priceId = 'price_fixture';
-const oneDollarMonth = {
-  id: priceId,
-  active: true,
-  unit_amount: 100,
-  currency: 'usd',
-  product: { active: true },
-  type: 'recurring',
-  recurring: { interval: 'month', interval_count: 1, usage_type: 'licensed' },
-};
-const monthly = {
-  type: PaymentType.SUBSCRIPTION,
-  productId: priceId,
-  price: { amount: 100, currency: 'usd' },
-  plan: { name: 'MemeReel Starter', interval: PaymentInterval.MONTH },
-  metadata: { app_name: 'MemeReel', order_no: 'fixture-order' },
-};
-
-function providerWithMockPrice() {
+test('sets the Stripe amount and billing period from each server quote', async () => {
   const provider = new StripeProvider({
     secretKey: 'sk_test_fixture',
     publishableKey: 'pk_test_fixture',
   });
-  const payRequests: Stripe.Checkout.SessionCreateParams[] = [];
+  const sessions: Stripe.Checkout.SessionCreateParams[] = [];
   Reflect.set(provider, 'client', {
-    prices: {
-      retrieve: async (id: string) => {
-        assert.equal(id, priceId);
-        return oneDollarMonth;
-      },
-    },
     checkout: {
       sessions: {
         create: async (params: Stripe.Checkout.SessionCreateParams) => {
-          payRequests.push(params);
+          sessions.push(params);
           return {
             id: 'cs_test_fixture',
             url: 'https://checkout.stripe.com/test',
@@ -53,67 +28,49 @@ function providerWithMockPrice() {
       },
     },
   });
-  return { provider, payRequests };
-}
 
-test('maps a Stripe Price to a confirmed plan and currency', () => {
-  const mapping =
-    '{"starter-monthly":"price_usd","starter-monthly_eur":"price_eur"}';
-  assert.equal(
-    getStripePriceId(mapping, 'starter-monthly', 'eur'),
-    'price_eur'
-  );
-  assert.equal(
-    getStripePriceId(mapping, 'starter-monthly', 'USD'),
-    'price_usd'
-  );
-  assert.equal(getStripePriceId(mapping, 'credits-once-starter', 'usd'), '');
-  assert.throws(() =>
-    getStripePriceId(
-      '{"starter-monthly":"prod_wrong"}',
-      'starter-monthly',
-      'usd'
-    )
-  );
-});
+  const orders = [
+    { amount: 990, interval: PaymentInterval.MONTH },
+    { amount: 9490, interval: PaymentInterval.YEAR },
+    { amount: 990, interval: PaymentInterval.ONE_TIME },
+  ];
+  for (const [index, { amount, interval }] of orders.entries()) {
+    const oneTime = interval === PaymentInterval.ONE_TIME;
+    const description = 'MemeReel Starter';
+    const metadata = { app_name: 'MemeReel', order_no: 'fixture-order' };
+    await provider.createPayment({
+      order: {
+        description,
+        metadata,
+        price: { amount, currency: 'usd' },
+        type: oneTime ? PaymentType.ONE_TIME : PaymentType.SUBSCRIPTION,
+        plan: oneTime ? undefined : { name: description, interval },
+      },
+    });
 
-test('uses a matching Stripe Price for subscriptions and preserves dynamic checkout', async () => {
-  const { provider, payRequests } = providerWithMockPrice();
-  await provider.createPayment({ order: monthly });
-  assert.deepEqual(payRequests[0].line_items, [
-    { price: priceId, quantity: 1 },
-  ]);
-  assert.equal(payRequests[0].mode, 'subscription');
-  assert.deepEqual(
-    payRequests[0].subscription_data?.metadata,
-    monthly.metadata
-  );
-
-  await provider.createPayment({
-    order: {
-      description: 'MemeReel Credits Top-up',
-      price: { amount: 400, currency: 'usd' },
-      type: PaymentType.ONE_TIME,
-    },
-  });
-  assert.equal(payRequests[1].mode, 'payment');
-  assert.equal(payRequests[1].line_items?.[0].price_data?.unit_amount, 400);
-});
-
-test('stops checkout when the Stripe Price does not match the amount, currency, or billing interval', async () => {
-  const { provider, payRequests } = providerWithMockPrice();
-  for (const order of [
-    { ...monthly, price: { amount: 990, currency: 'usd' } },
-    { ...monthly, price: { amount: 100, currency: 'eur' } },
-    { ...monthly, plan: { ...monthly.plan, interval: PaymentInterval.YEAR } },
-    { ...monthly, type: PaymentType.ONE_TIME },
-  ]) {
-    await assert.rejects(
-      provider.createPayment({ order }),
-      /Price does not match/
+    const session = sessions[index];
+    assert.equal(session.mode, oneTime ? 'payment' : 'subscription');
+    assert.deepEqual(session.line_items, [
+      {
+        price_data: {
+          currency: 'usd',
+          unit_amount: amount,
+          product_data: { name: description },
+          ...(oneTime ? {} : { recurring: { interval } }),
+        },
+        quantity: 1,
+      },
+    ]);
+    assert.deepEqual(session.metadata, metadata);
+    assert.deepEqual(
+      session.subscription_data,
+      oneTime ? undefined : { metadata }
+    );
+    assert.deepEqual(
+      session.invoice_creation,
+      oneTime ? { enabled: true } : undefined
     );
   }
-  assert.equal(payRequests.length, 0);
 });
 
 test('authenticates a Stripe failed-payment webhook without marking it as paid', async () => {

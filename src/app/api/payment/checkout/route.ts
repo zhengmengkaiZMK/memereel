@@ -6,7 +6,6 @@ import {
 } from '@/extensions/payment/types';
 import { getSnowId, getUuid } from '@/shared/lib/hash';
 import { respData, respErr } from '@/shared/lib/resp';
-import { getStripePriceId } from '@/shared/lib/stripe-prices';
 import { getAllConfigs } from '@/shared/models/config';
 import {
   createOrder,
@@ -185,15 +184,7 @@ export async function POST(req: Request) {
     const orderNo = getSnowId();
 
     let paymentProductId = '';
-    if (paymentProviderName === 'stripe') {
-      if (product_id !== CREDITS_TOPUP_PRODUCT_ID) {
-        paymentProductId = getStripePriceId(
-          configs.stripe_price_ids,
-          pricingItem.product_id,
-          checkoutCurrency
-        );
-      }
-    } else {
+    if (paymentProviderName !== 'stripe') {
       // Other providers can use their existing product IDs from the catalog.
       if (currency && currency.toLowerCase() !== checkoutCurrency) {
         const selectedCurrencyData = pricingItem.currencies?.find(
