@@ -989,6 +989,16 @@ export async function getSettings() {
       tab: 'payment',
     },
     {
+      name: 'stripe_price_ids',
+      title: 'Stripe Price IDs',
+      type: 'textarea',
+      attributes: { rows: 5 },
+      placeholder: '{ "starter-monthly": "price_xxx" }',
+      tip: 'Optional JSON mapping from internal plan ID to Stripe Price ID. The amount, currency, and billing interval must match the plan.',
+      group: 'stripe',
+      tab: 'payment',
+    },
+    {
       name: 'stripe_promotion_codes',
       title: 'Stripe Promotion Codes',
       type: 'textarea',

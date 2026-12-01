@@ -2,6 +2,7 @@ import {
   PaymentEventType,
   SubscriptionCycleType,
 } from '@/extensions/payment/types';
+import { getAllConfigs } from '@/shared/models/config';
 import {
   findOrderByOrderNo,
   findOrderByTransactionId,
@@ -26,7 +27,8 @@ export async function POST(
       throw new Error('provider is required');
     }
 
-    const paymentService = await getPaymentService();
+    const configs = await getAllConfigs();
+    const paymentService = await getPaymentService(configs);
     const paymentProvider = paymentService.getProvider(provider);
     if (!paymentProvider) {
       throw new Error('payment provider not found');
@@ -43,13 +45,24 @@ export async function POST(
       throw new Error('event type not found');
     }
 
+    const stripeEvent = provider === 'stripe';
+    const acknowledge = () => Response.json({ message: 'success' });
+    if (stripeEvent && eventType === PaymentEventType.PAYMENT_FAILED) {
+      return acknowledge();
+    }
+
     // payment session
     const session = event.paymentSession;
     if (!session) {
       throw new Error('payment session not found');
     }
 
-    // console.log('notify payment session', session);
+    // A shared Stripe account sends payments for both sites to this endpoint.
+    const appName =
+      session.metadata?.app_name || session.subscriptionInfo?.metadata?.app_name;
+    if (stripeEvent && appName && appName !== configs.app_name) {
+      return acknowledge();
+    }
 
     if (eventType === PaymentEventType.CHECKOUT_SUCCESS) {
       // one-time payment or subscription first payment
@@ -61,6 +74,7 @@ export async function POST(
 
       const order = await findOrderByOrderNo(orderNo);
       if (!order) {
+        if (stripeEvent) return acknowledge();
         throw new Error('order not found');
       }
 
@@ -190,6 +204,7 @@ export async function POST(
           subscriptionId: session.subscriptionId,
         });
       if (!existingSubscription) {
+        if (stripeEvent) return acknowledge();
         throw new Error('subscription not found');
       }
 
@@ -209,6 +224,7 @@ export async function POST(
           subscriptionId: session.subscriptionId,
         });
       if (!existingSubscription) {
+        if (stripeEvent) return acknowledge();
         throw new Error('subscription not found');
       }
 

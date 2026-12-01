@@ -59,34 +59,7 @@ export class StripeProvider implements PaymentProvider {
         throw new Error('price is required');
       }
 
-      // create payment with dynamic product
-
-      // build price data
-      const priceData: Stripe.Checkout.SessionCreateParams.LineItem.PriceData =
-        {
-          currency: order.price.currency,
-          unit_amount: order.price.amount, // unit: cents
-          product_data: {
-            name: order.description || '',
-          },
-        };
-
-      if (order.type === PaymentType.SUBSCRIPTION) {
-        // create subscription payment
-
-        // check payment plan
-        if (!order.plan) {
-          throw new Error('plan is required');
-        }
-
-        // build recurring data
-        priceData.recurring = {
-          interval: order.plan
-            .interval as Stripe.Checkout.SessionCreateParams.LineItem.PriceData.Recurring.Interval,
-        };
-      } else {
-        // create one-time payment
-      }
+      const lineItem = await this.getCheckoutLineItem(order);
 
       // set or create customer
       let customerId = '';
@@ -112,12 +85,7 @@ export class StripeProvider implements PaymentProvider {
       const sessionParams: Stripe.Checkout.SessionCreateParams = {
         mode:
           order.type === PaymentType.SUBSCRIPTION ? 'subscription' : 'payment',
-        line_items: [
-          {
-            price_data: priceData,
-            quantity: 1,
-          },
-        ],
+        line_items: [lineItem],
       };
 
       // pre-set promotion code
@@ -177,6 +145,9 @@ export class StripeProvider implements PaymentProvider {
 
       if (order.metadata) {
         sessionParams.metadata = order.metadata;
+        if (order.type === PaymentType.SUBSCRIPTION) {
+          sessionParams.subscription_data = { metadata: order.metadata };
+        }
       }
 
       if (order.successUrl) {
@@ -205,6 +176,49 @@ export class StripeProvider implements PaymentProvider {
     } catch (error) {
       throw error;
     }
+  }
+
+  private async getCheckoutLineItem(
+    order: PaymentOrder
+  ): Promise<Stripe.Checkout.SessionCreateParams.LineItem> {
+    const quote = order.price;
+    if (!quote) throw new Error('price is required');
+    const isSubscription = order.type === PaymentType.SUBSCRIPTION;
+    if (isSubscription && !order.plan) throw new Error('plan is required');
+
+    if (order.productId) {
+      const price = await this.client.prices.retrieve(order.productId, {
+        expand: ['product'],
+      });
+      if (
+        !price.active ||
+        (typeof price.product === 'object' &&
+          ('deleted' in price.product || !price.product.active)) ||
+        price.unit_amount !== quote.amount ||
+        price.currency !== quote.currency.toLowerCase() ||
+        (isSubscription
+          ? price.type !== 'recurring' ||
+            price.recurring?.interval !== order.plan?.interval ||
+            price.recurring?.interval_count !== 1 ||
+            price.recurring?.usage_type !== 'licensed'
+          : price.type !== 'one_time')
+      ) {
+        throw new Error('Stripe Price does not match the selected plan');
+      }
+      return { price: price.id, quantity: 1 };
+    }
+
+    const priceData: Stripe.Checkout.SessionCreateParams.LineItem.PriceData = {
+      currency: quote.currency,
+      unit_amount: quote.amount,
+      product_data: { name: order.description || '' },
+    };
+    if (isSubscription) {
+      priceData.recurring = {
+        interval: order.plan!.interval as Stripe.Checkout.SessionCreateParams.LineItem.PriceData.Recurring.Interval,
+      };
+    }
+    return { price_data: priceData, quantity: 1 };
   }
 
   /**
@@ -244,7 +258,7 @@ export class StripeProvider implements PaymentProvider {
         throw new Error('Signing Secret not configured');
       }
 
-      const event = this.client.webhooks.constructEvent(
+      const event = await this.client.webhooks.constructEventAsync(
         rawBody,
         signature,
         this.configs.signingSecret
@@ -253,6 +267,9 @@ export class StripeProvider implements PaymentProvider {
       let paymentSession: PaymentSession | undefined = undefined;
 
       const eventType = this.mapStripeEventType(event.type);
+      if (eventType === PaymentEventType.PAYMENT_FAILED) {
+        return { eventType, eventResult: event };
+      }
 
       if (eventType === PaymentEventType.CHECKOUT_SUCCESS) {
         paymentSession = await this.buildPaymentSessionFromCheckoutSession(

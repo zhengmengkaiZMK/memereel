@@ -6,6 +6,7 @@ import {
 } from '@/extensions/payment/types';
 import { getSnowId, getUuid } from '@/shared/lib/hash';
 import { respData, respErr } from '@/shared/lib/resp';
+import { getStripePriceId } from '@/shared/lib/stripe-prices';
 import { getAllConfigs } from '@/shared/models/config';
 import {
   createOrder,
@@ -51,7 +52,7 @@ export async function POST(req: Request) {
     }
 
     // get configs
-    const configs = await getAllConfigs();
+    const configs = await getAllConfigs(true);
 
     let pricingItem: any;
     let checkoutAmount = 0;
@@ -164,7 +165,7 @@ export async function POST(req: Request) {
     }
 
     // get default payment provider
-    const paymentService = await getPaymentService();
+    const paymentService = await getPaymentService(configs);
 
     const paymentProvider = paymentService.getProvider(paymentProviderName);
     if (!paymentProvider || !paymentProvider.name) {
@@ -183,33 +184,33 @@ export async function POST(req: Request) {
 
     const orderNo = getSnowId();
 
-    // get payment product id from pricing table in local file
-    // First try to get currency-specific payment_product_id
     let paymentProductId = '';
-
-    // If currency is provided and different from default, check currency-specific payment_product_id
-    if (currency && currency.toLowerCase() !== checkoutCurrency) {
-      const selectedCurrencyData = pricingItem.currencies?.find(
-        (c: PricingCurrency) =>
-          c.currency.toLowerCase() === currency.toLowerCase()
-      );
-      if (selectedCurrencyData?.payment_product_id) {
-        paymentProductId = selectedCurrencyData.payment_product_id;
+    if (paymentProviderName === 'stripe') {
+      if (product_id !== CREDITS_TOPUP_PRODUCT_ID) {
+        paymentProductId = getStripePriceId(
+          configs.stripe_price_ids,
+          pricingItem.product_id,
+          checkoutCurrency
+        );
       }
-    }
-
-    // Fallback to default payment_product_id if not found in currency config
-    if (!paymentProductId) {
-      paymentProductId = pricingItem.payment_product_id || '';
-    }
-
-    // If still not found, get from payment provider's config
-    if (!paymentProductId) {
-      paymentProductId = await getPaymentProductId(
-        pricingItem.product_id,
-        paymentProviderName,
-        checkoutCurrency
-      );
+    } else {
+      // Other providers can use their existing product IDs from the catalog.
+      if (currency && currency.toLowerCase() !== checkoutCurrency) {
+        const selectedCurrencyData = pricingItem.currencies?.find(
+          (c: PricingCurrency) => c.currency.toLowerCase() === currency.toLowerCase()
+        );
+        paymentProductId = selectedCurrencyData?.payment_product_id || '';
+      }
+      if (!paymentProductId) {
+        paymentProductId = pricingItem.payment_product_id || '';
+      }
+      if (!paymentProductId) {
+        paymentProductId = await getPaymentProductId(
+          pricingItem.product_id,
+          paymentProviderName,
+          checkoutCurrency
+        );
+      }
     }
 
     // get preset promotion code for product_id
@@ -261,10 +262,10 @@ export async function POST(req: Request) {
       },
       type: paymentType,
       metadata: {
+        ...(metadata || {}),
         app_name: configs.app_name,
         order_no: orderNo,
         user_id: user.id,
-        ...(metadata || {}),
       },
       successUrl: `${configs.app_url}/api/payment/callback?order_no=${orderNo}`,
       cancelUrl: returnPageUrl

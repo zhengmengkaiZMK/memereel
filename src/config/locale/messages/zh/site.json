@@ -1,4 +1,6 @@
 {
+  "imageGenerator": "图片生成",
+  "videoGenerator": "视频生成",
   "navigation": "主导航",
   "video": "视频工作室",
   "image": "图像工作室",

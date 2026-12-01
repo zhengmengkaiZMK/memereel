@@ -1,4 +1,6 @@
 {
+  "imageGenerator": "Image Generator",
+  "videoGenerator": "Video Generator",
   "navigation": "Main navigation",
   "video": "Video Studio",
   "image": "Image Studio",

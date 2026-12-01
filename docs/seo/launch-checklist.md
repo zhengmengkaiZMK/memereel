@@ -72,6 +72,15 @@
 - 脚本检查修改后的原始 CDN 地址拒绝匿名访问，并确认后端仍可读取。确认任务所属用户经过站内链接能播放、拖动进度并下载。匿名和其他普通账户应获取 401 或 404，后台入口沿用 ViralReel 的两项要求，同时拥有后台访问和 AI 任务读取权限的人员可以预览。发布后再扫一次此前排队、随后才完成的旧任务。
 - 回退前优先保留有权读取私有成片的站内播放路由。回到缺少该路由的 Worker 会影响已收回公开权限的成片在站内播放。
 
+## Stripe 上线前核对
+
+- 已通过旧 Stripe 账户只读核对 `price_1UhqQk1TJmVxVy3Zfwv0l7in`。它是启用中的 Live Price，产品为 MemeReel，美元 100 美分，每月续费。当前 Starter 月付为 990 美分和每月 90 积分。先由站长确认绑定的套餐和对应显示金额。
+- 生产 MemeReel 当前缺 Stripe 启用配置、默认支付方式、Live API 密钥和本站 webhook 签名密钥。旧站的 Live API 密钥可以复用。旧账户目前只有 ViralReel 的站点 webhook，为 MemeReel 创建独立目的地 `https://www.memereel.io/api/payment/notify/stripe`，使用该目的地的签名密钥。
+- 原站默认 Stripe，支付选择面板关闭，允许方式配置为 Card、WeChat Pay，手动优惠码关闭。按当前接口，WeChat Pay 配置用于符合条件的 CNY 一次性付款。旧促销码映射只有 Plus 和 Pro 的月付与年付，需核实相应套餐及 Stripe 产品范围后复用。
+- 在「后台 → 设置 → 支付」的 Stripe Price IDs 填套餐 ID 到 Price ID 的 JSON 映射。结账时校验 Stripe 金额、币种和周期与站内套餐一致。其它未映射套餐和按金额加购继续沿用原结账计价。
+- 订阅的 webhook 事件包括 `checkout.session.completed`、`invoice.payment_succeeded`、`invoice.payment_failed`、`customer.subscription.updated` 与 `customer.subscription.deleted`。上生产后核对首次付款、积分到账及事件重发。共用账户时也检查两个站点的 webhook 投递结果。
+- 本地用模拟 Stripe HTTP 响应验证了创建订阅结账、签名回调、跨站事件忽略、积分到账及重复事件幂等。真实付款留待站长发布后测试。
+
 ## 重复测试、发布和回退
 
 本机预览入口为 `http://127.0.0.1:8797`。可使用下面的命令重新验证。默认生产模式会验证三个非规范入口的单步永久跳转。

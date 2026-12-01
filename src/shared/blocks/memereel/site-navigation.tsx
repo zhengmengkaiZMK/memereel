@@ -9,6 +9,8 @@ import { Link, usePathname } from '@/core/i18n/navigation';
 const items = [
   { href: '/trends', key: 'trends' },
   { href: '/templates', key: 'templates' },
+  { href: '/ai-image-generator', key: 'imageGenerator' },
+  { href: '/ai-video-generator', key: 'videoGenerator' },
   { href: '/pricing', key: 'pricing' },
   { href: '/blog', key: 'blog' },
   { href: '/ai-influencer', key: 'influencer' },
