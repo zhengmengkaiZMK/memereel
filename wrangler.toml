@@ -23,6 +23,10 @@ migrations_dir = "src/config/db/migrations_d1"
 binding = "NEXT_INC_CACHE_R2_BUCKET"
 bucket_name = "memereel-cache"
 
+[[r2_buckets]]
+binding = "MEMEREEL_UPLOADS"
+bucket_name = "memereel-uploads"
+
 [observability]
 enabled = true
 

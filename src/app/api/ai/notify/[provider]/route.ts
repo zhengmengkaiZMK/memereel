@@ -3,8 +3,8 @@ import { and, eq } from 'drizzle-orm';
 import { db } from '@/core/db';
 import { aiTask } from '@/config/db/schema';
 import { AITaskStatus } from '@/extensions/ai';
+import { verifyFalWebhook } from '@/extensions/ai/fal-webhook';
 import { updateAITaskById } from '@/shared/models/ai_task';
-
 
 async function findTaskByProviderId(taskId: string, provider: string) {
   const [task] = await db()
@@ -27,25 +27,49 @@ export async function POST(
       return Response.json({ error: 'unsupported provider' }, { status: 400 });
     }
 
-    const body = await req.json();
-    const requestId = typeof body?.request_id === 'string' ? body.request_id : '';
+    const rawBody = await req.arrayBuffer();
+    const requestId = await verifyFalWebhook(req.headers, rawBody);
     if (!requestId) {
-      return Response.json({ error: 'request_id is required' }, { status: 400 });
+      return Response.json(
+        { error: 'Invalid webhook signature' },
+        { status: 401 }
+      );
+    }
+    const body = JSON.parse(new TextDecoder().decode(rawBody));
+    if (
+      requestId !== body?.request_id ||
+      !['OK', 'ERROR'].includes(body?.status)
+    ) {
+      return Response.json(
+        { error: 'Invalid webhook payload' },
+        { status: 400 }
+      );
     }
 
     const task = await findTaskByProviderId(requestId, provider);
-    if (!task) {
+    if (
+      !task ||
+      [AITaskStatus.SUCCESS, AITaskStatus.FAILED, AITaskStatus.CANCELED].some(
+        (status) => status === task.status
+      )
+    ) {
       // Acknowledge unknown/replayed callbacks to prevent unnecessary retries.
       return Response.json({ ok: true, ignored: true });
     }
 
     const succeeded = body?.status === 'OK';
     const status = succeeded ? AITaskStatus.SUCCESS : AITaskStatus.FAILED;
-    const payload = succeeded ? body?.payload ?? null : body?.error ?? body?.payload ?? null;
+    const payload = succeeded
+      ? (body?.payload ?? null)
+      : (body?.error ?? body?.payload ?? null);
     const taskInfo = {
       status: body?.status || (succeeded ? 'OK' : 'ERROR'),
       errorCode: succeeded ? '' : String(body?.error_type || ''),
-      errorMessage: succeeded ? '' : typeof body?.error === 'string' ? body.error : JSON.stringify(body?.error || ''),
+      errorMessage: succeeded
+        ? ''
+        : typeof body?.error === 'string'
+          ? body.error
+          : JSON.stringify(body?.error || ''),
     };
 
     await updateAITaskById(task.id, {
@@ -58,6 +82,9 @@ export async function POST(
     return Response.json({ ok: true });
   } catch (error: any) {
     console.error('fal webhook failed', error);
-    return Response.json({ error: error?.message || 'webhook failed' }, { status: 500 });
+    return Response.json(
+      { error: error?.message || 'webhook failed' },
+      { status: 500 }
+    );
   }
 }

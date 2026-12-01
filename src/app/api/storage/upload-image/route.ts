@@ -1,5 +1,6 @@
 import { md5 } from '@/shared/lib/hash';
 import { respData, respErr } from '@/shared/lib/resp';
+import { getPrivateImageBucket, uploadPrivateReference } from '@/shared/services/private-uploads';
 import { getStorageService } from '@/shared/services/storage';
 import { getUserInfo } from '@/shared/models/user';
 
@@ -28,6 +29,21 @@ export async function POST(req: Request) {
     const formData = await req.formData();
     const files = formData.getAll('files') as File[];
 
+    if (!files || files.length === 0) {
+      return respErr('No files provided');
+    }
+
+    const privateBucket = getPrivateImageBucket();
+    if (privateBucket) {
+      if (files.some((file) => !(file instanceof File) || !['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || !file.size || file.size > 10 * 1024 * 1024)) {
+        return respErr('Use JPG, PNG or WebP images up to 10 MB');
+      }
+      const results = await Promise.all(
+        files.map((file) => uploadPrivateReference(privateBucket, file, extFromMime(file.type)))
+      );
+      return respData({ urls: results.map(({ url }) => url), results });
+    }
+
     console.log('[API] Received files:', files.length);
     files.forEach((file, i) => {
       console.log(`[API] File ${i}:`, {
@@ -36,10 +52,6 @@ export async function POST(req: Request) {
         size: file.size,
       });
     });
-
-    if (!files || files.length === 0) {
-      return respErr('No files provided');
-    }
 
     const storageService = await getStorageService();
     const uploadResults = [];

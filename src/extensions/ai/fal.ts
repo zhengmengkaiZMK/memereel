@@ -84,7 +84,7 @@ export class FalProvider implements AIProvider {
       apiUrl += `?fal_webhook=${callbackUrl}`;
     }
 
-    console.log('fal input', apiUrl, input);
+    console.log('fal request', { model, mediaType });
 
     const resp = await fetch(apiUrl, {
       method: 'POST',
