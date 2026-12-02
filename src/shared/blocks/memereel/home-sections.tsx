@@ -32,7 +32,16 @@ export async function HowItWorks() {
                 <Icon size={22} aria-hidden="true" />
               </span>
               <h3>{t(`${key}.title`)}</h3>
-              <p>{t(`${key}.description`)}</p>
+              <p>{t.rich(`${key}.description`, {
+                picks: (label) => <Link href="/trends">{label}</Link>,
+                templates: (label) => <Link href="/templates">{label}</Link>,
+              })}</p>
+              {key === 'upload' && <p>{t('upload.details')}</p>}
+              {key === 'download' && (
+                <p>{t.rich('download.details', {
+                  pricing: (label) => <Link href="/pricing#credits">{label}</Link>,
+                })}</p>
+              )}
             </li>
           ))}
         </ol>

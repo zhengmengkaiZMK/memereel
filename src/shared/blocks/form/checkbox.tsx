@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { ControllerRenderProps } from 'react-hook-form';
 
 import { Checkbox as CheckboxComponent } from '@/shared/components/ui/checkbox';
@@ -13,6 +14,7 @@ export function Checkbox({
   formField: ControllerRenderProps<Record<string, unknown>, string>;
   data?: any;
 }) {
+  const id = useId();
   // initial value
   let value = (formField.value as string[]) || [];
 
@@ -42,10 +44,11 @@ export function Checkbox({
   };
 
   return (
-    <div className="flex flex-col gap-4 py-2">
+    <div className={field.attributes?.className ?? 'flex flex-col gap-4 py-2'}>
       {field.options?.map((option: any) => (
         <div key={option.value} className="flex items-start gap-4">
           <CheckboxComponent
+            id={`${id}-${option.value}`}
             onCheckedChange={(checked) =>
               handleCheckboxChange(option.value, checked as boolean)
             }
@@ -54,7 +57,7 @@ export function Checkbox({
             checked={value.includes(option.value)}
           />
           <div className="grid gap-1">
-            <Label>{option.title}</Label>
+            <Label htmlFor={`${id}-${option.value}`}>{option.title}</Label>
             {option.description && (
               <p className="text-muted-foreground text-sm">
                 {option.description}

@@ -1,4 +1,15 @@
 {
+  "homeEditorial": {
+    "title": "首页编辑精选",
+    "description": "勾选要在首页展示的视频模板，按勾选顺序显示。全部取消勾选后，首页隐藏这个区块。",
+    "templates": "精选视频模板"
+  },
+  "homeHero": {
+    "title": "首页轮播",
+    "description": "选择三条视频用于首页首屏轮播。列表只显示短边至少 720 像素的原片。调整顺序时，先取消勾选，再按播放顺序重新勾选。",
+    "templates": "轮播视频",
+    "invalidSelection": "请选择恰好三条高清视频再保存。"
+  },
   "groups": {
     "email_auth": "邮箱认证",
     "google_auth": "Google认证",
@@ -38,6 +49,7 @@
   },
   "edit": {
     "title": "设置",
+    "saved": "设置已保存",
     "crumbs": {
       "admin": "管理后台",
       "settings": "设置"

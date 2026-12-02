@@ -10,7 +10,7 @@
   },
   "editorial": {
     "title": "Editor’s picks",
-    "description": "Explore demo previews and choose a format for your own meme video.",
+    "description": "Our editors pick meme video templates inspired by recent favorites on TikTok, X, and other social platforms. Choose a template and use your own photo to make your version.",
     "all": "See all picks"
   },
   "steps": {
@@ -18,15 +18,17 @@
     "description": "From a photo to a short video in three steps.",
     "pick": {
       "title": "Pick a template",
-      "description": "Preview a clip and choose the scene you want to recreate."
+      "description": "Find a video you’d like to recreate in <picks>Editor’s Picks</picks> or <templates>All Templates</templates>. Open the template to go straight to its video generator."
     },
     "upload": {
       "title": "Add your photo",
-      "description": "Choose a clear photo of yourself, a friend, or a pet."
+      "description": "Upload a clear photo of yourself, a friend, or a pet as a JPG, PNG, or WebP. Keep it at 10 MB or less and at least 300 × 300 pixels. An everyday photo with a clearly visible face and an uncluttered background works best.",
+      "details": "The video settings are preset. You can adjust them in the generator if you need a different result."
     },
     "download": {
       "title": "Generate and download",
-      "description": "MemeReel renders your version. Download it when it’s ready to share."
+      "description": "MemeReel generates your version, ready to download and share when it’s done.",
+      "details": "Check the credit cost before generating. It varies with resolution and duration. See <pricing>Pricing</pricing> for details."
     }
   },
   "generator": {
@@ -115,7 +117,7 @@
     "standard": "Up to 720p export on supported models",
     "hd": "720p and 1080p export on supported models, with no MemeReel watermark",
     "guideTitle": "Video generation pricing",
-    "guideDescription": "For the Wan reference model, billing depends on resolution and output length. Only output seconds are billed. Reference footage is free. Failed or canceled tasks return the credits used. Counts use the default 15-second 720p clip ({baseline, number} credits). The generator shows the exact cost before you submit.",
+    "guideDescription": "The table shows the default rates for template videos by resolution and output length. Only output seconds are billed. Reference footage is free. Failed or canceled tasks return the credits used. Counts use the default 15-second 720p clip ({baseline, number} credits). The generator shows the exact cost before you submit.",
     "resolution": "Resolution",
     "creditsLabel": "Credits",
     "estimate": "One-time credit pack comparison",

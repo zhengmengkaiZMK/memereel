@@ -6,6 +6,10 @@ import { envConfigs } from '@/config';
 import {
   featuredTemplateIds,
   featuredTemplatePoster,
+  HOME_EDITORIAL_SETTING,
+  HOME_HERO_SETTING,
+  parseHeroTemplateIds,
+  parseTemplateIds,
 } from '@/shared/blocks/memereel/catalog';
 import { loadCatalog } from '@/shared/blocks/memereel/catalog-data';
 import { HeroReel } from '@/shared/blocks/memereel/hero-reel';
@@ -18,6 +22,7 @@ import {
 import { PricingView } from '@/shared/blocks/memereel/pricing-view';
 import { TemplateGrid } from '@/shared/blocks/memereel/template-library';
 import { getMetadata } from '@/shared/lib/seo';
+import { getAllConfigs } from '@/shared/models/config';
 
 export const generateMetadata = getMetadata({
   metadataKey: 'site.home.metadata',
@@ -30,15 +35,19 @@ type HomePageProps = Readonly<{ params: Promise<{ locale: string }> }>;
 export default async function HomePage({ params }: HomePageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const [t, copy, catalog] = await Promise.all([
+  const [t, copy, catalog, configs] = await Promise.all([
     getTranslations('site.home'),
     getTranslations('memeCatalog'),
     loadCatalog(locale),
+    getAllConfigs(true),
   ]);
-  const featured = featuredTemplateIds
+  const heroSelection = parseHeroTemplateIds(configs[HOME_HERO_SETTING]);
+  const featured = (heroSelection.length ? heroSelection : featuredTemplateIds)
     .map((id) => catalog.find((item) => item.id === id))
     .filter((item) => item !== undefined);
-  const editorialPicks = catalog.slice(0, 4);
+  const editorialPicks = parseTemplateIds(configs[HOME_EDITORIAL_SETTING])
+    .map((id) => catalog.find((item) => item.id === id))
+    .filter((item) => item !== undefined);
   const quickPickIds = catalog.slice(0, 6).map(({ id }) => id);
   const origin = envConfigs.app_url;
   const schema = {
@@ -89,21 +98,23 @@ export default async function HomePage({ params }: HomePageProps) {
           </div>
         </div>
       </section>
-      <section
-        className="meme-wrap meme-section"
-        aria-labelledby="editorial-picks"
-      >
-        <div className="meme-section-heading meme-section-heading-row">
-          <div>
-            <h2 id="editorial-picks">{copy('editorial.title')}</h2>
-            <p>{copy('editorial.description')}</p>
+      {editorialPicks.length > 0 && (
+        <section
+          className="meme-wrap meme-section"
+          aria-labelledby="editorial-picks"
+        >
+          <div className="meme-section-heading meme-section-heading-row">
+            <div>
+              <h2 id="editorial-picks">{copy('editorial.title')}</h2>
+              <p>{copy('editorial.description')}</p>
+            </div>
+            <Link className="meme-text-link" href="/trends">
+              {copy('editorial.all')} <ArrowRight size={17} />
+            </Link>
           </div>
-          <Link className="meme-text-link" href="/trends">
-            {copy('editorial.all')} <ArrowRight size={17} />
-          </Link>
-        </div>
-        <TemplateGrid templates={editorialPicks} editorial />
-      </section>
+          <TemplateGrid templates={editorialPicks} editorial />
+        </section>
+      )}
       <HowItWorks />
       <section
         id="create"

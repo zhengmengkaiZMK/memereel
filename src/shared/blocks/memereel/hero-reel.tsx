@@ -49,7 +49,7 @@ export function HeroReel({ clips }: HeroReelProps) {
   const clip = clips[active] ?? clips[0];
   const next = clips[(active + 1) % clips.length];
   const prefetched = useRef(new Set<string>());
-  const mediaSrc = muted ? clip.heroVideo : clip.video;
+  const mediaSrc = clip.heroVideo;
 
   useEffect(() => () => releasePreviewSound(soundId), [soundId]);
 
@@ -131,13 +131,13 @@ export function HeroReel({ clips }: HeroReelProps) {
     if (!player) return;
     claimPreviewSound(soundId, muteHero);
     player.muted = false;
-    if (player.getAttribute('src') !== clip.video) player.src = clip.video;
+    if (player.getAttribute('src') !== mediaSrc) player.src = mediaSrc;
     setMuted(false);
     setPlaying(true);
     void player.play().catch((error) => {
       if (
         error?.name !== 'AbortError' &&
-        player.getAttribute('src') === clip.video
+        player.getAttribute('src') === mediaSrc
       )
         muteHero();
     });
@@ -186,7 +186,7 @@ export function HeroReel({ clips }: HeroReelProps) {
           {clips.map((item, index) => (
             <div className="meme-film-frame" key={item.id}>
               <LazyVideo
-                src={item.video}
+                src={item.heroVideo}
                 poster={item.poster}
                 quality="card"
                 sound

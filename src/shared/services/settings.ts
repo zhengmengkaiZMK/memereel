@@ -1,6 +1,10 @@
 import { getTranslations } from 'next-intl/server';
 
-import { catalogFamilies } from '@/shared/blocks/memereel/catalog';
+import {
+  catalogFamilies,
+  HOME_EDITORIAL_SETTING,
+  HOME_HERO_SETTING,
+} from '@/shared/blocks/memereel/catalog';
 import { CREDIT_PACK_PRODUCT_IDS, planSettingName } from '@/shared/lib/pricing-plans';
 import { Tab } from '@/shared/types/blocks/common';
 
@@ -135,6 +139,18 @@ export async function getSettingTabs(tab: string) {
       is_active: tab === 'general',
     },
     {
+      name: 'home_editorial',
+      title: t('homeEditorial.title'),
+      url: '/admin/settings/home_editorial',
+      is_active: tab === 'home_editorial',
+    },
+    {
+      name: 'home_hero',
+      title: t('homeHero.title'),
+      url: '/admin/settings/home_hero',
+      is_active: tab === 'home_hero',
+    },
+    {
       name: 'auth',
       title: t('edit.tabs.auth'),
       url: '/admin/settings/auth',
@@ -233,6 +249,18 @@ export async function getSettingGroups() {
       description:
         'custom the announcement banner shown at the top of the site',
       tab: 'general',
+    },
+    {
+      name: 'home_editorial',
+      title: t('homeEditorial.title'),
+      description: t('homeEditorial.description'),
+      tab: 'home_editorial',
+    },
+    {
+      name: 'home_hero',
+      title: t('homeHero.title'),
+      description: t('homeHero.description'),
+      tab: 'home_hero',
     },
     {
       name: 'email_auth',
@@ -487,6 +515,22 @@ export async function getSettings() {
   const settings: Setting[] = [
     ...referenceSettings(),
     ...multiVideoSettings(),
+    {
+      name: HOME_EDITORIAL_SETTING,
+      title: 'Featured templates',
+      type: 'checkbox',
+      group: 'home_editorial',
+      tab: 'home_editorial',
+      attributes: { className: 'grid grid-cols-1 gap-4 py-2 sm:grid-cols-2 xl:grid-cols-3' },
+    },
+    {
+      name: HOME_HERO_SETTING,
+      title: 'Homepage video carousel',
+      type: 'checkbox',
+      group: 'home_hero',
+      tab: 'home_hero',
+      attributes: { className: 'grid grid-cols-1 gap-4 py-2 sm:grid-cols-2 xl:grid-cols-3' },
+    },
     {
       name: 'meme_trend_metadata',
       title: 'Trend source data / 趋势来源数据',
@@ -1360,12 +1404,12 @@ export async function getSettings() {
     },
     {
       name: 'viral_show_model_selector',
-      title: '显示模型选择器 / Show Model Selector in Generation Dialog',
+      title: '参考视频工作室显示模型 / Show Models in Reference Studio',
       type: 'switch',
       value: 'true',
       group: 'viral_templates',
       tab: 'ai',
-      tip: '开启后，前端生成弹窗显示「模型」折叠选择器，用户可自行切换模型；关闭即隐藏，隐藏时仍使用默认模型 / 各系列默认模型配置，不影响生成功能。',
+      tip: '此开关控制参考视频工作室的模型选择器。首页和梗视频模板页始终使用后台配置的模型。',
     },
     {
       name: 'debug_show_request_payload',

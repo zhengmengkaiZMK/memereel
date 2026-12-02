@@ -3,6 +3,15 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { PERMISSIONS, requireAllPermissions } from '@/core/rbac';
 import { Header, Main, MainHeader } from '@/shared/blocks/dashboard';
 import { FormCard } from '@/shared/blocks/form';
+import {
+  catalogFamilies,
+  featuredTemplateIds,
+  heroResolutions,
+  HOME_EDITORIAL_SETTING,
+  HOME_HERO_SETTING,
+  parseHeroTemplateIds,
+  parseTemplateIds,
+} from '@/shared/blocks/memereel/catalog';
 import { getChatModels, parseModelList, getRelayModels, getTaskRelayModels, getFalReferenceModel, getFalWanReferenceModel, getFalKlingV4ReferenceModel, getBaiduSeedanceModel } from '@/shared/lib/ai-models';
 import { getConfigsFresh, saveConfigs } from '@/shared/models/config';
 import { getUserInfo } from '@/shared/models/user';
@@ -59,6 +68,29 @@ export default async function SettingsPage({
   }
 
   const t = await getTranslations('admin.settings');
+  if (tab === 'home_editorial') {
+    const catalog = await getTranslations('memeCatalog');
+    const selection = settings.find((setting) => setting.name === HOME_EDITORIAL_SETTING)!;
+    selection.title = t('homeEditorial.templates');
+    selection.options = Object.values(catalogFamilies).map((id) => ({
+      title: catalog(`items.${id}.name`),
+      value: id,
+    }));
+    configs[HOME_EDITORIAL_SETTING] = JSON.stringify(
+      parseTemplateIds(configs[HOME_EDITORIAL_SETTING])
+    );
+  }
+  if (tab === 'home_hero') {
+    const catalog = await getTranslations('memeCatalog');
+    const selection = settings.find((setting) => setting.name === HOME_HERO_SETTING)!;
+    selection.title = t('homeHero.templates');
+    selection.options = Object.entries(heroResolutions).map(([id, resolution]) => ({
+      title: `${catalog(`items.${id}.name`)} · ${resolution}`,
+      value: id,
+    }));
+    const saved = parseHeroTemplateIds(configs[HOME_HERO_SETTING]);
+    configs[HOME_HERO_SETTING] = JSON.stringify(saved.length ? saved : featuredTemplateIds);
+  }
 
   const crumbs: Crumb[] = [
     { title: t('edit.crumbs.admin'), url: '/admin' },
@@ -82,6 +114,19 @@ export default async function SettingsPage({
     data.forEach((value, name) => {
       if (allowedNames.includes(name) && typeof value === 'string') updates[name] = value;
     });
+    if (HOME_EDITORIAL_SETTING in updates) {
+      updates[HOME_EDITORIAL_SETTING] = JSON.stringify(
+        parseTemplateIds(updates[HOME_EDITORIAL_SETTING])
+      );
+    }
+    if (HOME_HERO_SETTING in updates) {
+      const selected = parseHeroTemplateIds(updates[HOME_HERO_SETTING]);
+      if (!selected.length) {
+        const copy = await getTranslations({ locale, namespace: 'admin.settings' });
+        return { status: 'error', message: copy('homeHero.invalidSelection') };
+      }
+      updates[HOME_HERO_SETTING] = JSON.stringify(selected);
+    }
 
     if ('chat_models' in updates) getChatModels(updates.chat_models);
     for (const media of ['image', 'video'] as const) {
@@ -127,7 +172,7 @@ export default async function SettingsPage({
 
     return {
       status: 'success',
-      message: 'Settings updated',
+      message: (await getTranslations({ locale, namespace: 'admin.settings' }))('edit.saved'),
     };
   };
 

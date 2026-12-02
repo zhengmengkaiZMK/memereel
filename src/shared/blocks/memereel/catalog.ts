@@ -340,6 +340,47 @@ export const catalogFamilies = Object.fromEntries(
   templates.map(({ id }) => [id.replaceAll('-', '_'), id])
 );
 
+export const HOME_EDITORIAL_SETTING = 'home_editorial_templates';
+export const HOME_HERO_SETTING = 'home_hero_templates';
+
+export function parseTemplateIds(value?: string): TemplateId[] {
+  try {
+    const ids: unknown = JSON.parse(value || '[]');
+    if (!Array.isArray(ids)) return [];
+    return [...new Set(ids)].filter((id): id is TemplateId =>
+      templates.some((template) => template.id === id)
+    );
+  } catch {
+    return [];
+  }
+}
+
+// Native dimensions of the bundled original previews eligible for the homepage.
+export const heroResolutions = {
+  '365-elevator-trend': '960 × 720',
+  'alors-on-danse': '966 × 720',
+  'bby-wow-dance': '720 × 1280',
+  'bulin-47': '720 × 1208',
+  'dance-with-santa': '720 × 1278',
+  'gangstas-paradise': '960 × 720',
+  'give-it-all': '720 × 1280',
+  'gta-5-goodbye': '720 × 1280',
+  'gta-6-style': '720 × 1280',
+  'huss-huss-huss': '720 × 1280',
+  'never-let-her-pay': '720 × 1280',
+  'santa-nice-list': '720 × 1272',
+  'tiktok-dance': '720 × 1280',
+  'twilight-baseball-scene': '964 × 720',
+  'wassup-in-a-minute': '720 × 894',
+} satisfies Partial<Record<TemplateId, string>>;
+
+export function parseHeroTemplateIds(value?: string): TemplateId[] {
+  const ids = parseTemplateIds(value);
+  return ids.length === 3 && ids.every((id) => Object.hasOwn(heroResolutions, id))
+    ? ids
+    : [];
+}
+
 type Translator = (key: string) => string;
 
 export function getMemeCatalog({
@@ -373,8 +414,6 @@ export function getMemeCatalog({
     const configuredVideo =
       configs[`viral_family_reference_video_${family}`]?.trim();
     const video = configuredVideo || sampleVideo;
-    const featured = featuredTemplateIds.some((featuredId) => featuredId === id);
-    const heroVideo = configuredVideo ? video : `${base}-${featured ? 'hero' : 'card'}.mp4`;
     const referenceVideo = appUrl.startsWith('https://')
       ? new URL(sampleVideo, appUrl).href
       : undefined;
@@ -389,7 +428,7 @@ export function getMemeCatalog({
       poster,
       posterLarge,
       video,
-      heroVideo,
+      heroVideo: sampleVideo,
       duration: configuredVideo ? undefined : duration,
       trend: entry.success ? entry.data : undefined,
       generator: {
@@ -412,8 +451,8 @@ export function getMemeCatalog({
 export const featuredTemplateIds = [
   '365-elevator-trend',
   'twilight-baseball-scene',
-  'burning-bridges',
-] as const;
+  'gangstas-paradise',
+] as const satisfies readonly (keyof typeof heroResolutions)[];
 
 export const featuredTemplatePoster = `/media/templates/${featuredTemplateIds[0]}-large.webp`;
 

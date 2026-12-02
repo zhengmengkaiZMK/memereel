@@ -1,4 +1,15 @@
 {
+  "homeEditorial": {
+    "title": "Homepage Editor’s Picks",
+    "description": "Choose the video templates to feature on the homepage. They appear in the order you check them. Clear all selections to hide the section.",
+    "templates": "Featured templates"
+  },
+  "homeHero": {
+    "title": "Homepage Carousel",
+    "description": "Choose three videos for the homepage carousel. Only original clips with at least 720 pixels on the shorter side are listed. To change the playback order, clear the selections and check them again in order.",
+    "templates": "Carousel videos",
+    "invalidSelection": "Select exactly three HD videos to save the carousel."
+  },
   "groups": {
     "email_auth": "Email Auth",
     "google_auth": "Google Auth",
@@ -38,6 +49,7 @@
   },
   "edit": {
     "title": "Settings",
+    "saved": "Settings saved",
     "crumbs": {
       "admin": "Admin",
       "settings": "Settings"

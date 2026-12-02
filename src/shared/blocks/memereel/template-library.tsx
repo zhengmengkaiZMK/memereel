@@ -35,6 +35,14 @@ function TemplateCard({ template, editorial }: TemplateCardProps) {
   return (
     <article className="meme-template">
       <div className="meme-template-media">
+        <img
+          className="meme-template-backdrop"
+          src={poster}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+        />
         <LazyVideo src={video} poster={poster} quality="card" sound />
         <Link
           className="meme-template-open"

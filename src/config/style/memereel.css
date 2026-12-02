@@ -157,8 +157,9 @@ html:has(.meme-site, .meme-admin, .meme-auth) {
 .meme-template { display: flex; flex-direction: column; overflow: hidden; background: var(--meme-panel); border: 1px solid var(--meme-line); border-radius: .7rem; }
 .meme-template:hover, .meme-template:focus-within { border-color: color-mix(in srgb, var(--meme-focus) 52%, var(--meme-line)); }
 .meme-template-media { position: relative; isolation: isolate; width: 100%; aspect-ratio: 3 / 3.45; overflow: hidden; background: var(--meme-inset); cursor: pointer; }
-.meme-template-grid-trends .meme-template-media { aspect-ratio: 5 / 4; }
+.meme-template-grid-trends .meme-template-media { aspect-ratio: 1; }
 .meme-template-media img { position: absolute; inset: 0; height: 100%; width: 100%; object-fit: contain; }
+.meme-template-media .meme-template-backdrop { z-index: -1; object-fit: cover; filter: blur(16px) brightness(.62); transform: scale(1.14); pointer-events: none; }
 .meme-template-media::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, #10101566, transparent 38%, transparent 62%, #1010159e); }
 .meme-template-open { position: absolute; z-index: 2; inset: 0; }
 .meme-template-open:focus-visible { outline-offset: -3px; }
@@ -199,6 +200,8 @@ html:has(.meme-site, .meme-admin, .meme-auth) {
 .meme-step-icon { display: grid; place-items: center; width: 2.45rem; height: 2.45rem; margin-bottom: .65rem; color: var(--meme-accent); background: var(--meme-inset); border-radius: .43rem; }
 .meme-step-grid h3 { font-family: var(--meme-heading); font-weight: 800; }
 .meme-step-grid p, .meme-final-cta p { color: var(--meme-muted); font-size: .88rem; line-height: 1.6; margin-top: .35rem; }
+.meme-step-grid p + p { margin-top: .65rem; }
+.meme-step-grid a { color: var(--meme-focus); text-decoration: underline; text-underline-offset: .18em; }
 .meme-generation-picker { display: flex; flex-wrap: wrap; gap: .65rem 1rem; align-items: end; justify-content: space-between; margin-bottom: .72rem; }
 .meme-generation-field { display: grid; gap: .23rem; min-width: 0; }
 .meme-generation-field label { color: var(--meme-focus); font-size: .75rem; font-weight: 700; }

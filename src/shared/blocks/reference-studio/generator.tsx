@@ -373,7 +373,9 @@ export function TemplateGenerator({
           const rawError = String((data.taskInfo as { errorMessage?: string } | null)?.errorMessage || '');
           const rejectedReference = /invalid argument|HTTP 400|real person|sensitive content|privacy|content policy/i.test(rawError);
           throw new Error(rejectedReference
-            ? text('The model rejected this request — the reference material likely contains restricted content such as real people, movie characters or celebrity faces. Try your own photos or switch to another model. Credits were refunded.', '模型拒绝了本次请求——参考素材可能包含受限制内容（如真人、影视角色或名人面孔）。请更换为你自己的照片，或改用其他模型。积分已退回。')
+            ? preferReference
+              ? text('The reference material may contain restricted content. Try a different photo. Credits were refunded.', '参考素材可能包含受限制的内容，请更换照片后重试。积分已退回。')
+              : text('The model rejected this request — the reference material likely contains restricted content such as real people, movie characters or celebrity faces. Try your own photos or switch to another model. Credits were refunded.', '模型拒绝了本次请求——参考素材可能包含受限制内容（如真人、影视角色或名人面孔）。请更换为你自己的照片，或改用其他模型。积分已退回。')
             : text('Generation canceled or failed. Credits were refunded.', '生成已取消或失败，积分已退回。'));
         }
         if (data.status === 'success') {
@@ -628,7 +630,7 @@ export function TemplateGenerator({
     },
   ];
   const stageLabel = stage === 'uploading' ? text('Uploading reference photos…', '正在上传参考照片…')
-    : stage === 'pending' ? text('Waiting in queue…', '排队等待模型…') : text('Generating your video…', '正在生成视频…');
+    : stage === 'pending' ? text('Waiting in queue…', '排队中…') : text('Generating your video…', '正在生成视频…');
 
   const panel = (
     <div className="gen-modal">
@@ -698,7 +700,7 @@ export function TemplateGenerator({
             </div>
           ))}
           </div>
-          {configs.viral_show_model_selector !== 'false' && (
+          {!preferReference && configs.viral_show_model_selector !== 'false' && (
             <label className="meme-studio-model">
               {text('Model', '生成模型')}
               <select value={model ? `${model.provider}:${model.value}` : ''} onChange={(event) => setSelected(event.target.value)}>
@@ -732,7 +734,7 @@ export function TemplateGenerator({
             <Link className="btn btn-outline" href="/activity/ai-tasks">{text('Generation history', '生成记录')}</Link>
             <Link className="btn btn-outline" href="/pricing">{text('Get credits', '购买积分')}</Link>
           </div>
-          {configs.debug_show_request_payload === 'true' && (
+          {!preferReference && configs.debug_show_request_payload === 'true' && (
             <details className="meme-studio-debug">
               <summary>{text('Debug request payload', '调试请求参数')}</summary>
               <pre>{JSON.stringify(buildPayload(images.slice(0, slotCount).filter(Boolean) as string[]), null, 2)}</pre>

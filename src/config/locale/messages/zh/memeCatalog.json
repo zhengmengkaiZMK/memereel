@@ -10,7 +10,7 @@
   },
   "editorial": {
     "title": "梗视频编辑精选",
-    "description": "浏览 Demo 模板预览，挑一个玩法试做自己的版本。",
+    "description": "本栏目精选了近期在 TikTok、X 等社交媒体上流行的梗视频模板，这些视频模板最受网友喜爱，可以从中挑选一个模板，使用自己的照片生成你自己的版本。",
     "all": "查看全部精选"
   },
   "steps": {
@@ -18,15 +18,17 @@
     "description": "三步把一张照片变成一条短视频。",
     "pick": {
       "title": "选择模板",
-      "description": "先预览视频，再选一个想复刻的场景。"
+      "description": "从<picks>编辑精选</picks>或<templates>全部模板</templates>中选一个想复刻的视频，点击模板即可进入对应的视频生成页面。"
     },
     "upload": {
       "title": "上传照片",
-      "description": "选一张自己、朋友或宠物的清晰照片。"
+      "description": "选一张自己、朋友或宠物的清晰照片，支持 JPG、PNG 或 WebP。文件不超过 10 MB，尺寸至少为 300 × 300 像素。建议用脸部轮廓清晰、背景干净的生活照。",
+      "details": "视频参数已预设好，有特殊要求时可以在生成器里调整。"
     },
     "download": {
       "title": "生成并下载",
-      "description": "MemeReel 会为你生成专属版本，完成后即可下载分享。"
+      "description": "MemeReel 会为你生成专属版本，完成后即可下载分享。",
+      "details": "生成前请先查看本次所需积分。不同清晰度和时长的积分消耗不同，详情可见<pricing>定价页</pricing>。"
     }
   },
   "generator": {
@@ -115,7 +117,7 @@
     "standard": "支持的模型最高可导出 720p",
     "hd": "支持的模型可导出 720p 和 1080p，无 MemeReel 水印",
     "guideTitle": "视频生成计费",
-    "guideDescription": "以 Wan 参考模型为例，按清晰度和时长计费，只按输出秒数收费，参考视频不计费。任务失败或取消会退回积分。条数按默认 720p / 15 秒（{baseline, number} 积分）计算。更长的模板更贵，以生成器按钮上的本次积分为准。",
+    "guideDescription": "下表列出梗视频模板按清晰度和时长计算的默认费率。只按输出秒数收费，参考视频不计费。任务失败或取消会退回积分。条数按默认 720p / 15 秒（{baseline, number} 积分）计算，以生成器显示的本次积分为准。",
     "resolution": "分辨率",
     "creditsLabel": "积分",
     "estimate": "一次性积分包对照",
