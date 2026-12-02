@@ -11,6 +11,8 @@ import { getAllConfigs } from '@/shared/models/config';
 import { BrandMark } from './brand-mark';
 import { SiteNavigation } from './site-navigation';
 
+const supportEmail = 'support@memereel.io';
+
 export async function SiteShell({ children }: { children: React.ReactNode }) {
   const [t, locale, configs] = await Promise.all([
     getTranslations('site'),
@@ -77,13 +79,36 @@ export async function SiteShell({ children }: { children: React.ReactNode }) {
               Meme<span className="meme-brand-accent">Reel</span>
             </span>
           </Link>
-          <nav aria-label={t('resources')}>
-            <Link href="/docs">{t('docs')}</Link>
-            <Link href="/reference-studio">{t('reference')}</Link>
-            <Link href="/privacy-policy">{t('privacy')}</Link>
-            <Link href="/terms-of-service">{t('terms')}</Link>
+          <nav aria-labelledby="footer-tools">
+            <h2 id="footer-tools">{t('footer.tools')}</h2>
+            <ul>
+              <li><Link href="/ai-image-generator">{t('imageGenerator')}</Link></li>
+              <li><Link href="/ai-video-generator">{t('videoGenerator')}</Link></li>
+              <li><Link href="/ai-influencer">{t('influencer')}</Link></li>
+              <li><Link href="/reference-studio">{t('reference')}</Link></li>
+            </ul>
           </nav>
-          <small>© {new Date().getFullYear()} MemeReel</small>
+          <nav aria-labelledby="footer-resources">
+            <h2 id="footer-resources">{t('resources')}</h2>
+            <ul>
+              <li><Link href="/templates?sort=latest">{t('footer.latestTemplates')}</Link></li>
+              <li><Link href="/pricing">{t('pricing')}</Link></li>
+              <li><Link href="/blog">{t('blog')}</Link></li>
+              <li><Link href="/docs">{t('docs')}</Link></li>
+            </ul>
+          </nav>
+          <section aria-labelledby="footer-support" className="meme-footer-support">
+            <h2 id="footer-support">{t('footer.support')}</h2>
+            <p>{t('footer.help')}</p>
+            <a href={`mailto:${supportEmail}`}>{supportEmail}</a>
+          </section>
+          <div className="meme-footer-bottom">
+            <small>© {new Date().getFullYear()} MemeReel</small>
+            <nav aria-label={t('footer.legal')}>
+              <Link href="/privacy-policy">{t('privacy')}</Link>
+              <Link href="/terms-of-service">{t('terms')}</Link>
+            </nav>
+          </div>
         </div>
       </footer>
     </div>

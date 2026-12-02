@@ -53,6 +53,7 @@ export function StarterPackDialog({
   const [selected, setSelected] = useState<PackId>('popular');
   const isDesktop = useMediaQuery('(min-width: 768px)');
   const pricing = useTranslations('pages.pricing');
+  const planCopy = useTranslations('memeCatalog.pricing');
   const items = pricing.raw('page.sections.pricing.items') as PricingItem[];
   function getPack(id: PackId) {
     const item = applyPlanOverrides(items.find((plan) => plan.product_id === PACK_PRODUCT_IDS[id])!, configs);
@@ -63,7 +64,7 @@ export function StarterPackDialog({
       original: item.original_price ?? '',
       badge: discount ? pricing('messages.discount', { percent: discount }) : '',
       credits: item.credits ?? 0,
-      note: t('Supports 720p and 1080p on compatible models', '支持的模型可导出 720p 和 1080p'),
+      note: planCopy(id === 'starter' ? 'standard' : 'hd'),
     };
   }
   const packs = { popular: getPack('popular'), starter: getPack('starter') };

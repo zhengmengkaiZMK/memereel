@@ -52,7 +52,7 @@ html:has(.meme-site, .meme-admin, .meme-auth) {
 .meme-site :focus-visible, .meme-preview-dialog :focus-visible { outline: 2px solid var(--meme-focus); outline-offset: 3px; }
 .meme-wrap { width: min(100% - 4.5rem, 77.5rem); margin-inline: auto; }
 .meme-header { position: sticky; top: 0; z-index: 45; border-bottom: 1px solid var(--meme-line); background: color-mix(in srgb, var(--meme-paper) 92%, transparent); backdrop-filter: blur(16px); }
-.meme-header-inner, .meme-footer-inner { display: flex; min-height: 4.1rem; align-items: center; justify-content: space-between; gap: clamp(.75rem, 2.5vw, 2.5rem); }
+.meme-header-inner { display: flex; min-height: 4.1rem; align-items: center; justify-content: space-between; gap: clamp(.75rem, 2.5vw, 2.5rem); }
 .meme-header-inner { width: min(100% - 3rem, 86rem); gap: clamp(.8rem, 1.4vw, 1.25rem); }
 .meme-brand { display: inline-flex; gap: .6rem; align-items: center; font-family: var(--meme-heading); font-size: 1.22rem; font-weight: 800; letter-spacing: -.045em; white-space: nowrap; }
 .meme-brand-mark { display: block; flex: none; width: 2.1rem; height: 2.1rem; }
@@ -62,7 +62,7 @@ html:has(.meme-site, .meme-admin, .meme-auth) {
 .meme-nav a, .meme-footer nav a { color: var(--meme-muted); font-size: .84rem; font-weight: 600; }
 .meme-nav a:hover, .meme-nav a[aria-current], .meme-footer nav a:hover { color: var(--meme-accent); }
 .meme-nav a[aria-current] { box-shadow: inset 0 -2px var(--meme-accent); }
-.meme-footer nav, .meme-actions, .meme-account { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; }
+.meme-actions, .meme-account { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; }
 .meme-account { flex-wrap: nowrap; margin-left: auto; }
 .meme-account button { white-space: nowrap; }
 .meme-menu-toggle { display: none; }
@@ -237,8 +237,16 @@ html:has(.meme-site, .meme-admin, .meme-auth) {
 .meme-final-cta h2 { font-size: clamp(1.5rem, 3vw, 2.35rem); }
 .meme-final-cta .meme-button { margin-left: auto; }
 
-.meme-footer { border-top: 1px solid var(--meme-line); background: var(--meme-panel); padding-block: .9rem; }
-.meme-footer-inner { flex-wrap: wrap; row-gap: .7rem; }
+.meme-footer { border-top: 1px solid var(--meme-line); background: var(--meme-panel); padding-block: clamp(1.5rem, 4vw, 2.75rem) 1rem; }
+.meme-footer-inner { display: grid; grid-template-columns: 1.15fr 1fr 1fr 1.3fr; align-items: start; gap: 1.7rem clamp(1rem, 4vw, 3rem); }
+.meme-footer-inner > .meme-brand { justify-self: start; }
+.meme-footer h2 { margin-bottom: .62rem; font-size: .88rem; font-weight: 750; }
+.meme-footer ul { display: grid; gap: .45rem; list-style: none; padding: 0; }
+.meme-footer-support p { margin-bottom: .4rem; color: var(--meme-muted); font-size: .84rem; line-height: 1.6; }
+.meme-footer-support a { color: var(--meme-focus); font-size: .88rem; font-weight: 600; overflow-wrap: anywhere; }
+.meme-footer-support a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.meme-footer-bottom { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .7rem 1.2rem; border-top: 1px solid var(--meme-line); padding-top: .95rem; }
+.meme-footer-bottom nav { display: flex; flex-wrap: wrap; gap: .45rem 1.2rem; }
 .meme-footer small { color: var(--meme-muted); font-size: .8rem; }
 .meme-tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.6rem; }
 .meme-tool { padding: 1.3rem; border: 1px solid var(--meme-line); border-radius: .65rem; background: var(--meme-panel); }
@@ -330,8 +338,8 @@ html:has(.meme-site, .meme-admin, .meme-auth) {
   .meme-template-grid, .meme-template-grid-trends { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .meme-step-grid, .meme-tools { grid-template-columns: minmax(0, 1fr); }
   .meme-final-cta .meme-button, .meme-library-tools > .meme-select { margin-left: 0; }
-  .meme-footer-inner { justify-content: start; gap: .75rem 1.3rem; padding-block: .6rem; }
-  .meme-footer nav { width: 100%; }
+  .meme-footer-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .meme-footer-inner > .meme-brand, .meme-footer-support { grid-column: 1 / -1; }
 }
 @media (max-width: 445px) {
   .meme-brand { font-size: 1rem; gap: .38rem; }

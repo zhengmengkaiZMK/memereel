@@ -243,7 +243,6 @@ export function VideoGenerator({
   const relayModels = useMemo(() => getRelayModels(configs, 'video'), [configs]);
   // fal Kling O3 Pro Reference (admin-gated) rides alongside the existing lists
   const falRefModel = useMemo(() => getFalReferenceModel(configs), [configs]);
-  const [keepAudio, setKeepAudio] = useState(true);
   const MODEL_OPTIONS = useMemo(
     () => [
       ...(relayModels.length ? relayModels : DEFAULT_MODEL_OPTIONS),
@@ -288,9 +287,6 @@ export function VideoGenerator({
   // fal Kling O3 Pro Reference: video-to-video billed per output second
   const isFalRef =
     provider === 'fal' && !!falRefModel && model === falRefModel.value;
-  useEffect(() => {
-    if (isFalRef) setKeepAudio(configs.fal_kling_reference_keep_audio !== 'false');
-  }, [isFalRef, configs.fal_kling_reference_keep_audio]);
   const displayCost = isFalRef
     ? getFalReferenceVideoCost(Number(duration), configs)
     : costCredits;
@@ -585,7 +581,7 @@ export function VideoGenerator({
       if (isVideoToVideoMode) {
         options.video_input = [referenceVideoUrl];
         if (isFalRef) {
-          options.keep_audio = keepAudio;
+          options.keep_audio = configs.fal_kling_reference_keep_audio !== 'false';
           delete options.resolution;
         }
       }
@@ -857,19 +853,6 @@ export function VideoGenerator({
                     )}
                   </div>
                 </div>
-
-                {isFalRef && (
-                  <div className="flex items-center justify-between rounded-lg border p-3">
-                    <Label htmlFor="keep-audio">Keep the reference video audio</Label>
-                    <input
-                      id="keep-audio"
-                      type="checkbox"
-                      className="h-4 w-4"
-                      checked={keepAudio}
-                      onChange={(e) => setKeepAudio(e.target.checked)}
-                    />
-                  </div>
-                )}
 
                 {!isMounted ? (
                   <Button className="w-full" disabled size="lg">

@@ -211,10 +211,9 @@
               "Image and video generation"
             ],
             "interval": "one-time",
-            "amount": 1600,
+            "amount": 1990,
             "currency": "USD",
-            "price": "$16",
-            "original_price": "$19.9",
+            "price": "$19.9",
             "unit": " once",
             "is_featured": true,
             "button": {
@@ -223,11 +222,10 @@
             },
             "product_id": "credits-once-popular",
             "product_name": "MemeReel Popular",
-            "credits": 180,
+            "credits": 200,
             "valid_days": 0,
             "group": "once",
             "plan_name": "Popular",
-            "list_amount": 1990,
             "label": "Most popular"
           },
           {
@@ -237,10 +235,9 @@
               "Image and video generation"
             ],
             "interval": "one-time",
-            "amount": 2800,
+            "amount": 3990,
             "currency": "USD",
-            "price": "$28",
-            "original_price": "$39.9",
+            "price": "$39.9",
             "unit": " once",
             "is_featured": false,
             "button": {
@@ -252,8 +249,7 @@
             "credits": 480,
             "valid_days": 0,
             "group": "once",
-            "plan_name": "Creator",
-            "list_amount": 3990
+            "plan_name": "Creator"
           },
           {
             "title": "Max",

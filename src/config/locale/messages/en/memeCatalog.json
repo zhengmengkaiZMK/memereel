@@ -81,7 +81,9 @@
   "categoryLabel": "Template categories",
   "sort": "Sort templates",
   "sortLatest": "Catalog order",
+  "sortDate": "Newest uploads",
   "sortPopular": "By recorded source views",
+  "undatedTemplates": "Templates without a recorded upload date appear in catalog order.",
   "results": "{count, plural, one {# template} other {# templates}}",
   "empty": "No templates match your search.",
   "previewName": "Preview {name}",
@@ -114,10 +116,10 @@
     "credits": "{count, number} credits",
     "videoCount": "About {count, plural, one {# video} other {# videos}} at the default 720p / 15 seconds ({baseline, number} credits per video). Longer templates cost more. See the generator button for the exact cost.",
     "clipAccess": "Use the full template library",
-    "standard": "Up to 720p export on supported models",
+    "standard": "480p and 720p video generation only",
     "hd": "720p and 1080p export on supported models, with no MemeReel watermark",
     "guideTitle": "Video generation pricing",
-    "guideDescription": "The table shows the default rates for template videos by resolution and output length. Only output seconds are billed. Reference footage is free. Failed or canceled tasks return the credits used. Counts use the default 15-second 720p clip ({baseline, number} credits). The generator shows the exact cost before you submit.",
+    "guideDescription": "The table shows the default rates for template videos. Credits are charged by output seconds at the rate for the selected resolution. Reference footage is free, and failed or canceled tasks return the credits used. The video counts use a 15-second 720p clip ({baseline, number} credits) as an example. Check the generator before submitting to see the exact cost for your clip’s resolution and length.",
     "resolution": "Resolution",
     "creditsLabel": "Credits",
     "estimate": "One-time credit pack comparison",
@@ -288,7 +290,7 @@
     "items": [
       {
         "question": "What is a viral meme video?",
-        "answer": "It’s a short video built around a recognizable joke, sound, camera move, or format that people remix and share on social media."
+        "answer": "A viral meme video is a short clip that has recently spread widely on platforms like TikTok, X, Instagram, or YouTube. People use AI to keep a recognizable move, shot, or punchline and cast themselves, a friend, or a pet in their own version. It’s the combination of widespread sharing and all those remixes that makes it a viral meme video."
       },
       {
         "question": "Is it free to generate a video with MemeReel?",
@@ -300,7 +302,7 @@
       },
       {
         "question": "How is the price calculated?",
-        "answer": "The model, resolution, and output length determine the credit cost. The generator displays the quote before you submit."
+        "answer": "See the <pricing>credit usage guide on the Pricing page</pricing> for default per-second rates by resolution. The credit cost depends on the resolution and length of your clip. Before you generate, the generator shows exactly how many credits it will use."
       },
       {
         "question": "Will I get a refund if generation fails?",
@@ -308,15 +310,15 @@
       },
       {
         "question": "Does MemeReel store private data such as my photos?",
-        "answer": "MemeReel uses storage and AI providers to process uploads and return results. Photos are sent to the configured provider for generating your video. See our <privacy>privacy notice</privacy> for details."
+        "answer": "MemeReel temporarily stores your reference photo in private storage. The AI provider uses a link that expires after one hour to access it for generation. These uploads are set to expire one day after upload. Provider copies and generated videos follow their own retention settings. See our <privacy>Privacy Policy</privacy> for details."
       },
       {
         "question": "Can I make a video with my dog or cat?",
         "answer": "Yes. Try a pet-friendly template and use a sharp photo that clearly shows your pet’s face."
       },
       {
-        "question": "How often are new templates added?",
-        "answer": "Templates are added as they are ready. Editor’s Picks highlights demos you can try."
+        "question": "How often are Editor’s Picks updated?",
+        "answer": "Our team checks social platforms daily for emerging memes. When we spot a popular clip that works well with a photo, we build and review a template, then add it to Editor’s Picks as soon as it’s ready."
       },
       {
         "question": "What technical skills do I need?",

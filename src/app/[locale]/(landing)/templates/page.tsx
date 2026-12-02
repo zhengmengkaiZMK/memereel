@@ -11,13 +11,19 @@ export const generateMetadata = getMetadata({
 
 export default async function TemplatesPage({
   params,
-}: Readonly<{ params: Promise<{ locale: string }> }>) {
+  searchParams,
+}: Readonly<{
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<{ sort?: string | string[] }>;
+}>) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const [t, templates] = await Promise.all([
+  const [t, templates, { sort }] = await Promise.all([
     getTranslations('memeCatalog.library'),
     loadCatalog(locale),
+    searchParams,
   ]);
+  const initialSort = sort === 'latest' ? 'latest' : 'catalog';
 
   return (
     <main className="meme-wrap meme-library">
@@ -25,7 +31,7 @@ export default async function TemplatesPage({
         <h1>{t('title')}</h1>
         <p>{t('description')}</p>
       </div>
-      <TemplateLibrary templates={templates} />
+      <TemplateLibrary key={initialSort} templates={templates} initialSort={initialSort} />
     </main>
   );
 }

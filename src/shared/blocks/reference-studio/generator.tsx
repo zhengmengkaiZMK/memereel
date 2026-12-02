@@ -191,15 +191,13 @@ export function TemplateGenerator({
   const ratioOptions = (isFalWan || isBaiduSeedance)
     ? ['adaptive', '16:9', '9:16', '1:1']
     : isFalRef || isFalV4 ? ['auto', '16:9', '9:16', '1:1'] : isOmni ? ['16:9', '9:16'] : ['16:9', '9:16', '1:1'];
-  const defaultKeepAudio = configs.fal_kling_reference_keep_audio !== 'false';
-  const [keepAudio, setKeepAudio] = useState(defaultKeepAudio);
+  const keepAudio = configs.fal_kling_reference_keep_audio !== 'false';
   // family-level admin config: all templates of a family share one prompt and
   // one reference video (per studio workflow);
   // `family` and the model-gating parse live above (before the model list)
   const familyRefVideo = (configs[`viral_family_reference_video_${family}`] as string | undefined)?.trim() || template.referenceVideo || '';
   const familyRefAudio = (configs[`viral_family_reference_audio_${family}`] as string | undefined)?.trim() || '';
-  // admin switch: allow the user to pick model-generated audio for Wan 3.0
-  // (off = reference audio or no audio only)
+  // Without a reference track, Wan audio follows the admin setting.
   const wanAllowGenerated = configs.fal_wan_reference_allow_generated_audio !== 'false';
   const effectivePrompt = (configs[`viral_family_prompt_${family}`] as string | undefined)?.trim() || template.prompt;
   // active variant overrides: the selected slot's reference video wins over
@@ -468,7 +466,7 @@ export function TemplateGenerator({
       return;
     }
     if (unsupported1080 && activeResolution === '1080p') { setError(text('This model supports up to 720p. Choose another model for 1080p.', '当前模型最高支持 720p，1080p 请切换其他模型。')); return; }
-    if (!hdAllowed && isHdTier(activeResolution)) { setError(text('1080p export is available with a one-time credit pack or a Plus or Pro subscription.', '一次性积分包、Plus 和 Pro 订阅支持 1080p 导出。')); return; }
+    if (!hdAllowed && isHdTier(activeResolution)) { setError(text('1080p export requires a Popular, Creator, or Max pack, or a Plus or Pro subscription.', '1080p 导出适用于 Popular、Creator、Max 积分包及 Plus、Pro 订阅。')); return; }
     const usable = images.slice(0, slotCount);
     const input = single ? usable.slice(0, 1) : usable;
     if (!input.length || input.some((v) => !v)) { setError(text('Please upload the reference images.', '请先上传参考图片。')); return; }
@@ -550,9 +548,7 @@ export function TemplateGenerator({
     const isMinimax = isTaskRelay && model.value === 'MiniMax-H3';
     const audioRef = isMinimax && configs.minimax_h3_reference_audio_enabled !== 'false' ? familyRefAudio : '';
     const scene = isFalRef || isFalWan || isFalV4 || isBaiduSeedance ? 'video-to-video' : 'image-to-video';
-    // Wan 3.0 audio: when the admin switch forbids generated audio and the
-    // family has no reference audio, the audio flag is forced off.
-    const wanAudioOn = familyRefAudio ? keepAudio : wanAllowGenerated && keepAudio;
+    const wanAudioOn = Boolean(familyRefAudio) || wanAllowGenerated;
     const options: Record<string, unknown> = isFalRef
       ? { image_input: resolved, video_input: videoInput, duration: activeDuration, aspect_ratio: activeRatio, keep_audio: keepAudio }
       : isFalWan
@@ -600,7 +596,6 @@ export function TemplateGenerator({
     </div>
   ) : null;
   const title = template.name[zh ? 1 : 0];
-  const showAudio = isFalRef || (isFalWan && (familyRefAudio || wanAllowGenerated));
   const parameterRows: { label: string; options: { value: string | number; label: string; active: boolean; disabled?: boolean; title?: string; select: () => void }[] }[] = [
     {
       label: text('Aspect ratio', '画幅比例'),
@@ -616,7 +611,7 @@ export function TemplateGenerator({
         return {
           value, label: value, active: activeResolution === value,
           disabled: locked || (!isTaskRelay && value === '1080p' && unsupported1080),
-          title: locked ? text('Available with a credit pack or Plus or Pro', '一次性积分包、Plus 或 Pro 可用') : undefined,
+          title: locked ? text('Available with Popular, Creator, Max, Plus, or Pro', 'Popular、Creator、Max、Plus、Pro 可用') : undefined,
           select: () => setResolution(value),
         };
       }),
@@ -707,17 +702,6 @@ export function TemplateGenerator({
                 {allowedModels.map((item) => <option key={`${item.provider}:${item.value}`} value={`${item.provider}:${item.value}`}>{item.label}</option>)}
               </select>
             </label>
-          )}
-          {showAudio && (
-            <div className="meme-studio-option-row">
-              <span>{text('Audio', '音频')}</span>
-              <div className="meme-studio-options" role="group" aria-label={text('Audio', '音频')}>
-                <button type="button" aria-pressed={keepAudio} onClick={() => setKeepAudio(true)}>
-                  {isFalWan && !familyRefAudio ? text('Generate audio', '生成音频') : text('Reference audio', '参考音频')}
-                </button>
-                <button type="button" aria-pressed={!keepAudio} onClick={() => setKeepAudio(false)}>{text('Mute', '静音')}</button>
-              </div>
-            </div>
           )}
         </fieldset>
         <div className="meme-studio-actions">

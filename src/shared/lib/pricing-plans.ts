@@ -11,6 +11,11 @@ export function isCreditPackProduct(productId: string) {
   return (CREDIT_PACK_PRODUCT_IDS as readonly string[]).includes(productId);
 }
 
+export function isStarterPlan(productId: string) {
+  const id = productId.toLowerCase();
+  return id === 'credits-once-starter' || id.startsWith('starter-');
+}
+
 export function planSettingName(
   productId: string,
   field: 'amount' | 'price' | 'credits'

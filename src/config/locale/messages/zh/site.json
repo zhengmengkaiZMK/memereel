@@ -11,8 +11,15 @@
   "resources": "资源",
   "docs": "使用指南",
   "reference": "参考视频工作室",
-  "privacy": "隐私",
-  "terms": "条款",
+  "privacy": "隐私政策",
+  "terms": "服务条款",
+  "footer": {
+    "tools": "创作工具",
+    "latestTemplates": "最新上传的模板",
+    "support": "客服支持",
+    "help": "有任何问题或疑问，欢迎随时发邮件联系我们。",
+    "legal": "政策与条款"
+  },
   "home": {
     "title": "AI 梗视频生成器｜用照片制作梗视频 | MemeReel",
     "headline": "用你的照片",

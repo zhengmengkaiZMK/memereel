@@ -82,6 +82,9 @@ export async function MemeFaq({
                 privacy: (children) => (
                   <Link href="/privacy-policy">{children}</Link>
                 ),
+                pricing: (children) => (
+                  <Link href="/pricing#credits">{children}</Link>
+                ),
               })}
             </p>
           </details>

@@ -435,11 +435,11 @@ export async function POST(request: Request) {
       throw new Error('no auth, please sign in');
     }
 
-    // Starter subscription / unpaid users are capped at 480p/720p export (MiniMax 2K
+    // Starter plans and packs are capped at 480p/720p export (MiniMax 2K
     // is its 1080p tier and is capped the same way)
     if (['1080p', '2K'].includes(String(options?.resolution || '')) && !(await canUse1080p(user.id))) {
       throw new Error(
-        '1080p export is available with a one-time credit pack or a Plus or Pro subscription.'
+        '1080p export requires a Popular, Creator, or Max pack, or a Plus or Pro subscription.'
       );
     }
 

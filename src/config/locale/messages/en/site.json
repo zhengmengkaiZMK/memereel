@@ -11,8 +11,15 @@
   "resources": "Resources",
   "docs": "Guide",
   "reference": "Reference Studio",
-  "privacy": "Privacy",
-  "terms": "Terms",
+  "privacy": "Privacy Policy",
+  "terms": "Terms of Service",
+  "footer": {
+    "tools": "Creation tools",
+    "latestTemplates": "Latest templates",
+    "support": "Support",
+    "help": "Questions about MemeReel? Email us anytime.",
+    "legal": "Legal"
+  },
   "home": {
     "title": "AI Meme Video Generator – Turn Photos into Meme Videos | MemeReel",
     "headline": "Turn your photo into",

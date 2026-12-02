@@ -3,6 +3,7 @@ import { getTranslations } from 'next-intl/server';
 
 import { Link } from '@/core/i18n/navigation';
 import { TopupCard } from '@/shared/blocks/reference-studio/topup';
+import { isStarterPlan } from '@/shared/lib/pricing-plans';
 import { getVideoCostTable } from '@/shared/lib/video-cost';
 import { videoYieldFromCredits } from '@/shared/lib/video-yield';
 import { getAllConfigs } from '@/shared/models/config';
@@ -64,9 +65,7 @@ export async function PricingView({
           ),
           t('videoCount', { count: atBaseline, baseline: baselineCost }),
           t('clipAccess'),
-          t(
-            once || !item.product_id.startsWith('starter-') ? 'hd' : 'standard'
-          ),
+          t(isStarterPlan(item.product_id) ? 'standard' : 'hd'),
           ...(once ? [t('renderQueue'), t('buyMore')] : []),
         ],
       };

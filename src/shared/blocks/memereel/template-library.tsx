@@ -145,16 +145,17 @@ export function TemplateGrid({
 
 export function TemplateLibrary({
   templates,
-}: Readonly<{ templates: CatalogTemplate[] }>) {
+  initialSort,
+}: Readonly<{ templates: CatalogTemplate[]; initialSort: 'catalog' | 'latest' }>) {
   const t = useTranslations('memeCatalog');
   const zh = useLocale() === 'zh';
   const [category, setCategory] = useState<(typeof categories)[number] | 'all'>(
     'all'
   );
   const [query, setQuery] = useState('');
-  const [sort, setSort] = useState<'catalog' | 'popular'>('catalog');
+  const [sort, setSort] = useState<'catalog' | 'latest' | 'popular'>(initialSort);
   const needle = query.trim().toLocaleLowerCase();
-  const sorted = sort === 'popular' ? rankTemplates(templates, 'popular') : templates;
+  const sorted = sort === 'catalog' ? templates : rankTemplates(templates, sort);
   const matches = sorted.filter(
     (template) =>
       (category === 'all' || template.category === category) &&
@@ -197,16 +198,23 @@ export function TemplateLibrary({
           className="meme-select"
           aria-label={t('sort')}
           value={sort}
-          onChange={(event) =>
-            setSort(event.target.value === 'popular' ? 'popular' : 'catalog')
-          }
+          onChange={(event) => {
+            const { value } = event.target;
+            if (value === 'catalog' || value === 'latest' || value === 'popular') {
+              setSort(value);
+            }
+          }}
         >
           <option value="catalog">{t('sortLatest')}</option>
+          <option value="latest">{t('sortDate')}</option>
           <option value="popular">{t('sortPopular')}</option>
         </select>
       </div>
       <p className="meme-library-count" role="status">
         {t('results', { count: matches.length })}
+        {sort === 'latest' && matches.some((template) => !template.trend) && (
+          <> · {t('undatedTemplates')}</>
+        )}
       </p>
       {matches.length ? (
         <TemplateGrid templates={matches} />

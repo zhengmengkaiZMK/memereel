@@ -2,7 +2,7 @@ import { and, eq, gt, inArray, isNull, or } from 'drizzle-orm';
 
 import { db } from '@/core/db';
 import { credit, order } from '@/config/db/schema';
-import { isCreditPackProduct } from '@/shared/lib/pricing-plans';
+import { isCreditPackProduct, isStarterPlan } from '@/shared/lib/pricing-plans';
 import { getCurrentSubscription } from '@/shared/models/subscription';
 
 function isStarterSubscription(paymentProductId?: string | null, planName?: string | null) {
@@ -19,7 +19,11 @@ export async function canUse1080p(userId: string): Promise<boolean> {
   try {
     // 1) subscription: any active non-starter plan unlocks 1080p
     const sub = await getCurrentSubscription(userId);
-    if (sub && !isStarterSubscription(sub.paymentProductId, sub.planName)) {
+    if (
+      sub &&
+      !isStarterPlan(sub.productId || '') &&
+      !isStarterSubscription(sub.paymentProductId, sub.planName)
+    ) {
       return true;
     }
 
@@ -44,7 +48,10 @@ export async function canUse1080p(userId: string): Promise<boolean> {
         .select({ productId: order.productId })
         .from(order)
         .where(inArray(order.orderNo, orderNos));
-      const hasHdPack = orders.some(({ productId }) => isCreditPackProduct(productId?.toLowerCase() || ''));
+      const hasHdPack = orders.some(({ productId }) => {
+        const id = productId?.toLowerCase() ?? '';
+        return isCreditPackProduct(id) && !isStarterPlan(id);
+      });
       if (hasHdPack) return true;
     }
 
