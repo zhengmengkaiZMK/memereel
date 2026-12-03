@@ -47,9 +47,16 @@ export interface SettingGroup {
 // the selected slot's video/prompt/duration/slots. Empty map here = legacy
 // single-video families are untouched.
 // ---------------------------------------------------------------------------
-const MULTI_VIDEO_FAMILIES = { studio_reference: 7 };
+const MULTI_VIDEO_FAMILIES: Record<string, number> = {
+  sasha_la_catrina: 7,
+  gangstas_paradise: 5,
+  santa_nice_list: 5,
+};
+// Prefix is the frontend template keyword, for example sasha-la-catrina.
 const MULTI_VIDEO_FAMILY_LABELS: Record<string, string> = {
-  studio_reference: 'Reference Studio',
+  sasha_la_catrina: 'sasha-la-catrina',
+  gangstas_paradise: 'gangstas-paradise',
+  santa_nice_list: 'santa-nice-list',
 };
 
 const MULTI_VIDEO_DURATION_OPTIONS = ['5', '8', '10', '12', '15', '20', '30'];
@@ -68,12 +75,12 @@ function multiVideoSettings(): Setting[] {
       },
       {
         name: `viral_family_video_label_${n}_${family}`,
-        title: `${label} · 多视频模板 ${n} · 标题`,
+        title: `${label} · 多视频模板 ${n} · 关键词`,
         type: 'text',
         group: 'multi_video_ai',
         tab: 'multi_video_ai',
         placeholder: `样本 ${n}`,
-        tip: '样本卡片上显示的名字（可选），留空显示「样本 N」。',
+        tip: '这个样本在系列页上对应的关键词。留空时卡片显示「样本 N」。',
       },
       {
         name: `viral_family_video_prompt_${n}_${family}`,
@@ -421,7 +428,7 @@ export async function getSettingGroups() {
       name: 'multi_video_ai',
       title: '多视频系列样本配置 / Multi-Video Template Samples',
       description:
-        '每个多视频系列的样本槽位配置（参考视频 / 标题 / 提示词 / 时长 / 照片数）。上传槽位 1 后前端立即出现「选择一个样本」；各槽位互相独立，按需填写。系列级的提示词兜底、参考音频、可用模型与默认模型仍在「AI业务」标签页。',
+        '每个多视频系列的样本槽位配置（参考视频 / 关键词 / 提示词 / 时长 / 照片数）。标题里的英文关键词与前端系列页一一对应，例如 sasha-la-catrina。上传槽位 1 后前端立即出现「选择一个样本」；各槽位互相独立，按需填写。系列级的提示词兜底、参考音频、可用模型与默认模型仍在「AI业务」标签页。',
       tab: 'multi_video_ai',
     },
     {
