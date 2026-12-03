@@ -390,7 +390,7 @@ export function TemplateGenerator({
           void creditsRef.current();
           return;
         }
-        timer = setTimeout(poll, 15000);
+        timer = setTimeout(poll, 5000);
       } catch (e) {
         if (cancelled) return;
         track('render_failed', {
