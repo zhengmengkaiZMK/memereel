@@ -27,12 +27,18 @@
       "reference_images_r2v": "R2V：支持 1–7 张参考图。按图片显示顺序，在提示词中使用 {image1}、{image2} 指定角色或物体；不是首帧锁定模式。",
       "reference_video": "参考视频链接",
       "reference_video_placeholder": "输入参考视频的链接",
+      "reference_video_file": "参考视频",
+      "reference_video_file_hint": "上传 MP4、MOV 或 WebM。模型会跟着这段视频的动作，再用你的照片替换人物。",
+      "uploading_video": "正在上传视频…",
+      "auto_ratio": "自动",
+      "no_models": "还没有配置可用的视频模型。",
       "some_images_failed_to_upload": "图片上传失败，请删除并重新上传",
       "duration": "时长",
       "aspect_ratio": "画面比例",
       "resolution": "分辨率",
       "prompt_too_long": "提示词太长，请删除一些内容"
     },
+    "download": "下载",
     "generate": "生成视频",
     "checking_account": "检查账户...",
     "loading": "加载中...",
@@ -56,11 +62,10 @@
     "templateLink": "绝不让她买单模板",
     "scopeTitle": "这个页面支持什么",
     "scope": [
-      "文生视频、图生视频和视频转视频。",
-      "时长可选 6、8、10 或 12 秒。参考视频模型还可以选 3、5 和 15 秒。",
-      "画面比例：16:9、1:1 或 9:16。",
-      "本页分辨率可选 480p 或 720p，这里不能选 1080p。",
-      "参考图片最大 50 MB。视频转视频还可以填写参考视频链接。"
+      "上传一张照片和一段参考视频，写上提示词，再选择时长、画幅和清晰度。",
+      "表单里列出的是已经打开的参考模型：Kling v4 Reference、Wan 3.0 Reference、Kling O3 Pro Reference。",
+      "只写提示词或只上传照片就能生成视频，需要先配置视频中转站模型。",
+      "本页参考照片不超过 10 MB。参考视频支持 MP4、MOV 或 WebM。"
     ],
     "priceTitle": "积分与限制",
     "price": [

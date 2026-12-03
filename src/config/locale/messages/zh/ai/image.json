@@ -23,9 +23,11 @@
       "prompt_placeholder": "描述图片的细节，如颜色、形状、纹理等",
       "reference_image": "参考图片",
       "reference_image_placeholder": "上传参考图片，支持多张",
+      "reference_image_one": "上传一张参考照片，不超过 5 MB",
       "some_images_failed_to_upload": "一些图片上传失败，请删除它们并重新上传",
       "prompt_too_long": "提示词太长，请删除一些内容"
     },
+    "download": "下载",
     "generate": "生成图片",
     "checking_account": "检查账户...",
     "loading": "加载中...",
@@ -50,8 +52,8 @@
     "templateLink": "人脸花束模板",
     "scopeTitle": "这个页面支持什么",
     "scope": [
-      "文生图，或用一张或多张参考照片做图生图。",
-      "内置模型包括 Nano Banana Pro、Seedream 4、Z-Image Turbo、Flux 2 Flex 和 Gemini 3 Pro Image Preview。表单里显示的是当前启用的模型。",
+      "文生图，或用一张参考照片做图生图。",
+      "当前启用的模型是 GPT Image。表单里只显示已经配置好的模型。",
       "本页每张参考照片不超过 5 MB。"
     ],
     "priceTitle": "积分与限制",

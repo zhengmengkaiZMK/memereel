@@ -4,7 +4,7 @@ import { envConfigs } from '@/config';
 import { isCloudflareWorker } from '@/shared/lib/env';
 
 const referenceLifetimeSeconds = 60 * 60;
-const referenceId = /^[a-f0-9-]{36}\.(?:jpg|png|webp)$/;
+const referenceId = /^[a-f0-9-]{36}\.(?:jpg|png|webp|mp4|mov|webm)$/;
 const signatureFormat = /^[a-f0-9]{64}$/;
 const encoder = new TextEncoder();
 
@@ -38,13 +38,8 @@ function signingKey() {
   );
 }
 
-export async function uploadPrivateReference(
-  bucket: PrivateImageBucket,
-  file: File,
-  extension: string
-) {
-  const id = `${crypto.randomUUID()}.${extension}`;
-  const expires = Math.floor(Date.now() / 1000) + referenceLifetimeSeconds;
+async function signedReferenceUrl(id: string, lifetimeSeconds: number) {
+  const expires = Math.floor(Date.now() / 1000) + lifetimeSeconds;
   const mac = await crypto.subtle.sign(
     'HMAC',
     await signingKey(),
@@ -53,11 +48,40 @@ export async function uploadPrivateReference(
   const url = new URL(`/api/storage/reference/${id}`, envConfigs.app_url);
   url.searchParams.set('expires', String(expires));
   url.searchParams.set('sig', Buffer.from(mac).toString('hex'));
+  return url.href;
+}
+
+export async function uploadPrivateReference(
+  bucket: PrivateImageBucket,
+  file: File,
+  extension: string
+) {
+  const id = `${crypto.randomUUID()}.${extension}`;
+  const url = await signedReferenceUrl(id, referenceLifetimeSeconds);
 
   await bucket.put(`input/${id}`, await file.arrayBuffer(), {
     httpMetadata: { contentType: file.type },
   });
-  return { url: url.href, key: id, filename: file.name, deduped: false };
+  return { url, key: id, filename: file.name, deduped: false };
+}
+
+/** Used when the public R2 API keys are not configured. The signed URL is fetchable without a login. */
+export async function storePrivateObject(
+  bytes: Uint8Array,
+  extension: string,
+  contentType: string,
+  lifetimeSeconds: number
+) {
+  const bucket = getPrivateImageBucket();
+  if (!bucket) throw new Error('Private storage is unavailable');
+  const id = `${crypto.randomUUID()}.${extension}`;
+  if (!referenceId.test(id)) throw new Error('Unsupported private object');
+  const url = await signedReferenceUrl(id, lifetimeSeconds);
+  const body = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer;
+  await bucket.put(`input/${id}`, body, {
+    httpMetadata: { contentType },
+  });
+  return { url, key: id };
 }
 
 export async function readPrivateReference(

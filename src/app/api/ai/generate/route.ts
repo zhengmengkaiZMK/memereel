@@ -69,7 +69,7 @@ export async function POST(request: Request) {
         );
       }
       if (requiresImage) {
-        const allowedOrigins = [configs.r2_domain, configs.s3_domain, configs.r2_endpoint, configs.s3_endpoint]
+        const allowedOrigins = [configs.r2_domain, configs.s3_domain, configs.r2_endpoint, configs.s3_endpoint, envConfigs.app_url]
           .filter(Boolean).map((url) => new URL(url).origin);
         for (const imageUrl of images) {
           const image = new URL(imageUrl);

@@ -35,8 +35,8 @@ import { Tabs, TabsList, TabsTrigger } from '@/shared/components/ui/tabs';
 import { Textarea } from '@/shared/components/ui/textarea';
 import { videoDownloadUrl } from '@/shared/lib/private-video-url';
 import { useAppContext } from '@/shared/contexts/app';
-import { getRelayModels, getFalReferenceModel } from '@/shared/lib/ai-models';
-import { getFalReferenceVideoCost } from '@/shared/lib/video-cost';
+import { getRelayModels, getFalReferenceModel, getFalWanReferenceModel, getFalKlingV4ReferenceModel } from '@/shared/lib/ai-models';
+import { getFalReferenceVideoCost, getFalWanReferenceVideoCost, getFalKlingV4VideoCost } from '@/shared/lib/video-cost';
 
 interface VideoGeneratorProps {
   maxSizeMB?: number;
@@ -63,7 +63,7 @@ interface BackendTask {
 
 type VideoGeneratorTab = 'text-to-video' | 'image-to-video' | 'video-to-video';
 
-const POLL_INTERVAL = 15000;
+const POLL_INTERVAL = 5000;
 const GENERATION_TIMEOUT = 900000; // 15 minutes for video
 
 const textToVideoCredits = 6;
@@ -227,6 +227,8 @@ export function VideoGenerator({
   >([]);
   const [referenceImageUrls, setReferenceImageUrls] = useState<string[]>([]);
   const [referenceVideoUrl, setReferenceVideoUrl] = useState<string>('');
+  const [referenceVideoName, setReferenceVideoName] = useState('');
+  const [videoUploading, setVideoUploading] = useState(false);
   const [generatedVideos, setGeneratedVideos] = useState<GeneratedVideo[]>([]);
   const [isGenerating, setIsGenerating] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -241,37 +243,45 @@ export function VideoGenerator({
   const { user, isCheckSign, setIsShowSignModal, fetchUserCredits, configs, fetchConfigs } =
     useAppContext();
   const relayModels = useMemo(() => getRelayModels(configs, 'video'), [configs]);
-  // fal Kling O3 Pro Reference (admin-gated) rides alongside the existing lists
   const falRefModel = useMemo(() => getFalReferenceModel(configs), [configs]);
-  const MODEL_OPTIONS = useMemo(
-    () => [
-      ...(relayModels.length ? relayModels : DEFAULT_MODEL_OPTIONS),
-      ...(falRefModel ? [falRefModel] : []),
-    ],
-    [relayModels, falRefModel]
-  );
-  const PROVIDER_OPTIONS = useMemo(
-    () =>
-      relayModels.length
-        ? [
-            { value: 'media-relay', label: '中转站 / Relay' },
-            ...(falRefModel ? [{ value: 'fal', label: 'Fal' }] : []),
-          ]
-        : PROVIDER_OPTIONS_DEFAULT,
-    [relayModels, falRefModel]
-  );
-  const showVideoToVideoTab = useMemo(
-    () =>
-      relayModels.length === 0 ||
-      relayModels.some((item) => item.scenes?.includes('video-to-video')) ||
-      !!falRefModel,
-    [relayModels, falRefModel]
+  const falWanModel = useMemo(() => getFalWanReferenceModel(configs), [configs]);
+  const falV4Model = useMemo(() => getFalKlingV4ReferenceModel(configs), [configs]);
+  // Unconfigured Replicate and Kie entries stay hidden. The live Fal reference
+  // models are the ones this account can actually run.
+  const MODEL_OPTIONS = useMemo(() => {
+    const references = [falV4Model, falWanModel, falRefModel].filter((item): item is NonNullable<typeof item> => !!item);
+    const seen = new Set<string>();
+    return [...relayModels, ...references].filter((item) => {
+      const key = `${item.provider}:${item.value}`;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+  }, [relayModels, falRefModel, falWanModel, falV4Model]);
+  const PROVIDER_OPTIONS = useMemo(() => {
+    const labels: Record<string, string> = { fal: 'Fal', baidu: 'Baidu', 'media-relay': 'Relay' };
+    const seen = new Set<string>();
+    return MODEL_OPTIONS.filter((item) => {
+      if (seen.has(item.provider)) return false;
+      seen.add(item.provider);
+      return true;
+    }).map((item) => ({ value: item.provider, label: labels[item.provider] || item.label }));
+  }, [MODEL_OPTIONS]);
+  const availableTabs = useMemo(
+    () => (['text-to-video', 'image-to-video', 'video-to-video'] as const).filter((tab) =>
+      MODEL_OPTIONS.some((item) => item.scenes.includes(tab))
+    ),
+    [MODEL_OPTIONS]
   );
 
   useEffect(() => {
     setIsMounted(true);
     if (Object.keys(configs).length === 0) fetchConfigs();
   }, [configs, fetchConfigs]);
+
+  useEffect(() => {
+    if (availableTabs.length && !availableTabs.includes(activeTab)) setActiveTab(availableTabs[0]);
+  }, [availableTabs, activeTab]);
 
   useEffect(() => {
     const available = MODEL_OPTIONS.filter((item) => item.provider === provider && item.scenes.includes(activeTab));
@@ -286,10 +296,57 @@ export function VideoGenerator({
   const isVideoToVideoMode = activeTab === 'video-to-video';
   // fal Kling O3 Pro Reference: video-to-video billed per output second
   const isFalRef =
-    provider === 'fal' && !!falRefModel && model === falRefModel.value;
+    ['fal', 'baidu'].includes(provider) && !!falRefModel && model === falRefModel.value;
+  const isFalWan =
+    ['fal', 'baidu'].includes(provider) && !!falWanModel && model === falWanModel.value;
+  const isFalV4 =
+    provider === 'fal' && !!falV4Model && model === falV4Model.value;
+  const isReferenceModel = isFalRef || isFalWan || isFalV4;
+  const durationOptions = isFalV4
+    ? ['5', '10', '15', '20', '30']
+    : isFalWan
+      ? ['5', '10', '15']
+      : isFalRef
+        ? (provider === 'baidu' ? ['3', '5', '8'] : ['3', '5', '8', '10', '12', '15'])
+        : ['6', '8', '10', '12'];
+  const ratioOptions = isFalWan
+    ? ['adaptive', '16:9', '9:16', '1:1']
+    : isFalRef || isFalV4
+      ? ['auto', '16:9', '9:16', '1:1']
+      : ['16:9', '1:1', '9:16'];
+  const resolutionOptions = isFalV4 ? ['720p', '1080p'] : isFalWan ? ['480p', '720p', '1080p'] : ['480p', '720p'];
   const displayCost = isFalRef
     ? getFalReferenceVideoCost(Number(duration), configs)
-    : costCredits;
+    : isFalV4
+      ? getFalKlingV4VideoCost(resolution, Number(duration), configs)
+      : isFalWan
+        ? getFalWanReferenceVideoCost(resolution, Number(duration), configs)
+        : costCredits;
+
+  useEffect(() => {
+    if (!durationOptions.includes(duration)) setDuration(durationOptions[0]);
+    if (!ratioOptions.includes(aspectRatio)) setAspectRatio(ratioOptions[0]);
+    if (!resolutionOptions.includes(resolution)) setResolution(resolutionOptions[0]);
+  }, [duration, durationOptions, aspectRatio, ratioOptions, resolution, resolutionOptions]);
+
+  async function uploadReferenceVideo(file: File | undefined) {
+    if (!file) return;
+    if (!user) { setIsShowSignModal(true); return; }
+    setVideoUploading(true);
+    try {
+      const body = new FormData();
+      body.append('file', file);
+      const response = await fetch('/api/storage/upload-video', { method: 'POST', body });
+      const payload = await response.json();
+      if (!response.ok || payload.code !== 0 || !payload.data?.url) throw new Error(payload.message || 'Upload failed');
+      setReferenceVideoUrl(payload.data.url);
+      setReferenceVideoName(file.name);
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : 'Upload failed');
+    } finally {
+      setVideoUploading(false);
+    }
+  }
 
   const handleTabChange = (value: string) => {
     const tab = value as VideoGeneratorTab;
@@ -533,7 +590,7 @@ export function VideoGenerator({
     }
 
     const trimmedPrompt = prompt.trim();
-    if (!trimmedPrompt && isTextToVideoMode) {
+    if (!trimmedPrompt) {
       toast.error('Please enter a prompt before generating.');
       return;
     }
@@ -574,7 +631,7 @@ export function VideoGenerator({
         resolution,
       };
 
-      if (isImageToVideoMode) {
+      if (isImageToVideoMode || (isVideoToVideoMode && referenceImageUrls.length)) {
         options.image_input = referenceImageUrls;
       }
 
@@ -583,6 +640,9 @@ export function VideoGenerator({
         if (isFalRef) {
           options.keep_audio = configs.fal_kling_reference_keep_audio !== 'false';
           delete options.resolution;
+        }
+        if (isFalV4 || isFalWan) {
+          options.resolution = resolution;
         }
       }
 
@@ -679,7 +739,7 @@ export function VideoGenerator({
   };
 
   return (
-    <section className="py-16 md:py-24">
+    <section className="meme-generator">
       <div className="container">
         <div className="mx-auto max-w-6xl">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
@@ -691,24 +751,22 @@ export function VideoGenerator({
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-6 pb-8">
+                {availableTabs.length > 1 && (
                 <Tabs value={activeTab} onValueChange={handleTabChange}>
-                  <TabsList className={`bg-primary/10 grid w-full ${showVideoToVideoTab ? 'grid-cols-3' : 'grid-cols-2'}`}>
-                    <TabsTrigger value="text-to-video">
-                      {t('tabs.text-to-video')}
-                    </TabsTrigger>
-                    <TabsTrigger value="image-to-video">
-                      {t('tabs.image-to-video')}
-                    </TabsTrigger>
-                    {showVideoToVideoTab && (
-                      <TabsTrigger value="video-to-video">
-                        {t('tabs.video-to-video')}
-                      </TabsTrigger>
-                    )}
+                  <TabsList className="grid w-full" style={{ gridTemplateColumns: `repeat(${availableTabs.length}, minmax(0, 1fr))` }}>
+                    {availableTabs.map((tab) => (
+                      <TabsTrigger key={tab} value={tab}>{t(`tabs.${tab}`)}</TabsTrigger>
+                    ))}
                   </TabsList>
                 </Tabs>
+                )}
 
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="space-y-2">
+                {MODEL_OPTIONS.length === 0 && (
+                  <p className="text-sm text-muted-foreground">{t('form.no_models')}</p>
+                )}
+
+                <div className={PROVIDER_OPTIONS.length > 1 ? 'grid grid-cols-2 gap-4' : 'grid gap-4'}>
+                  {PROVIDER_OPTIONS.length > 1 && <div className="space-y-2">
                     <Label>{t('form.provider')}</Label>
                     <Select
                       value={provider}
@@ -725,7 +783,7 @@ export function VideoGenerator({
                         ))}
                       </SelectContent>
                     </Select>
-                  </div>
+                  </div>}
 
                   <div className="space-y-2">
                     <Label>{t('form.model')}</Label>
@@ -773,17 +831,29 @@ export function VideoGenerator({
                 )}
 
                 {isVideoToVideoMode && (
-                  <div className="space-y-2">
-                    <Label htmlFor="video-url">
-                      {t('form.reference_video')}
-                    </Label>
-                    <Textarea
-                      id="video-url"
-                      value={referenceVideoUrl}
-                      onChange={(e) => setReferenceVideoUrl(e.target.value)}
-                      placeholder={t('form.reference_video_placeholder')}
-                      className="min-h-20"
+                  <div className="space-y-4">
+                    <ImageUploader
+                      title={t('form.reference_image')}
+                      allowMultiple
+                      maxImages={isFalRef ? 4 : 10}
+                      maxSizeMB={10}
+                      onChange={handleReferenceImagesChange}
+                      emptyHint={t('form.reference_image_placeholder')}
                     />
+                    <div className="space-y-2">
+                      <Label htmlFor="reference-video-file">{t('form.reference_video_file')}</Label>
+                      <input
+                        id="reference-video-file"
+                        className="meme-file"
+                        type="file"
+                        accept="video/mp4,video/quicktime,video/webm"
+                        disabled={videoUploading}
+                        onChange={(event) => { void uploadReferenceVideo(event.target.files?.[0]); event.target.value = ''; }}
+                      />
+                      <p className="text-muted-foreground text-xs">
+                        {videoUploading ? t('form.uploading_video') : referenceVideoName || t('form.reference_video_file_hint')}
+                      </p>
+                    </div>
                   </div>
                 )}
 
@@ -809,7 +879,7 @@ export function VideoGenerator({
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
-                        {(isFalRef ? ['3', '5', '8', '10', '12', '15'] : ['6', '8', '10', '12']).map((v) => (
+                        {durationOptions.map((v) => (
                           <SelectItem key={v} value={v}>
                             {v}s
                           </SelectItem>
@@ -824,10 +894,9 @@ export function VideoGenerator({
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
-                        {isFalRef && <SelectItem value="auto">auto</SelectItem>}
-                        <SelectItem value="16:9">16:9</SelectItem>
-                        <SelectItem value="1:1">1:1</SelectItem>
-                        <SelectItem value="9:16">9:16</SelectItem>
+                        {ratioOptions.map((value) => (
+                          <SelectItem key={value} value={value}>{value === 'auto' || value === 'adaptive' ? t('form.auto_ratio') : value}</SelectItem>
+                        ))}
                       </SelectContent>
                     </Select>
                   </div>
@@ -842,8 +911,9 @@ export function VideoGenerator({
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="480p">480p</SelectItem>
-                        <SelectItem value="720p">720p</SelectItem>
+                        {resolutionOptions.map((value) => (
+                          <SelectItem key={value} value={value}>{value}</SelectItem>
+                        ))}
                       </SelectContent>
                     </Select>
                     {isFalRef && (
@@ -871,11 +941,13 @@ export function VideoGenerator({
                     onClick={handleGenerate}
                     disabled={
                       isGenerating ||
-                      (isTextToVideoMode && !prompt.trim()) ||
+                      !prompt.trim() ||
+                      !model ||
+                      videoUploading ||
                       isReferenceUploading ||
                       hasReferenceUploadError ||
                       (isImageToVideoMode && referenceImageUrls.length === 0) ||
-                      (isVideoToVideoMode && !referenceVideoUrl)
+                      (isVideoToVideoMode && (!referenceVideoUrl || referenceImageUrls.length === 0))
                     }
                   >
                     {isGenerating ? (
@@ -988,6 +1060,7 @@ export function VideoGenerator({
                               ) : (
                                 <>
                                   <Download className="h-4 w-4" />
+                                  {t('download')}
                                 </>
                               )}
                             </Button>

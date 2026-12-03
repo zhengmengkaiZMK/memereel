@@ -625,7 +625,7 @@ export function ImageGenerator({
   };
 
   return (
-    <section className={cn('py-16 md:py-24', className)}>
+    <section className={cn('meme-generator', className)}>
       <div className="container">
         <div className="mx-auto max-w-6xl">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
@@ -648,8 +648,8 @@ export function ImageGenerator({
                   </TabsList>
                 </Tabs>
 
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="space-y-2">
+                <div className={PROVIDER_OPTIONS.length > 1 ? 'grid grid-cols-2 gap-4' : 'grid gap-4'}>
+                  {PROVIDER_OPTIONS.length > 1 && <div className="space-y-2">
                     <Label>{t('form.provider')}</Label>
                     <Select
                       value={provider}
@@ -666,7 +666,7 @@ export function ImageGenerator({
                         ))}
                       </SelectContent>
                     </Select>
-                  </div>
+                  </div>}
 
                   <div className="space-y-2">
                     <Label>{t('form.model')}</Label>
@@ -681,7 +681,7 @@ export function ImageGenerator({
                             option.provider === provider
                         ).map((option) => (
                           <SelectItem key={option.value} value={option.value}>
-                            {option.label}
+                            {option.value === 'gpt-image-2.6-sunburst' && option.label === option.value ? 'GPT Image' : option.label}
                           </SelectItem>
                         ))}
                       </SelectContent>
@@ -693,11 +693,11 @@ export function ImageGenerator({
                   <div className="space-y-4">
                     <ImageUploader
                       title={t('form.reference_image')}
-                      allowMultiple={allowMultipleImages}
-                      maxImages={allowMultipleImages ? maxImages : 1}
+                      allowMultiple={provider !== 'media-relay' && allowMultipleImages}
+                      maxImages={provider === 'media-relay' ? 1 : (allowMultipleImages ? maxImages : 1)}
                       maxSizeMB={maxSizeMB}
                       onChange={handleReferenceImagesChange}
-                      emptyHint={t('form.reference_image_placeholder')}
+                      emptyHint={provider === 'media-relay' ? t('form.reference_image_one') : t('form.reference_image_placeholder')}
                     />
 
                     {hasReferenceUploadError && (
@@ -869,6 +869,7 @@ export function ImageGenerator({
                               ) : (
                                 <>
                                   <Download className="h-4 w-4" />
+                                  {t('download')}
                                 </>
                               )}
                             </Button>

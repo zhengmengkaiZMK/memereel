@@ -23,9 +23,11 @@
       "prompt_placeholder": "Describe the details of the image, such as color, shape, texture, etc.",
       "reference_image": "Reference Image",
       "reference_image_placeholder": "Upload reference images, support multiple images",
+      "reference_image_one": "Upload one reference photo, up to 5 MB",
       "some_images_failed_to_upload": "Some images failed to upload, please delete them and re-upload",
       "prompt_too_long": "Prompt is too long, please delete some content"
     },
+    "download": "Download",
     "generate": "Generate Images",
     "checking_account": "Checking Account...",
     "loading": "Loading...",
@@ -50,8 +52,8 @@
     "templateLink": "Flower Bouquet With Faces template",
     "scopeTitle": "What this page supports",
     "scope": [
-      "Text to image, or image to image using one or more reference photos.",
-      "Built-in model choices include Nano Banana Pro, Seedream 4, Z-Image Turbo, Flux 2 Flex, and Gemini 3 Pro Image Preview. The form lists the models that are currently enabled.",
+      "Text to image, or image to image with one reference photo.",
+      "The enabled model is GPT Image. The form lists only models that are configured.",
       "Each reference photo on this page can be up to 5 MB."
     ],
     "priceTitle": "Credits and limits",

@@ -15,7 +15,8 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const facts = t.raw('facts') as GeneratorFactsCopy;
   return (
     <main className="meme-wrap meme-studio">
-      <div className="meme-intro"><h1>{t('page.title')}</h1><p>{t('page.description')}</p></div>
+      <h1 className="meme-studio-title">{t('page.title')}</h1>
+      <VideoGenerator srOnlyTitle={t.raw('generator.title')} />
       <GeneratorFacts
         copy={facts}
         templateHref="/templates/never-let-her-pay-ai-template"
@@ -32,7 +33,6 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
           />
         }
       />
-      <VideoGenerator srOnlyTitle={t.raw('generator.title')} />
     </main>
   );
 }

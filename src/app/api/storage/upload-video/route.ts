@@ -1,5 +1,6 @@
 import { md5 } from '@/shared/lib/hash';
 import { respData, respErr } from '@/shared/lib/resp';
+import { storePrivateObject } from '@/shared/services/private-uploads';
 import { getStorageService } from '@/shared/services/storage';
 import { getUserInfo } from '@/shared/models/user';
 
@@ -34,31 +35,40 @@ export async function POST(req: Request) {
       return respErr('Video file exceeds the 200MB limit');
     }
 
-    const storageService = await getStorageService();
     const body = new Uint8Array(await file.arrayBuffer());
-    const key = `video/reference/${md5(body)}.${ext}`;
+    const contentType = `video/${ext === 'mov' ? 'quicktime' : ext}`;
+    try {
+      const storageService = await getStorageService();
+      const key = `video/reference/${md5(body)}.${ext}`;
 
-    // dedupe by content hash — same video reuses the existing URL
-    const exists = await storageService.exists({ key });
-    if (!exists) {
-      const result = await storageService.uploadFile({
-        body,
-        key,
-        contentType: `video/${ext === 'mov' ? 'quicktime' : ext}`,
-        disposition: 'inline',
-      });
-      if (!result.success) {
-        console.error('[API] video upload failed:', result.error);
-        return respErr(result.error || 'Upload failed');
+      // dedupe by content hash — same video reuses the existing URL
+      const exists = await storageService.exists({ key });
+      if (!exists) {
+        const result = await storageService.uploadFile({
+          body,
+          key,
+          contentType,
+          disposition: 'inline',
+        });
+        if (!result.success) {
+          console.error('[API] video upload failed:', result.error);
+          return respErr(result.error || 'Upload failed');
+        }
       }
-    }
 
-    const publicUrl = storageService.getPublicUrl({ key });
-    if (!publicUrl) {
-      return respErr('Storage provider does not expose a public URL');
-    }
+      const publicUrl = storageService.getPublicUrl({ key });
+      if (!publicUrl) {
+        return respErr('Storage provider does not expose a public URL');
+      }
 
-    return respData({ url: publicUrl, key, filename: file.name });
+      return respData({ url: publicUrl, key, filename: file.name });
+    } catch (error) {
+      const message = error instanceof Error ? error.message : '';
+      if (!message.includes('No storage provider configured')) throw error;
+      // Fal has to fetch this clip during generation. Six hours covers a queue.
+      const stored = await storePrivateObject(body, ext, contentType, 6 * 60 * 60);
+      return respData({ url: stored.url, key: stored.key, filename: file.name });
+    }
   } catch (e) {
     console.error('upload video failed:', e);
     return respErr('upload video failed');

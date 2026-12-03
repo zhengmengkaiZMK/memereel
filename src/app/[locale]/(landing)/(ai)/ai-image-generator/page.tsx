@@ -15,7 +15,8 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const facts = t.raw('facts') as GeneratorFactsCopy & { outputAlt: string };
   return (
     <main className="meme-wrap meme-studio">
-      <div className="meme-intro"><h1>{t('page.title')}</h1><p>{t('page.description')}</p></div>
+      <h1 className="meme-studio-title">{t('page.title')}</h1>
+      <ImageGenerator srOnlyTitle={t.raw('generator.title')} />
       <GeneratorFacts
         copy={facts}
         templateHref="/templates/flower-bouquet-with-face-ai-template"
@@ -28,7 +29,6 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
           />
         }
       />
-      <ImageGenerator srOnlyTitle={t.raw('generator.title')} />
     </main>
   );
 }

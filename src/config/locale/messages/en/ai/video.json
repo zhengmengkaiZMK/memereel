@@ -27,12 +27,18 @@
       "reference_images_r2v": "R2V supports 1–7 reference images. Use {image1}, {image2} in display order to identify characters or objects. This mode does not lock the first frame.",
       "reference_video": "Reference Video URL",
       "reference_video_placeholder": "Enter the URL of the reference video",
+      "reference_video_file": "Reference video",
+      "reference_video_file_hint": "Upload an MP4, MOV, or WebM clip. The model follows its motion and replaces the person with your photo.",
+      "uploading_video": "Uploading video…",
+      "auto_ratio": "Auto",
+      "no_models": "No video model is configured yet.",
       "some_images_failed_to_upload": "Image failed to upload, please delete and re-upload",
       "duration": "Duration",
       "aspect_ratio": "Aspect Ratio",
       "resolution": "Resolution",
       "prompt_too_long": "Prompt is too long, please delete some content"
     },
+    "download": "Download",
     "generate": "Generate Video",
     "checking_account": "Checking Account...",
     "loading": "Loading...",
@@ -56,11 +62,10 @@
     "templateLink": "Never Let Her Pay template",
     "scopeTitle": "What this page supports",
     "scope": [
-      "Text to video, image to video, and video to video.",
-      "Duration choices are 6, 8, 10, or 12 seconds. Reference-video models can also offer 3, 5, and 15 seconds.",
-      "Aspect ratio: 16:9, 1:1, or 9:16.",
-      "Resolution in this form: 480p or 720p. This form does not select 1080p.",
-      "A reference image can be up to 50 MB. Video to video can also use a reference video URL."
+      "Upload a photo and a reference clip, write a prompt, then choose duration, ratio, and resolution.",
+      "The form lists the reference models that are switched on: Kling v4 Reference, Wan 3.0 Reference, and Kling O3 Pro Reference.",
+      "Text-to-video and photo-only video appear after a video relay model is configured.",
+      "Reference photos on this page can be up to 10 MB. Reference clips can be MP4, MOV, or WebM."
     ],
     "priceTitle": "Credits and limits",
     "price": [

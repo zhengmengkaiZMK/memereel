@@ -101,15 +101,25 @@ export class MediaRelayProvider implements AIProvider {
       const match = url.match(/^data:([^;]+);base64,(.+)$/);
       if (!match) continue;
       const [, contentType, encoded] = match;
-      const result = await storage.uploadFile({
-        body: Buffer.from(encoded, 'base64'),
-        key: `media-relay/image/${getUuid()}.png`,
-        contentType,
-      });
-      if (result && result.success === false) {
-        console.error('media relay: upload image to storage failed', result.error);
+      const body = Buffer.from(encoded, 'base64');
+      let storedUrl: string | undefined;
+      try {
+        const result = await storage.uploadFile({
+          body,
+          key: `media-relay/image/${getUuid()}.png`,
+          contentType,
+        });
+        if (result && result.success === false) {
+          console.error('media relay: upload image to storage failed', result.error);
+        }
+        storedUrl = result?.url;
+      } catch (error) {
+        const message = error instanceof Error ? error.message : '';
+        if (!message.includes('No storage provider configured')) throw error;
+        const { storePrivateObject } = await import('@/shared/services/private-uploads');
+        storedUrl = (await storePrivateObject(body, 'png', contentType, 60 * 60 * 24 * 30)).url;
       }
-      if (result?.url) saved.push(result.url);
+      if (storedUrl) saved.push(storedUrl);
     }
     return saved;
   }

@@ -24,38 +24,42 @@ export function GeneratorFacts({
   templateHref: string;
 }) {
   return (
-    <section className="meme-studio-facts" aria-labelledby="generator-example">
-      <div>
-        <h2 id="generator-example">{copy.exampleTitle}</h2>
-        <h3>{copy.inputLabel}</h3>
-        <p className="meme-example-prompt">{copy.input}</p>
-        <h3>{copy.outputLabel}</h3>
+    <section className="meme-example" aria-labelledby="generator-example">
+      <div className="meme-example-stage">
+        <div className="meme-example-brief">
+          <p className="meme-example-kicker" id="generator-example">{copy.exampleTitle}</p>
+          <h2>{copy.inputLabel}</h2>
+          <p className="meme-example-prompt">{copy.input}</p>
+        </div>
         <figure>
-          {media}
+          <div className="meme-example-frame">{media}</div>
           <figcaption>
+            <span>{copy.outputLabel}</span>
             {copy.outputCaption}{' '}
             <Link href={templateHref}>{copy.templateLink}</Link>
           </figcaption>
         </figure>
       </div>
-      <div>
-        <h2>{copy.scopeTitle}</h2>
-        <ul>
-          {copy.scope.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
-      </div>
-      <div>
-        <h2>{copy.priceTitle}</h2>
-        <ul>
-          {copy.price.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
-        <p>
-          <Link href="/pricing">{copy.pricingLink}</Link>
-        </p>
+      <div className="meme-example-notes">
+        <article>
+          <h2>{copy.scopeTitle}</h2>
+          <ul>
+            {copy.scope.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </article>
+        <article>
+          <h2>{copy.priceTitle}</h2>
+          <ul>
+            {copy.price.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+          <p>
+            <Link href="/pricing">{copy.pricingLink}</Link>
+          </p>
+        </article>
       </div>
     </section>
   );
