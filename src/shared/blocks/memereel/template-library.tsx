@@ -44,28 +44,27 @@ function TemplateCard({ template, editorial }: TemplateCardProps) {
           decoding="async"
         />
         <LazyVideo src={video} poster={poster} quality="card" sound />
-        <Link
-          className="meme-template-open"
-          href={templatePath(id)}
-          aria-label={t('openTemplate', { name: title })}
-          prefetch={false}
-        >
-          <span className="meme-template-label">
-            {t(`categories.${category}`)}
+        <span className="meme-template-label">
+          {t(`categories.${category}`)}
+        </span>
+        {duration ? (
+          <span className="meme-template-duration">
+            0:{String(duration).padStart(2, '0')}
           </span>
-          {duration ? (
-            <span className="meme-template-duration">
-              0:{String(duration).padStart(2, '0')}
-            </span>
-          ) : null}
-          <span className="meme-template-play" aria-hidden="true">
-            <ArrowUpRight size={19} />
-          </span>
-        </Link>
+        ) : null}
+        <span className="meme-template-play" aria-hidden="true">
+          <ArrowUpRight size={19} />
+        </span>
       </div>
       <div className="meme-template-body">
         <h3>
-          <Link href={templatePath(id)} prefetch={false}>{title}</Link>
+          <Link
+            className="meme-template-name"
+            href={templatePath(id)}
+            prefetch={false}
+          >
+            {title}
+          </Link>
         </h3>
         <p>{description}</p>
         {editorial &&
@@ -107,14 +106,9 @@ function TemplateCard({ template, editorial }: TemplateCardProps) {
           ) : (
             <p className="meme-demo-note">{t('sampleCard')}</p>
           ))}
-        <Link
-          className="meme-text-link"
-          href={templatePath(id)}
-          prefetch={false}
-          aria-label={t('useNamedTemplate', { name: title })}
-        >
+        <span className="meme-text-link">
           {t('useTemplate')} <ArrowUpRight size={15} />
-        </Link>
+        </span>
       </div>
     </article>
   );

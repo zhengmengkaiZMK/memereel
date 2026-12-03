@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "积分与订阅 | MemeReel",
-    "description": "比较适用于 AI 图像和视频生成的一次性积分包与订阅套餐。"
+    "title": "MemeReel 定价 – 积分与订阅",
+    "description": "一次性积分包不会自动续费。订阅是可选项。比较积分费率、积分包和订阅方案。"
   },
   "page": {
     "title": "积分与订阅",
@@ -26,7 +26,7 @@
           {
             "name": "once",
             "title": "一次性",
-            "description": "需要多少买多少，不用按月付费。"
+            "description": "一次性积分包不会自动续费。订阅是可选项。"
           }
         ],
         "items": [

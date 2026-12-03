@@ -39,5 +39,29 @@
     "ready_to_generate": "Ready to Generate",
     "ready_for_generating": "Ready for Generating",
     "no_images_generated": "No Images Generated"
+  },
+  "facts": {
+    "exampleTitle": "Example",
+    "inputLabel": "Input",
+    "outputLabel": "Output",
+    "input": "Text to image. Prompt: “Make a wrapped flower bouquet where each blossom is the same person’s face. The faces look toward the camera against a soft pink background.”",
+    "outputCaption": "Published still for that scene: Flower Bouquet With Faces. A text-to-image run returns a new downloadable image for your prompt. It does not replace this template file. To make this meme from a photo, open the template.",
+    "outputAlt": "Flower bouquet still, with a face in each bloom",
+    "templateLink": "Flower Bouquet With Faces template",
+    "scopeTitle": "What this page supports",
+    "scope": [
+      "Text to image, or image to image using one or more reference photos.",
+      "Built-in model choices include Nano Banana Pro, Seedream 4, Z-Image Turbo, Flux 2 Flex, and Gemini 3 Pro Image Preview. The form lists the models that are currently enabled.",
+      "Each reference photo on this page can be up to 5 MB."
+    ],
+    "priceTitle": "Credits and limits",
+    "price": [
+      "Sign in before generating.",
+      "Text to image costs 2 credits. Image to image costs 4 credits.",
+      "If your balance is below the cost, generation does not start.",
+      "A failed or canceled task returns the credits it used.",
+      "One-time credit packs do not renew automatically. Subscriptions are optional."
+    ],
+    "pricingLink": "Pricing"
   }
 }

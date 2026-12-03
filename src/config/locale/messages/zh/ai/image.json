@@ -39,5 +39,29 @@
     "ready_to_generate": "准备生成",
     "no_images_generated": "没有生成图片",
     "ready_for_generating": "准备生成"
+  },
+  "facts": {
+    "exampleTitle": "示例",
+    "inputLabel": "输入",
+    "outputLabel": "输出",
+    "input": "文生图。提示词：“做一束包装好的花，每一朵都是同一个人的脸。人脸看向镜头，背景是柔和的粉色。”",
+    "outputCaption": "这是该场景已发布的静帧：人脸花束。文生图会按你提交的提示词返回一张新的可下载图片，不会替换这个模板文件。要用照片做这个梗，请打开模板。",
+    "outputAlt": "每一朵花都是人脸的花束静帧",
+    "templateLink": "人脸花束模板",
+    "scopeTitle": "这个页面支持什么",
+    "scope": [
+      "文生图，或用一张或多张参考照片做图生图。",
+      "内置模型包括 Nano Banana Pro、Seedream 4、Z-Image Turbo、Flux 2 Flex 和 Gemini 3 Pro Image Preview。表单里显示的是当前启用的模型。",
+      "本页每张参考照片不超过 5 MB。"
+    ],
+    "priceTitle": "积分与限制",
+    "price": [
+      "生成前需要登录。",
+      "文生图消耗 2 积分。图生图消耗 4 积分。",
+      "余额低于本次消耗时，不会开始生成。",
+      "任务失败或取消会退回本次积分。",
+      "一次性积分包不会自动续费。订阅是可选项。"
+    ],
+    "pricingLink": "定价"
   }
 }

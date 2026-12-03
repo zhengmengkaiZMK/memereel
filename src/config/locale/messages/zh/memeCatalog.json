@@ -50,21 +50,20 @@
   },
   "trends": {
     "title": "梗视频编辑精选",
-    "description": "按创作玩法挑选的梗视频 Demo 模板，包含舞蹈、游戏风格和日常恶搞。",
-    "demo": "这些 Demo 展示模板的场景和动作。选题由编辑挑选，展示顺序按目录编排。",
+    "description": "编辑精选了最近在TikTok、Instagram、YouTube等社交媒体上爆火的短视频模板，按创作玩法挑选喜欢的梗视频，一键生成自己喜爱的版本。",
     "picksTitle": "值得一试的模板",
-    "picksDescription": "打开模板查看照片要求、生成设置和创作建议。",
+    "picksDescription": "点击使用模板，立即进行创作。",
     "metadata": {
       "title": "梗视频编辑精选｜MemeReel",
-      "description": "按创作玩法挑选的梗视频 Demo 模板，包含舞蹈、游戏风格和日常恶搞。"
+      "description": "编辑精选了最近在TikTok、Instagram、YouTube等社交媒体上爆火的短视频模板，按创作玩法挑选喜欢的梗视频，一键生成自己喜爱的版本。"
     }
   },
   "library": {
-    "title": "全部模板",
-    "description": "预览你喜欢的场景，上传照片，生成自己的版本。",
+    "title": "梗视频模板",
+    "description": "浏览梗视频模板，预览每个场景，再用你自己的照片制作梗视频。",
     "metadata": {
-      "title": "全部模板 | MemeReel",
-      "description": "预览你喜欢的场景，上传照片，生成自己的版本。"
+      "title": "梗视频模板 – 用照片制作梗视频 | MemeReel",
+      "description": "浏览梗视频模板，预览每个场景，再用你自己的照片制作梗视频。"
     }
   },
   "influencer": {
@@ -105,9 +104,10 @@
     "holiday": "节日"
   },
   "pricing": {
-    "title": "为下一条视频准备积分",
-    "description": "按需购买一次性积分包，或选择订阅，定期获得创作积分。",
+    "title": "积分与订阅",
+    "description": "一次性积分包不会自动续费。订阅是可选项。积分费率、一次性积分包和订阅方案以本页为准。",
     "homeTitle": "定价",
+    "homeBilling": "一次性积分包不会自动续费。订阅是可选项。<pricing>定价页</pricing>说明费率、积分包和订阅方案。",
     "subsTitle": "订阅套餐",
     "subsDescription": "选择适合创作频率的月付或年付积分套餐。",
     "once": "一次性积分包",

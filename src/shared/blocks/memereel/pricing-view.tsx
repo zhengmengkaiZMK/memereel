@@ -75,11 +75,19 @@ export async function PricingView({
     .filter(({ name }) =>
       home ? name === 'once' : !subscriptions || name !== 'once'
     )
+    .map((group) =>
+      home && group.name === 'once' ? { ...group, description: '' } : group
+    )
     .sort((a, b) => Number(b.name === 'once') - Number(a.name === 'once'));
 
   const heading = home ? (
     <div className="meme-section-heading meme-heading-center">
       <h2 id="plans-title">{t('homeTitle')}</h2>
+      <p>
+        {t.rich('homeBilling', {
+          pricing: (chunks) => <Link href="/pricing">{chunks}</Link>,
+        })}
+      </p>
     </div>
   ) : (
     <div className="meme-intro meme-heading-center">

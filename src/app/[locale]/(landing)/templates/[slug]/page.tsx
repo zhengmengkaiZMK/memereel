@@ -48,11 +48,11 @@ async function getTemplate(locale: string, slug: string) {
 export async function generateMetadata({ params }: RouteProps) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
-  const { template, name } = await getTemplate(locale, slug);
-  const t = await getTranslations('memeCatalog.detail');
+  const { template } = await getTemplate(locale, slug);
+  const copy = getTemplateDetail(template.id, locale);
   return getMetadata({
-    title: t('metaTitle', { name }),
-    description: getTemplateDetail(template.id, locale).summary,
+    title: copy.metaTitle,
+    description: copy.summary,
     canonicalUrl: templatePath(template.id),
     imageUrl: template.posterLarge,
   })({ params });
@@ -74,7 +74,7 @@ export default async function TemplatePage({ params }: RouteProps) {
     .filter((item) => item !== undefined);
   const url = getLanguageAlternates(templatePath(template.id))[locale];
   const libraryUrl = getLanguageAlternates('/templates')[locale];
-  const title = t('detail.title', { name });
+  const title = copy.metaTitle;
   const image = new URL(template.posterLarge, envConfigs.app_url).href;
   const breadcrumbs = {
     '@type': 'BreadcrumbList',
@@ -118,7 +118,7 @@ export default async function TemplatePage({ params }: RouteProps) {
         <span aria-current="page">{name}</span>
       </nav>
       <header className="meme-detail-heading">
-        <h1>{title}</h1>
+        <h1>{copy.headline}</h1>
         <p>{copy.summary}</p>
       </header>
 
@@ -129,8 +129,8 @@ export default async function TemplatePage({ params }: RouteProps) {
           <nav aria-label={t('detail.contents')}>
             <h2>{t('detail.contents')}</h2>
             <a href="#template-overview">{t('detail.navOverview')}</a>
+            <a href="#template-guide">{copy.guideTitle}</a>
             <a href="#template-how">{t('detail.navHow')}</a>
-            <a href="#template-ideas">{t('detail.ideas')}</a>
             <a href="#template-faq">{t('detail.navFaq')}</a>
             {related.length > 0 && (
               <a href="#template-related">{t('detail.related')}</a>
@@ -166,17 +166,8 @@ export default async function TemplatePage({ params }: RouteProps) {
                 <dd>{template.generator.slots}</dd>
               </div>
             </dl>
-            <h3>{t('detail.beats')}</h3>
-            <ol className="meme-detail-beats" role="list">
-              {copy.beats.map(({ title, description }) => (
-                <li key={title}>
-                  <strong>{title}</strong>
-                  <p>{description}</p>
-                </li>
-              ))}
-            </ol>
-            <h3>{t('detail.context')}</h3>
-            <p>{copy.context}</p>
+            <h2 id="template-guide">{copy.guideTitle}</h2>
+            <p>{copy.guideBody}</p>
             {contextSource && (
               <a
                 className="meme-text-link"
@@ -211,7 +202,6 @@ export default async function TemplatePage({ params }: RouteProps) {
             <ol className="meme-detail-steps" role="list">
               <li>
                 <h3>{t('detail.uploadStep')}</h3>
-                <p>{copy.photo}</p>
                 <p>{t('detail.photoRequirements')}</p>
               </li>
               <li>
@@ -229,26 +219,12 @@ export default async function TemplatePage({ params }: RouteProps) {
                 <Link className="meme-text-link" href="/pricing#credits">
                   {t('detail.pricingLink')} <ArrowUpRight size={16} aria-hidden="true" />
                 </Link>
-                <p>{copy.review}</p>
               </li>
             </ol>
-          </section>
-          <section aria-labelledby="template-ideas">
-            <h2 id="template-ideas">{t('detail.ideas')}</h2>
-            <p>{copy.idea}</p>
           </section>
           <section aria-labelledby="template-faq">
             <h2 id="template-faq">{t('detail.faq', { name })}</h2>
             <div className="meme-detail-faq">
-              {copy.faq.map(({ question, answer }) => (
-                <details key={question}>
-                  <summary>
-                    {question}
-                    <ChevronDown size={17} aria-hidden="true" />
-                  </summary>
-                  <p>{answer}</p>
-                </details>
-              ))}
               <details>
                 <summary>
                   {t('detail.pricing')}

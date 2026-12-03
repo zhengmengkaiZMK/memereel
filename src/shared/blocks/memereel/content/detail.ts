@@ -3,14 +3,12 @@ import englishDetails from './en.json';
 import chineseDetails from './zh.json';
 
 type TemplateDetail = {
+  metaTitle: string;
+  headline: string;
   summary: string;
   scene: string;
-  beats: { title: string; description: string }[];
-  context: string;
-  photo: string;
-  review: string;
-  idea: string;
-  faq: { question: string; answer: string }[];
+  guideTitle: string;
+  guideBody: string;
 };
 
 const details = {
@@ -148,29 +146,11 @@ export const contextSources: Partial<
       '印度尼西亚旅游局：Pacu Jalur 赛舟传统',
     ],
   },
-  'twilight-baseball-scene': {
-    url: 'https://www.youtube.com/watch?v=7QSlfHImt3w',
-    name: [
-      'The Twilight Saga · Original baseball scene',
-      '《暮光之城》官方棒球片段',
-    ],
-  },
   'sasha-la-catrina': {
     url: 'https://ich.unesco.org/en/RL/day-of-the-dead-heritage-00054',
     name: [
       'UNESCO on Mexico’s Day of the Dead',
       '联合国教科文组织：墨西哥亡灵节',
-    ],
-  },
-  'vossi-bop-dance': {
-    url: 'https://www.youtube.com/watch?v=9ClYy0MxsU0',
-    name: ['Stormzy · Official Vossi Bop video', 'Stormzy 官方《Vossi Bop》MV'],
-  },
-  'alors-on-danse': {
-    url: 'https://www.youtube.com/watch?v=VHoT4N43jK8',
-    name: [
-      'Stromae · Official Alors on danse video',
-      'Stromae 官方《Alors on danse》MV',
     ],
   },
   'bby-wow-dance': {
@@ -179,10 +159,6 @@ export const contextSources: Partial<
       'KAROL G, Judeline and rusowsky · BbY WOW',
       'KAROL G、Judeline 和 rusowsky 的《BbY WOW》',
     ],
-  },
-  'charlie-brown-christmas': {
-    url: 'https://www.peanuts.com/classic-holiday-specials',
-    name: ['Peanuts · Classic Holiday Specials', 'Peanuts 官方节日特辑介绍'],
   },
   'ozil-goal': {
     url: 'https://www.uefa.com/uefachampionsleague/history/video/0233-0e67a792c686-63636171ff4f-1000--watch-classic-ozil-goal-against-ludogorets/',
@@ -194,15 +170,15 @@ export const contextSources: Partial<
   'pedra-do-sal': {
     url: 'https://www.ccpar.rio/en/pedra-do-sal/',
     name: [
-      'Rio de Janeiro · Pedra do Sal',
-      '里约热内卢：Pedra do Sal 历史介绍',
+      'Rio de Janeiro · Pedra do Sal place reference',
+      '里约热内卢：Pedra do Sal 地点参考',
     ],
   },
   'tiny-desk-outstanding': {
     url: 'https://www.youtube.com/watch?v=J3jUEB7qmt8',
     name: [
-      'NPR Music · Charlie Wilson: Tiny Desk Concert',
-      'NPR Music：查理·威尔逊 Tiny Desk 演出',
+      'NPR Music · original Tiny Desk reference, not licensed site footage',
+      'NPR Music 原演出参考，不是本站授权素材',
     ],
   },
 };

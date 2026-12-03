@@ -50,21 +50,20 @@
   },
   "trends": {
     "title": "Meme Video Editor’s Picks",
-    "description": "Browse handpicked meme video demos, from dances and game-inspired scenes to everyday comedy.",
-    "demo": "These demos illustrate template scenes and motion. The selection and order are editorial.",
+    "description": "Editor’s picks of short-video templates that recently took off on TikTok, Instagram, and YouTube. Choose a meme you like and generate your own version in one step.",
     "picksTitle": "Templates to try",
-    "picksDescription": "Open a template for photo requirements, generation settings, and tips.",
+    "picksDescription": "Click Use template to start creating.",
     "metadata": {
       "title": "Meme Video Editor’s Picks | MemeReel",
-      "description": "Browse handpicked meme video demos, from dances and game-inspired scenes to everyday comedy."
+      "description": "Editor’s picks of short-video templates that recently took off on TikTok, Instagram, and YouTube. Choose a meme you like and generate your own version in one step."
     }
   },
   "library": {
-    "title": "All Templates",
-    "description": "Preview a scene, add your own photo, and generate your take on it.",
+    "title": "Meme Video Templates",
+    "description": "Browse meme video templates, preview each scene, and use your own photo to make a meme video.",
     "metadata": {
-      "title": "All Templates | MemeReel",
-      "description": "Preview a scene, add your own photo, and generate your take on it."
+      "title": "Meme Video Templates – Turn Photos into Meme Videos | MemeReel",
+      "description": "Browse meme video templates, preview each scene, and use your own photo to make a meme video."
     }
   },
   "influencer": {
@@ -105,9 +104,10 @@
     "holiday": "Holiday"
   },
   "pricing": {
-    "title": "Credits for your next video",
-    "description": "Buy a one-time credit pack or choose a subscription for regular creation.",
+    "title": "Credits and Subscriptions",
+    "description": "One-time credit packs do not renew automatically. Subscriptions are optional. This page explains credit rates, one-time packs, and subscription plans.",
     "homeTitle": "Pricing",
+    "homeBilling": "One-time credit packs do not renew automatically. Subscriptions are optional. <pricing>Pricing</pricing> explains the rates, packs, and plans.",
     "subsTitle": "Subscriptions",
     "subsDescription": "Choose a monthly or annual credit allowance for your projects.",
     "once": "One-time packs",

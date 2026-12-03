@@ -46,5 +46,31 @@
     "ready_to_generate": "Ready to Generate",
     "ready_for_generating": "Ready for Generating",
     "no_videos_generated": "No Videos Generated"
+  },
+  "facts": {
+    "exampleTitle": "Example",
+    "inputLabel": "Input",
+    "outputLabel": "Output",
+    "input": "Text to video, vertical 9:16. Prompt: “Cast the uploaded subject as a date who will never let their partner pay. Follow them through a cozy restaurant as they rush to intercept the bill in increasingly dramatic ways.”",
+    "outputCaption": "Published clip for that prompt: Never Let Her Pay, 11 seconds, vertical. On this page you write your own prompt and receive a new clip. To make this meme from a photo, open the template.",
+    "templateLink": "Never Let Her Pay template",
+    "scopeTitle": "What this page supports",
+    "scope": [
+      "Text to video, image to video, and video to video.",
+      "Duration choices are 6, 8, 10, or 12 seconds. Reference-video models can also offer 3, 5, and 15 seconds.",
+      "Aspect ratio: 16:9, 1:1, or 9:16.",
+      "Resolution in this form: 480p or 720p. This form does not select 1080p.",
+      "A reference image can be up to 50 MB. Video to video can also use a reference video URL."
+    ],
+    "priceTitle": "Credits and limits",
+    "price": [
+      "Sign in before generating.",
+      "Text to video costs 6 credits. Video to video costs 10 credits, unless the selected reference model bills by the second.",
+      "Image to video is billed from the resolution and duration. At the default rates, 720p for 8 seconds costs 10 credits. The generate button shows the exact cost before you submit.",
+      "If your balance is below the cost, generation does not start.",
+      "A failed or canceled task returns the credits it used.",
+      "One-time credit packs do not renew automatically. Subscriptions are optional."
+    ],
+    "pricingLink": "Pricing"
   }
 }

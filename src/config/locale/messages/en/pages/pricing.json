@@ -1,10 +1,10 @@
 {
   "metadata": {
-    "title": "Credits and subscriptions | MemeReel",
-    "description": "Compare one-time credits and recurring plans for AI image and video generation."
+    "title": "MemeReel Pricing – Credits and Subscriptions",
+    "description": "One-time credit packs do not renew automatically. Subscriptions are optional. Compare credit rates, packs, and subscription plans."
   },
   "page": {
-    "title": "Credits and subscriptions",
+    "title": "Credits and Subscriptions",
     "sections": {
       "pricing": {
         "id": "pricing",
@@ -26,7 +26,7 @@
           {
             "name": "once",
             "title": "Pay Once",
-            "description": "Buy only what you need, with no monthly fee."
+            "description": "One-time credit packs do not renew automatically. Subscriptions are optional."
           }
         ],
         "items": [

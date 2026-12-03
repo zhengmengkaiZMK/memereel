@@ -24,7 +24,6 @@ export default async function TrendsPage({
       <div className="meme-intro">
         <h1>{t('title')}</h1>
         <p>{t('description')}</p>
-        <p className="meme-editorial-note">{t('demo')}</p>
       </div>
       <section className="meme-section" aria-labelledby="editorial-picks">
         <div className="meme-section-heading">
