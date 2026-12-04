@@ -1286,6 +1286,30 @@ html:has(.meme-site, .meme-admin, .meme-auth) {
   }
 }
 
+@media (max-width: 779px) {
+  .reference-dialog .meme-studio-preview {
+    order: -1;
+  }
+
+  .reference-dialog .meme-studio-upload .up-card {
+    min-height: 0;
+    gap: .35rem;
+    padding: .5rem .45rem;
+  }
+
+  .reference-dialog .meme-studio-upload .up-ph {
+    width: 2rem;
+    height: 2rem;
+    min-height: 0;
+    border-radius: .4rem;
+  }
+
+  .reference-dialog .meme-studio-upload .up-ph svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
 @media (max-width: 480px) {
   .meme-generation-picker {
     align-items: start;

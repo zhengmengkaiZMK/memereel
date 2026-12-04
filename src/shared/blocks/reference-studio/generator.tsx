@@ -179,7 +179,7 @@ export function TemplateGenerator({
   const wanDurations = preferredDuration >= 2 && preferredDuration <= 15
     ? [...new Set([5, 10, 15, preferredDuration])].sort((a, b) => a - b)
     : [5, 10, 15];
-  const durationOptions = activeVariant?.duration
+  const baseDurationOptions = activeVariant?.duration
     ? [activeVariant.duration]
     : isFalV4 || isBaiduSeedance
       ? [5, 10, 15, 20, 30]
@@ -188,6 +188,11 @@ export function TemplateGenerator({
         : isFalRef
           ? (model.provider === 'baidu' ? [3, 5, 8] : [3, 5, 8, 10, 12, 15])
           : isOmni ? [4, 6, 8, 10] : [8, 12, 15];
+  // Pimpwalk's walk-in reads in a short clip. Kling v4 accepts 3 seconds;
+  // other templates keep the shared duration list.
+  const durationOptions = template.id === 'pimpwalk-entrance' && !activeVariant?.duration && (isFalV4 || isBaiduSeedance || isFalWan || isFalRef || isOmni)
+    ? [...new Set([3, ...baseDurationOptions])].sort((a, b) => a - b)
+    : baseDurationOptions;
   const ratioOptions = (isFalWan || isBaiduSeedance)
     ? ['adaptive', '16:9', '9:16', '1:1']
     : isFalRef || isFalV4 ? ['auto', '16:9', '9:16', '1:1'] : isOmni ? ['16:9', '9:16'] : ['16:9', '9:16', '1:1'];
@@ -631,10 +636,11 @@ export function TemplateGenerator({
     <div className="gen-modal">
       <div className="meme-studio-inputs">
         <fieldset disabled={busy} className="meme-studio-upload">
-          <legend className="meme-studio-legend">{text('Upload your photo', '上传照片')}</legend>
+          <legend className="meme-studio-legend">{slotCount > 1 ? text('Upload your photos', '上传照片') : text('Upload your photo', '上传照片')}</legend>
           <div className="up-row">
             {Array.from({ length: single ? 1 : slotCount }).map((_, index) => {
               const hint = template.uploadHints?.[index] ?? template.uploadHint;
+              const slotLabel = template.uploadLabels?.[index];
               return <label
                 key={index}
                 className={images[index] ? 'up-card upfilled' : 'up-card'}
@@ -660,7 +666,7 @@ export function TemplateGenerator({
                   {images[index] ? <img src={images[index]!} alt={text('Reference photo', '参考照片')} /> : hint ? <img src={hint} alt={text('Example photo', '示例照片')} /> : <ImagePlus size={27} aria-hidden="true" />}
                 </span>
                 <span className="up-txt">
-                  <b>{slotCount === 1 ? text('Select a photo', '选择照片') : text(`Photo ${index + 1}`, `照片 ${index + 1}`)}</b>
+                  <b>{slotLabel ? text(slotLabel[0], slotLabel[1]) : slotCount === 1 ? text('Select a photo', '选择照片') : text(`Photo ${index + 1}`, `照片 ${index + 1}`)}</b>
                   <small>{uploading[index] ? text('Uploading…', '上传中…') : images[index] ? text('Uploaded. Click to replace.', '已上传，点击更换。') : text('Click or drop a photo here', '点击或拖入照片')}</small>
                 </span>
               </label>;

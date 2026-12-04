@@ -2,16 +2,16 @@
   "never-let-her-pay": {
     "metaTitle": "Never Let Her Pay AI Video Template",
     "headline": "Never Let Her Pay: Dinner Bill Meme",
-    "summary": "Turn one portrait into a dinner-date sketch where a race to grab the check becomes the joke.",
-    "scene": "Never Let Her Pay casts the person in your photo as the diner who tries to grab the check first. The date and server are generated as part of the scene.",
+    "summary": "Turn two photos into a dinner-date sketch where a race to grab the check becomes the joke.",
+    "scene": "Never Let Her Pay needs two photos. The first is the diner who tries to grab the check. The second is the waiter.",
     "guideTitle": "How to make the bill grab read clearly",
     "guideBody": "Use an eye-level portrait with both eyes and shoulders visible. Review the moment the server brings the check: the bill should be visible before the lead reaches for it. If the joke gets lost, check that the table and the other diner are still in frame."
   },
   "ba-ba-ba-dance": {
     "metaTitle": "Ba Ba Ba Dance AI Video Template",
     "headline": "Ba Ba Ba Dance AI Video Template",
-    "summary": "Make a Ba Ba Ba Dance video from one photo, with bouncy steps, quick pointing gestures, and a two-person library scene.",
-    "scene": "The Ba Ba Ba Dance template puts a lead dancer from your photo in a library dance scene. The preview shows two people, but the template takes one photo.",
+    "summary": "Make a Ba Ba Ba Dance video from two photos, with bouncy steps, quick pointing gestures, and a two-person library scene.",
+    "scene": "The Ba Ba Ba Dance template takes two photos: the dancer on the left and the dancer on the right.",
     "guideTitle": "How to keep the dance moves visible",
     "guideBody": "Watch for the pointing gestures and quick steps in the preview. When you review your output, check that hands and feet are not cut off. The catalog’s 30-second clip is a template preview; choose your output duration from the options shown in the generator."
   },
@@ -59,25 +59,25 @@
     "metaTitle": "First Time in a Fancy Cafe Video Template",
     "headline": "First Time in a Fancy Cafe",
     "summary": "Make a fancy cafe reaction video that turns an ordinary visit into a fish-out-of-water comedy scene.",
-    "scene": "First Time in a Fancy Cafe is a reaction template about feeling out of place in an upscale café. The setting sets up the joke; the customer’s expression delivers it.",
+    "scene": "First Time in a Fancy Cafe takes two photos: the man on the left and the woman on the right. The setting sets up the joke; their reactions deliver it.",
     "guideTitle": "How to make the café reaction readable",
     "guideBody": "Start with an evenly lit portrait whose expression is easy to recognize. Check that the clip establishes the café before the reaction becomes the focus. If you need a caption to explain where the person is, review the framing before you share."
   },
   "hotel-lobby": {
     "metaTitle": "Hotel Lobby Duet AI Video Template",
     "headline": "Hotel Lobby AI Duet Template",
-    "summary": "Put one portrait into an orange-stage duet with two performers, a hanging microphone, and a wide composition.",
-    "scene": "Hotel Lobby is an orange-stage performance template, not a hotel tour. It uses one portrait for the featured performer in a two-person scene centered on a hanging microphone.",
-    "guideTitle": "Do I need two photos for the duet?",
-    "guideBody": "No. This template takes one portrait. Start with the wide composition and check that both performers and the microphone still fit before cropping for social media. The duet setup does not by itself tell you which audio, if any, your output will contain."
+    "summary": "Put two portraits into an orange-stage duet with a hanging microphone and a wide composition.",
+    "scene": "Hotel Lobby is an orange-stage performance template, not a hotel tour. Upload Performer 1 and Performer 2 for the duet centered on a hanging microphone.",
+    "guideTitle": "Which photo is which performer?",
+    "guideBody": "Upload the two performers separately. Start with the wide composition and check that both performers and the microphone still fit before cropping for social media. The duet setup does not by itself tell you which audio, if any, your output will contain."
   },
   "365-elevator-trend": {
     "metaTitle": "365 Elevator Trend AI Video Template",
     "headline": "365 Elevator Trend: Two-Person Scene",
-    "summary": "Use one photo to make a 365 Elevator Trend video with two passengers, a steel elevator, and an awkward pause.",
-    "scene": "The 365 Elevator Trend template uses one portrait for the featured passenger. The second passenger is generated as part of a front-facing elevator scene.",
+    "summary": "Use two photos to make a 365 Elevator Trend video with two passengers, a steel elevator, and an awkward pause.",
+    "scene": "The 365 Elevator Trend template takes two photos: the person singing in the elevator, and the guest who walks in.",
     "guideTitle": "Can I choose both passengers?",
-    "guideBody": "The template takes one portrait, not separate uploads for both passengers. Keep the elevator door and the space between the two people visible. The pause and the sideways glance are harder to read when a crop shows only one face."
+    "guideBody": "Yes. Upload the elevator singer and the walk-in guest as two separate photos. Keep the elevator door and the space between the two people visible. The pause and the sideways glance are harder to read when a crop shows only one face."
   },
   "twilight-baseball-scene": {
     "metaTitle": "Twilight Baseball Scene AI Video Template",
@@ -147,7 +147,7 @@
     "metaTitle": "Pimpwalk Entrance AI Video Template",
     "headline": "Pimpwalk Entrance: Confident Walk",
     "summary": "Create a confident walk-in meme where the approach and the entrance are the main action.",
-    "scene": "Pimpwalk Entrance is a walk-in template. Unlike a dance template, its main action is the character’s approach and the attitude of the entrance.",
+    "scene": "Pimpwalk Entrance takes two photos: the person who walks in, and the person who holds the door. The main action is the approach and the attitude of the entrance.",
     "guideTitle": "How to keep the walk in frame",
     "guideBody": "Give the character room to enter the shot. If you crop for a vertical post, check that the first steps still appear and that the feet are not clipped. A close-up may show the expression but lose the whole entrance."
   },
@@ -155,7 +155,7 @@
     "metaTitle": "Wassup in a Minute Anime Transformation Template",
     "headline": "Wassup in a Minute Anime Transformation",
     "summary": "Make a Wassup in a Minute transformation video with an anime-style reveal.",
-    "scene": "Wassup in a Minute is an anime transformation template. The point of the clip is the visual change, so leave enough of the original face visible for the reveal to register.",
+    "scene": "Wassup in a Minute takes four character photos, in order from character 1 to character 4. The point of the clip is the visual change, so leave enough of each face visible for the reveal to register.",
     "guideTitle": "How to check the anime transformation",
     "guideBody": "Use a clear, unfiltered image and compare the first frame with the reveal. Hair, glasses, or another visible feature can help connect the two versions. Do not rely on a caption to make an unrecognizable transformation clear."
   },
@@ -163,7 +163,7 @@
     "metaTitle": "Alors On Danse AI Dance Video Template",
     "headline": "Alors On Danse Dance Template",
     "summary": "Make an Alors On Danse-inspired dance clip and check how the template’s movement reads before sharing.",
-    "scene": "Alors On Danse is a dance template centered on the rhythm of the movement in the preview. The name describes the reference; it isn’t a promise that the generated clip includes a specific track.",
+    "scene": "Alors On Danse takes two photos: the keyboard player and the dance partner. The name describes the reference; it isn’t a promise that the generated clip includes a specific track.",
     "guideTitle": "How to check the timing of the movement",
     "guideBody": "Watch once with the sound off and follow the shoulders and body movement. The rhythm should still be visible in the performance. If you add music afterward, use an authorized track and check the timing before posting."
   },
@@ -203,7 +203,7 @@
     "metaTitle": "Gangsta’s Paradise Magic Academy Video Template",
     "headline": "Gangsta’s Paradise: Magic Academy Scene",
     "summary": "Make a Gangsta’s Paradise-inspired meme set in a magic academy, with the fantasy setting as the twist.",
-    "scene": "This version sets the meme in a magic academy. It is a fantasy scene template, not a way to download the original music video or track.",
+    "scene": "Gangsta’s Paradise takes two photos: the rapper and the singer. It is a fantasy scene template, not a way to download the original music video or track.",
     "guideTitle": "How to make the magic-academy setting clear",
     "guideBody": "Check that viewers see at least one recognizable part of the setting before the frame tightens around the lead. If your edit keeps only the face, the magic-academy twist may no longer come across."
   },
@@ -234,8 +234,8 @@
   "huss-huss-huss": {
     "metaTitle": "Huss Huss Huss Dance AI Video Template",
     "headline": "Huss Huss Huss Living-Room Dance",
-    "summary": "Cast one portrait in a living-room duo routine with jumps, turns, and claps. The template takes one photo.",
-    "scene": "Your photo is the featured dancer in a living-room routine. The other dancer is generated with the scene, and the template does not take a second photo.",
+    "summary": "Cast two portraits in a living-room duo routine with jumps, turns, and claps.",
+    "scene": "Huss Huss Huss takes two photos: the dancer on the left and the dancer on the right.",
     "guideTitle": "How to keep the jumps in frame",
     "guideBody": "Leave room above the head and below the feet if you have a wider source photo. Check the highest jump and the landing. If the head or feet disappear, start from a wider image and keep the vertical frame."
   },
@@ -266,8 +266,8 @@
   "tiny-desk-outstanding": {
     "metaTitle": "Tiny Desk Outstanding AI Performance Template",
     "headline": "Tiny Desk Outstanding-Inspired Performance",
-    "summary": "Cast one portrait in a square, desk-side performance inspired by Tiny Desk, with a busy set and a look toward the camera.",
-    "scene": "This template uses one portrait for the featured performer in a small-room, desk-side scene. It makes a new AI performance, not an NPR Tiny Desk Concert recording.",
+    "summary": "Cast three portraits in a square, desk-side performance inspired by Tiny Desk, with a busy set and a look toward the camera.",
+    "scene": "This template takes three photos: the center lead, the person on the left, and the person on the right. It makes a new AI performance, not an NPR Tiny Desk Concert recording.",
     "guideTitle": "How to keep the small-room performance recognizable",
     "guideBody": "Start with the square composition. Keep enough of the desk and shelves visible as the performer leans toward the camera. The original concert and the template preview are different sources; check the actual output rather than assuming it includes “Outstanding.”"
   },

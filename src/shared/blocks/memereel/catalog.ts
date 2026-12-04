@@ -381,6 +381,95 @@ export function parseHeroTemplateIds(value?: string): TemplateId[] {
     : [];
 }
 
+// Photo counts and slot names match the corresponding ViralReel template
+// pages. Multi-video samples can still override the count from admin
+// (viral_family_video_slots_N_<family>). Templates omitted here take 1 photo.
+const photoUploads: Record<
+  string,
+  { slots: 1 | 2 | 3 | 4; labels: readonly (readonly [string, string])[] }
+> = {
+  'never-let-her-pay': {
+    slots: 2,
+    labels: [
+      ['The diner (star)', '买单的主角'],
+      ['The waiter', '餐厅服务员'],
+    ],
+  },
+  'ba-ba-ba-dance': {
+    slots: 2,
+    labels: [
+      ['Left Dancer', '左舞者'],
+      ['Right Dancer', '右舞者'],
+    ],
+  },
+  'first-time-fancy-cafe': {
+    slots: 2,
+    labels: [
+      ['Left role (Man)', '左边角色（男士）'],
+      ['Right role (Woman)', '右边角色（女士）'],
+    ],
+  },
+  'hotel-lobby': {
+    slots: 2,
+    labels: [
+      ['Performer 1', '主角 A'],
+      ['Performer 2', '主角 B'],
+    ],
+  },
+  '365-elevator-trend': {
+    slots: 2,
+    labels: [
+      ['Elevator singer', '电梯里唱歌的人'],
+      ['Walk-in guest', '走进去的人'],
+    ],
+  },
+  'pimpwalk-entrance': {
+    slots: 2,
+    labels: [
+      ['Who walks in', '进门的人'],
+      ['Who holds the door', '拉门的人'],
+    ],
+  },
+  'alors-on-danse': {
+    slots: 2,
+    labels: [
+      ['Keyboard Player', '弹键盘的人'],
+      ['Dance Partner', '伴舞的人'],
+    ],
+  },
+  'gangstas-paradise': {
+    slots: 2,
+    labels: [
+      ['Rapper photo', '说唱者照片'],
+      ['Singer photo', '演唱者照片'],
+    ],
+  },
+  'huss-huss-huss': {
+    slots: 2,
+    labels: [
+      ['Left dancer photo', '左边舞者照片'],
+      ['Right dancer photo', '右边舞者照片'],
+    ],
+  },
+  'tiny-desk-outstanding': {
+    slots: 3,
+    labels: [
+      ['Center Lead', '中间主角'],
+      ['Left Role', '左边角色'],
+      ['Right Role', '右边角色'],
+    ],
+  },
+  'wassup-in-a-minute': {
+    slots: 4,
+    labels: [
+      ['Character 1', '角色 1'],
+      ['Character 2', '角色 2'],
+      ['Character 3', '角色 3'],
+      ['Character 4', '角色 4'],
+    ],
+  },
+};
+
 type Translator = (key: string) => string;
 
 export function getMemeCatalog({
@@ -418,6 +507,7 @@ export function getMemeCatalog({
       ? new URL(sampleVideo, appUrl).href
       : undefined;
     const name = [en(`items.${id}.name`), zh(`items.${id}.name`)] as const;
+    const photos = photoUploads[id];
     const entry = trendDetails.safeParse(trends[id]);
 
     return {
@@ -442,7 +532,8 @@ export function getMemeCatalog({
         referenceVideo,
         aspectRatio,
         preferredDuration: duration,
-        slots: 1,
+        slots: photos?.slots ?? 1,
+        uploadLabels: photos?.labels,
       },
     };
   });

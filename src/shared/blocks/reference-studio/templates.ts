@@ -7,6 +7,8 @@ export interface TemplateDef {
   aspectRatio?: string;
   preferredDuration?: number;
   slots?: 1 | 2 | 3 | 4;
+  /** English and Chinese names for each photo the template requires. */
+  uploadLabels?: readonly (readonly [string, string])[];
   images?: readonly (string | null)[];
   poster?: string;
   referenceVideo?: string;

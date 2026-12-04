@@ -201,8 +201,16 @@ export default async function TemplatePage({ params }: RouteProps) {
             <h2 id="template-how">{t('detail.how', { name })}</h2>
             <ol className="meme-detail-steps" role="list">
               <li>
-                <h3>{t('detail.uploadStep')}</h3>
-                <p>{t('detail.photoRequirements')}</p>
+                <h3>
+                  {(template.generator.slots ?? 1) > 1
+                    ? t('detail.uploadStepMany', { count: template.generator.slots })
+                    : t('detail.uploadStep')}
+                </h3>
+                <p>
+                  {(template.generator.slots ?? 1) > 1
+                    ? t('detail.photoRequirementsMany', { count: template.generator.slots })
+                    : t('detail.photoRequirements')}
+                </p>
               </li>
               <li>
                 <h3>{t('detail.settingsStep')}</h3>
