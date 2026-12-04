@@ -82,7 +82,6 @@
   "sortLatest": "Catalog order",
   "sortDate": "Newest uploads",
   "sortPopular": "By recorded source views",
-  "undatedTemplates": "Templates without a recorded upload date appear in catalog order.",
   "results": "{count, plural, one {# template} other {# templates}}",
   "empty": "No templates match your search.",
   "previewName": "Preview {name}",

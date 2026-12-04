@@ -82,7 +82,6 @@
   "sortLatest": "按目录排列",
   "sortDate": "按上传日期",
   "sortPopular": "按已记录播放量",
-  "undatedTemplates": "未记录上传日期的模板按目录顺序展示。",
   "results": "共 {count, number} 个模板",
   "empty": "没有找到符合条件的模板。",
   "previewName": "预览{name}",

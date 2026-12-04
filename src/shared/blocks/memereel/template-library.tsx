@@ -206,9 +206,6 @@ export function TemplateLibrary({
       </div>
       <p className="meme-library-count" role="status">
         {t('results', { count: matches.length })}
-        {sort === 'latest' && matches.some((template) => !template.trend) && (
-          <> · {t('undatedTemplates')}</>
-        )}
       </p>
       {matches.length ? (
         <TemplateGrid templates={matches} />

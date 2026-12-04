@@ -23,7 +23,9 @@ export default async function TemplatesPage({
     loadCatalog(locale),
     searchParams,
   ]);
-  const initialSort = sort === 'latest' ? 'latest' : 'catalog';
+  // Newest uploads first by default; `?sort=catalog` opts back into the
+  // original catalog order.
+  const initialSort = sort === 'catalog' ? 'catalog' : 'latest';
 
   return (
     <main className="meme-wrap meme-library">

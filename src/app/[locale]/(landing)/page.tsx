@@ -9,7 +9,7 @@ import {
   HOME_EDITORIAL_SETTING,
   HOME_HERO_SETTING,
   parseHeroTemplateIds,
-  parseTemplateIds,
+  resolveEditorialPicks,
 } from '@/shared/blocks/memereel/catalog';
 import { loadCatalog } from '@/shared/blocks/memereel/catalog-data';
 import { HeroReel } from '@/shared/blocks/memereel/hero-reel';
@@ -45,15 +45,11 @@ export default async function HomePage({ params }: HomePageProps) {
   const featured = (heroSelection.length ? heroSelection : featuredTemplateIds)
     .map((id) => catalog.find((item) => item.id === id))
     .filter((item) => item !== undefined);
-  // The Shake It Off Dance series page is a permanent Editor's pick that
-  // leads the row; admin-curated picks follow without duplicates.
-  const curatedPicks = parseTemplateIds(configs[HOME_EDITORIAL_SETTING])
-    .map((id) => catalog.find((item) => item.id === id))
-    .filter((item) => item !== undefined);
-  const shakeItOff = catalog.find(({ id }) => id === 'shake-it-off-dance');
-  const editorialPicks = shakeItOff
-    ? [shakeItOff, ...curatedPicks.filter((item) => item.id !== shakeItOff.id)]
-    : curatedPicks;
+  // Editor's picks: only the admin-curated templates, newest upload first.
+  const editorialPicks = resolveEditorialPicks(
+    catalog,
+    configs[HOME_EDITORIAL_SETTING]
+  );
   const quickPickIds = catalog.slice(0, 6).map(({ id }) => id);
   const origin = envConfigs.app_url;
   const schema = {

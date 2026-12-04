@@ -12,6 +12,9 @@ export const categories = [
 ] as const;
 type Category = (typeof categories)[number];
 
+// Upload-order rule: entries are appended here in the order they ship, so the
+// last entry is the newest upload. The template library lists newest first by
+// reversing this array; never reorder existing entries, only append.
 const templates = [
   {
     id: 'never-let-her-pay',
@@ -389,6 +392,22 @@ export function parseHeroTemplateIds(value?: string): TemplateId[] {
     : [];
 }
 
+// Editor's picks are the same list everywhere: only the templates curated in
+// the admin (home_editorial_templates), ordered by upload time, newest first.
+// No template is pinned permanently. Every surface (home row, trends page)
+// must resolve through this helper so the curated selection stays consistent.
+export function resolveEditorialPicks(
+  catalog: CatalogTemplate[],
+  editorialSetting?: string
+): CatalogTemplate[] {
+  const curated = parseTemplateIds(editorialSetting)
+    .map((id) => catalog.find((item) => item.id === id))
+    .filter((item) => item !== undefined);
+  return curated.sort(
+    (a, b) => demoHistory.indexOf(b.id) - demoHistory.indexOf(a.id)
+  );
+}
+
 // Photo counts and slot names match the corresponding ViralReel template
 // pages. Multi-video samples can still override the count from admin
 // (viral_family_video_slots_N_<family>). Templates omitted here take 1 photo.
@@ -572,7 +591,9 @@ export function rankTemplates(
 ) {
   return [...catalog].sort((a, b) => {
     if (order === 'latest') {
-      return (b.trend?.addedAt ?? '').localeCompare(a.trend?.addedAt ?? '');
+      // Newest uploads first. The catalog array is append-only in upload
+      // order, so reversing the position is the upload date.
+      return demoHistory.indexOf(b.id) - demoHistory.indexOf(a.id);
     }
     const difference = (b.trend?.views ?? -1) - (a.trend?.views ?? -1);
     return difference || demoHistory.indexOf(a.id) - demoHistory.indexOf(b.id);
