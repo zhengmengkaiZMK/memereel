@@ -95,7 +95,11 @@ export default async function LocaleLayout({
   const isProduction = process.env.NODE_ENV === 'production';
   const isDebug = process.env.NEXT_PUBLIC_DEBUG === 'true';
 
-  const pvuvSite = readRuntimeEnv('PVUV_SITE');
+  // Public site id from the PVUV snippet. The worker var can override it.
+  // The fallback stays in the source so statically rendered HTML still
+  // includes the tag when the build environment has no runtime var.
+  const pvuvSite =
+    isProduction || isDebug ? readRuntimeEnv('PVUV_SITE') || 'cMf8JRJC' : undefined;
 
   let adsMetaTags = null;
   let adsHeadScripts = null;

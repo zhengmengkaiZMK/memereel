@@ -35,6 +35,7 @@ enabled = true
 
 [vars]
 NEXT_PUBLIC_APP_URL = "https://www.memereel.io"
+PVUV_SITE = "cMf8JRJC"
 NEXT_PUBLIC_APP_NAME = "MemeReel"
 NEXT_PUBLIC_THEME = "default"
 NEXT_PUBLIC_APPEARANCE = "system"
