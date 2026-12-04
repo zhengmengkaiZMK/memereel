@@ -752,7 +752,7 @@ export function TemplateGenerator({
               aria-label={text('Generated video', '生成的视频')}
             />
           ) : activePreviewVideo ? (
-            <LazyVideo key={activePreviewVideo} ref={previewRef} src={activePreviewVideo} poster={activePoster ?? undefined} priority sound controls ariaLabel={title} />
+            <LazyVideo key={activePreviewVideo} ref={previewRef} src={activePreviewVideo} poster={activePoster ?? undefined} priority controls ariaLabel={title} />
           ) : <div className="meme-studio-placeholder">{text('Preview coming soon', '预览即将提供')}</div>}
         </div>
         {!result && activePreviewVideo && (

@@ -1026,10 +1026,27 @@ html:has(.meme-site, .meme-admin, .meme-auth) {
   justify-content: center;
 }
 
+.meme-studio-debug {
+  min-width: 0;
+  max-width: 100%;
+}
+
 .meme-studio-debug pre {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  margin: .55rem 0 0;
+  padding: .7rem .8rem;
   overflow: auto;
   max-height: 16rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--meme-line);
+  border-radius: .45rem;
+  background: var(--meme-paper);
+  color: var(--meme-muted);
   font-size: .75rem;
+  line-height: 1.45;
 }
 
 @media (max-width: 760px) {
@@ -1188,6 +1205,12 @@ html:has(.meme-site, .meme-admin, .meme-auth) {
 .reference-dialog .meme-studio-inputs {
   gap: 1rem;
   padding: clamp(.85rem, 2vw, 1.22rem);
+  overflow-x: clip;
+}
+
+.reference-dialog .meme-studio-inputs > * {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .reference-dialog .meme-studio-upload .gen-hint {
