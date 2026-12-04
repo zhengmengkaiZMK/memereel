@@ -22,6 +22,7 @@ import {
   relatedTemplateIds,
 } from '@/shared/blocks/memereel/content/detail';
 import { TemplateStudio } from '@/shared/blocks/memereel/template-studio';
+import { ShakeItOffSeries } from '@/shared/blocks/memereel/series-shake-it-off';
 import { getLanguageAlternates, getMetadata } from '@/shared/lib/seo';
 
 type RouteProps = Readonly<{
@@ -61,8 +62,22 @@ export async function generateMetadata({ params }: RouteProps) {
 export default async function TemplatePage({ params }: RouteProps) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
-  const [{ catalog, template, name }, t, format] = await Promise.all([
-    getTemplate(locale, slug),
+  const { catalog, template, name } = await getTemplate(locale, slug);
+  // The shake-it-off-dance series page uses a dedicated layout — generator
+  // first, then showcase, sample list, tutorial, trend story and FAQ — so
+  // search engines see a distinct page structure instead of a templated copy.
+  if (template.id === 'shake-it-off-dance') {
+    const seriesCopy = getTemplateDetail(template.id, locale);
+    return (
+      <ShakeItOffSeries
+        locale={locale}
+        template={template}
+        headline={seriesCopy.headline}
+        summary={seriesCopy.summary}
+      />
+    );
+  }
+  const [t, format] = await Promise.all([
     getTranslations('memeCatalog'),
     getFormatter(),
   ]);

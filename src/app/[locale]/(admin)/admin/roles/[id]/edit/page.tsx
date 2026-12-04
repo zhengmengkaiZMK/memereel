@@ -4,6 +4,7 @@ import { PERMISSIONS, requirePermission } from '@/core/rbac';
 import { Empty } from '@/shared/blocks/common';
 import { Header, Main, MainHeader } from '@/shared/blocks/dashboard';
 import { FormCard } from '@/shared/blocks/form';
+import { localizeAdminValue, localizeRoleName } from '@/shared/lib/admin-copy';
 import { getRoleById, updateRole, UpdateRole } from '@/shared/services/rbac';
 import { Crumb } from '@/shared/types/blocks/common';
 import { Form } from '@/shared/types/blocks/form';
@@ -25,7 +26,7 @@ export default async function RoleEditPage({
 
   const role = await getRoleById(id as string);
   if (!role) {
-    return <Empty message="Role not found" />;
+    return <Empty message={localizeAdminValue('Role not found', locale)} />;
   }
 
   const t = await getTranslations('admin.roles');
@@ -61,7 +62,12 @@ export default async function RoleEditPage({
     passby: {
       role: role,
     },
-    data: role,
+    data: {
+      ...role,
+      name: localizeRoleName(role.name, locale),
+      title: localizeAdminValue(role.title, locale),
+      description: localizeAdminValue(role.description, locale),
+    },
     submit: {
       button: {
         title: t('edit.buttons.submit'),
@@ -72,26 +78,34 @@ export default async function RoleEditPage({
         const { role } = passby;
 
         if (!role) {
-          throw new Error('no auth');
+          throw new Error(localizeAdminValue('no auth', locale));
         }
 
-        const title = data.get('title') as string;
-        const description = data.get('description') as string;
+        const submittedTitle = ((data.get('title') as string) || '').trim();
+        const submittedDescription = (data.get('description') as string) || '';
+        const title =
+          submittedTitle === localizeAdminValue(role.title, locale)
+            ? role.title
+            : submittedTitle;
+        const description =
+          submittedDescription === localizeAdminValue(role.description, locale)
+            ? role.description
+            : submittedDescription;
 
         const newRole: UpdateRole = {
-          title: title.trim(),
-          description: description as string,
+          title,
+          description,
         };
 
         const result = await updateRole(role.id as string, newRole);
 
         if (!result) {
-          throw new Error('update role failed');
+          throw new Error(localizeAdminValue('update role failed', locale));
         }
 
         return {
           status: 'success',
-          message: 'role updated',
+          message: localizeAdminValue('role updated', locale),
           redirect_url: '/admin/roles',
         };
       },

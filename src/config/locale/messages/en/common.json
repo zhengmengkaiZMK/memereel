@@ -51,5 +51,32 @@
   "locale_detector": {
     "title": "We detected your browser language is {locale}. Switch to it?",
     "switch_to": "Switch to {locale}"
+  },
+  "form": {
+    "uploading": "Uploading…",
+    "upload": "Upload",
+    "dropToUpload": "Drop to upload",
+    "failed": "Failed",
+    "uploadFailed": "Upload failed",
+    "removeImage": "Remove image",
+    "replaceImage": "Replace image",
+    "maxSize": "Max {size}MB",
+    "preview": "Preview",
+    "removeAudio": "Remove audio",
+    "removeVideo": "Remove video",
+    "submitFailed": "Could not submit the form",
+    "noResponse": "No response received from the server",
+    "uploadFailedWithReason": "Upload failed: {message}",
+    "imagesOnly": "Only image files are supported",
+    "fileTooLarge": "\"{name}\" exceeds the {size}MB limit",
+    "notAnImage": "\"{name}\" is not an image",
+    "onlyFirst": "Only the first {count} image(s) will be added",
+    "required": "{name} is required",
+    "number": "{name} must be a valid number",
+    "min": "{name} must be at least {min}",
+    "max": "{name} must be at most {max}",
+    "minLength": "{name} must be at least {min} characters",
+    "maxLength": "{name} must be at most {max} characters",
+    "email": "{name} must be a valid email"
   }
 }

@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 import { PERMISSIONS, requirePermission } from '@/core/rbac';
+import { localizeAdminValue } from '@/shared/lib/admin-copy';
 import { Header, Main, MainHeader } from '@/shared/blocks/dashboard';
 import { TableCard } from '@/shared/blocks/table';
 import {
@@ -120,7 +121,10 @@ export default async function SubscriptionsPage({
       { name: 'status', title: t('fields.status'), type: 'label' },
       { name: 'description', title: t('fields.description'), placeholder: '-' },
     ],
-    data: subscriptions,
+    data: subscriptions.map((item) => ({
+      ...item,
+      description: localizeAdminValue(item.description, locale),
+    })),
     pagination: {
       total,
       page,

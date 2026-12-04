@@ -1,4 +1,4 @@
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 
 import {
   catalogFamilies,
@@ -52,7 +52,8 @@ const MULTI_VIDEO_FAMILIES: Record<string, number> = {
   gangstas_paradise: 5,
   santa_nice_list: 5,
 };
-// Prefix is the frontend template keyword, for example sasha-la-catrina.
+// The prefix is the frontend template keyword (sasha-la-catrina). Localized
+// names are applied later, and the keyword stays in the title.
 const MULTI_VIDEO_FAMILY_LABELS: Record<string, string> = {
   sasha_la_catrina: 'sasha-la-catrina',
   gangstas_paradise: 'gangstas-paradise',
@@ -134,6 +135,250 @@ function referenceSettings(): Setting[] {
 }
 
 const MULTI_VIDEO_SETTING_NAMES = multiVideoSettings().map((s) => s.name);
+
+const CJK = /[\u4e00-\u9fff]/;
+
+const chineseLabels: Record<string, string> = {
+  'custom your app info': '配置应用信息',
+  'custom user role settings': '配置新用户的初始角色',
+  'custom credit settings': '配置新用户的初始积分',
+  'custom the announcement banner shown at the top of the site': '配置网站顶部公告',
+  'custom your email auth settings': '配置邮箱登录',
+  'custom your google auth settings': '配置 Google 登录',
+  'custom your github auth settings': '配置 GitHub 登录',
+  'custom your basic payment settings': '配置基础支付',
+  'custom your paypal settings': '配置 PayPal',
+  'custom your resend settings': '配置 Resend 发信',
+  'custom your cloudflare r2 settings': '配置 Cloudflare R2',
+  'custom your adsense settings': '配置 AdSense',
+  'custom your <a href="https://stripe.com" class="text-primary" target="_blank">Stripe</a> settings':
+    '配置 <a href="https://stripe.com" class="text-primary" target="_blank">Stripe</a>',
+  'custom your <a href="https://www.creem.io" class="text-primary" target="_blank">Creem</a> settings':
+    '配置 <a href="https://www.creem.io" class="text-primary" target="_blank">Creem</a>',
+  'custom your <a href="https://analytics.google.com/" class="text-primary" target="_blank">Google Analytics</a> settings':
+    '配置 <a href="https://analytics.google.com/" class="text-primary" target="_blank">Google Analytics</a>',
+  'custom your <a href="https://clarity.microsoft.com/" class="text-primary" target="_blank">Clarity</a> settings':
+    '配置 <a href="https://clarity.microsoft.com/" class="text-primary" target="_blank">Clarity</a>',
+  'custom your <a href="https://plausible.io/" class="text-primary" target="_blank">Plausible</a> settings':
+    '配置 <a href="https://plausible.io/" class="text-primary" target="_blank">Plausible</a>',
+  'custom your <a href="https://openpanel.dev/" class="text-primary" target="_blank">OpenPanel</a> settings':
+    '配置 <a href="https://openpanel.dev/" class="text-primary" target="_blank">OpenPanel</a>',
+  'custom your <a href="https://vercel.com/docs/analytics/" class="text-primary" target="_blank">Vercel Analytics</a> settings':
+    '配置 <a href="https://vercel.com/docs/analytics/" class="text-primary" target="_blank">Vercel Analytics</a>',
+  'Custom <a href="https://openrouter.ai" class="text-primary" target="_blank">OpenRouter</a> settings':
+    '配置 <a href="https://openrouter.ai" class="text-primary" target="_blank">OpenRouter</a>',
+  'Custom <a href="https://replicate.com" class="text-primary" target="_blank">Replicate</a> settings':
+    '配置 <a href="https://replicate.com" class="text-primary" target="_blank">Replicate</a>',
+  'Custom <a href="https://fal.ai" class="text-primary" target="_blank">Fal</a> settings':
+    '配置 <a href="https://fal.ai" class="text-primary" target="_blank">Fal</a>',
+  'custom your <a href="https://affonso.io?atp=shipany" class="text-primary" target="_blank">Affonso</a> settings':
+    '配置 <a href="https://affonso.io?atp=shipany" class="text-primary" target="_blank">Affonso</a>',
+  'custom your <a href="https://www.promotekit.com?via=shipany" class="text-primary" target="_blank">PromoteKit</a> settings':
+    '配置 <a href="https://www.promotekit.com?via=shipany" class="text-primary" target="_blank">PromoteKit</a>',
+  'custom your <a href="https://crisp.chat" class="text-primary" target="_blank">Crisp</a> settings':
+    '配置 <a href="https://crisp.chat" class="text-primary" target="_blank">Crisp</a>',
+  'custom your <a href="https://www.tawk.to" class="text-primary" target="_blank">Tawk</a> settings':
+    '配置 <a href="https://www.tawk.to" class="text-primary" target="_blank">Tawk</a>',
+  'Custom image/video relay settings. API keys remain server-side; models are configured one per line.':
+    '配置绘画和视频中转站。密钥只保存在服务器，模型按每行一个填写。',
+  'Unified async task relay (12ai.org) connection. Supports mixed reference input: template video as motion reference plus up to 9 reference photos. API keys remain server-side.':
+    '配置 12ai.org 统一异步任务中转。支持把模板视频作为动作参考，并最多附上 9 张参考照片。密钥只保存在服务器。',
+  'Configure the default prompts, reference media, and model options for each reference-video workflow.':
+    '为每个参考视频流程配置默认提示词、参考素材和可选模型。',
+  'App Name': '应用名称',
+  'App Description': '应用简介',
+  'App Logo': '应用标志',
+  'App Preview Image': '应用预览图',
+  ShipAny: 'MemeReel',
+  'ShipAny is a NextJS boilerplate for building AI SaaS startups. ': '用一句话介绍这个应用。',
+  'Initial Role Enabled': '启用初始角色',
+  'whether assign initial role for new user': '是否为新用户分配初始角色',
+  'Initial Role': '初始角色',
+  Viewer: '查看者',
+  Editor: '编辑',
+  Admin: '管理员',
+  'Super Admin': '超级管理员',
+  'the initial role for new user': '新用户获得的初始角色',
+  'Initial Credits Enabled': '启用初始积分',
+  'whether grant initial credits for new user': '是否向新用户发放初始积分',
+  'Initial Credits Amount': '初始积分数量',
+  'initial credits amount for new user': '发给新用户的积分数量',
+  'Initial Credits Valid Days': '初始积分有效天数',
+  'initial credits will expire after this days': '初始积分在这么多天后过期',
+  'Initial Credits Description': '初始积分说明',
+  'initial credits for free trial': '新用户试用积分',
+  'description for initial credits': '初始积分的说明文字',
+  'Top Banner Enabled': '启用顶部公告',
+  'whether show the announcement banner at the top of the site': '是否在网站顶部显示公告',
+  'Banner Text (English)': '公告文案（英文）',
+  'Announcement text shown in English. HTML is supported.': '英文环境下显示的公告，支持 HTML。',
+  'leave empty to use the default text from the language file. HTML (e.g. links) is supported.':
+    '留空则使用语言文件中的默认文案。支持 HTML，例如链接。',
+  'Banner Text (Chinese)': '公告文案（中文）',
+  Enabled: '启用',
+  'Email Verification Required': '需要验证邮箱',
+  'Require users to verify their email before they can sign in. Requires a configured email provider (e.g. Resend).':
+    '用户必须先验证邮箱才能登录。需要先配置发信服务，例如 Resend。',
+  'Auth Enabled': '启用登录',
+  'OneTap Enabled': '启用一键登录',
+  'Google Client ID': 'Google 客户端 ID',
+  'Google Client Secret': 'Google 客户端密钥',
+  'Github Client ID': 'GitHub 客户端 ID',
+  'Github Client Secret': 'GitHub 客户端密钥',
+  'Select Payment Method Enabled': '允许选择支付方式',
+  'whether allow users to select payment method, if disabled, the default payment provider will be used':
+    '是否允许用户自己选择支付方式。关闭后使用默认支付服务。',
+  'Default Payment Provider': '默认支付服务',
+  'Choose the default payment provider to use': '选择默认使用的支付服务',
+  'Stripe Enabled': '启用 Stripe',
+  'Stripe Publishable Key': 'Stripe 可发布密钥',
+  'Stripe Secret Key': 'Stripe 密钥',
+  'Stripe Signing Secret': 'Stripe 签名密钥',
+  'Stripe Signing Secret is used to verify the webhook notification from Stripe':
+    '用于校验 Stripe 发来的 webhook 通知',
+  'Stripe Payment Methods': 'Stripe 支付方式',
+  'If not set, only card payment method will be enabled.': '不设置时只启用银行卡支付。',
+  Card: '银行卡',
+  'Wechat Pay': '微信支付',
+  Alipay: '支付宝',
+  'Stripe Promotion Codes': 'Stripe 优惠码',
+  'Map the product_id in pricing table to <a href="https://dashboard.stripe.com/coupons" class="text-primary" target="_blank">promotion_code</a> created in Stripe. Must be a valid JSON object.':
+    '把定价表中的 product_id 对应到 Stripe 中创建的 <a href="https://dashboard.stripe.com/coupons" class="text-primary" target="_blank">优惠码</a>。必须是合法的 JSON 对象。',
+  'Stripe Allow Promotion Codes': '允许用户输入优惠码',
+  'Whether allow users to input custom promotion code, only works when no pre-set promotion code is provided':
+    '是否允许用户自行输入优惠码。只有在没有预填优惠码时才会生效。',
+  'Creem Enabled': '启用 Creem',
+  'Creem Environment': 'Creem 环境',
+  Sandbox: '沙盒',
+  Production: '生产环境',
+  'Creem API Key': 'Creem API 密钥',
+  'Creem Signing Secret': 'Creem 签名密钥',
+  'Creem Signing Secret is used to verify the webhook notification from Creem':
+    '用于校验 Creem 发来的 webhook 通知',
+  'Creem Product IDs Mapping': 'Creem 产品 ID 对应',
+  'Map the product_id in pricing table to <a href="https://www.creem.io/dashboard/products" class="text-primary" target="_blank">payment_product_id</a> created in Creem. Must be a valid JSON object.':
+    '把定价表中的 product_id 对应到 Creem 中创建的 <a href="https://www.creem.io/dashboard/products" class="text-primary" target="_blank">支付产品 ID</a>。必须是合法的 JSON 对象。',
+  'Paypal Enabled': '启用 PayPal',
+  'Paypal Environment': 'PayPal 环境',
+  'Paypal Client ID': 'PayPal 客户端 ID',
+  'Paypal Client Secret': 'PayPal 客户端密钥',
+  'Paypal Webhook ID': 'PayPal Webhook ID',
+  'PayPal Webhook ID is used to verify the webhook notification from PayPal. You can find it in PayPal Developer Dashboard > Webhooks.':
+    '用于校验 PayPal 发来的 webhook 通知。可在 PayPal 开发者后台的 Webhooks 中找到。',
+  'Google Analytics ID': 'Google Analytics ID',
+  'Clarity ID': 'Clarity ID',
+  'Plausible Script Src': 'Plausible 脚本地址',
+  'OpenPanel Client ID': 'OpenPanel 客户端 ID',
+  'Resend API Key': 'Resend API 密钥',
+  'Resend Sender Email': 'Resend 发信邮箱',
+  'Cloudflare Access Key': 'Cloudflare 访问密钥',
+  'Cloudflare Secret Key': 'Cloudflare 私密密钥',
+  'Bucket Name': '存储桶名称',
+  'Upload Path': '上传路径',
+  'The path to upload files to, leave empty to use the default upload path. Example: uploads/foo/bar':
+    '文件上传到的路径。留空则使用默认路径。例如 uploads/foo/bar',
+  Endpoint: '接口地址',
+  'Leave empty to use the default R2 endpoint': '留空则使用默认的 R2 接口地址',
+  Domain: '访问域名',
+  'OpenRouter API Key': 'OpenRouter API 密钥',
+  'OpenRouter Base URL': 'OpenRouter 接口地址',
+  'Set any OpenAI compatible API URL, leave empty to use the default OpenRouter API URL':
+    '可填写任何兼容 OpenAI 的接口地址。留空则使用 OpenRouter 默认地址。',
+  '每行：模型ID | 显示名称。名称可省略；留空保留模板默认模型。One model per line: model ID | display name.':
+    '每行一个：模型 ID | 显示名称。名称可以省略。留空则保留模板的默认模型。',
+  'Replicate API Token': 'Replicate API 令牌',
+  'Replicate Custom Storage': 'Replicate 使用自有存储',
+  'Use custom storage to save files generated by Replicate': '把 Replicate 生成的文件保存到自有存储',
+  'Fal API Key': 'Fal API 密钥',
+  'Fal API Key is used to access the Fal API': '用于访问 Fal 接口',
+  'Fal Custom Storage': 'Fal 使用自有存储',
+  'Use custom storage to save files generated by Fal': '把 Fal 生成的文件保存到自有存储',
+  'Fal 模型 Endpoint': 'Fal 模型接口',
+  'Adsense Code': 'AdSense 代码',
+  'Affonso Enabled': '启用 Affonso',
+  'Affonso ID': 'Affonso ID',
+  'Affonso Program ID': 'Affonso 计划 ID',
+  'Affonso Cookie Duration': 'Affonso Cookie 天数',
+  'Affonso Cookie Duration in days, default is 30 days': 'Affonso Cookie 的有效天数，默认 30 天',
+  'PromoteKit Enabled': '启用 PromoteKit',
+  'PromoteKit ID': 'PromoteKit ID',
+  'PromoteKit Program ID': 'PromoteKit 计划 ID',
+  'Crisp Enabled': '启用 Crisp',
+  'Crisp Website ID': 'Crisp 网站 ID',
+  'Tawk Enabled': '启用 Tawk',
+  'Tawk Property ID': 'Tawk 属性 ID',
+  'Tawk Property ID is associated with your Tawk account': '与 Tawk 账户关联的属性 ID',
+  'Tawk Widget ID': 'Tawk 组件 ID',
+  'Featured templates': '精选视频模板',
+  'Homepage video carousel': '首页轮播视频',
+  '百度云 Baidu Cloud': '百度云',
+};
+
+function parenthesesBalanced(text: string) {
+  const opens = text.match(/[（(]/g)?.length ?? 0;
+  const closes = text.match(/[）)]/g)?.length ?? 0;
+  return opens === closes;
+}
+
+function localizeAdminText(text: string, locale: string) {
+  if (locale !== 'zh') return text;
+  const marker = ' / ';
+  const splitAt = text.indexOf(marker);
+  let localized = text;
+  if (splitAt !== -1) {
+    const left = text.slice(0, splitAt).trim();
+    const right = text.slice(splitAt + marker.length).trim();
+    if (parenthesesBalanced(left) && parenthesesBalanced(right)) {
+      const leftZh = CJK.test(left);
+      const rightZh = CJK.test(right);
+      if (rightZh && !leftZh) {
+        const dot = left.lastIndexOf(' · ');
+        localized = dot !== -1 && !right.includes('·') ? `${left.slice(0, dot)} · ${right}` : right;
+      } else if (leftZh && !rightZh) {
+        localized = left;
+      }
+    }
+  }
+  return chineseLabels[localized] ?? localized;
+}
+
+function localizeSetting<T extends Setting>(setting: T, locale: string, names: Map<string, string>): T {
+  const title = applyTemplateName(localizeAdminText(setting.title, locale), names, locale);
+  return {
+    ...setting,
+    title,
+    tip: setting.tip ? localizeAdminText(setting.tip, locale) : setting.tip,
+    placeholder: setting.placeholder ? localizeAdminText(setting.placeholder, locale) : setting.placeholder,
+    options: setting.options?.map((option) => ({
+      ...option,
+      title: localizeAdminText(option.title, locale),
+    })),
+  };
+}
+
+function applyTemplateName(title: string, names: Map<string, string>, locale: string) {
+  if (title.startsWith('Reference Studio · ')) {
+    return title.replace('Reference Studio', locale === 'zh' ? '参考工作室' : 'Reference Studio');
+  }
+  const separator = ' · ';
+  const index = title.indexOf(separator);
+  if (index > 0) {
+    const key = title.slice(0, index);
+    const name = names.get(key);
+    if (name) {
+      const rest = title.slice(index + separator.length);
+      const prefix = rest.includes('多视频模板') ? `${name} · ${key}` : name;
+      return `${prefix}${separator}${rest}`;
+    }
+  }
+  return title;
+}
+
+async function localizedTemplateNames(locale: string) {
+  if (locale !== 'zh' && locale !== 'en') return new Map<string, string>();
+  const catalog = await getTranslations('memeCatalog');
+  return new Map(Object.values(catalogFamilies).map((id) => [id, catalog(`items.${id}.name`)]));
+}
 
 export async function getSettingTabs(tab: string) {
   const t = await getTranslations('admin.settings');
@@ -414,7 +659,7 @@ export async function getSettingGroups() {
       name: 'fal_models',
       title: 'Fal 模型 Endpoint / Model Endpoints',
       description:
-        'fal.ai 模型 endpoint ID（连接凭证在 Fal 分组配置）。业务层的 Kling / Wan 3.0 开关、展示与计费配置见「AI」标签页。',
+        '填写 fal.ai 的模型接口标识（连接凭证在 Fal 分组配置）。Kling 和 Wan 3.0 的开关、展示与计费在「AI」标签页。',
       tab: 'ai_providers',
     },
     {
@@ -435,35 +680,35 @@ export async function getSettingGroups() {
       name: 'minimax_business',
       title: 'MiniMax-H3（业务开关）',
       description:
-        'MiniMax-H3 的业务开关：是否把所选模板系列的参考音频作为 driving audio 传入。音频文件在「视频模板业务素材」分组按系列上传。',
+        'MiniMax-H3 的业务开关：是否把所选模板系列的参考音频作为驱动音频传入。音频文件在「视频模板业务素材」分组按系列上传。',
       tab: 'ai',
     },
     {
       name: 'kling_business',
       title: 'Kling O3 Pro Reference（开放/展示/计费）',
       description:
-        'Kling 视频转视频模型的业务配置：启用开关、前端显示名称、每秒积分与原声默认值。模型 endpoint ID 见「模型接入」标签页。',
+        'Kling 视频转视频模型的业务配置：启用开关、前端显示名称、每秒积分与原声默认值。模型接口标识见「模型接入」标签页。',
       tab: 'ai',
     },
     {
       name: 'wan_business',
       title: 'Wan 3.0 Reference（开放/展示/计费）',
       description:
-        'Wan 3.0 视频转视频模型的业务配置：启用开关、前端显示名称与三档分辨率每秒积分单价。计费只按输出秒数，参考视频不计费。模型 endpoint ID 见「模型接入」标签页。',
+        'Wan 3.0 视频转视频模型的业务配置：启用开关、前端显示名称与三档分辨率每秒积分单价。计费只按输出秒数，参考视频不计费。模型接口标识见「模型接入」标签页。',
       tab: 'ai',
     },
     {
       name: 'kling_v4_business',
       title: 'Kling v4 Reference（开放/展示/计费）',
       description:
-        'Kling v4 Reference-to-Video（fal.ai 渠道）的业务配置：启用开关、前端显示名称与 720p/1080p 每秒积分单价。计费只按输出秒数，参考视频不计费；该模型无 480p 档，音频由模型原生生成。模型 endpoint ID 见「模型接入」标签页。',
+        'Kling v4 参考视频（fal.ai 渠道）的业务配置：启用开关、前端显示名称与 720p、1080p 每秒积分单价。计费只按输出秒数，参考视频不计费。该模型没有 480p，音频由模型直接生成。模型接口标识见「模型接入」标签页。',
       tab: 'ai',
     },
     {
       name: 'baidu',
       title: '百度云 Baidu Cloud',
       description:
-        '百度云 VOD v3 渠道（Wan 3.0 / Kling Omni / Seedance 2.5）：API Key、转存开关与上游模型 ID。业务开关（生成来源切换、Seedance 展示）在「AI 业务」标签页。',
+        '百度云点播渠道，覆盖 Wan 3.0、Kling Omni 和 Seedance 2.5：填写接口密钥、转存开关和上游模型标识。生成来源和 Seedance 展示在「AI 业务」标签页。',
       tab: 'ai_providers',
     },
     {
@@ -515,10 +760,16 @@ export async function getSettingGroups() {
       tab: 'customer_service',
     },
   ];
-  return settingGroups;
+  const locale = await getLocale();
+  if (locale !== 'zh') return settingGroups;
+  return settingGroups.map((group) => ({
+    ...group,
+    title: localizeAdminText(group.title, locale),
+    description: group.description ? localizeAdminText(group.description, locale) : group.description,
+  }));
 }
 
-export async function getSettings() {
+function buildSettings(): Setting[] {
   const settings: Setting[] = [
     ...referenceSettings(),
     ...multiVideoSettings(),
@@ -897,7 +1148,7 @@ export async function getSettings() {
       type: 'number',
       value: 990,
       placeholder: '990',
-      tip: '价格页 Pay Once 的 Starter 套餐实际收款，单位为美分：990 = $9.90。留空或为 0 时使用代码内置价格。只影响这一档一次性积分，不改变月付/年付会员和自定义积分加购。',
+      tip: '价格页一次性积分包里 Starter 的实际收款，单位为美分：990 = $9.90。留空或为 0 时使用代码内置价格。只影响这一档一次性积分，不改变月付、年付会员和自定义积分加购。',
       group: 'pricing',
       tab: 'payment',
     },
@@ -917,7 +1168,7 @@ export async function getSettings() {
       type: 'number',
       value: 1990,
       placeholder: '1990',
-      tip: '价格页 Pay Once 的 Popular 套餐实际收款，单位为美分：1990 = $19.90。',
+      tip: '价格页一次性积分包里 Popular 的实际收款，单位为美分：1990 = $19.90。',
       group: 'pricing',
       tab: 'payment',
     },
@@ -937,7 +1188,7 @@ export async function getSettings() {
       type: 'number',
       value: 3990,
       placeholder: '3990',
-      tip: '价格页 Pay Once 的 Creator 套餐实际收款，单位为美分：3990 = $39.90。',
+      tip: '价格页一次性积分包里 Creator 的实际收款，单位为美分：3990 = $39.90。',
       group: 'pricing',
       tab: 'payment',
     },
@@ -957,7 +1208,7 @@ export async function getSettings() {
       type: 'number',
       value: 6990,
       placeholder: '6990',
-      tip: '价格页 Pay Once 的 Max 套餐实际收款，单位为美分：6990 = $69.90。',
+      tip: '价格页一次性积分包里 Max 的实际收款，单位为美分：6990 = $69.90。',
       group: 'pricing',
       tab: 'payment',
     },
@@ -1316,7 +1567,7 @@ export async function getSettings() {
       title: '绘画 Base URL / Image Base URL',
       type: 'url',
       placeholder: 'https://api.apikey.fan/v1',
-      tip: '绘画中转站的 API 基础地址，包含 /v1，不包含 /images/generations 等接口路径。留空时回退使用下方旧版共享 Base URL。',
+      tip: '绘画中转站的接口地址，需要包含 /v1，不要包含 /images/generations 等具体路径。留空时使用下方旧的共享接口地址。',
       group: 'media_relay',
       tab: 'ai_providers',
     },
@@ -1334,7 +1585,7 @@ export async function getSettings() {
       type: 'textarea',
       attributes: { rows: 5 },
       placeholder: 'gpt-image-2 | GPT Image | text-to-image,image-to-image',
-      tip: '每行：模型ID | 显示名称 | 生成方式。第三列可省略，默认文生图和图生图；留空不启用绘画。需兼容 OpenAI 图片接口。Base64 结果需要先配置 Storage 存储。',
+      tip: '每行填写：模型标识 | 显示名称 | 生成方式。第三列可以省略，默认同时支持文生图和图生图。留空则不启用绘画。接口需要兼容 OpenAI 图片格式。如果结果是 Base64，需要先配置存储。',
       group: 'media_relay',
       tab: 'ai_providers',
     },
@@ -1343,7 +1594,7 @@ export async function getSettings() {
       title: '视频 Base URL / Video Base URL',
       type: 'url',
       placeholder: 'https://api.apikey.fan/v1',
-      tip: '视频中转站的 API 基础地址，包含 /v1，不包含 /videos/generations 等接口路径。留空时回退使用下方旧版共享 Base URL。',
+      tip: '视频中转站的接口地址，需要包含 /v1，不要包含 /videos/generations 等具体路径。留空时使用下方旧的共享接口地址。',
       group: 'media_relay',
       tab: 'ai_providers',
     },
@@ -1361,7 +1612,7 @@ export async function getSettings() {
       type: 'textarea',
       attributes: { rows: 5 },
       placeholder: 'grok-imagine-video | Grok Video | text-to-video,image-to-video',
-      tip: '每行：模型ID | 显示名称 | 生成方式。第三列可省略，默认文生视频和图生视频；留空不启用视频。需兼容 APIKEY.FAN /videos/generations 异步协议，不支持视频转视频。默认 720p、8 秒；沿用模板积分价格。',
+      tip: '每行填写：模型标识 | 显示名称 | 生成方式。第三列可以省略，默认同时支持文生视频和图生视频。留空则不启用视频。需要兼容 APIKEY.FAN 的 /videos/generations 异步协议，不支持视频转视频。默认 720p、8 秒，积分沿用模板价格。',
       group: 'media_relay',
       tab: 'ai_providers',
     },
@@ -1407,7 +1658,7 @@ export async function getSettings() {
       value: 'true',
       group: 'minimax_business',
       tab: 'ai',
-      tip: '开启时选用 MiniMax-H3 生成会传入所选模板系列的参考音频（在「视频模板业务素材」按系列上传）作为 driving audio，驱动角色口型/演唱与声音风格；系列未上传音频则不传。关闭时完全不传音频，由模型自行生成。',
+      tip: '开启后，选用 MiniMax-H3 时会把该模板系列上传的参考音频作为驱动音频，用来带动口型和声音风格。系列没有音频时不传。关闭后完全不传音频，由模型自行生成。',
     },
     {
       name: 'viral_show_model_selector',
@@ -1425,7 +1676,7 @@ export async function getSettings() {
       value: 'false',
       group: 'dev_debug',
       tab: 'ai',
-      tip: '开启后，前端视频生成弹窗底部会显示「调试：查看 Request 参数」按钮，点击可查看将发送给模型的完整请求体。关闭即隐藏，不影响生成功能。测试完成后请关闭。',
+      tip: '开启后，视频生成窗口底部会显示「调试：查看请求参数」。点击可以查看即将发给模型的完整请求。关闭后按钮隐藏，不影响生成。测试完成后请关闭。',
     },
     {
       name: 'replicate_api_token',
@@ -1479,7 +1730,7 @@ export async function getSettings() {
       placeholder: 'fal-ai/kling-video/o3/pro/video-to-video/reference',
       group: 'fal_models',
       tab: 'ai_providers',
-      tip: 'fal.ai endpoint ID，保持默认即可；如上游更新版本可替换为新的 endpoint ID（查询路径会自动使用完整 ID）。',
+      tip: '这是 fal.ai 的模型接口标识，保持默认即可。上游更换版本时，把这里改成新的标识，查询会自动使用完整标识。',
     },
     {
       name: 'fal_kling_reference_title',
@@ -1526,7 +1777,7 @@ export async function getSettings() {
       placeholder: 'alibaba/wan-3.0/reference-to-video',
       group: 'fal_models',
       tab: 'ai_providers',
-      tip: 'fal.ai endpoint ID，保持默认即可；如上游更新版本可替换为新的 endpoint ID。',
+      tip: '这是 fal.ai 的模型接口标识，保持默认即可。上游更换版本时，把这里改成新的标识。',
     },
     {
       name: 'fal_wan_reference_title',
@@ -1593,7 +1844,7 @@ export async function getSettings() {
       placeholder: 'kling/v4/reference-to-video',
       group: 'fal_models',
       tab: 'ai_providers',
-      tip: 'fal.ai endpoint ID，保持默认即可；如上游更新版本可替换为新的 endpoint ID（轮询自动使用 submit 返回的 status_url / response_url）。',
+      tip: '这是 fal.ai 的模型接口标识，保持默认即可。上游更换版本时改成新的标识。进度查询会自动使用提交后返回的状态地址和结果地址。',
     },
     {
       name: 'fal_kling_v4_title',
@@ -1679,7 +1930,7 @@ export async function getSettings() {
       ],
       group: 'baidu_business',
       tab: 'ai',
-      tip: '百度云可灵 Omni 的 mode 参数。std 更快更便宜，pro 质量更高，请按百度云侧计费自行权衡。',
+      tip: '百度云可灵 Omni 的生成模式。标准模式更快、更便宜，专业模式质量更高，请按百度云的计费自行选择。',
     },
     {
       name: 'baidu_wan_model',
@@ -1689,7 +1940,7 @@ export async function getSettings() {
       placeholder: 'wan3.0-video-prime',
       group: 'baidu',
       tab: 'ai_providers',
-      tip: '百度云百炼 video-synthesis 的 model 参数，保持默认即可；如需切换 wan3.0-video 等版本请在此修改。',
+      tip: '百度云百炼视频合成接口使用的模型标识，保持默认即可。如需换成其他版本，在这里修改。',
     },
     {
       name: 'baidu_kling_model',
@@ -1699,7 +1950,7 @@ export async function getSettings() {
       placeholder: 'kling-v3-omni',
       group: 'baidu',
       tab: 'ai_providers',
-      tip: '百度云可灵 Omni 的 model_name 参数，保持默认即可。',
+      tip: '百度云可灵 Omni 使用的模型标识，保持默认即可。',
     },
     {
       name: 'baidu_seedance_enabled',
@@ -1727,7 +1978,7 @@ export async function getSettings() {
       placeholder: 'doubao-seedance-2-5-260628',
       group: 'baidu',
       tab: 'ai_providers',
-      tip: '百度云 Seedance 网关的 model 参数，保持默认即可。',
+      tip: '百度云 Seedance 网关使用的模型标识，保持默认即可。',
     },
     {
       name: 'adsense_code',
@@ -1827,6 +2078,12 @@ export async function getSettings() {
   return settings;
 }
 
+export async function getSettings() {
+  const locale = await getLocale();
+  const names = await localizedTemplateNames(locale);
+  return buildSettings().map((setting) => localizeSetting(setting, locale, names));
+}
+
 // SECURITY: this whitelist gates which DB-stored config keys are allowed to
 // reach the browser via `getPublicConfigs()`. Only add keys that are safe to
 // expose publicly (feature flags, public client IDs). NEVER add API keys,
@@ -1888,12 +2145,5 @@ export const publicSettingNames = [
 ];
 
 export async function getAllSettingNames() {
-  const settings = await getSettings();
-  const settingNames: string[] = [];
-
-  settings.forEach((setting: Setting) => {
-    settingNames.push(setting.name);
-  });
-
-  return settingNames;
+  return buildSettings().map((setting) => setting.name);
 }

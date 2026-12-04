@@ -283,6 +283,10 @@
     "window-peeper": {
       "name": "窗外偷看",
       "description": "隔着窗户偷看别人独自吃饭，结果被发现了。"
+    },
+    "shake-it-off-dance": {
+      "name": "Shake It Off Dance",
+      "description": "用最多三张照片，站进地铁站 Shake It Off 舞蹈的前排。"
     }
   },
   "faq": {

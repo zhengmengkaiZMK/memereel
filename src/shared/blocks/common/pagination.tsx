@@ -2,6 +2,7 @@
 
 import type { JSX } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 
 import {
   Pagination as PaginationComponent,
@@ -32,11 +33,17 @@ function Paginator({
   showPreviousNext,
   className,
 }: PaginatorProps) {
+  const t = useTranslations('admin.common');
+
   return (
     <PaginationComponent className={className}>
       <PaginationContent className="flex w-full justify-center">
         <div className="text-muted-foreground text-sm">
-          Total: {total}, Page: {currentPage} / {totalPages}
+          {t('pagination', {
+            total: total ?? 0,
+            page: currentPage,
+            pages: totalPages,
+          })}
         </div>
         <div className="flex-1"></div>
         {showPreviousNext && totalPages && currentPage - 1 >= 1 ? (

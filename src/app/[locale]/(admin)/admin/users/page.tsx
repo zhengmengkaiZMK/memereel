@@ -4,6 +4,7 @@ import { PERMISSIONS, requirePermission } from '@/core/rbac';
 import { Header, Main, MainHeader } from '@/shared/blocks/dashboard';
 import { TableCard } from '@/shared/blocks/table';
 import { Badge } from '@/shared/components/ui/badge';
+import { adminText, localizeAdminValue } from '@/shared/lib/admin-copy';
 import { getRemainingCredits } from '@/shared/models/credit';
 import { getUsers, getUsersCount, User } from '@/shared/models/user';
 import { getUserRoles } from '@/shared/services/rbac';
@@ -78,7 +79,7 @@ export default async function AdminUsersPage({
             <div className="flex flex-col gap-2">
               {roles.map((role) => (
                 <Badge key={role.id} variant="outline">
-                  {role.title}
+                  {localizeAdminValue(role.title, locale)}
                 </Badge>
               ))}
             </div>
@@ -88,8 +89,12 @@ export default async function AdminUsersPage({
       {
         name: 'emailVerified',
         title: t('fields.email_verified'),
-        type: 'label',
-        placeholder: '-',
+        callback: (item: User) =>
+          adminText(
+            locale,
+            item.emailVerified ? 'Verified' : 'Unverified',
+            item.emailVerified ? '已验证' : '未验证'
+          ),
       },
       {
         name: 'remainingCredits',

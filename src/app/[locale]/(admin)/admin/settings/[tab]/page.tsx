@@ -13,6 +13,7 @@ import {
   parseTemplateIds,
 } from '@/shared/blocks/memereel/catalog';
 import { getChatModels, parseModelList, getRelayModels, getTaskRelayModels, getFalReferenceModel, getFalWanReferenceModel, getFalKlingV4ReferenceModel, getBaiduSeedanceModel } from '@/shared/lib/ai-models';
+import { localizeAdminValue } from '@/shared/lib/admin-copy';
 import { getConfigsFresh, saveConfigs } from '@/shared/models/config';
 import { getUserInfo } from '@/shared/models/user';
 import {
@@ -105,7 +106,7 @@ export default async function SettingsPage({
     const user = await getUserInfo();
 
     if (!user) {
-      throw new Error('no auth');
+      throw new Error(localizeAdminValue('no auth', locale));
     }
 
     await requireAllPermissions({ codes: [PERMISSIONS.SETTINGS_WRITE], locale });
@@ -139,7 +140,7 @@ export default async function SettingsPage({
       const assertUrl = (url: string) => {
         const parsed = new URL(url);
         if (parsed.protocol !== 'https:' || parsed.username || parsed.password || parsed.search || parsed.hash) {
-          throw new Error('Base URL 必须是无凭据、无查询参数的 HTTPS 地址');
+          throw new Error('接口地址必须是不带账号密码、不带查询参数的 HTTPS 地址');
         }
       };
       if (merged.media_relay_enabled === 'true') {
@@ -155,7 +156,7 @@ export default async function SettingsPage({
             assertUrl(baseUrl);
             continue;
           }
-          throw new Error(`请完整填写${labels[media]}中转站的 Base URL 和 API Key`);
+          throw new Error(`请完整填写${labels[media]}中转站的接口地址和密钥`);
         }
       } else {
         for (const media of ['image', 'video'] as const) {
@@ -163,7 +164,7 @@ export default async function SettingsPage({
           const apiKey = merged[`media_relay_${media}_api_key` as keyof typeof merged]?.trim();
           if ((baseUrl || apiKey) && !(baseUrl && apiKey)) {
             const labels: Record<string, string> = { image: '绘画', video: '视频' };
-            throw new Error(`${labels[media]}中转站的 Base URL 和 API Key 需同时填写`);
+            throw new Error(`${labels[media]}中转站的接口地址和密钥需同时填写`);
           }
         }
       }

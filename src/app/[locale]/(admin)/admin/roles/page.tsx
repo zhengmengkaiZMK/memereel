@@ -3,6 +3,7 @@ import { getTranslations } from 'next-intl/server';
 import { PERMISSIONS, requirePermission } from '@/core/rbac';
 import { Header, Main, MainHeader } from '@/shared/blocks/dashboard';
 import { TableCard } from '@/shared/blocks/table';
+import { localizeAdminValue, localizeRoleName } from '@/shared/lib/admin-copy';
 import { getRoles, Role } from '@/shared/services/rbac';
 import { Crumb } from '@/shared/types/blocks/common';
 import { type Table } from '@/shared/types/blocks/table';
@@ -57,7 +58,12 @@ export default async function AdminRolesPage({
         ],
       },
     ],
-    data: roles,
+    data: roles.map((item) => ({
+      ...item,
+      name: localizeRoleName(item.name, locale),
+      title: localizeAdminValue(item.title, locale),
+      description: localizeAdminValue(item.description, locale),
+    })),
   };
 
   return (

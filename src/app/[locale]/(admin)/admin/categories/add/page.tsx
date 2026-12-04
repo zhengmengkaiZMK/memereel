@@ -10,6 +10,7 @@ import {
   TaxonomyStatus,
   TaxonomyType,
 } from '@/shared/models/taxonomy';
+import { localizeAdminValue } from '@/shared/lib/admin-copy';
 import { getUserInfo } from '@/shared/models/user';
 import { Crumb } from '@/shared/types/blocks/common';
 import { Form } from '@/shared/types/blocks/form';
@@ -43,7 +44,7 @@ export default async function CategoryAddPage({
         name: 'slug',
         type: 'text',
         title: t('fields.slug'),
-        tip: 'unique slug for the category',
+        tip: localizeAdminValue('unique slug for the category', locale),
         validation: { required: true },
       },
       {
@@ -71,7 +72,7 @@ export default async function CategoryAddPage({
 
         const user = await getUserInfo();
         if (!user) {
-          throw new Error('no auth');
+          throw new Error(localizeAdminValue('no auth', locale));
         }
 
         const slug = data.get('slug') as string;
@@ -79,7 +80,7 @@ export default async function CategoryAddPage({
         const description = data.get('description') as string;
 
         if (!slug?.trim() || !title?.trim()) {
-          throw new Error('slug and title are required');
+          throw new Error(localizeAdminValue('slug and title are required', locale));
         }
 
         const newCategory: NewTaxonomy = {
@@ -98,12 +99,12 @@ export default async function CategoryAddPage({
         const result = await addTaxonomy(newCategory);
 
         if (!result) {
-          throw new Error('add category failed');
+          throw new Error(localizeAdminValue('add category failed', locale));
         }
 
         return {
           status: 'success',
-          message: 'category added',
+          message: localizeAdminValue('category added', locale),
           redirect_url: '/admin/categories',
         };
       },

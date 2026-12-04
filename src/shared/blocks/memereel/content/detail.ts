@@ -132,6 +132,7 @@ export const relatedTemplateIds = {
     'first-time-fancy-cafe',
     'never-let-her-pay',
   ],
+  'shake-it-off-dance': ['ba-ba-ba-dance', 'huss-huss-huss', 'tiktok-dance'],
 } satisfies Record<TemplateId, readonly [TemplateId, TemplateId, TemplateId]>;
 
 // References for cultural and creative context. Social posts and view counts
@@ -179,6 +180,13 @@ export const contextSources: Partial<
     name: [
       'NPR Music · original Tiny Desk reference, not licensed site footage',
       'NPR Music 原演出参考，不是本站授权素材',
+    ],
+  },
+  'shake-it-off-dance': {
+    url: 'https://www.tiktok.com/@s_ava11/video/7712116193053789446',
+    name: [
+      'TikTok · @s_ava11, the real metro trio the trend started from',
+      'TikTok · @s_ava11，这个趋势起源的真实地铁三人组',
     ],
   },
 };

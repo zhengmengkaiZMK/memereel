@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 import { PERMISSIONS, requirePermission } from '@/core/rbac';
+import { localizeAdminValue } from '@/shared/lib/admin-copy';
 import { PaymentType } from '@/extensions/payment/types';
 import { Header, Main, MainHeader } from '@/shared/blocks/dashboard';
 import { TableCard } from '@/shared/blocks/table';
@@ -180,7 +181,10 @@ export default async function PaymentsPage({
       },
       { name: 'createdAt', title: t('fields.created_at'), type: 'time' },
     ],
-    data: payments,
+    data: payments.map((item) => ({
+      ...item,
+      description: localizeAdminValue(item.description, locale),
+    })),
     pagination: {
       total,
       page,

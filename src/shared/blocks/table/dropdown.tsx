@@ -1,6 +1,7 @@
 'use client';
 
 import { MoreHorizontal } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 
 import { Link } from '@/core/i18n/navigation';
 import { SmartIcon } from '@/shared/blocks/common/smart-icon';
@@ -24,6 +25,8 @@ export function Dropdown({
   metadata: Record<string, any>;
   className?: string;
 }) {
+  const t = useTranslations('admin.common');
+
   if (!value || value.length === 0) {
     return null;
   }
@@ -36,7 +39,7 @@ export function Dropdown({
           className="data-[state=open]:bg-muted flex h-8 w-8 p-0"
         >
           <MoreHorizontal />
-          <span className="sr-only">Open menu</span>
+          <span className="sr-only">{t('openMenu')}</span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-[160px]">

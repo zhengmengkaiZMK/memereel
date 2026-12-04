@@ -4,6 +4,7 @@ import { PERMISSIONS, requirePermission } from '@/core/rbac';
 import { Empty } from '@/shared/blocks/common';
 import { Header, Main, MainHeader } from '@/shared/blocks/dashboard';
 import { FormCard } from '@/shared/blocks/form';
+import { localizeAdminValue, localizeRoleName } from '@/shared/lib/admin-copy';
 import {
   assignPermissionsToRole,
   getPermissions,
@@ -30,7 +31,7 @@ export default async function RoleEditPermissionsPage({
 
   const role = await getRoleById(id);
   if (!role) {
-    return <Empty message="Role not found" />;
+    return <Empty message={localizeAdminValue('Role not found', locale)} />;
   }
 
   const t = await getTranslations('admin.roles');
@@ -43,7 +44,7 @@ export default async function RoleEditPermissionsPage({
 
   const permissions = await getPermissions();
   const permissionsOptions = permissions.map((permission) => ({
-    title: permission.title,
+    title: localizeAdminValue(permission.title, locale),
     description: permission.code,
     value: permission.id,
   }));
@@ -80,6 +81,8 @@ export default async function RoleEditPermissionsPage({
     },
     data: {
       ...role,
+      name: localizeRoleName(role.name, locale),
+      title: localizeAdminValue(role.title, locale),
       permissions: rolePermissionIds,
     },
     submit: {
@@ -92,7 +95,7 @@ export default async function RoleEditPermissionsPage({
         const { role } = passby;
 
         if (!role) {
-          throw new Error('no auth');
+          throw new Error(localizeAdminValue('no auth', locale));
         }
 
         let permissions = data.get('permissions') as unknown as string[];
@@ -100,7 +103,7 @@ export default async function RoleEditPermissionsPage({
           try {
             permissions = JSON.parse(permissions);
           } catch (error) {
-            throw new Error('invalid permissions');
+            throw new Error(localizeAdminValue('invalid permissions', locale));
           }
         }
 
@@ -108,7 +111,7 @@ export default async function RoleEditPermissionsPage({
 
         return {
           status: 'success',
-          message: 'permissions updated',
+          message: localizeAdminValue('permissions updated', locale),
           redirect_url: '/admin/roles',
         };
       },

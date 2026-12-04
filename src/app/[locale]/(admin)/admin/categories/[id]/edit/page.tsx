@@ -10,6 +10,7 @@ import {
   updateTaxonomy,
   UpdateTaxonomy,
 } from '@/shared/models/taxonomy';
+import { localizeAdminValue } from '@/shared/lib/admin-copy';
 import { getUserInfo } from '@/shared/models/user';
 import { Crumb } from '@/shared/types/blocks/common';
 import { Form } from '@/shared/types/blocks/form';
@@ -33,7 +34,7 @@ export default async function CategoryEditPage({
 
   const category = await findTaxonomy({ id });
   if (!category) {
-    return <Empty message="Category not found" />;
+    return <Empty message={localizeAdminValue('Category not found', locale)} />;
   }
 
   const crumbs: Crumb[] = [
@@ -48,7 +49,7 @@ export default async function CategoryEditPage({
         name: 'slug',
         type: 'text',
         title: t('fields.slug'),
-        tip: 'unique slug for the category',
+        tip: localizeAdminValue('unique slug for the category', locale),
         validation: { required: true },
       },
       {
@@ -77,12 +78,12 @@ export default async function CategoryEditPage({
 
         const user = await getUserInfo();
         if (!user) {
-          throw new Error('no auth');
+          throw new Error(localizeAdminValue('no auth', locale));
         }
 
         const { category } = passby;
         if (!user || !category || category.userId !== user.id) {
-          throw new Error('access denied');
+          throw new Error(localizeAdminValue('access denied', locale));
         }
 
         const slug = data.get('slug') as string;
@@ -90,7 +91,7 @@ export default async function CategoryEditPage({
         const description = data.get('description') as string;
 
         if (!slug?.trim() || !title?.trim()) {
-          throw new Error('slug and title are required');
+          throw new Error(localizeAdminValue('slug and title are required', locale));
         }
 
         const updateCategory: UpdateTaxonomy = {
@@ -106,12 +107,12 @@ export default async function CategoryEditPage({
         const result = await updateTaxonomy(category.id, updateCategory);
 
         if (!result) {
-          throw new Error('update category failed');
+          throw new Error(localizeAdminValue('update category failed', locale));
         }
 
         return {
           status: 'success',
-          message: 'category updated',
+          message: localizeAdminValue('category updated', locale),
           redirect_url: '/admin/categories',
         };
       },

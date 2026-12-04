@@ -4,6 +4,7 @@ import { PERMISSIONS, requirePermission } from '@/core/rbac';
 import { Empty } from '@/shared/blocks/common';
 import { Header, Main, MainHeader } from '@/shared/blocks/dashboard';
 import { FormCard } from '@/shared/blocks/form';
+import { localizeAdminValue } from '@/shared/lib/admin-copy';
 import {
   adjustUserCreditsTo,
   getRemainingCredits,
@@ -28,7 +29,7 @@ export default async function UserEditCreditsPage({
 
   const user = await findUserById(id);
   if (!user) {
-    return <Empty message="User not found" />;
+    return <Empty message={localizeAdminValue('User not found', locale)} />;
   }
 
   const currentCredits = await getRemainingCredits(user.id);
@@ -97,13 +98,15 @@ export default async function UserEditCreditsPage({
         const { user } = passby;
 
         if (!user) {
-          throw new Error('no auth');
+          throw new Error(localizeAdminValue('no auth', locale));
         }
 
         const targetCredits = parseInt(data.get('credits') as string);
 
         if (isNaN(targetCredits) || targetCredits < 0) {
-          throw new Error('credits amount must be 0 or greater');
+          throw new Error(
+            localizeAdminValue('credits amount must be 0 or greater', locale)
+          );
         }
 
         const description = data.get('description') as string;
@@ -116,10 +119,12 @@ export default async function UserEditCreditsPage({
 
         return {
           status: 'success',
-          message:
+          message: localizeAdminValue(
             result.delta === 0
               ? 'credits balance unchanged'
               : `credits balance updated to ${targetCredits}`,
+            locale
+          ),
           redirect_url: `/admin/users?email=${user.email}`,
         };
       },

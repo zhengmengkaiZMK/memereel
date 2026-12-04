@@ -283,6 +283,10 @@
     "window-peeper": {
       "name": "Window Peeper",
       "description": "Catch someone eating alone through the window, then they spot you."
+    },
+    "shake-it-off-dance": {
+      "name": "Shake It Off Dance",
+      "description": "Take the front spot in the subway-station Shake It Off dance with up to three photos."
     }
   },
   "faq": {

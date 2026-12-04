@@ -4,6 +4,7 @@ import { PERMISSIONS, requirePermission } from '@/core/rbac';
 import { Empty } from '@/shared/blocks/common';
 import { Header, Main, MainHeader } from '@/shared/blocks/dashboard';
 import { FormCard } from '@/shared/blocks/form';
+import { localizeAdminValue } from '@/shared/lib/admin-copy';
 import { findUserById, updateUser, UpdateUser } from '@/shared/models/user';
 import { Crumb } from '@/shared/types/blocks/common';
 import { Form } from '@/shared/types/blocks/form';
@@ -25,7 +26,7 @@ export default async function UserEditPage({
 
   const user = await findUserById(id);
   if (!user) {
-    return <Empty message="User not found" />;
+    return <Empty message={localizeAdminValue('User not found', locale)} />;
   }
 
   const t = await getTranslations('admin.users');
@@ -71,7 +72,7 @@ export default async function UserEditPage({
         const { user } = passby;
 
         if (!user) {
-          throw new Error('no auth');
+          throw new Error(localizeAdminValue('no auth', locale));
         }
 
         const name = data.get('name') as string;
@@ -85,12 +86,12 @@ export default async function UserEditPage({
         const result = await updateUser(user.id as string, newUser);
 
         if (!result) {
-          throw new Error('update user failed');
+          throw new Error(localizeAdminValue('update user failed', locale));
         }
 
         return {
           status: 'success',
-          message: 'user updated',
+          message: localizeAdminValue('user updated', locale),
           redirect_url: '/admin/users',
         };
       },

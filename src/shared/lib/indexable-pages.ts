@@ -13,7 +13,11 @@ export const bilingualIndexablePages = [
   '/updates',
 ] as const;
 
-export const indexableBlogArticles = ['plan-a-short-ai-scene'] as const;
+export const indexableBlogArticles = [
+  'plan-a-short-ai-scene',
+  'make-a-shake-it-off-dance-video',
+  'why-the-shake-it-off-dance-went-viral',
+] as const;
 
 export function isIndexableBlogArticle(slug: string) {
   return (indexableBlogArticles as readonly string[]).includes(slug);

@@ -45,9 +45,15 @@ export default async function HomePage({ params }: HomePageProps) {
   const featured = (heroSelection.length ? heroSelection : featuredTemplateIds)
     .map((id) => catalog.find((item) => item.id === id))
     .filter((item) => item !== undefined);
-  const editorialPicks = parseTemplateIds(configs[HOME_EDITORIAL_SETTING])
+  // The Shake It Off Dance series page is a permanent Editor's pick that
+  // leads the row; admin-curated picks follow without duplicates.
+  const curatedPicks = parseTemplateIds(configs[HOME_EDITORIAL_SETTING])
     .map((id) => catalog.find((item) => item.id === id))
     .filter((item) => item !== undefined);
+  const shakeItOff = catalog.find(({ id }) => id === 'shake-it-off-dance');
+  const editorialPicks = shakeItOff
+    ? [shakeItOff, ...curatedPicks.filter((item) => item.id !== shakeItOff.id)]
+    : curatedPicks;
   const quickPickIds = catalog.slice(0, 6).map(({ id }) => id);
   const origin = envConfigs.app_url;
   const schema = {

@@ -32,6 +32,7 @@ export const localeMessagesPaths = [
   'settings/credits',
   'settings/apikeys',
   'credits/sidebar',
+  'admin/common',
   'admin/sidebar',
   'admin/users',
   'admin/roles',

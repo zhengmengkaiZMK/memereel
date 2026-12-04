@@ -51,5 +51,32 @@
   "locale_detector": {
     "title": "检测到浏览器语言是: {locale}，是否切换？",
     "switch_to": "切换到{locale}"
+  },
+  "form": {
+    "uploading": "正在上传…",
+    "upload": "上传",
+    "dropToUpload": "松开以上传",
+    "failed": "失败",
+    "uploadFailed": "上传失败",
+    "removeImage": "移除图片",
+    "replaceImage": "更换图片",
+    "maxSize": "最大 {size}MB",
+    "preview": "预览",
+    "removeAudio": "移除音频",
+    "removeVideo": "移除视频",
+    "submitFailed": "提交失败",
+    "noResponse": "没有收到服务器响应",
+    "uploadFailedWithReason": "上传失败：{message}",
+    "imagesOnly": "只支持图片文件",
+    "fileTooLarge": "「{name}」超过 {size}MB 限制",
+    "notAnImage": "「{name}」不是图片",
+    "onlyFirst": "只会添加前 {count} 张图片",
+    "required": "{name}为必填项",
+    "number": "{name}必须是有效数字",
+    "min": "{name}不能小于 {min}",
+    "max": "{name}不能大于 {max}",
+    "minLength": "{name}至少 {min} 个字符",
+    "maxLength": "{name}最多 {max} 个字符",
+    "email": "{name}必须是有效邮箱"
   }
 }

@@ -8,6 +8,7 @@ import {
 import { Empty } from '@/shared/blocks/common';
 import { Header, Main, MainHeader } from '@/shared/blocks/dashboard';
 import { FormCard } from '@/shared/blocks/form';
+import { localizeAdminValue } from '@/shared/lib/admin-copy';
 import { findUserById } from '@/shared/models/user';
 import {
   assignRolesToUser,
@@ -34,7 +35,7 @@ export default async function UserEditRolesPage({
 
   const user = await findUserById(id);
   if (!user) {
-    return <Empty message="User not found" />;
+    return <Empty message={localizeAdminValue('User not found', locale)} />;
   }
 
   const t = await getTranslations('admin.users');
@@ -47,8 +48,8 @@ export default async function UserEditRolesPage({
 
   const roles = await getRoles();
   const rolesOptions = roles.map((role) => ({
-    title: role.title,
-    description: role.description,
+    title: localizeAdminValue(role.title, locale),
+    description: localizeAdminValue(role.description, locale),
     value: role.id,
   }));
 
@@ -89,7 +90,7 @@ export default async function UserEditRolesPage({
         const { user } = passby;
 
         if (!user) {
-          throw new Error('no auth');
+          throw new Error(localizeAdminValue('no auth', locale));
         }
 
         let roles = data.get('roles') as unknown as string[];
@@ -97,7 +98,7 @@ export default async function UserEditRolesPage({
           try {
             roles = JSON.parse(roles);
           } catch (error) {
-            throw new Error('invalid roles');
+            throw new Error(localizeAdminValue('invalid roles', locale));
           }
         }
 
@@ -105,7 +106,7 @@ export default async function UserEditRolesPage({
 
         return {
           status: 'success',
-          message: 'roles updated',
+          message: localizeAdminValue('roles updated', locale),
           redirect_url: '/admin/users',
         };
       },

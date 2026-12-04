@@ -278,5 +278,13 @@
     "scene": "Window Peeper is a nighttime window-reveal template. Your photo is the diner behind the glass. The shot draws attention to that diner, then lets their reaction carry the moment.",
     "guideTitle": "How to make the window reveal work",
     "guideBody": "Keep the lit window visible as the viewer’s attention moves closer. If you crop straight to the face, you lose the approach that makes the reaction work. Watch the finished clip once without sound to see whether the reveal still makes sense."
+  },
+  "shake-it-off-dance": {
+    "metaTitle": "Shake It Off Dance AI Video Generator",
+    "headline": "Shake It Off Dance: The Subway Trio, With You in Front",
+    "summary": "Cast three people in the Shake It Off dance from up to three photos — one dancer in front, two a step behind — filmed in one continuous shot inside a marble subway station.",
+    "scene": "The Shake It Off dance is a thirteen-second trio routine: one dancer opens alone in a marble subway hall, the camera glides back, and three people pump their fists, hop and strut to the song while commuters keep walking. Upload up to three photos to put your people in the front, back-left and back-right spots. Your photos only cast the dancers; the station, the moves and the sound stay from the template video.",
+    "guideTitle": "How to keep the trio read clearly",
+    "guideBody": "Use front-facing photos with one person each and a clean background, so the three dancers stay easy to tell apart. Fill the front spot first — the clip opens on that face — then add the two behind. If you upload only one photo, you take the front spot and the original pair stays behind you."
   }
 }

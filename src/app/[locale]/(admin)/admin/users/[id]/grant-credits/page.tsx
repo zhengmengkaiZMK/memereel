@@ -4,6 +4,7 @@ import { PERMISSIONS, requirePermission } from '@/core/rbac';
 import { Empty } from '@/shared/blocks/common';
 import { Header, Main, MainHeader } from '@/shared/blocks/dashboard';
 import { FormCard } from '@/shared/blocks/form';
+import { localizeAdminValue } from '@/shared/lib/admin-copy';
 import { grantCreditsForUser } from '@/shared/models/credit';
 import { findUserById } from '@/shared/models/user';
 import { Crumb } from '@/shared/types/blocks/common';
@@ -26,7 +27,7 @@ export default async function UserGrantCreditsPage({
 
   const user = await findUserById(id);
   if (!user) {
-    return <Empty message="User not found" />;
+    return <Empty message={localizeAdminValue('User not found', locale)} />;
   }
 
   const t = await getTranslations('admin.users');
@@ -88,7 +89,7 @@ export default async function UserGrantCreditsPage({
         const { user } = passby;
 
         if (!user) {
-          throw new Error('no auth');
+          throw new Error(localizeAdminValue('no auth', locale));
         }
 
         const credits = parseInt(data.get('credits') as string) || 0;
@@ -96,7 +97,9 @@ export default async function UserGrantCreditsPage({
         const description = data.get('description') as string;
 
         if (credits <= 0) {
-          throw new Error('credits amount must be greater than 0');
+          throw new Error(
+            localizeAdminValue('credits amount must be greater than 0', locale)
+          );
         }
 
         await grantCreditsForUser({
@@ -108,7 +111,7 @@ export default async function UserGrantCreditsPage({
 
         return {
           status: 'success',
-          message: 'credits granted successfully',
+          message: localizeAdminValue('credits granted successfully', locale),
           redirect_url: `/admin/users?email=${user.email}`,
         };
       },

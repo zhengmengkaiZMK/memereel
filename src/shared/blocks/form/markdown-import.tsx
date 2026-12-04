@@ -2,8 +2,11 @@
 
 import { useRef, useState } from 'react';
 import { FileUp, Loader } from 'lucide-react';
+import { useLocale } from 'next-intl';
 import { toast } from 'sonner';
 import type { UseFormReturn } from 'react-hook-form';
+
+import { adminText } from '@/shared/lib/admin-copy';
 
 function parseMarkdownFile(raw: string): { title: string; description: string; body: string } {
   let text = raw.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').trim();
@@ -42,13 +45,20 @@ function parseMarkdownFile(raw: string): { title: string; description: string; b
 }
 
 export function MarkdownImport({ form }: { form: UseFormReturn<Record<string, unknown>> }) {
+  const locale = useLocale();
   const inputRef = useRef<HTMLInputElement>(null);
   const [loading, setLoading] = useState(false);
 
   async function handleFile(file: File | undefined) {
     if (!file) return;
     if (!/\.(md|markdown|txt)$/i.test(file.name)) {
-      toast.error('Please select a Markdown file (.md / .markdown / .txt)');
+      toast.error(
+        adminText(
+          locale,
+          'Please select a Markdown file (.md, .markdown, or .txt)',
+          '请选择 Markdown 文件（.md、.markdown 或 .txt）'
+        )
+      );
       return;
     }
     setLoading(true);
@@ -67,10 +77,24 @@ export function MarkdownImport({ form }: { form: UseFormReturn<Record<string, un
         form.setValue('content', body, { shouldValidate: true, shouldDirty: true });
       }
 
-      const filled = [title && '标题', description && '描述', body && '内容'].filter(Boolean).join('、');
-      toast.success(`导入成功，已填充${filled || '内容'}`);
+      const filled = [
+        title && adminText(locale, 'title', '标题'),
+        description && adminText(locale, 'description', '描述'),
+        body && adminText(locale, 'content', '内容'),
+      ]
+        .filter(Boolean)
+        .join(locale === 'zh' ? '、' : ', ');
+      toast.success(
+        adminText(
+          locale,
+          `Imported ${filled || 'content'}`,
+          `导入成功，已填充${filled || '内容'}`
+        )
+      );
     } catch {
-      toast.error('文件读取失败，请重试');
+      toast.error(
+        adminText(locale, 'Could not read the file. Try again.', '文件读取失败，请重试')
+      );
     } finally {
       setLoading(false);
       if (inputRef.current) inputRef.current.value = '';
@@ -95,7 +119,7 @@ export function MarkdownImport({ form }: { form: UseFormReturn<Record<string, un
         disabled={loading}
       >
         {loading ? <Loader className="size-3.5 animate-spin" /> : <FileUp className="size-3.5" />}
-        导入 Markdown
+        {adminText(locale, 'Import Markdown', '导入 Markdown')}
       </button>
     </div>
   );

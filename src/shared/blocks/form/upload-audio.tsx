@@ -3,6 +3,7 @@
 import { useRef, useState } from 'react';
 import { ControllerRenderProps } from 'react-hook-form';
 import { Loader, X } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 
 import { FormField } from '@/shared/types/blocks/form';
 
@@ -18,6 +19,7 @@ interface UploadAudioProps {
 export function UploadAudio({ field, formField }: UploadAudioProps) {
   const inputRef = useRef<HTMLInputElement | null>(null);
   const [uploading, setUploading] = useState(false);
+  const t = useTranslations('common.form');
   const url = typeof formField.value === 'string' ? formField.value.trim() : '';
 
   const handleFile = async (file: File) => {
@@ -27,11 +29,11 @@ export function UploadAudio({ field, formField }: UploadAudioProps) {
       body.append('file', file);
       const response = await fetch('/api/storage/upload-audio', { method: 'POST', body });
       const payload = await response.json();
-      if (!response.ok || payload.code !== 0) throw new Error(payload.message || 'Upload failed');
+      if (!response.ok || payload.code !== 0) throw new Error(payload.message || t('uploadFailed'));
       formField.onChange(payload.data.url);
     } catch (e) {
       console.error('upload audio failed', e);
-      alert(e instanceof Error ? e.message : 'Upload failed');
+      alert(e instanceof Error ? e.message : t('uploadFailed'));
     } finally {
       setUploading(false);
       if (inputRef.current) inputRef.current.value = '';
@@ -53,7 +55,7 @@ export function UploadAudio({ field, formField }: UploadAudioProps) {
       />
       {uploading && (
         <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
-          <Loader className="size-3.5 animate-spin" /> Uploading…
+          <Loader className="size-3.5 animate-spin" /> {t('uploading')}
         </p>
       )}
       {url && !uploading && (
@@ -61,7 +63,7 @@ export function UploadAudio({ field, formField }: UploadAudioProps) {
           <audio controls src={url} className="h-8 w-full" preload="metadata" />
           <button
             type="button"
-            aria-label="Remove audio"
+            aria-label={t('removeAudio')}
             className="shrink-0 rounded p-1 text-muted-foreground hover:bg-secondary hover:text-foreground"
             onClick={() => formField.onChange('')}
           >

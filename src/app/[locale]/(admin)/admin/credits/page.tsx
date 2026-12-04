@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 import { PERMISSIONS, requirePermission } from '@/core/rbac';
+import { localizeAdminValue } from '@/shared/lib/admin-copy';
 import { Header, Main, MainHeader } from '@/shared/blocks/dashboard';
 import { TableCard } from '@/shared/blocks/table';
 import {
@@ -99,9 +100,20 @@ export default async function CreditsPage({
         type: 'label',
         placeholder: '-',
       },
-      { name: 'transactionType', title: t('fields.type') },
-      { name: 'transactionScene', title: t('fields.scene'), placeholder: '-' },
-      { name: 'description', title: t('fields.description'), placeholder: '-' },
+      { name: 'transactionType', title: t('fields.type'), type: 'label' },
+      {
+        name: 'transactionScene',
+        title: t('fields.scene'),
+        type: 'label',
+        placeholder: '-',
+      },
+      {
+        name: 'description',
+        title: t('fields.description'),
+        placeholder: '-',
+        callback: (item: { description?: string | null }) =>
+          localizeAdminValue(item.description, locale) || '-',
+      },
       { name: 'createdAt', title: t('fields.created_at'), type: 'time' },
       {
         name: 'expiresAt',

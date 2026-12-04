@@ -10,6 +10,7 @@ import {
   TaxonomyStatus,
   TaxonomyType,
 } from '@/shared/models/taxonomy';
+import { localizeAdminValue } from '@/shared/lib/admin-copy';
 import { getUserInfo } from '@/shared/models/user';
 import { Crumb } from '@/shared/types/blocks/common';
 import { Form } from '@/shared/types/blocks/form';
@@ -63,7 +64,7 @@ export default async function PostAddPage({
         name: 'slug',
         type: 'text',
         title: t('fields.slug'),
-        tip: 'unique slug for the post',
+        tip: localizeAdminValue('unique slug for the post', locale),
         validation: { required: true },
       },
       {
@@ -120,7 +121,7 @@ export default async function PostAddPage({
 
         const user = await getUserInfo();
         if (!user) {
-          throw new Error('no auth');
+          throw new Error(localizeAdminValue('no auth', locale));
         }
         await requirePermission({ code: PERMISSIONS.POSTS_WRITE });
 
@@ -135,7 +136,7 @@ export default async function PostAddPage({
         const authorImage = data.get('authorImage') as string;
 
         if (!slug?.trim() || !title?.trim() || (type === PostType.PAGE && !/^[a-z0-9][a-z0-9-]*$/i.test(slug.trim()))) {
-          throw new Error('slug and title are required');
+          throw new Error(localizeAdminValue('slug and title are required', locale));
         }
 
         const newPost: NewPost = {
@@ -158,12 +159,12 @@ export default async function PostAddPage({
         const result = await addPost(newPost);
 
         if (!result) {
-          throw new Error('add post failed');
+          throw new Error(localizeAdminValue('add post failed', locale));
         }
 
         return {
           status: 'success',
-          message: 'post added',
+          message: localizeAdminValue('post added', locale),
           redirect_url: '/admin/posts',
         };
       },

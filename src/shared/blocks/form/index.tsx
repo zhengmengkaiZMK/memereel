@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Loader } from 'lucide-react';
 import { useForm } from 'react-hook-form';
+import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import { z } from 'zod';
 
@@ -36,7 +37,11 @@ import { UploadImage } from './upload-image';
 import { UploadAudio } from './upload-audio';
 import { UploadVideo } from './upload-video';
 
-function buildFieldSchema(field: FormFieldType) {
+function buildFieldSchema(
+  field: FormFieldType,
+  copy: (key: string, values?: Record<string, string | number>) => string
+) {
+  const name = field.title || '';
   if (field.type === 'switch') {
     return z.boolean();
   }
@@ -54,7 +59,7 @@ function buildFieldSchema(field: FormFieldType) {
           return true;
         },
         {
-          message: field.validation.message || `${field.title} is required`,
+          message: field.validation.message || copy('required', { name }),
         }
       );
     }
@@ -66,8 +71,7 @@ function buildFieldSchema(field: FormFieldType) {
         return !isNaN(num) && isFinite(num);
       },
       {
-        message:
-          field.validation?.message || `${field.title} must be a valid number`,
+        message: field.validation?.message || copy('number', { name }),
       }
     );
 
@@ -81,7 +85,7 @@ function buildFieldSchema(field: FormFieldType) {
         {
           message:
             field.validation?.message ||
-            `${field.title} must be at least ${field.validation.min}`,
+            copy('min', { name, min: field.validation.min }),
         }
       );
     }
@@ -96,7 +100,7 @@ function buildFieldSchema(field: FormFieldType) {
         {
           message:
             field.validation?.message ||
-            `${field.title} must be at most ${field.validation.max}`,
+            copy('max', { name, max: field.validation.max }),
         }
       );
     }
@@ -113,7 +117,7 @@ function buildFieldSchema(field: FormFieldType) {
 
     if (field.validation?.required) {
       arraySchema = arraySchema.min(1, {
-        message: field.validation.message || `${field.title} is required`,
+        message: field.validation.message || copy('required', { name }),
       });
     }
 
@@ -131,7 +135,7 @@ function buildFieldSchema(field: FormFieldType) {
 
     if (field.validation?.required) {
       schema = schema.min(1, {
-        message: field.validation.message || `${field.title} is required`,
+        message: field.validation.message || copy('required', { name }),
       });
     }
 
@@ -142,7 +146,7 @@ function buildFieldSchema(field: FormFieldType) {
 
   if (field.validation?.required) {
     schema = schema.min(1, {
-      message: field.validation.message || `${field.title} is required`,
+      message: field.validation.message || copy('required', { name }),
     });
   }
 
@@ -150,7 +154,7 @@ function buildFieldSchema(field: FormFieldType) {
     schema = schema.min(field.validation.min, {
       message:
         field.validation.message ||
-        `${field.title} must be at least ${field.validation.min} characters`,
+        copy('minLength', { name, min: field.validation.min }),
     });
   }
 
@@ -158,26 +162,28 @@ function buildFieldSchema(field: FormFieldType) {
     schema = schema.max(field.validation.max, {
       message:
         field.validation.message ||
-        `${field.title} must be at most ${field.validation.max} characters`,
+        copy('maxLength', { name, max: field.validation.max }),
     });
   }
 
   if (field.validation?.email) {
     schema = schema.email({
-      message:
-        field.validation.message || `${field.title} must be a valid email`,
+      message: field.validation.message || copy('email', { name }),
     });
   }
 
   return schema;
 }
 
-const generateFormSchema = (fields: FormFieldType[]) => {
+const generateFormSchema = (
+  fields: FormFieldType[],
+  copy: (key: string, values?: Record<string, string | number>) => string
+) => {
   const schemaFields: Record<string, any> = {};
 
   fields.forEach((field) => {
     if (field.name) {
-      schemaFields[field.name] = buildFieldSchema(field);
+      schemaFields[field.name] = buildFieldSchema(field, copy);
     }
   });
 
@@ -203,10 +209,11 @@ export function Form({
     fields = [];
   }
 
+  const t = useTranslations('common.form');
   const [loading, setLoading] = useState(false);
 
   const router = useRouter();
-  const FormSchema = generateFormSchema(fields);
+  const FormSchema = generateFormSchema(fields, t);
   const defaultValues: Record<string, any> = {};
 
   fields.forEach((field) => {
@@ -300,7 +307,7 @@ export function Form({
       const res = await submit.handler(formData, passby);
 
       if (!res) {
-        throw new Error('No response received from server');
+        throw new Error(t('noResponse'));
       }
 
       if (res.message) {
@@ -318,7 +325,7 @@ export function Form({
       setLoading(false);
     } catch (err: any) {
       console.log('submit form error', err);
-      toast.error(err.message || 'submit form failed');
+      toast.error(err.message || t('submitFailed'));
       setLoading(false);
     }
   }

@@ -1,4 +1,9 @@
+'use client';
+
+import { useLocale } from 'next-intl';
+
 import { Badge } from '@/shared/components/ui/badge';
+import { localizeAdminValue } from '@/shared/lib/admin-copy';
 
 export function Label({
   value,
@@ -11,7 +16,10 @@ export function Label({
   metadata?: Record<string, any>;
   className?: string;
 }) {
-  if (!value) {
+  const locale = useLocale();
+  const label = localizeAdminValue(value, locale);
+
+  if (!label) {
     if (placeholder) {
       return <div className={className}>{placeholder}</div>;
     }
@@ -21,7 +29,7 @@ export function Label({
 
   return (
     <Badge variant={metadata?.variant ?? 'secondary'} className={className}>
-      {value.toString()}
+      {label}
     </Badge>
   );
 }

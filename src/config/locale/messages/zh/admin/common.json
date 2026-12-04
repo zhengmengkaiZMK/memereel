@@ -1,0 +1,15 @@
+{
+  "pagination": "共 {total} 条，第 {page} / {pages} 页",
+  "paginationLabel": "分页",
+  "copied": "已复制",
+  "openMenu": "打开菜单",
+  "morePages": "更多页",
+  "accessDenied": "没有访问权限",
+  "notFound": {
+    "user": "用户不存在",
+    "post": "文章不存在",
+    "category": "分类不存在",
+    "role": "角色不存在"
+  },
+  "markdownFile": "请选择 Markdown 文件（.md、.markdown 或 .txt）"
+}

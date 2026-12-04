@@ -16,7 +16,7 @@ export const envConfigs: ConfigMap = {
   app_name: readRuntimeEnv('NEXT_PUBLIC_APP_NAME') ?? 'MemeReel',
   app_description: process.env.NEXT_PUBLIC_APP_DESCRIPTION ?? '',
   app_logo: readRuntimeEnv('NEXT_PUBLIC_APP_LOGO') ?? '/logo.svg',
-  app_favicon: readRuntimeEnv('NEXT_PUBLIC_APP_FAVICON') ?? '/logo.svg',
+  app_favicon: readRuntimeEnv('NEXT_PUBLIC_APP_FAVICON') ?? '/favicon.ico',
   app_preview_image:
     readRuntimeEnv('NEXT_PUBLIC_APP_PREVIEW_IMAGE') ?? '/studio-cover.jpg',
   theme: readRuntimeEnv('NEXT_PUBLIC_THEME') ?? 'default',

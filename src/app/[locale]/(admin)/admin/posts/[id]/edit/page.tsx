@@ -16,6 +16,7 @@ import {
   TaxonomyStatus,
   TaxonomyType,
 } from '@/shared/models/taxonomy';
+import { localizeAdminValue } from '@/shared/lib/admin-copy';
 import { getUserInfo } from '@/shared/models/user';
 import { Crumb } from '@/shared/types/blocks/common';
 import { Form } from '@/shared/types/blocks/form';
@@ -37,7 +38,7 @@ export default async function PostEditPage({
 
   const post = await findPost({ id });
   if (!post) {
-    return <Empty message="Post not found" />;
+    return <Empty message={localizeAdminValue('Post not found', locale)} />;
   }
 
   const t = await getTranslations('admin.posts');
@@ -74,7 +75,7 @@ export default async function PostEditPage({
         name: 'slug',
         type: 'text',
         title: t('fields.slug'),
-        tip: 'unique slug for the post',
+        tip: localizeAdminValue('unique slug for the post', locale),
         validation: { required: true },
       },
       {
@@ -132,14 +133,14 @@ export default async function PostEditPage({
 
         const user = await getUserInfo();
         if (!user) {
-          throw new Error('no auth');
+          throw new Error(localizeAdminValue('no auth', locale));
         }
         await requirePermission({ code: PERMISSIONS.POSTS_WRITE });
 
         const { post } = passby;
 
         if (!user || !post || post.status === PostStatus.ARCHIVED) {
-          throw new Error('post is not editable');
+          throw new Error(localizeAdminValue('post is not editable', locale));
         }
 
         const type = data.get('type') === PostType.PAGE ? PostType.PAGE : PostType.ARTICLE;
@@ -153,7 +154,7 @@ export default async function PostEditPage({
         const image = data.get('image') as string;
 
         if (!slug?.trim() || !title?.trim() || (type === PostType.PAGE && !/^[a-z0-9][a-z0-9-]*$/i.test(slug.trim()))) {
-          throw new Error('slug and title are required');
+          throw new Error(localizeAdminValue('slug and title are required', locale));
         }
 
         const newPost: UpdatePost = {
@@ -174,12 +175,12 @@ export default async function PostEditPage({
         const result = await updatePost(post.id, newPost);
 
         if (!result) {
-          throw new Error('update post failed');
+          throw new Error(localizeAdminValue('update post failed', locale));
         }
 
         return {
           status: 'success',
-          message: 'post updated',
+          message: localizeAdminValue('post updated', locale),
           redirect_url: '/admin/posts',
         };
       },

@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { PERMISSIONS, requirePermission } from '@/core/rbac';
 import { Header, Main, MainHeader } from '@/shared/blocks/dashboard';
 import { TableCard } from '@/shared/blocks/table';
+import { localizeAdminValue } from '@/shared/lib/admin-copy';
 import { getPermissions } from '@/shared/services/rbac';
 import { Crumb } from '@/shared/types/blocks/common';
 import { type Table } from '@/shared/types/blocks/table';
@@ -39,7 +40,12 @@ export default async function AdminPermissionsPage({
       { name: 'action', title: t('fields.action') },
       { name: 'createdAt', title: t('fields.created_at'), type: 'time' },
     ],
-    data: permissions,
+    data: permissions.map((item) => ({
+      ...item,
+      title: localizeAdminValue(item.title, locale),
+      resource: localizeAdminValue(item.resource, locale),
+      action: localizeAdminValue(item.action, locale),
+    })),
   };
 
   return (

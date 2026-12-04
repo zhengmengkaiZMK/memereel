@@ -293,6 +293,14 @@ const templates = [
     prompt:
       'Frame the uploaded subject through a restaurant window at night, eating alone. They slowly notice the camera watching, freeze, then react to being caught.',
   },
+  {
+    id: 'shake-it-off-dance',
+    category: 'dance',
+    duration: 13,
+    aspectRatio: '9:16',
+    prompt:
+      'Place the uploaded subject in the front position of a trio dance inside a grand marble metro station, with two friends one step behind on each side. The camera glides back from a close-up, then all three pump their fists, hop and strut in sync for the rest of the routine while commuters walk past.',
+  },
 ] as const satisfies readonly {
   id: string;
   category: Category;
@@ -457,6 +465,14 @@ const photoUploads: Record<
       ['Center Lead', '中间主角'],
       ['Left Role', '左边角色'],
       ['Right Role', '右边角色'],
+    ],
+  },
+  'shake-it-off-dance': {
+    slots: 3,
+    labels: [
+      ['Front dancer', '前排主角'],
+      ['Back left dancer', '后排左侧舞者'],
+      ['Back right dancer', '后排右侧舞者'],
     ],
   },
   'wassup-in-a-minute': {
