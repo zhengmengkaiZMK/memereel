@@ -103,6 +103,7 @@ export default async function TemplatePage({ params }: RouteProps) {
     '@context': 'https://schema.org',
     '@graph': [page, breadcrumbs],
   };
+  const photoCount = template.generator.slots ?? 1;
 
   return (
     <main className="meme-wrap meme-detail">
@@ -163,7 +164,7 @@ export default async function TemplatePage({ params }: RouteProps) {
               )}
               <div>
                 <dt>{t('detail.photoCount')}</dt>
-                <dd>{template.generator.slots}</dd>
+                <dd>{photoCount}</dd>
               </div>
             </dl>
             <h2 id="template-guide">{copy.guideTitle}</h2>
@@ -202,13 +203,13 @@ export default async function TemplatePage({ params }: RouteProps) {
             <ol className="meme-detail-steps" role="list">
               <li>
                 <h3>
-                  {(template.generator.slots ?? 1) > 1
-                    ? t('detail.uploadStepMany', { count: template.generator.slots })
+                  {photoCount > 1
+                    ? t('detail.uploadStepMany', { count: photoCount })
                     : t('detail.uploadStep')}
                 </h3>
                 <p>
-                  {(template.generator.slots ?? 1) > 1
-                    ? t('detail.photoRequirementsMany', { count: template.generator.slots })
+                  {photoCount > 1
+                    ? t('detail.photoRequirementsMany', { count: photoCount })
                     : t('detail.photoRequirements')}
                 </p>
               </li>
