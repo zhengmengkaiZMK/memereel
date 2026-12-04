@@ -10,10 +10,11 @@ import {
   useRef,
   useState,
 } from 'react';
+import { usePathname } from 'next/navigation';
 
 import { getAuthClient } from '@/core/auth/client';
 import { envConfigs } from '@/config';
-import { User } from '@/shared/models/user';
+import { User, type UserCredits } from '@/shared/models/user';
 
 /**
  * Whether the site settings have reached the browser yet.
@@ -52,8 +53,22 @@ export const AppContextProvider = ({ children }: { children: ReactNode }) => {
   const [configsStatus, setConfigsStatus] = useState<ConfigsStatus>('idle');
 
   // sign user
-  const [user, setUser] = useState<User | null>(null);
+  const [user, setUserState] = useState<User | null>(null);
   const userRef = useRef<User | null>(null);
+  // Latest ledger read. The session user has no balance, so a later
+  // setUser(session) must not be the number on screen.
+  const latestCredits = useRef<UserCredits | null>(null);
+  const creditRequestRef = useRef(0);
+  const pathname = usePathname();
+
+  const setUser = useCallback((next: User | null) => {
+    if (!next || (userRef.current && next.id !== userRef.current.id)) {
+      creditRequestRef.current += 1;
+      latestCredits.current = null;
+    }
+    userRef.current = next;
+    setUserState(next);
+  }, []);
 
   // is check sign (true during SSR and initial render to avoid hydration mismatch when auth is enabled)
   const [isCheckSign, setIsCheckSign] = useState(!!envConfigs.auth_secret);
@@ -98,23 +113,36 @@ export const AppContextProvider = ({ children }: { children: ReactNode }) => {
   }, []);
 
   const fetchUserCredits = useCallback(async () => {
+    const requestId = ++creditRequestRef.current;
     try {
-      if (!userRef.current) {
-        return;
-      }
-
       const resp = await fetch('/api/user/get-user-credits', {
         method: 'POST',
+        cache: 'no-store',
+        credentials: 'same-origin',
       });
-      if (!resp.ok) {
-        throw new Error(`fetch failed with status: ${resp.status}`);
-      }
-      const { code, message, data } = await resp.json();
-      if (code !== 0) {
-        throw new Error(message);
-      }
+      const payload = await resp.json().catch(() => null);
+      if (requestId !== creditRequestRef.current) return;
+      if (!resp.ok || !payload || payload.code !== 0 || !payload.data) return;
 
-      setUser((prev) => (prev ? { ...prev, credits: data } : prev));
+      const remaining = Number(payload.data.remainingCredits);
+      const credits: UserCredits = {
+        remainingCredits: Number.isFinite(remaining) ? remaining : 0,
+        expiresAt: null,
+        hdAllowed: payload.data.hdAllowed === true,
+      };
+      latestCredits.current = credits;
+      setUserState((prev) => {
+        if (!prev) return prev;
+        if (
+          prev.credits?.remainingCredits === credits.remainingCredits &&
+          prev.credits?.hdAllowed === credits.hdAllowed
+        ) {
+          return prev;
+        }
+        const next = { ...prev, credits };
+        userRef.current = next;
+        return next;
+      });
     } catch (e) {
       if (process.env.NODE_ENV !== 'production') {
         console.log('fetch user credits failed:', e);
@@ -123,9 +151,13 @@ export const AppContextProvider = ({ children }: { children: ReactNode }) => {
   }, []);
 
   const fetchUserInfo = useCallback(async () => {
+    const requestUserId = userRef.current?.id;
+    const creditEpoch = creditRequestRef.current;
     try {
       const resp = await fetch('/api/user/get-user-info', {
         method: 'POST',
+        cache: 'no-store',
+        credentials: 'same-origin',
       });
       if (!resp.ok) {
         throw new Error(`fetch failed with status: ${resp.status}`);
@@ -134,8 +166,26 @@ export const AppContextProvider = ({ children }: { children: ReactNode }) => {
       if (code !== 0) {
         throw new Error(message);
       }
+      if (!userRef.current) return;
+      if (requestUserId && userRef.current.id !== requestUserId) return;
+      if (data?.id && userRef.current.id !== data.id) return;
 
-      setUser(data);
+      const reported = Number(data?.credits?.remainingCredits);
+      const balanceReadWon =
+        creditRequestRef.current !== creditEpoch && latestCredits.current;
+      if (!balanceReadWon && Number.isFinite(reported)) {
+        latestCredits.current = {
+          remainingCredits: reported,
+          expiresAt: null,
+          hdAllowed: data.credits?.hdAllowed === true,
+        };
+      }
+      const next = {
+        ...data,
+        credits: latestCredits.current ?? userRef.current.credits,
+      };
+      userRef.current = next;
+      setUserState(next);
     } catch (e) {
       if (process.env.NODE_ENV !== 'production') {
         console.log('fetch user info failed:', e);
@@ -172,6 +222,78 @@ export const AppContextProvider = ({ children }: { children: ReactNode }) => {
     userRef.current = user;
   }, [user]);
 
+  // Session snapshots have no balance. If one is written over a user we already
+  // priced, put the ledger read back.
+  useEffect(() => {
+    const latest = latestCredits.current;
+    if (!user || !latest) return;
+    if (
+      user.credits?.remainingCredits === latest.remainingCredits &&
+      user.credits?.hdAllowed === latest.hdAllowed
+    ) {
+      return;
+    }
+    if (user.credits) return;
+    setUserState((prev) => {
+      if (!prev || prev.credits) return prev;
+      const next = { ...prev, credits: latest };
+      userRef.current = next;
+      return next;
+    });
+  }, [user]);
+
+  // Reload, client navigation, and a purchase return all keep the same login.
+  // The balance still has to be read again; it is not stored on the session.
+  useEffect(() => {
+    if (!user?.id) return;
+    void fetchUserCredits();
+    // Purchases land on these pages. The grant can arrive with the redirect
+    // or a moment later on the webhook, so read the ledger again shortly after.
+    const waitingForPayment =
+      pathname.includes('/settings/payments') ||
+      pathname.includes('/settings/billing');
+    if (!waitingForPayment) return;
+    const timer = window.setTimeout(() => void fetchUserCredits(), 3000);
+    return () => window.clearTimeout(timer);
+  }, [pathname, user?.id, fetchUserCredits]);
+
+  useEffect(() => {
+    const refreshIfSignedIn = () => {
+      if (!userRef.current?.id) return;
+      if (document.visibilityState === 'hidden') return;
+      void fetchUserCredits();
+    };
+    const onPageShow = () => {
+      if (!userRef.current?.id) return;
+      void fetchUserCredits();
+    };
+    window.addEventListener('focus', refreshIfSignedIn);
+    document.addEventListener('visibilitychange', refreshIfSignedIn);
+    window.addEventListener('pageshow', onPageShow);
+    return () => {
+      window.removeEventListener('focus', refreshIfSignedIn);
+      document.removeEventListener('visibilitychange', refreshIfSignedIn);
+      window.removeEventListener('pageshow', onPageShow);
+    };
+  }, [fetchUserCredits]);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const paid =
+      params.get('checkout') === 'success' ||
+      params.get('payment') === 'success' ||
+      params.get('paid') === '1' ||
+      params.has('order_id');
+    if (!paid) return;
+    void fetchUserCredits();
+    const timers = [1500, 4000].map((ms) =>
+      window.setTimeout(() => void fetchUserCredits(), ms)
+    );
+    return () => {
+      timers.forEach((id) => window.clearTimeout(id));
+    };
+  }, [fetchUserCredits]);
+
   const value = useMemo(
     () => ({
       user,
@@ -200,6 +322,7 @@ export const AppContextProvider = ({ children }: { children: ReactNode }) => {
       fetchUserCredits,
       fetchUserInfo,
       showOneTap,
+      setUser,
     ]
   );
 

@@ -568,7 +568,10 @@ export function TemplateGenerator({
   async function download() {
     setDownloading(true);
     try {
-      const response = await fetch(videoDownloadUrl(result));
+      const response = await fetch(videoDownloadUrl(result), {
+        credentials: 'include',
+        cache: 'no-store',
+      });
       if (!response.ok) throw new Error(text('Download failed. Please try again.', '下载失败，请重试。'));
       const url = URL.createObjectURL(await response.blob());
       const a = document.createElement('a'); a.href = url; a.download = `memereel-${template.id}.mp4`; a.click();
@@ -724,7 +727,7 @@ export function TemplateGenerator({
             <Link className="btn btn-outline" href="/activity/ai-tasks">{text('Generation history', '生成记录')}</Link>
             <Link className="btn btn-outline" href="/pricing">{text('Get credits', '购买积分')}</Link>
           </div>
-          {!preferReference && configs.debug_show_request_payload === 'true' && (
+          {configs.debug_show_request_payload === 'true' && (
             <details className="meme-studio-debug">
               <summary>{text('Debug request payload', '调试请求参数')}</summary>
               <pre>{JSON.stringify(buildPayload(images.slice(0, slotCount).filter(Boolean) as string[]), null, 2)}</pre>
@@ -740,7 +743,14 @@ export function TemplateGenerator({
         {sampleRail}
         <div className="gp-video">
           {result ? (
-            <LazyVideo key={result} src={result} priority sound controls loop={false} ariaLabel={text('Generated video', '生成的视频')} />
+            <video
+              key={result}
+              src={result}
+              controls
+              playsInline
+              preload="metadata"
+              aria-label={text('Generated video', '生成的视频')}
+            />
           ) : activePreviewVideo ? (
             <LazyVideo key={activePreviewVideo} ref={previewRef} src={activePreviewVideo} poster={activePoster ?? undefined} priority sound controls ariaLabel={title} />
           ) : <div className="meme-studio-placeholder">{text('Preview coming soon', '预览即将提供')}</div>}

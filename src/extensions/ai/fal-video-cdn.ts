@@ -58,27 +58,42 @@ export async function falVideoResponse(
 ): Promise<Response> {
   const file = falVideoSource(source.href);
   if (!file) throw new Error('Unsupported fal video source');
-  const now = Date.now();
-  if (cached?.apiKey !== apiKey || cached.refreshAt <= now) {
-    cached = {
-      apiKey,
-      token: await createFalCdnToken(apiKey),
-      refreshAt: now + 540_000,
-    };
-  }
-  const token = cached.token;
-  const headers = new Headers({ Authorization: `Bearer ${token}` });
-  if (method === 'GET' && range && /^bytes=(?:\d+-\d*|-\d+)$/.test(range)) {
-    headers.set('Range', range);
-  }
-  const response = await fetch(file, {
-    method,
-    headers,
-    redirect: 'error',
-  });
-  // The next request reacquires a token after rotation or early expiration.
-  if (response.status === 401 && cached?.token === token) cached = undefined;
-  return response;
+  const load = async (forceNewToken: boolean) => {
+    if (forceNewToken) cached = undefined;
+    const now = Date.now();
+    if (cached?.apiKey !== apiKey || cached.refreshAt <= now) {
+      cached = {
+        apiKey,
+        token: await createFalCdnToken(apiKey),
+        refreshAt: now + 540_000,
+      };
+    }
+    const token = cached.token;
+    const headers = new Headers({
+      Authorization: `Bearer ${token}`,
+      Accept: 'video/mp4,*/*',
+    });
+    if (method === 'GET' && range && /^bytes=(?:\d+-\d*|-\d+)$/.test(range)) {
+      headers.set('Range', range);
+    }
+    const response = await fetch(file, {
+      method,
+      headers,
+      redirect: 'error',
+    });
+    if (
+      (response.status === 401 || response.status === 403) &&
+      cached?.token === token
+    ) {
+      cached = undefined;
+    }
+    return response;
+  };
+
+  const first = await load(false);
+  if (first.status !== 401 && first.status !== 403) return first;
+  await first.body?.cancel().catch(() => undefined);
+  return load(true);
 }
 
 export function setFalVideoAcl(source: URL, apiKey: string) {

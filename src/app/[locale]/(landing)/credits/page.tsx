@@ -15,6 +15,9 @@ import { getUserInfo } from '@/shared/models/user';
 import { Tab } from '@/shared/types/blocks/common';
 import { type Table } from '@/shared/types/blocks/table';
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 export default async function CreditsPage({
   searchParams,
 }: {

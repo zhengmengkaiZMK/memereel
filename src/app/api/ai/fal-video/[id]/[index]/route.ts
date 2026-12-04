@@ -56,21 +56,24 @@ async function handle(
 
   const url = falVideoFiles(task)[Number(index)];
   if (!url) return empty(404);
-  const { fal_api_key: apiKey } = await getAllConfigs();
+  const { fal_api_key: apiKey } = await getAllConfigs(true);
   if (!apiKey) return empty(503);
 
   try {
     const head = request.method === 'HEAD';
+    // An open-ended "bytes=0-" is the first player request and the download.
+    // Ask Fal for the whole file and answer 200. A real seek still uses 206.
+    const range = request.headers.get('Range');
+    const partial =
+      !!range && range !== 'bytes=0-' && /^bytes=(?:\d+-\d*|-\d+)$/.test(range);
     const upstream = await falVideoResponse(new URL(url), apiKey, {
       method: head ? 'HEAD' : 'GET',
-      range: request.headers.has('If-Range')
-        ? null
-        : request.headers.get('Range'),
+      range: request.headers.has('If-Range') || !partial ? null : range,
     });
     const headers = new Headers(privateHeaders);
     if (upstream.status === 416) {
-      const range = upstream.headers.get('Content-Range');
-      if (range) headers.set('Content-Range', range);
+      const unsatisfied = upstream.headers.get('Content-Range');
+      if (unsatisfied) headers.set('Content-Range', unsatisfied);
       await upstream.body?.cancel();
       return new Response(null, { status: 416, headers });
     }
@@ -79,20 +82,39 @@ async function handle(
       return empty(upstream.status === 404 ? 404 : 502);
     }
 
-    const contentType = upstream.headers.get('Content-Type');
-    if (!contentType?.startsWith('video/')) {
+    const reported = upstream.headers.get('Content-Type') || '';
+    const contentType = reported.startsWith('video/')
+      ? reported.split(';')[0]
+      : 'video/mp4';
+    if (
+      reported &&
+      !reported.startsWith('video/') &&
+      !reported.startsWith('application/octet-stream') &&
+      !reported.startsWith('binary/octet-stream')
+    ) {
       await upstream.body?.cancel();
       return empty(502);
     }
     headers.set('Content-Type', contentType);
-    for (const name of ['Accept-Ranges', 'Content-Length', 'Content-Range']) {
-      const value = upstream.headers.get(name);
-      if (value) headers.set(name, value);
+    headers.set('Accept-Ranges', 'bytes');
+    if (head) {
+      const length = upstream.headers.get('Content-Length');
+      if (length) headers.set('Content-Length', length);
+      await upstream.body?.cancel();
+      return new Response(null, { status: 200, headers });
     }
-    return new Response(head ? null : upstream.body, {
-      status: upstream.status,
-      headers,
-    });
+
+    // Buffer the clip and set the length from the bytes we actually return.
+    // Forwarding Fal's Content-Length with a decompressed Worker stream
+    // makes the player and the download both fail.
+    const bytes = new Uint8Array(await upstream.arrayBuffer());
+    headers.set('Content-Length', String(bytes.byteLength));
+    if (upstream.status === 206) {
+      const contentRange = upstream.headers.get('Content-Range');
+      if (contentRange) headers.set('Content-Range', contentRange);
+      return new Response(bytes, { status: 206, headers });
+    }
+    return new Response(bytes, { status: 200, headers });
   } catch {
     return empty(502);
   }
