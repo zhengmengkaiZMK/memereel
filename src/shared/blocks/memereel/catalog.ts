@@ -505,8 +505,8 @@ const photoUploads: Record<
   'he-wanna-pay-full-price': {
     slots: 2,
     labels: [
-      ['Salesman lead', '销售员主角'],
-      ['Customer', '付全价的顾客'],
+      ['Salesman 1', '销售员 1'],
+      ['Salesman 2', '销售员 2'],
     ],
   },
   'wassup-in-a-minute': {
