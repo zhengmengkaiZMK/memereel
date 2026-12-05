@@ -1381,3 +1381,11 @@ html:has(.meme-site, .meme-admin, .meme-auth) {
 @media (max-width: 520px) {
   .meme-series-showcase, .meme-series-list { grid-template-columns: 1fr; }
 }
+
+/* He Wanna Pay Full Price series page */
+.meme-series-beats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; counter-reset: beat; }
+.meme-series-beats li { counter-increment: beat; display: grid; gap: .35rem; padding: .85rem 1rem; background: var(--meme-inset); border: 1px solid var(--meme-line); border-radius: .55rem; }
+.meme-series-beats li::before { content: counter(beat, upper-roman); font-family: var(--font-mono); font-size: .72rem; color: var(--meme-accent); }
+.meme-series-beats b { font-size: .9rem; }
+.meme-series-beats p { color: var(--meme-muted); font-size: .82rem; line-height: 1.6; }
+@media (max-width: 800px) { .meme-series-beats { grid-template-columns: 1fr; } }

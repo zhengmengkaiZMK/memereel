@@ -133,6 +133,11 @@ export const relatedTemplateIds = {
     'never-let-her-pay',
   ],
   'shake-it-off-dance': ['ba-ba-ba-dance', 'huss-huss-huss', 'tiktok-dance'],
+  'he-wanna-pay-full-price': [
+    'never-let-her-pay',
+    'window-peeper',
+    'first-time-fancy-cafe',
+  ],
 } satisfies Record<TemplateId, readonly [TemplateId, TemplateId, TemplateId]>;
 
 // References for cultural and creative context. Social posts and view counts
@@ -187,6 +192,13 @@ export const contextSources: Partial<
     name: [
       'TikTok · @s_ava11, the real metro trio the trend started from',
       'TikTok · @s_ava11，这个趋势起源的真实地铁三人组',
+    ],
+  },
+  'he-wanna-pay-full-price': {
+    url: 'https://www.tiktok.com/@nbcsnl/video/7705861863296240927',
+    name: [
+      'SNL · the Bubu Mobile sketch the chant came from, not licensed site footage',
+      'SNL · Bubu Mobile 小品原出处，不是本站授权素材',
     ],
   },
 };

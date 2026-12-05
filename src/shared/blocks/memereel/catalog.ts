@@ -304,6 +304,14 @@ const templates = [
     prompt:
       'Place the uploaded subject in the front position of a trio dance inside a grand marble metro station, with two friends one step behind on each side. The camera glides back from a close-up, then all three pump their fists, hop and strut in sync for the rest of the routine while commuters walk past.',
   },
+  {
+    id: 'he-wanna-pay-full-price',
+    category: 'comedy',
+    duration: 15,
+    aspectRatio: '16:9',
+    prompt:
+      'Two salesmen in matching royal-blue polo shirts celebrate in a bright phone store because a customer just agreed to pay full price. They seize each other\'s hands, drop into a squat and dance while chanting the chorus, ending on a triumphant pose in front of the phone-wall display.',
+  },
 ] as const satisfies readonly {
   id: string;
   category: Category;
@@ -492,6 +500,13 @@ const photoUploads: Record<
       ['Front dancer', '前排主角'],
       ['Back left dancer', '后排左侧舞者'],
       ['Back right dancer', '后排右侧舞者'],
+    ],
+  },
+  'he-wanna-pay-full-price': {
+    slots: 2,
+    labels: [
+      ['Salesman lead', '销售员主角'],
+      ['Customer', '付全价的顾客'],
     ],
   },
   'wassup-in-a-minute': {

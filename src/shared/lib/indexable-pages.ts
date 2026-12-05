@@ -17,6 +17,8 @@ export const indexableBlogArticles = [
   'plan-a-short-ai-scene',
   'make-a-shake-it-off-dance-video',
   'why-the-shake-it-off-dance-went-viral',
+  'make-a-he-wanna-pay-full-price-video',
+  'why-the-he-wanna-pay-full-price-went-viral',
 ] as const;
 
 export function isIndexableBlogArticle(slug: string) {

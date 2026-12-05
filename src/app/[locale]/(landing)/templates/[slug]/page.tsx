@@ -23,6 +23,7 @@ import {
 } from '@/shared/blocks/memereel/content/detail';
 import { TemplateStudio } from '@/shared/blocks/memereel/template-studio';
 import { ShakeItOffSeries } from '@/shared/blocks/memereel/series-shake-it-off';
+import { HeWannaPayFullPriceSeries } from '@/shared/blocks/memereel/series-he-wanna-pay';
 import { getLanguageAlternates, getMetadata } from '@/shared/lib/seo';
 
 type RouteProps = Readonly<{
@@ -63,13 +64,24 @@ export default async function TemplatePage({ params }: RouteProps) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
   const { catalog, template, name } = await getTemplate(locale, slug);
-  // The shake-it-off-dance series page uses a dedicated layout — generator
-  // first, then showcase, sample list, tutorial, trend story and FAQ — so
-  // search engines see a distinct page structure instead of a templated copy.
+  // Series pages use dedicated layouts with their own section order —
+  // generator first, then showcase, story and FAQ — so search engines see
+  // distinct page structures instead of templated copies.
   if (template.id === 'shake-it-off-dance') {
     const seriesCopy = getTemplateDetail(template.id, locale);
     return (
       <ShakeItOffSeries
+        locale={locale}
+        template={template}
+        headline={seriesCopy.headline}
+        summary={seriesCopy.summary}
+      />
+    );
+  }
+  if (template.id === 'he-wanna-pay-full-price') {
+    const seriesCopy = getTemplateDetail(template.id, locale);
+    return (
+      <HeWannaPayFullPriceSeries
         locale={locale}
         template={template}
         headline={seriesCopy.headline}
