@@ -138,6 +138,22 @@ export async function SiteShell({ children }: { children: React.ReactNode }) {
                 />
               </a>
               <a
+                href="https://peerpush.com/p/memereel-fnde"
+                target="_blank"
+                rel="noopener"
+                className="meme-footer-badge"
+                aria-label="MemeReel on PeerPush"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/media/badges/peerpush-badge.png"
+                  alt="MemeReel on PeerPush"
+                  width={99}
+                  height={28}
+                  loading="lazy"
+                />
+              </a>
+              <a
                 href="https://okeiai.com/"
                 title="Okei AI Tools Directory"
                 target="_blank"
