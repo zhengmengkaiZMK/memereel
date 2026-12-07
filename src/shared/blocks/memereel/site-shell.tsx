@@ -121,6 +121,22 @@ export async function SiteShell({ children }: { children: React.ReactNode }) {
                   loading="lazy"
                 />
               </a>
+              <a
+                href="https://twelve.tools"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="meme-footer-badge"
+                aria-label="Featured on Twelve Tools"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/media/badges/twelve-tools-badge-dark.svg"
+                  alt="Featured on Twelve Tools"
+                  width={104}
+                  height={28}
+                  loading="lazy"
+                />
+              </a>
             </div>
             <nav aria-label={t('footer.legal')}>
               <Link href="/privacy-policy">{t('privacy')}</Link>
