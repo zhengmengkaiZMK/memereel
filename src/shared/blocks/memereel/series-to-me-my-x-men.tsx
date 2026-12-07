@@ -443,7 +443,7 @@ export function ToMeMyXMenSeries({
         thumbnailUrl: `${base}${clip.slug}-poster.jpg`,
         contentUrl: `${base}${clip.slug}.mp4`,
         duration: `PT${clip.duration}S`,
-        uploadDate: '2026-12-07',
+        uploadDate: '2026-12-07T00:00:00Z',
       },
     })),
   };

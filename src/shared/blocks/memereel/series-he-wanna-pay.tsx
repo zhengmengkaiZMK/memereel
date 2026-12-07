@@ -334,7 +334,7 @@ export function HeWannaPayFullPriceSeries({
     thumbnailUrl: `${base}he-wanna-pay-full-price-bubu-mobile-poster.jpg`,
     contentUrl: `${base}he-wanna-pay-full-price-bubu-mobile.mp4`,
     duration: 'PT15S',
-    uploadDate: '2026-12-05',
+    uploadDate: '2026-12-05T00:00:00Z',
   };
   const schema = {
     '@context': 'https://schema.org',
