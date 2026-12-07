@@ -220,7 +220,9 @@ export function TemplateGenerator({
   const previewVideo = template.previewVideo;
   const defaultImages = [...(template.images ?? [])];
   while (defaultImages.length < totalSlots) defaultImages.push(null);
-  const activePreviewVideo = activeVariant?.video || previewVideo || familyRefVideo;
+  // Display never falls back to the admin family reference video: it is the
+  // model's motion input only, while previewVideo is the public sample.
+  const activePreviewVideo = activeVariant?.video || previewVideo;
   // Every template ships a `<id>-poster.jpg` next to its mp4. Showing it as
   // the video poster means the first paint is a real frame (~40KB image)
   // instead of a dark gradient — critical on mobile, where iOS Low Power

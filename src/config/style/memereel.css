@@ -285,6 +285,8 @@ html:has(.meme-site, .meme-admin, .meme-auth) {
 .meme-footer-badge { display: inline-flex; align-items: center; }
 .meme-footer-badge img { height: 28px; width: auto; border-radius: 6px; opacity: .8; transition: opacity .15s ease; }
 .meme-footer-badge:hover img { opacity: 1; }
+.meme-footer-partner { color: var(--meme-muted); font-size: .8rem; font-weight: 600; transition: color .15s ease; }
+.meme-footer-partner:hover { color: var(--meme-accent); }
 .meme-footer-bottom nav { display: flex; flex-wrap: wrap; gap: .45rem 1.2rem; }
 .meme-footer small { color: var(--meme-muted); font-size: .8rem; }
 .meme-tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.6rem; }

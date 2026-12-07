@@ -137,6 +137,15 @@ export async function SiteShell({ children }: { children: React.ReactNode }) {
                   loading="lazy"
                 />
               </a>
+              <a
+                href="https://okeiai.com/"
+                title="Okei AI Tools Directory"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="meme-footer-partner"
+              >
+                Okei AI Tools
+              </a>
             </div>
             <nav aria-label={t('footer.legal')}>
               <Link href="/privacy-policy">{t('privacy')}</Link>

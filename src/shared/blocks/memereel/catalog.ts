@@ -382,30 +382,12 @@ export function parseTemplateIds(value?: string): TemplateId[] {
   }
 }
 
-// Native dimensions of the bundled original previews eligible for the homepage.
-export const heroResolutions = {
-  '365-elevator-trend': '960 × 720',
-  'alors-on-danse': '966 × 720',
-  'bby-wow-dance': '720 × 1280',
-  'bulin-47': '720 × 1208',
-  'dance-with-santa': '720 × 1278',
-  'gangstas-paradise': '960 × 720',
-  'give-it-all': '720 × 1280',
-  'gta-5-goodbye': '720 × 1280',
-  'gta-6-style': '720 × 1280',
-  'huss-huss-huss': '720 × 1280',
-  'never-let-her-pay': '720 × 1280',
-  'santa-nice-list': '720 × 1272',
-  'tiktok-dance': '720 × 1280',
-  'twilight-baseball-scene': '964 × 720',
-  'wassup-in-a-minute': '720 × 894',
-} satisfies Partial<Record<TemplateId, string>>;
-
+// Native dimensions of the bundled original previews are no longer a
+// whitelist: every catalog template is eligible for the homepage carousel,
+// so a newly added series page shows up in the admin options automatically.
 export function parseHeroTemplateIds(value?: string): TemplateId[] {
   const ids = parseTemplateIds(value);
-  return ids.length === 3 && ids.every((id) => Object.hasOwn(heroResolutions, id))
-    ? ids
-    : [];
+  return ids.length === 3 ? ids : [];
 }
 
 // Editor's picks are the same list everywhere: only the templates curated in
@@ -573,9 +555,12 @@ export function getMemeCatalog({
     const poster = `${base}.webp`;
     const posterLarge = `${base}-large.webp`;
     const sampleVideo = `${base}.mp4`;
-    const configuredVideo =
-      configs[`viral_family_reference_video_${family}`]?.trim();
-    const video = configuredVideo || sampleVideo;
+    // The bundled sample stays the ONLY display video (cards, detail pages,
+    // generator preview). The admin reference video
+    // (viral_family_reference_video_<family>) is read directly by the
+    // generator as the model's motion input — it must never replace what
+    // visitors see.
+    const video = sampleVideo;
     const referenceVideo = appUrl.startsWith('https://')
       ? new URL(sampleVideo, appUrl).href
       : undefined;
@@ -592,7 +577,7 @@ export function getMemeCatalog({
       posterLarge,
       video,
       heroVideo: sampleVideo,
-      duration: configuredVideo ? undefined : duration,
+      duration,
       trend: entry.success ? entry.data : undefined,
       generator: {
         id,
@@ -616,7 +601,7 @@ export const featuredTemplateIds = [
   '365-elevator-trend',
   'twilight-baseball-scene',
   'gangstas-paradise',
-] as const satisfies readonly (keyof typeof heroResolutions)[];
+] as const satisfies readonly TemplateId[];
 
 export const featuredTemplatePoster = `/media/templates/${featuredTemplateIds[0]}-large.webp`;
 

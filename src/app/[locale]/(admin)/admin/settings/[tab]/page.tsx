@@ -6,7 +6,6 @@ import { FormCard } from '@/shared/blocks/form';
 import {
   catalogFamilies,
   featuredTemplateIds,
-  heroResolutions,
   HOME_EDITORIAL_SETTING,
   HOME_HERO_SETTING,
   parseHeroTemplateIds,
@@ -85,8 +84,10 @@ export default async function SettingsPage({
     const catalog = await getTranslations('memeCatalog');
     const selection = settings.find((setting) => setting.name === HOME_HERO_SETTING)!;
     selection.title = t('homeHero.templates');
-    selection.options = Object.entries(heroResolutions).map(([id, resolution]) => ({
-      title: `${catalog(`items.${id}.name`)} · ${resolution}`,
+    // Every catalog template is automatically eligible — a newly added
+    // series page appears here without any manual whitelist edits.
+    selection.options = Object.values(catalogFamilies).map((id) => ({
+      title: catalog(`items.${id}.name`),
       value: id,
     }));
     const saved = parseHeroTemplateIds(configs[HOME_HERO_SETTING]);

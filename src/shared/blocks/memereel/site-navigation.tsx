@@ -11,9 +11,11 @@ const items = [
   { href: '/templates', key: 'templates' },
   { href: '/pricing', key: 'pricing' },
   { href: '/blog', key: 'blog' },
-  { href: '/ai-influencer', key: 'influencer' },
-  { href: '/ai-image-generator', key: 'imageGenerator' },
-  { href: '/ai-video-generator', key: 'videoGenerator' },
+  // Hidden for now: the influencer / image / video generator tools are not
+  // polished enough yet. Footer still links to them.
+  // { href: '/ai-influencer', key: 'influencer' },
+  // { href: '/ai-image-generator', key: 'imageGenerator' },
+  // { href: '/ai-video-generator', key: 'videoGenerator' },
   { href: '/activity/ai-tasks', key: 'activity' },
 ] as const;
 
