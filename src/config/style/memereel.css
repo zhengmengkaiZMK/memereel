@@ -281,6 +281,10 @@ html:has(.meme-site, .meme-admin, .meme-auth) {
 .meme-footer-support p { margin-bottom: .4rem; color: var(--meme-muted); font-size: .84rem; line-height: 1.6; }
 .meme-footer-support a { color: var(--meme-focus); font-size: .88rem; font-weight: 600; overflow-wrap: anywhere; }
 .meme-footer-bottom { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .7rem 1.2rem; border-top: 1px solid var(--meme-line); padding-top: .95rem; }
+.meme-footer-bottom-meta { display: flex; align-items: center; flex-wrap: wrap; gap: .7rem 1rem; min-width: 0; }
+.meme-footer-badge { display: inline-flex; align-items: center; }
+.meme-footer-badge img { height: 28px; width: auto; border-radius: 6px; opacity: .8; transition: opacity .15s ease; }
+.meme-footer-badge:hover img { opacity: 1; }
 .meme-footer-bottom nav { display: flex; flex-wrap: wrap; gap: .45rem 1.2rem; }
 .meme-footer small { color: var(--meme-muted); font-size: .8rem; }
 .meme-tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.6rem; }
@@ -1389,3 +1393,19 @@ html:has(.meme-site, .meme-admin, .meme-auth) {
 .meme-series-beats b { font-size: .9rem; }
 .meme-series-beats p { color: var(--meme-muted); font-size: .82rem; line-height: 1.6; }
 @media (max-width: 800px) { .meme-series-beats { grid-template-columns: 1fr; } }
+
+/* To Me My X-Men series page */
+.meme-series-meaning { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
+.meme-series-meaning > div { display: grid; gap: .35rem; padding: .85rem 1rem; background: var(--meme-inset); border: 1px solid var(--meme-line); border-radius: .55rem; }
+.meme-series-meaning h3 { margin: 0; font-size: .95rem; font-weight: 750; }
+.meme-series-meaning p { margin: 0; color: var(--meme-muted); font-size: .82rem; line-height: 1.6; }
+.meme-series-squad { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; }
+.meme-series-squad .meme-series-photo { display: grid; gap: .3rem; }
+.meme-series-squad .meme-series-photo img { width: 100%; height: auto; border-radius: .5rem; border: 1px solid var(--meme-line); background: var(--meme-paper); }
+.meme-series-squad .meme-series-photo span { color: var(--meme-muted); font-size: .74rem; line-height: 1.35; }
+.meme-series-result { margin: .8rem auto 0; max-width: 26rem; display: grid; gap: .4rem; }
+.meme-series-result .meme-sample-media { border-radius: .55rem; overflow: hidden; border: 1px solid var(--meme-accent); background: var(--meme-paper); }
+.meme-series-result .meme-sample-media video, .meme-series-result .meme-sample-media img { width: 100%; height: auto; display: block; }
+.meme-series-result figcaption { color: var(--meme-muted); font-size: .78rem; line-height: 1.45; }
+@media (max-width: 800px) { .meme-series-meaning { grid-template-columns: 1fr; } .meme-series-squad { grid-template-columns: 1fr 1fr 1fr; } }
+@media (max-width: 520px) { .meme-series-squad { grid-template-columns: 1fr 1fr; } }

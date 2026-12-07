@@ -24,6 +24,7 @@ import {
 import { TemplateStudio } from '@/shared/blocks/memereel/template-studio';
 import { ShakeItOffSeries } from '@/shared/blocks/memereel/series-shake-it-off';
 import { HeWannaPayFullPriceSeries } from '@/shared/blocks/memereel/series-he-wanna-pay';
+import { ToMeMyXMenSeries } from '@/shared/blocks/memereel/series-to-me-my-x-men';
 import { getLanguageAlternates, getMetadata } from '@/shared/lib/seo';
 
 type RouteProps = Readonly<{
@@ -82,6 +83,17 @@ export default async function TemplatePage({ params }: RouteProps) {
     const seriesCopy = getTemplateDetail(template.id, locale);
     return (
       <HeWannaPayFullPriceSeries
+        locale={locale}
+        template={template}
+        headline={seriesCopy.headline}
+        summary={seriesCopy.summary}
+      />
+    );
+  }
+  if (template.id === 'to-me-my-x-men') {
+    const seriesCopy = getTemplateDetail(template.id, locale);
+    return (
+      <ToMeMyXMenSeries
         locale={locale}
         template={template}
         headline={seriesCopy.headline}

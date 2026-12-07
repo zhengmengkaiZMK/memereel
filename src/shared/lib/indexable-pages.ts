@@ -19,6 +19,8 @@ export const indexableBlogArticles = [
   'why-the-shake-it-off-dance-went-viral',
   'make-a-he-wanna-pay-full-price-video',
   'why-the-he-wanna-pay-full-price-went-viral',
+  'make-a-to-me-my-x-men-video',
+  'why-the-to-me-my-x-men-trend-went-viral',
 ] as const;
 
 export function isIndexableBlogArticle(slug: string) {

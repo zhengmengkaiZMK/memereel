@@ -155,6 +155,7 @@ export default async function LocaleLayout({
         <link rel="icon" href={envConfigs.app_favicon} />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="legit-verify" content="legit-O3VdSwUBTL5wSBwFUNNtN6DwoXJJ" />
 
         {adsMetaTags}
         {adsHeadScripts}

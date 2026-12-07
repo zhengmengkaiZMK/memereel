@@ -138,6 +138,11 @@ export const relatedTemplateIds = {
     'window-peeper',
     'first-time-fancy-cafe',
   ],
+  'to-me-my-x-men': [
+    'he-wanna-pay-full-price',
+    'shake-it-off-dance',
+    'tiny-desk-outstanding',
+  ],
 } satisfies Record<TemplateId, readonly [TemplateId, TemplateId, TemplateId]>;
 
 // References for cultural and creative context. Social posts and view counts
@@ -199,6 +204,13 @@ export const contextSources: Partial<
     name: [
       'SNL · the Bubu Mobile sketch the chant came from, not licensed site footage',
       'SNL · Bubu Mobile 小品原出处，不是本站授权素材',
+    ],
+  },
+  'to-me-my-x-men': {
+    url: 'https://www.tiktok.com/@marvel/video/7711472095905058079',
+    name: [
+      'Marvel · the call clip from the final Doomsday trailer, not licensed site footage',
+      'Marvel · 《毁灭日》终极预告的集结片段，不是本站授权素材',
     ],
   },
 };

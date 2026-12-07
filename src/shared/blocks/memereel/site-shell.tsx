@@ -103,7 +103,25 @@ export async function SiteShell({ children }: { children: React.ReactNode }) {
             <a href={`mailto:${supportEmail}`}>{supportEmail}</a>
           </section>
           <div className="meme-footer-bottom">
-            <small>© {new Date().getFullYear()} MemeReel</small>
+            <div className="meme-footer-bottom-meta">
+              <small>© {new Date().getFullYear()} MemeReel</small>
+              <a
+                href="https://findly.tools/memereel?utm_source=memereel"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="meme-footer-badge"
+                aria-label="Featured on Findly.tools"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/media/badges/findly-tools-badge-dark.svg"
+                  alt="Featured on Findly.tools"
+                  width={89}
+                  height={28}
+                  loading="lazy"
+                />
+              </a>
+            </div>
             <nav aria-label={t('footer.legal')}>
               <Link href="/privacy-policy">{t('privacy')}</Link>
               <Link href="/terms-of-service">{t('terms')}</Link>

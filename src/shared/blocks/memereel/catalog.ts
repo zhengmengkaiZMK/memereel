@@ -312,6 +312,14 @@ const templates = [
     prompt:
       'Two salesmen in matching royal-blue polo shirts celebrate in a bright phone store because a customer just agreed to pay full price. They seize each other\'s hands, drop into a squat and dance while chanting the chorus, ending on a triumphant pose in front of the phone-wall display.',
   },
+  {
+    id: 'to-me-my-x-men',
+    category: 'cinematic',
+    duration: 15,
+    aspectRatio: '16:9',
+    prompt:
+      'A person lifts two fingers to their temple and makes the call while smoke drifts behind them. The camera whips through the haze and one teammate after another turns and runs into formation, each holding their pose for about a second, ending on the assembled team. Keep the trailer battle setting and the original sound.',
+  },
 ] as const satisfies readonly {
   id: string;
   category: Category;
@@ -421,7 +429,10 @@ export function resolveEditorialPicks(
 // (viral_family_video_slots_N_<family>). Templates omitted here take 1 photo.
 const photoUploads: Record<
   string,
-  { slots: 1 | 2 | 3 | 4; labels: readonly (readonly [string, string])[] }
+  {
+    slots: 1 | 2 | 3 | 4 | 5 | 6 | 7;
+    labels: readonly (readonly [string, string])[];
+  }
 > = {
   'never-let-her-pay': {
     slots: 2,
@@ -507,6 +518,18 @@ const photoUploads: Record<
     labels: [
       ['Salesman 1', '销售员 1'],
       ['Salesman 2', '销售员 2'],
+    ],
+  },
+  'to-me-my-x-men': {
+    slots: 7,
+    labels: [
+      ['Makes the call', '发号者'],
+      ['First to arrive', '第一个到场'],
+      ['Second in', '第二个到场'],
+      ['Third in', '第三个到场'],
+      ['Fourth in', '第四个到场'],
+      ['Fifth in', '第五个到场'],
+      ['Last one in', '压轴到场'],
     ],
   },
   'wassup-in-a-minute': {
