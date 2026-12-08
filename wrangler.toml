@@ -1,7 +1,7 @@
 name = "memereel"
 main = ".open-next/worker.js"
 compatibility_date = "2025-03-01"
-compatibility_flags = ["nodejs_compat"]
+compatibility_flags = ["nodejs_compat", "fetch_redirect_error"]
 upload_source_maps = false
 # next-themes serializes its initialization function into an inline script.
 # An esbuild function-name helper would only exist in the Worker bundle.

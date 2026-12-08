@@ -37,8 +37,10 @@ export async function createFalCdnToken(apiKey: string): Promise<string> {
       signal: AbortSignal.timeout(8000),
     }
   );
-  if (!response.ok)
-    throw new Error(`fal storage token HTTP ${response.status}`);
+  if (!response.ok) {
+    const detail = (await response.text().catch(() => '')).slice(0, 200);
+    throw new Error(`fal storage token HTTP ${response.status}: ${detail}`);
+  }
   const { token } = (await response.json()) as { token?: string };
   if (!token) throw new Error('fal storage token is missing');
   return token;
@@ -86,6 +88,8 @@ export async function falVideoResponse(
       cached?.token === token
     ) {
       cached = undefined;
+    } else if (response.status === 401 || response.status === 403) {
+      console.error(`[fal-video] cdn ${response.status} after fresh token for ${file.host}${file.pathname}`);
     }
     return response;
   };

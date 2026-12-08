@@ -9,6 +9,7 @@ import { createAITask, NewAITask } from '@/shared/models/ai_task';
 import { getRemainingCredits } from '@/shared/models/credit';
 import { getUserInfo } from '@/shared/models/user';
 import { getAIService } from '@/shared/services/ai';
+import { resignReferenceUrl } from '@/shared/services/private-uploads';
 import { getVideoGenerationCost, getOmniVideoCost, getFalReferenceVideoCost, getFalWanReferenceVideoCost, getFalKlingV4VideoCost } from '@/shared/lib/video-cost';
 import { falVideoTaskResponse } from '@/shared/services/private-fal-videos';
 
@@ -511,6 +512,34 @@ export async function POST(request: Request) {
     }
 
     const callbackUrl = `${envConfigs.app_url}/api/ai/notify/${provider}`;
+
+    // Reference materials must stay publicly fetchable for the whole life of
+    // the upstream job. Our signed storage URLs carry a short expiry that is
+    // minted at upload time — by the time the job runs (queued task, retry,
+    // or the admin reference video stored days earlier) they can already be
+    // expired and fal rejects the whole input with a 422. Re-sign every
+    // /api/storage/reference/ URL right before submission with a fresh 24h
+    // window; other (public R2 / external) URLs pass through unchanged.
+    const referenceResignLifetime = 24 * 60 * 60;
+    const resignAll = async (urls: unknown): Promise<unknown> =>
+      Array.isArray(urls)
+        ? Promise.all(
+            urls.map((u) =>
+              typeof u === 'string'
+                ? resignReferenceUrl(u, referenceResignLifetime)
+                : u
+            )
+          )
+        : urls;
+    if (options && typeof options === 'object') {
+      for (const key of ['image_input', 'video_input', 'audio_input', 'image_urls', 'video_urls', 'audio_urls']) {
+        if (Array.isArray((options as Record<string, unknown>)[key])) {
+          (options as Record<string, unknown>)[key] = await resignAll(
+            (options as Record<string, unknown>)[key]
+          );
+        }
+      }
+    }
 
     const params: any = {
       mediaType,

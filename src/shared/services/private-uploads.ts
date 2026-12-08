@@ -51,6 +51,29 @@ async function signedReferenceUrl(id: string, lifetimeSeconds: number) {
   return url.href;
 }
 
+/**
+ * Re-sign a stored-reference URL with a fresh expiry. Upstream model
+ * providers (fal etc.) fetch these URLs when the job runs, so URLs minted
+ * at upload time may already be expired by then — especially the admin
+ * reference video whose URL lives in the config table indefinitely.
+ * Non-reference URLs (public R2, external hosts) pass through unchanged.
+ */
+export async function resignReferenceUrl(
+  url: string,
+  lifetimeSeconds: number
+): Promise<string> {
+  try {
+    const parsed = new URL(url);
+    const match = /^\/api\/storage\/reference\/([a-f0-9-]{36}\.(?:jpg|png|webp|mp4|mov|webm))$/.exec(
+      parsed.pathname
+    );
+    if (!match) return url;
+    return await signedReferenceUrl(match[1], lifetimeSeconds);
+  } catch {
+    return url;
+  }
+}
+
 export async function uploadPrivateReference(
   bucket: PrivateImageBucket,
   file: File,

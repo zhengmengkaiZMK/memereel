@@ -79,6 +79,9 @@ async function handle(
     }
     if (!upstream.ok) {
       await upstream.body?.cancel();
+      console.error(
+        `[fal-video] upstream ${upstream.status} for task ${id} from ${new URL(url).host}`
+      );
       return empty(upstream.status === 404 ? 404 : 502);
     }
 
@@ -115,7 +118,11 @@ async function handle(
       return new Response(bytes, { status: 206, headers });
     }
     return new Response(bytes, { status: 200, headers });
-  } catch {
+  } catch (error) {
+    console.error(
+      `[fal-video] proxy exception for task ${id}:`,
+      error instanceof Error ? error.message : error
+    );
     return empty(502);
   }
 }
