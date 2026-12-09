@@ -42,7 +42,22 @@ function familyFromOptions(options: string | null) {
 export async function ensureVideoShare(task: ShareTask, templateHint?: string) {
   if (task.mediaType !== 'video' || task.status !== 'success' || task.deletedAt) return null;
   const [existing] = await db().select().from(videoShare).where(eq(videoShare.taskId, task.id)).limit(1);
-  if (existing) return existing;
+  if (existing) {
+    const hinted = templateFromFamily(templateHint || '');
+    if (hinted && !existing.templateId) {
+      await db()
+        .update(videoShare)
+        .set({
+          templateId: hinted.id,
+          templateName: hinted.name,
+          templateSlug: hinted.slug,
+          updatedAt: new Date(),
+        })
+        .where(eq(videoShare.id, existing.id));
+      return { ...existing, templateId: hinted.id, templateName: hinted.name, templateSlug: hinted.slug };
+    }
+    return existing;
+  }
 
   const stored = familyFromOptions(task.options);
   const family = stored.family || templateHint || '';

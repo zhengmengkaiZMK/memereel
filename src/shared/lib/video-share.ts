@@ -1,9 +1,9 @@
 import catalog from '@/config/locale/messages/en/memeCatalog.json';
 
 import { templateSlugs, type TemplateId } from '@/shared/blocks/memereel/catalog';
-import { detectDevice, detectInAppBrowser, SHARE_COOKIE } from '@/shared/lib/share-browser';
+import { detectDevice, detectInAppBrowser, shareIntro, SHARE_COOKIE } from '@/shared/lib/share-browser';
 
-export { detectDevice, detectInAppBrowser, SHARE_COOKIE };
+export { detectDevice, detectInAppBrowser, shareIntro, SHARE_COOKIE };
 
 export const SHARE_COOKIE_DAYS = 30;
 
@@ -26,8 +26,6 @@ export const SHARE_EVENTS = [
 export type ShareEventName = (typeof SHARE_EVENTS)[number];
 
 const SHARE_ID_ALPHABET = 'abcdefghijkmnopqrstuvwxyz23456789';
-const COPY_TEMPLATE =
-  'I turned my own photo into a {template_name} meme video 😂 Now make your own version with your photo 👇';
 
 export function createShareId() {
   const bytes = new Uint8Array(12);
@@ -59,8 +57,7 @@ export function templateFromFamily(family: string) {
 }
 
 export function shareCopy(templateName: string) {
-  const name = templateName.trim() || 'meme';
-  return COPY_TEMPLATE.replaceAll('{template_name}', name).replaceAll('{brand}', 'MemeReel');
+  return shareIntro(templateName).copy;
 }
 
 export function sharePageUrl(origin: string, shareId: string, channel?: string) {

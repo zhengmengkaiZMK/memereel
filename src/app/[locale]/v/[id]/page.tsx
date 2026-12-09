@@ -4,6 +4,8 @@ import { CANONICAL_SITE_ORIGIN } from '@/config/site-url';
 import { findAITaskById } from '@/shared/models/ai_task';
 import { findShareById } from '@/shared/models/video-share';
 import { ShareVideoPage } from '@/shared/blocks/share/share-view';
+import { BrandMark } from '@/shared/blocks/memereel/brand-mark';
+import { shareIntro } from '@/shared/lib/share-browser';
 import { isShareId, normalizeChannel, templateFromFamily } from '@/shared/lib/video-share';
 
 export const dynamic = 'force-dynamic';
@@ -24,16 +26,14 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { id } = await params;
   const share = await loadShare(id);
-  const name = share?.templateName || 'meme';
+  const intro = shareIntro(share?.templateName || '');
   const origin = CANONICAL_SITE_ORIGIN;
   const pageUrl = `${origin}/v/${id}`;
   const image = share?.templateId
     ? `${origin}/media/templates/${share.templateId}-large.webp`
     : `${origin}/api/share/${id}/card`;
-  const title = share ? `I made my own ${name} meme video 😂` : 'This video is no longer available.';
-  const description = share
-    ? 'Made with my own photo on MemeReel. Tap to watch and make your own version.'
-    : 'This video is no longer available.';
+  const title = share ? `${intro.title} on MemeReel` : 'This video is no longer available.';
+  const description = share ? intro.lead : 'This video is no longer available.';
   return {
     title,
     description,
@@ -68,7 +68,10 @@ export default async function PublicSharePage({
   if (!share) {
     return (
       <main className="meme-share-page">
-        <a className="meme-share-brand" href="/">MemeReel</a>
+        <a className="meme-brand meme-share-brand" href="/">
+          <BrandMark className="meme-brand-mark" />
+          <span>Meme<span className="meme-brand-accent">Reel</span></span>
+        </a>
         <h1>This video is no longer available.</h1>
         <a className="meme-share-cta" href="/templates">Make your own meme video</a>
       </main>
@@ -82,7 +85,6 @@ export default async function PublicSharePage({
       templateName={share.templateName || 'meme'}
       templatePath={template?.path || '/templates'}
       aspectRatio={share.aspectRatio}
-      brand="MemeReel"
     />
   );
 }

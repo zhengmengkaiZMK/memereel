@@ -30,6 +30,8 @@ test('unknown channels become direct and copy uses the template name', () => {
   assert.equal(normalizeChannel('nope'), 'direct');
   assert.equal(normalizeChannel(''), 'direct');
   assert.match(shareCopy('Pimpwalk Entrance'), /Pimpwalk Entrance/);
+  assert.match(shareCopy('Pimpwalk Entrance'), /MemeReel/);
+  assert.doesNotMatch(shareCopy('meme'), /meme video/i);
   assert.equal(sharePageUrl('https://www.memereel.io', 'abcdefghij23', 'wa'), 'https://www.memereel.io/v/abcdefghij23?s=wa');
   assert.equal(sharePageUrl('https://www.memereel.io', 'abcdefghij23').includes('?'), false);
 });

@@ -1427,8 +1427,15 @@ html:has(.meme-site, .meme-admin, .meme-auth) {
 .meme-share-bar h3,
 .meme-share-page h1 {
   margin: 0;
+  line-height: 1.25;
+}
+
+.meme-share-bar h3 {
   font-size: 1rem;
-  line-height: 1.35;
+}
+
+.meme-share-page h1 {
+  font-size: 1.45rem;
 }
 
 .meme-share-primary,
@@ -1488,18 +1495,39 @@ html:has(.meme-site, .meme-admin, .meme-auth) {
   border-radius: .45rem;
 }
 
+html:has(.meme-share-page),
+html:has(.meme-share-page) body {
+  background: #101015;
+  color: #f6f5f2;
+}
+
 .meme-share-page {
   display: grid;
   gap: .85rem;
-  width: min(100%, 32rem);
+  justify-items: center;
+  width: min(100% - 2rem, 32rem);
+  min-height: 100vh;
   margin: 0 auto;
-  padding: 1.2rem 1rem 3rem;
+  padding: 1.2rem 0 3rem;
+  color: #f6f5f2;
+}
+
+.meme-share-page > * {
+  width: 100%;
 }
 
 .meme-share-brand {
-  font-weight: 800;
-  color: var(--meme-accent);
+  width: auto;
+  justify-self: start;
+  color: #f6f5f2;
   text-decoration: none;
+}
+
+.meme-share-lead {
+  margin: 0;
+  color: #d9d6df;
+  font-size: 1rem;
+  line-height: 1.55;
 }
 
 .meme-share-player {
@@ -1528,9 +1556,9 @@ html:has(.meme-site, .meme-admin, .meme-auth) {
 }
 
 .meme-share-download {
-  background: transparent;
-  color: var(--meme-ink);
-  border: 1px solid var(--meme-line);
+  background: #22212a;
+  color: #f6f5f2;
+  border: 1px solid #f6f5f2;
 }
 
 .meme-share-page footer a {

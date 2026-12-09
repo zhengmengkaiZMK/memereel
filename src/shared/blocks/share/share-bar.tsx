@@ -17,7 +17,6 @@ const PRIMARY = [
   { id: 'cp', label: 'Copy', mark: '🔗' },
   { id: 'sms', label: 'Messages', mark: '💬' },
   { id: 'more', label: 'Share', mark: '📤' },
-  { id: 'img', label: 'Story pic', mark: '🖼' },
 ] as const;
 
 const SECONDARY = [
@@ -55,35 +54,6 @@ async function copyText(value: string) {
   }
 }
 
-async function storyFile(templateName: string) {
-  const canvas = document.createElement('canvas');
-  canvas.width = 1080;
-  canvas.height = 1920;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return null;
-  ctx.fillStyle = '#101015';
-  ctx.fillRect(0, 0, 1080, 1920);
-  const video = document.querySelector<HTMLVideoElement>('.meme-share-player video, .gp-video video');
-  if (video && video.videoWidth > 0) {
-    try {
-      const scale = Math.min(920 / video.videoWidth, 1280 / video.videoHeight);
-      const width = video.videoWidth * scale;
-      const height = video.videoHeight * scale;
-      ctx.drawImage(video, (1080 - width) / 2, 180, width, height);
-    } catch {
-      // A cross-origin frame cannot be copied. The card still carries the name.
-    }
-  }
-  ctx.fillStyle = '#d6ff4a';
-  ctx.font = '700 64px sans-serif';
-  ctx.fillText(templateName.slice(0, 28), 72, 1620);
-  ctx.fillStyle = '#f6f5f2';
-  ctx.font = '36px sans-serif';
-  ctx.fillText('Made on MemeReel', 72, 1700);
-  const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'));
-  return blob ? new File([blob], 'memereel-story.png', { type: 'image/png' }) : null;
-}
-
 export function VideoShareBar({
   taskId,
   templateFamily,
@@ -98,7 +68,6 @@ export function VideoShareBar({
   const [info, setInfo] = useState<ShareInfo | null>(preset ?? null);
   const [notice, setNotice] = useState('');
   const [manualLink, setManualLink] = useState('');
-  const [posterUrl, setPosterUrl] = useState('');
   const inApp = typeof navigator !== 'undefined' && detectInAppBrowser(navigator.userAgent);
 
   useEffect(() => {
@@ -166,32 +135,6 @@ export function VideoShareBar({
     }
   };
 
-  const onStory = async () => {
-    const url = withChannel(info.url, 'img');
-    report('img');
-    const file = await storyFile(info.templateName);
-    if (!file) {
-      setNotice('Story pic is unavailable in this browser.');
-      return;
-    }
-    const preview = URL.createObjectURL(file);
-    if (inApp || !navigator.share) {
-      setPosterUrl(preview);
-      setManualLink(url);
-      setNotice('Press and hold the picture to save it.');
-      return;
-    }
-    try {
-      const payload = { title: info.templateName, text: `${info.copy} ${url}`, files: [file] };
-      if (navigator.canShare?.(payload)) await navigator.share(payload);
-      else await navigator.share({ title: info.templateName, text: info.copy, url });
-    } catch (error) {
-      if (error instanceof DOMException && error.name === 'AbortError') return;
-      setPosterUrl(preview);
-      setNotice('Press and hold the picture to save it.');
-    }
-  };
-
   const onChannel = (channel: string) => {
     const url = withChannel(info.url, channel);
     report(channel);
@@ -203,8 +146,8 @@ export function VideoShareBar({
   };
 
   return (
-    <section className="meme-share-bar" aria-label="Share your meme video">
-      <h3>Share your meme video</h3>
+    <section className="meme-share-bar" aria-label="Send this video to a friend">
+      <h3>Send it to a friend</h3>
       <div className="meme-share-primary">
         {PRIMARY.map((item) => (
           <button
@@ -214,7 +157,6 @@ export function VideoShareBar({
               if (item.id === 'cp') void onCopy('cp');
               if (item.id === 'sms') onMessages();
               if (item.id === 'more') void onShare();
-              if (item.id === 'img') void onStory();
             }}
           >
             <span aria-hidden="true">{item.mark}</span> {item.label}
@@ -228,7 +170,6 @@ export function VideoShareBar({
       </div>
       {notice && <p className="meme-share-notice">{notice}</p>}
       {manualLink && <input className="meme-share-link" readOnly value={manualLink} onFocus={(event) => event.currentTarget.select()} />}
-      {posterUrl && <img className="meme-share-poster" src={posterUrl} alt={`${info.templateName} story picture`} />}
       {page === 'result' && (
         <button
           className="meme-share-stop"

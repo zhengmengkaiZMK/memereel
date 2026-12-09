@@ -2,8 +2,9 @@
 
 import { useEffect, useRef, useState } from 'react';
 
+import { BrandMark } from '@/shared/blocks/memereel/brand-mark';
 import { VideoShareBar } from '@/shared/blocks/share/share-bar';
-import { detectInAppBrowser } from '@/shared/lib/share-browser';
+import { detectInAppBrowser, shareIntro } from '@/shared/lib/share-browser';
 
 export function ShareVideoPage({
   shareId,
@@ -11,19 +12,18 @@ export function ShareVideoPage({
   templateName,
   templatePath,
   aspectRatio,
-  brand,
 }: {
   shareId: string;
   channel: string;
   templateName: string;
   templatePath: string;
   aspectRatio: string;
-  brand: string;
 }) {
   const [notice, setNotice] = useState('');
   const played = useRef(false);
   const inApp = typeof navigator !== 'undefined' && detectInAppBrowser(navigator.userAgent);
   const portrait = aspectRatio === '9:16' || aspectRatio === '3:4';
+  const intro = shareIntro(templateName);
   const makeHref = `${templatePath}?from=share&sid=${encodeURIComponent(shareId)}&s=${encodeURIComponent(channel)}`;
   const media = `/api/share/${shareId}/media`;
 
@@ -38,7 +38,10 @@ export function ShareVideoPage({
 
   return (
     <main className="meme-share-page">
-      <a className="meme-share-brand" href="/">{brand}</a>
+      <a className="meme-brand meme-share-brand" href="/">
+        <BrandMark className="meme-brand-mark" />
+        <span>Meme<span className="meme-brand-accent">Reel</span></span>
+      </a>
       <div className="meme-share-player" data-aspect={portrait ? '9:16' : 'wide'}>
         <video
           src={media}
@@ -58,7 +61,8 @@ export function ShareVideoPage({
           }}
         />
       </div>
-      <h1>Made with the {templateName} template on {brand}</h1>
+      <h1>{intro.title}</h1>
+      <p className="meme-share-lead">{intro.lead}</p>
       <a
         className="meme-share-cta"
         href={makeHref}
@@ -102,7 +106,7 @@ export function ShareVideoPage({
           shareId,
           enabled: true,
           templateName,
-          copy: `I turned my own photo into a ${templateName} meme video 😂 Now make your own version with your photo 👇`,
+          copy: intro.copy,
           url: typeof window === 'undefined' ? `/v/${shareId}` : `${window.location.origin}/v/${shareId}`,
           makePath: templatePath,
         }}
