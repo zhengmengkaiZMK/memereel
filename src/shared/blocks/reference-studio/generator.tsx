@@ -422,6 +422,41 @@ export function TemplateGenerator({
     void poll();
     return () => { cancelled = true; clearTimeout(timer); };
   }, [task, zh]);
+  // Owner-only replay of one finished video. It reads the saved result and does
+  // not start a generation or charge credits. Anyone without this exact link
+  // keeps the normal template page.
+  useEffect(() => {
+    if (template.id !== 'to-me-my-x-men' || typeof window === 'undefined') return;
+    const requested = new URLSearchParams(window.location.search).get('resultTask');
+    if (requested !== '000a20f4-a9cf-4c87-adbe-bccc64b6cc8e') return;
+    let cancelled = false;
+    void (async () => {
+      try {
+        const response = await fetch('/api/ai/query', {
+          method: 'POST',
+          credentials: 'include',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ taskId: requested }),
+        });
+        const payload = await response.json();
+        if (cancelled) return;
+        const data = payload?.data;
+        const taskInfo = typeof data?.taskInfo === 'string' ? data.taskInfo : JSON.stringify(data?.taskInfo || {});
+        const taskResult = typeof data?.taskResult === 'string' ? data.taskResult : null;
+        const video = [...urls(taskInfo), ...urls(taskResult)][0];
+        if (!response.ok || payload?.code !== 0 || data?.status !== 'success' || !video) {
+          setError(text('Sign in with the account that made this video, then reload this page.', '请用生成这条视频的账号登录后再刷新本页。'));
+          return;
+        }
+        setShareTaskId(requested);
+        setResult(video);
+        document.getElementById('generator')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } catch {
+        if (!cancelled) setError(text('This saved video could not be loaded.', '这条已生成的视频暂时无法加载。'));
+      }
+    })();
+    return () => { cancelled = true; };
+  }, [template.id, zh]);
   async function upload(file: File | undefined, index: number) {
     if (!file) return;
     if (!user) { track('signup_wall', { template: family, surface: 'upload' }); onOpenChange(false); setIsShowSignModal(true); return; }
