@@ -29,8 +29,10 @@ export async function generateMetadata({
   const intro = shareIntro(share?.templateName || '');
   const origin = CANONICAL_SITE_ORIGIN;
   const pageUrl = `${origin}/v/${id}`;
+  // JPEG, not WebP. WhatsApp, iMessage and X drop WebP covers, and they also
+  // skip the picture when og:video points at a file they cannot preview.
   const image = share?.templateId
-    ? `${origin}/media/templates/${share.templateId}-large.webp`
+    ? `${origin}/media/templates/${share.templateId}-cover.jpg`
     : `${origin}/api/share/${id}/card`;
   const title = share ? `${intro.title} on MemeReel` : 'This video is no longer available.';
   const description = share ? intro.lead : 'This video is no longer available.';
@@ -43,13 +45,12 @@ export async function generateMetadata({
           title,
           description,
           url: pageUrl,
-          type: 'video.other',
-          images: [{ url: image }],
-          videos: [{ url: `${origin}/api/share/${id}/media` }],
+          type: 'website',
+          images: [{ url: image, secureUrl: image, type: 'image/jpeg', alt: title }],
         }
       : undefined,
     twitter: share
-      ? { card: 'summary_large_image', title, description, images: [image] }
+      ? { card: 'summary_large_image', title, description, images: [{ url: image, alt: title }] }
       : undefined,
   };
 }
