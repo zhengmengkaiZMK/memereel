@@ -5,6 +5,7 @@ import { aiTask } from '@/config/db/schema';
 import { AITaskStatus } from '@/extensions/ai';
 import { verifyFalWebhook } from '@/extensions/ai/fal-webhook';
 import { updateAITaskById } from '@/shared/models/ai_task';
+import { ensureVideoShare, safeShareWork } from '@/shared/models/video-share';
 
 async function findTaskByProviderId(taskId: string, provider: string) {
   const [task] = await db()
@@ -78,6 +79,9 @@ export async function POST(
       taskResult: payload ? JSON.stringify(payload) : null,
       creditId: task.creditId,
     });
+    if (succeeded && task.mediaType === 'video') {
+      await safeShareWork(() => ensureVideoShare({ ...task, status, taskResult: payload ? JSON.stringify(payload) : null }).then(() => undefined));
+    }
 
     return Response.json({ ok: true });
   } catch (error: any) {

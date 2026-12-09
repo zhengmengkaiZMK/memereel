@@ -96,6 +96,8 @@ export async function middleware(request: NextRequest, event: NextFetchEvent) {
     pathWithoutLocale === '/subscribe' ||
     pathWithoutLocale.startsWith('/subscribe/');
 
+  const isSharePage = pathWithoutLocale === '/v' || pathWithoutLocale.startsWith('/v/');
+
   // Only check authentication for admin routes
   if (
     pathWithoutLocale.startsWith('/admin') ||
@@ -134,7 +136,7 @@ export async function middleware(request: NextRequest, event: NextFetchEvent) {
 
   // Remove Set-Cookie from public pages to allow caching
   // We exclude admin, settings, activity, and auth pages from this behavior
-  if (!isPrivate && !isPersonalized) {
+  if (!isPrivate && !isPersonalized && !isSharePage) {
     intlResponse.headers.delete('Set-Cookie');
 
     // Public marketing HTML follows the 300-second revalidation window.
@@ -148,7 +150,12 @@ export async function middleware(request: NextRequest, event: NextFetchEvent) {
     intlResponse.headers.set('Cloudflare-CDN-Cache-Control', cacheControl);
   }
 
-  if (isPrivate) intlResponse.headers.set('X-Robots-Tag', 'noindex, nofollow');
+  if (isPrivate || isSharePage) intlResponse.headers.set('X-Robots-Tag', 'noindex, nofollow');
+  if (isSharePage) {
+    intlResponse.headers.set('Cache-Control', 'private, no-store');
+    intlResponse.headers.set('CDN-Cache-Control', 'no-store');
+    intlResponse.headers.set('Cloudflare-CDN-Cache-Control', 'no-store');
+  }
 
   // For all other routes (including /, /sign-in, /sign-up, /sign-out), just return the intl response
   return intlResponse;

@@ -122,6 +122,27 @@ export async function getPaymentService(
 /**
  * handle checkout success
  */
+async function recordSharePurchase(order: Order) {
+  const { safeShareWork, attributionFromCookie, hasShareEvent, recordShareEvent } = await import('@/shared/models/video-share');
+  const { SHARE_COOKIE } = await import('@/shared/lib/video-share');
+  const { cookies } = await import('next/headers');
+  await safeShareWork(async () => {
+    const attr = attributionFromCookie((await cookies()).get(SHARE_COOKIE)?.value);
+    if (!attr || !order.userId || !order.orderNo) return;
+    const page = `order:${order.orderNo}`;
+    if (await hasShareEvent(attr.shareId, 'purchase_from_share', attr.visitorId, page)) return;
+    await recordShareEvent({
+      shareId: attr.shareId,
+      event: 'purchase_from_share',
+      channel: attr.channel,
+      visitorId: attr.visitorId,
+      userId: order.userId,
+      amount: order.amount,
+      page,
+    });
+  });
+}
+
 export async function handleCheckoutSuccess({
   order,
   session,
@@ -252,6 +273,7 @@ export async function handleCheckoutSuccess({
       newSubscription,
       newCredit,
     });
+    await recordSharePurchase(order);
   } else if (
     session.paymentStatus === PaymentStatus.FAILED ||
     session.paymentStatus === PaymentStatus.CANCELED
@@ -389,6 +411,7 @@ export async function handlePaymentSuccess({
       newSubscription,
       newCredit,
     });
+    await recordSharePurchase(order);
   } else {
     throw new Error('unknown payment status');
   }

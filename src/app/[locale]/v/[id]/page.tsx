@@ -1,0 +1,88 @@
+import type { Metadata } from 'next';
+
+import { CANONICAL_SITE_ORIGIN } from '@/config/site-url';
+import { findAITaskById } from '@/shared/models/ai_task';
+import { findShareById } from '@/shared/models/video-share';
+import { ShareVideoPage } from '@/shared/blocks/share/share-view';
+import { isShareId, normalizeChannel, templateFromFamily } from '@/shared/lib/video-share';
+
+export const dynamic = 'force-dynamic';
+
+async function loadShare(id: string) {
+  if (!isShareId(id)) return null;
+  const share = await findShareById(id);
+  if (!share?.enabled) return null;
+  const task = await findAITaskById(share.taskId);
+  if (!task || task.deletedAt || task.status !== 'success' || task.mediaType !== 'video') return null;
+  return share;
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  const share = await loadShare(id);
+  const name = share?.templateName || 'meme';
+  const origin = CANONICAL_SITE_ORIGIN;
+  const pageUrl = `${origin}/v/${id}`;
+  const image = share?.templateId
+    ? `${origin}/media/templates/${share.templateId}-large.webp`
+    : `${origin}/api/share/${id}/card`;
+  const title = share ? `I made my own ${name} meme video 😂` : 'This video is no longer available.';
+  const description = share
+    ? 'Made with my own photo on MemeReel. Tap to watch and make your own version.'
+    : 'This video is no longer available.';
+  return {
+    title,
+    description,
+    robots: { index: false, follow: false },
+    openGraph: share
+      ? {
+          title,
+          description,
+          url: pageUrl,
+          type: 'video.other',
+          images: [{ url: image }],
+          videos: [{ url: `${origin}/api/share/${id}/media` }],
+        }
+      : undefined,
+    twitter: share
+      ? { card: 'summary_large_image', title, description, images: [image] }
+      : undefined,
+  };
+}
+
+export default async function PublicSharePage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ id: string }>;
+  searchParams: Promise<{ s?: string }>;
+}) {
+  const { id } = await params;
+  const query = await searchParams;
+  const share = isShareId(id) ? await loadShare(id) : null;
+  const channel = normalizeChannel(query.s);
+  if (!share) {
+    return (
+      <main className="meme-share-page">
+        <a className="meme-share-brand" href="/">MemeReel</a>
+        <h1>This video is no longer available.</h1>
+        <a className="meme-share-cta" href="/templates">Make your own meme video</a>
+      </main>
+    );
+  }
+  const template = templateFromFamily(share.templateId.replaceAll('-', '_'));
+  return (
+    <ShareVideoPage
+      shareId={share.id}
+      channel={channel}
+      templateName={share.templateName || 'meme'}
+      templatePath={template?.path || '/templates'}
+      aspectRatio={share.aspectRatio}
+      brand="MemeReel"
+    />
+  );
+}

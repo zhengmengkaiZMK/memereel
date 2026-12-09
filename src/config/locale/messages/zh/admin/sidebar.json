@@ -29,6 +29,11 @@
           "icon": "Brain"
         },
         {
+          "title": "分享数据",
+          "url": "/admin/shares",
+          "icon": "Share2"
+        },
+        {
           "title": "AI 对话",
           "url": "/admin/chats",
           "icon": "MessageCircle"

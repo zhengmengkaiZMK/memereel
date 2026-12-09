@@ -3,10 +3,21 @@ import {
   findAITaskById,
   UpdateAITask,
   updateAITaskById,
+  type AITask,
 } from '@/shared/models/ai_task';
 import { getUserInfo } from '@/shared/models/user';
 import { getAIService } from '@/shared/services/ai';
 import { falVideoTaskResponse, isFalVideoTask } from '@/shared/services/private-fal-videos';
+import { ensureVideoShare, safeShareWork } from '@/shared/models/video-share';
+
+async function respond(task: AITask) {
+  if (task.mediaType === 'video' && task.status === 'success' && !task.deletedAt) {
+    await safeShareWork(async () => {
+      await ensureVideoShare(task);
+    });
+  }
+  return falVideoTaskResponse(task);
+}
 
 export async function POST(req: Request) {
   try {
@@ -33,11 +44,11 @@ export async function POST(req: Request) {
       if (['failed', 'canceled'].includes(task.status) && task.creditId) {
         await updateAITaskById(task.id, { status: task.status, creditId: task.creditId });
       }
-      return falVideoTaskResponse(task);
+      return respond(task);
     }
 
     if (isFalVideoTask(task) && task.status === 'success') {
-      return falVideoTaskResponse(task);
+      return respond(task);
     }
 
     const aiService = await getAIService();
@@ -76,7 +87,7 @@ export async function POST(req: Request) {
     task.taskInfo = updateAITask.taskInfo || null;
     task.taskResult = updateAITask.taskResult || null;
 
-    return falVideoTaskResponse(task);
+    return respond(task);
   } catch (e: any) {
     console.log('ai query failed', e);
     return respErr(e.message);

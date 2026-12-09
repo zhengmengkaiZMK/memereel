@@ -600,3 +600,55 @@ export const chatMessage = table(
     index('idx_chat_message_user_id').on(table.userId, table.status),
   ]
 );
+
+export const videoShare = table(
+  'video_share',
+  {
+    id: text('id').primaryKey(),
+    taskId: text('task_id').notNull().unique(),
+    userId: text('user_id').notNull(),
+    templateId: text('template_id').notNull().default(''),
+    templateName: text('template_name').notNull().default(''),
+    templateSlug: text('template_slug').notNull().default(''),
+    aspectRatio: text('aspect_ratio').notNull().default(''),
+    enabled: integer('enabled', { mode: 'boolean' }).notNull().default(true),
+    createdAt: integer('created_at', { mode: 'timestamp_ms' })
+      .default(sqliteNowMs)
+      .notNull(),
+    updatedAt: integer('updated_at', { mode: 'timestamp_ms' })
+      .default(sqliteNowMs)
+      .$onUpdate(() => new Date())
+      .notNull(),
+  },
+  (table) => [
+    index('idx_video_share_user').on(table.userId),
+    index('idx_video_share_template').on(table.templateId),
+  ]
+);
+
+export const shareEvent = table(
+  'share_event',
+  {
+    id: text('id').primaryKey(),
+    shareId: text('share_id').notNull(),
+    event: text('event').notNull(),
+    channel: text('channel').notNull().default('direct'),
+    visitorId: text('visitor_id').notNull().default(''),
+    userId: text('user_id').notNull().default(''),
+    templateId: text('template_id').notNull().default(''),
+    page: text('page').notNull().default(''),
+    device: text('device').notNull().default(''),
+    inApp: integer('in_app', { mode: 'boolean' }).notNull().default(false),
+    referrer: text('referrer').notNull().default(''),
+    credits: integer('credits').notNull().default(0),
+    amount: integer('amount').notNull().default(0),
+    createdAt: integer('created_at', { mode: 'timestamp_ms' })
+      .default(sqliteNowMs)
+      .notNull(),
+  },
+  (table) => [
+    index('idx_share_event_created').on(table.createdAt),
+    index('idx_share_event_share').on(table.shareId, table.event),
+    index('idx_share_event_visitor').on(table.visitorId, table.event),
+  ]
+);

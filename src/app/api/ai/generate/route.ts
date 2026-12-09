@@ -1,3 +1,5 @@
+import { cookies } from 'next/headers';
+
 import { envConfigs } from '@/config';
 import { AIMediaType } from '@/extensions/ai';
 import { getRelayModels, getTaskRelayModels, getFalReferenceModel, getFalWanReferenceModel, getFalKlingV4ReferenceModel, getFalHappyWanReferenceModel, getBaiduSeedanceModel, BAIDU_SEEDANCE_MODEL, FAL_KLING_REFERENCE_DEFAULT_MODEL, FAL_WAN_REFERENCE_DEFAULT_MODEL, FAL_KLING_V4_DEFAULT_MODEL, FAL_HAPPY_WAN_DEFAULT_MODEL } from '@/shared/lib/ai-models';
@@ -12,6 +14,8 @@ import { getAIService } from '@/shared/services/ai';
 import { resignReferenceUrl } from '@/shared/services/private-uploads';
 import { getVideoGenerationCost, getOmniVideoCost, getFalReferenceVideoCost, getFalWanReferenceVideoCost, getFalKlingV4VideoCost, getFalHappyWanVideoCost } from '@/shared/lib/video-cost';
 import { falVideoTaskResponse } from '@/shared/services/private-fal-videos';
+import { SHARE_COOKIE } from '@/shared/lib/video-share';
+import { attributionFromCookie, recordShareEvent, safeShareWork } from '@/shared/models/video-share';
 
 export async function POST(request: Request) {
   try {
@@ -644,7 +648,13 @@ export async function POST(request: Request) {
       model,
       prompt,
       scene,
-      options: options ? JSON.stringify(options) : null,
+      options: (() => {
+        const stored = {
+          ...(options && typeof options === 'object' ? options : {}),
+          ...(familyId ? { template_family: familyId } : {}),
+        };
+        return Object.keys(stored).length ? JSON.stringify(stored) : null;
+      })(),
       status: result.taskStatus,
       costCredits,
       taskId: result.taskId,
@@ -652,6 +662,23 @@ export async function POST(request: Request) {
       taskResult: result.taskResult ? JSON.stringify(result.taskResult) : null,
     };
     await createAITask(newAITask);
+
+    if (mediaType === 'video') {
+      await safeShareWork(async () => {
+        const attr = attributionFromCookie((await cookies()).get(SHARE_COOKIE)?.value);
+        if (!attr) return;
+        await recordShareEvent({
+          shareId: attr.shareId,
+          event: 'generate_from_share',
+          channel: attr.channel,
+          visitorId: attr.visitorId,
+          userId: user.id,
+          templateId: familyId.replaceAll('_', '-'),
+          credits: costCredits,
+          page: 'generate',
+        });
+      });
+    }
 
     return falVideoTaskResponse(newAITask);
   } catch (e: any) {

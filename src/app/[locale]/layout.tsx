@@ -2,6 +2,7 @@ import '@/config/style/global.css';
 import '@/config/style/memereel.css';
 import '@/config/style/memereel-admin.css';
 
+import { Suspense } from 'react';
 import localFont from 'next/font/local';
 import { notFound } from 'next/navigation';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
@@ -24,6 +25,7 @@ import { getAdsService } from '@/shared/services/ads';
 import { getAffiliateService } from '@/shared/services/affiliate';
 import { getAnalyticsService } from '@/shared/services/analytics';
 import { getCustomerService } from '@/shared/services/customer_service';
+import { ShareAttribution } from '@/shared/blocks/share/attribution';
 
 // Fonts are self-hosted locally (src/fonts/) to avoid build-time
 // network dependency on Google Fonts, which can stall builds.
@@ -191,6 +193,9 @@ export default async function LocaleLayout({
         <NextIntlClientProvider>
           <ThemeProvider>
             <AppContextProvider>
+              <Suspense fallback={null}>
+                <ShareAttribution />
+              </Suspense>
               {children}
               <Toaster position="top-center" richColors />
             </AppContextProvider>

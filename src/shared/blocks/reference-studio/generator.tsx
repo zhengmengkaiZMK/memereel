@@ -11,6 +11,7 @@ import { useIsMobile } from '@/shared/hooks/use-mobile';
 import { getRelayModels, getTaskRelayModels, getFalReferenceModel, getFalWanReferenceModel, getFalKlingV4ReferenceModel, getFalHappyWanReferenceModel, getBaiduSeedanceModel, BAIDU_SEEDANCE_MODEL } from '@/shared/lib/ai-models';
 import { track } from '@/shared/lib/analytics';
 import { isPrivateFalVideoPath, videoDownloadUrl } from '@/shared/lib/private-video-url';
+import { VideoShareBar } from '@/shared/blocks/share/share-bar';
 import { TemplateDef } from './templates';
 import { StarterPackDialog } from './starter-pack-dialog';
 import { getVideoGenerationCost, getOmniVideoCost, getFalReferenceVideoCost, getFalWanReferenceVideoCost, getFalKlingV4VideoCost, getFalHappyWanVideoCost, hasVideoPricingConfig } from '@/shared/lib/video-cost';
@@ -355,6 +356,7 @@ export function TemplateGenerator({
   const [progress, setProgress] = useState(0);
   const [stage, setStage] = useState<'uploading' | 'pending' | 'processing' | null>(null);
   const [result, setResult] = useState<string>('');
+  const [shareTaskId, setShareTaskId] = useState<string | null>(null);
   const [error, setError] = useState('');
   const [downloading, setDownloading] = useState(false);
   const previewRef = useRef<LazyVideoHandle | null>(null);
@@ -401,6 +403,7 @@ export function TemplateGenerator({
             render_seconds: Math.round((Date.now() - task.start) / 1000),
           });
           setProgress(100); setStage(null);
+          setShareTaskId(task.id);
           setResult(video); setTask(null); setBusy(false); lock.current = false;
           void creditsRef.current();
           return;
@@ -518,7 +521,7 @@ export function TemplateGenerator({
       }
     }
     // 3) all checks passed — start generation
-    setError(''); setResult('');
+    setError(''); setResult(''); setShareTaskId(null);
     setProgress(8); setStage('uploading');
     try {
       const resolved = await Promise.all(input.map((v) => ensureUploadable(v!)));
@@ -775,6 +778,7 @@ export function TemplateGenerator({
           </div>
         )}
         {result && <div className="result-actions"><button className="btn btn-primary" disabled={downloading} onClick={download}><Download size={16} />{text('Download', '下载视频')}</button></div>}
+        {result && shareTaskId && <VideoShareBar taskId={shareTaskId} templateFamily={template.family} page="result" />}
       </div>
     </div>
   );

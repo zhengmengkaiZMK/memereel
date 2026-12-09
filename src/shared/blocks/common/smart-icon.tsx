@@ -53,6 +53,7 @@ import {
   Plus,
   Search,
   Settings,
+  Share2,
   Users,
   Video,
 } from 'lucide-react';
@@ -123,6 +124,7 @@ const lucideIcons: { [key: string]: ComponentType<any> } = {
   Plus,
   Search,
   Settings,
+  Share2,
   Users,
   Video,
 };
