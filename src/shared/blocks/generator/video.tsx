@@ -321,7 +321,7 @@ export function VideoGenerator({
       : isFalRef || isFalV4
       ? ['auto', '16:9', '9:16', '1:1']
       : ['16:9', '1:1', '9:16'];
-  const resolutionOptions = isFalV4 ? ['720p', '1080p'] : isFalHappyWan ? ['720p'] : isFalWan ? ['480p', '720p', '1080p'] : ['480p', '720p'];
+  const resolutionOptions = isFalV4 || isFalHappyWan ? ['720p', '1080p'] : isFalWan ? ['480p', '720p', '1080p'] : ['480p', '720p'];
   const displayCost = isFalRef
     ? getFalReferenceVideoCost(Number(duration), configs)
     : isFalV4

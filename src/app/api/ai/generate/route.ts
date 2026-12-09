@@ -353,7 +353,7 @@ export async function POST(request: Request) {
     ) {
       // Happy Wan Reference-to-Video (fal channel only) — dedicated whitelist
       // so the generic fal image-to-video flow is untouched. Admin switch
-      // gates the model. Upstream: 2-15s integer duration, 720p only,
+      // gates the model. Upstream: 2-15s integer duration, 720p/1080p tiers,
       // aspect_ratio adaptive/16:9/9:16/1:1, up to 50 reference images and
       // up to 10 reference videos (2-45s each) + up to 10 reference audios;
       // we keep the family convention of exactly one motion video and user
@@ -399,7 +399,7 @@ export async function POST(request: Request) {
         for (const audioUrl of audios) validateUrl(audioUrl);
       }
 
-      // Happy Wan supports 2-15s output at 720p.
+      // Happy Wan supports 2-15s output at 720p/1080p.
       const duration = Number(options?.duration);
       if (!Number.isInteger(duration) || duration < 2 || duration > 15) {
         throw new Error('Duration must be a whole number between 2 and 15 seconds');
@@ -407,8 +407,8 @@ export async function POST(request: Request) {
       if (options?.aspect_ratio && !['adaptive', '16:9', '9:16', '1:1'].includes(options.aspect_ratio)) {
         throw new Error('Aspect ratio must be adaptive, 16:9, 9:16 or 1:1');
       }
-      if (options?.resolution && options.resolution !== '720p') {
-        throw new Error('Resolution must be 720p');
+      if (options?.resolution && !['720p', '1080p'].includes(options.resolution)) {
+        throw new Error('Resolution must be 720p or 1080p');
       }
 
       options = {
@@ -417,7 +417,7 @@ export async function POST(request: Request) {
         ...(Array.isArray(audios) && audios.length ? { audio_input: audios } : {}),
         duration,
         aspect_ratio: options?.aspect_ratio || 'adaptive',
-        resolution: '720p',
+        resolution: options?.resolution || '720p',
         audio: options?.audio !== false,
       };
     } else if (provider === 'baidu' && model === BAIDU_SEEDANCE_MODEL) {

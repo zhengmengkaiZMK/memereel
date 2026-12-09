@@ -164,25 +164,26 @@ export function getFalKlingV4VideoCost(
 /**
  * Per-second billing for the fal.ai Happy Wan Reference-to-Video model.
  * Billed by OUTPUT seconds only — upstream charges input reference video
- * seconds in addition to output seconds ($0.10/s at 720p, so a clip with a
- * reference of the same length costs $0.20 per output second), and the admin
- * absorbs the input seconds by pricing them into the per-second rate (same
- * convention as the Kling v4 / Wan 3.0 billing). At the default 12
- * credits/USD rate that is 2.4 credits/s at 720p. There is only a 720p tier
- * on this endpoint. Admins can override via
- * `fal_happy_wan_reference_credits_per_second_720p`. Durations: whole
- * seconds 2-15 (dialog offers 5/10/15).
+ * seconds in addition to output seconds ($0.05/s at 480p, $0.10/s at 720p,
+ * $0.20/s at 1080p, so a clip with a reference of the same length costs
+ * double), and the admin absorbs the input seconds by pricing them into the
+ * per-second rate (same convention as the Kling v4 / Wan 3.0 billing). At
+ * the default 12 credits/USD rate that is 1.2 / 2.4 / 4.8 credits/s for
+ * 720p/1080p tiers (480p tier not exposed — same tiers as Kling v4). Admins
+ * can override via `fal_happy_wan_reference_credits_per_second_{720p|1080p}`.
+ * Durations: whole seconds 2-15 (dialog offers 5/10/15).
  */
-const FAL_HAPPY_WAN_REFERENCE_RATES: Record<string, number> = { '720p': 2.4 };
+const FAL_HAPPY_WAN_REFERENCE_RATES: Record<string, number> = { '720p': 2.4, '1080p': 4.8 };
 
 export function getFalHappyWanVideoCost(
   resolution: string | undefined,
   duration: number | string | undefined,
   configs?: Record<string, unknown>
 ): number {
+  const r = resolution === '1080p' ? '1080p' : '720p';
   const d = Number(duration);
   if (!Number.isInteger(d) || d < 2 || d > 15) throw new Error('Unsupported video duration');
-  const rateConfigured = Number(configs?.[`fal_happy_wan_reference_credits_per_second_720p`]);
-  const unitPrice = Number.isFinite(rateConfigured) && rateConfigured > 0 ? rateConfigured : FAL_HAPPY_WAN_REFERENCE_RATES['720p'];
+  const rateConfigured = Number(configs?.[`fal_happy_wan_reference_credits_per_second_${r}`]);
+  const unitPrice = Number.isFinite(rateConfigured) && rateConfigured > 0 ? rateConfigured : FAL_HAPPY_WAN_REFERENCE_RATES[r];
   return Math.max(1, Math.ceil(unitPrice * d));
 }

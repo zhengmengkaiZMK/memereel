@@ -161,7 +161,7 @@ export function TemplateGenerator({
   const isFalWan = ['fal', 'baidu'].includes(model?.provider || '') && !!falWanModel && model.value === falWanModel.value;
   // fal Kling v4 Reference: fal channel only, 720p/1080p tiers, 3-30s, no audio switch — audio is generated natively
   const isFalV4 = model?.provider === 'fal' && !!falV4Model && model.value === falV4Model.value;
-  // fal Happy Wan Reference: fal channel only, 720p only, 2-15s, adaptive/16:9/9:16/1:1, native audio switch (default on)
+  // fal Happy Wan Reference: fal channel only, 720p/1080p tiers, 2-15s, adaptive/16:9/9:16/1:1, native audio switch (default on)
   const isFalHappyWan = model?.provider === 'fal' && !!falHappyWanModel && model.value === falHappyWanModel.value;
   // baidu Seedance 2.5: net-new model, same dialog behavior as the Wan reference
   const isBaiduSeedance = model?.provider === 'baidu' && model.value === BAIDU_SEEDANCE_MODEL;
@@ -170,11 +170,9 @@ export function TemplateGenerator({
   // Kling reference: output resolution follows the reference video — show only 720p
   const resolutionOptions = isFalRef
     ? ['720p']
-    : isFalV4
+    : isFalV4 || isFalHappyWan
       ? ['720p', '1080p']
-      : isFalHappyWan
-        ? ['720p']
-        : isFalWan || isBaiduSeedance
+      : isFalWan || isBaiduSeedance
       ? ['480p', '720p', '1080p']
       : !isTaskRelay
         ? ['480p', '720p', '1080p']

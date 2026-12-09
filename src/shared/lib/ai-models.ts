@@ -154,11 +154,12 @@ export const FAL_HAPPY_WAN_DEFAULT_MODEL = 'alibaba/happy-wan/reference-to-video
  * channel only. Same family behavior as the Kling v4 reference flow:
  * template reference video + user photos, billed per output second (the
  * upstream input-second cost is absorbed by the admin, who prices it into
- * the per-second rate). Upstream accepts 2-15s output, 720p only, adaptive
- * /16:9/9:16/1:1 aspect ratios, up to 10 reference videos (2-45s each),
- * up to 50 reference images and up to 10 reference audios, plus a native
- * generated-audio switch. The dialog keeps the family convention of exactly
- * one motion video and offers 5/10/15s.
+ * the per-second rate). Upstream accepts 2-15s output, 720p/1080p tiers
+ * (480p exists upstream but is not exposed — same tiers as Kling v4),
+ * adaptive/16:9/9:16/1:1 aspect ratios, up to 10 reference videos (2-45s
+ * each, 45s total), up to 50 reference images and up to 10 reference
+ * audios, plus a native generated-audio switch. The dialog keeps the
+ * family convention of exactly one motion video and offers 5/10/15s.
  */
 export function getFalHappyWanReferenceModel(configs: Record<string, string>) {
   if (configs.fal_happy_wan_enabled !== 'true') return null;

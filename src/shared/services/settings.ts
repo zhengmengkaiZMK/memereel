@@ -708,7 +708,7 @@ export async function getSettingGroups() {
       name: 'happy_wan_business',
       title: 'Happy Wan Reference（开放/展示/计费）',
       description:
-        'Happy Wan 参考视频（fal.ai 渠道，独立于 Kling v4）的业务配置：启用开关、前端显示名称与 720p 每秒积分单价。计费只按输出秒数，参考视频输入秒数不计费。仅支持 720p、2-15 秒、adaptive/16:9/9:16/1:1 比例，音频由模型生成并提供开关。模型接口标识见「模型接入」标签页。',
+        'Happy Wan 参考视频（fal.ai 渠道，独立于 Kling v4）的业务配置：启用开关、前端显示名称与 720p、1080p 每秒积分单价。计费只按输出秒数，参考视频输入秒数不计费。支持 2-15 秒、adaptive/16:9/9:16/1:1 比例，音频由模型生成并提供开关。模型接口标识见「模型接入」标签页。',
       tab: 'ai',
     },
     {
@@ -1911,6 +1911,16 @@ function buildSettings(): Setting[] {
       tip: '720p 输出按秒计费单价。默认 2.4 积分/秒（上游输出+参考视频输入均按 $0.10/秒计费，参考时长与输出相当时有效 $0.20/秒 × 12 积分/美元；上游限时 5 折至 2026-12-14），可自行调整。',
     },
     {
+      name: 'fal_happy_wan_reference_credits_per_second_1080p',
+      title: '1080p 每秒积分 / Credits Per Second (1080p)',
+      type: 'text',
+      value: '4.8',
+      placeholder: '4.8',
+      group: 'happy_wan_business',
+      tab: 'ai',
+      tip: '1080p 输出按秒计费单价。默认 4.8 积分/秒（上游输出+参考视频输入均按 $0.20/秒计费，参考时长与输出相当时有效 $0.40/秒 × 12 积分/美元；上游限时 5 折至 2026-12-14），可自行调整。',
+    },
+    {
       name: 'fal_happy_wan_model',
       title: 'Happy Wan Reference 模型 ID / Model ID',
       type: 'text',
@@ -2166,6 +2176,7 @@ export const publicSettingNames = [
   'fal_happy_wan_model',
   'fal_happy_wan_title',
   'fal_happy_wan_reference_credits_per_second_720p',
+  'fal_happy_wan_reference_credits_per_second_1080p',
   'baidu_wan_source',
   'baidu_kling_source',
   'baidu_seedance_enabled',
