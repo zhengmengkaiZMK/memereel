@@ -464,6 +464,34 @@ export class FalProvider implements AIProvider {
       return input;
     }
 
+    // Happy Wan Reference-to-Video has its own schema: reference_video_urls
+    // (array, up to 10 clips of 2-45s / <=100MB each), reference_image_urls
+    // (array, up to 50), reference_audio_urls (array, up to 10), integer
+    // duration 2-15, resolution 720p only, aspect_ratio adaptive/16:9/9:16/1:1
+    // and a generated-audio switch. Map the shared option names to this
+    // endpoint's contract and strip fields it does not accept.
+    if (model === 'alibaba/happy-wan/reference-to-video') {
+      input = {
+        prompt,
+        ...(options.video_input && Array.isArray(options.video_input) && options.video_input.length
+          ? { reference_video_urls: options.video_input.slice(0, 10) }
+          : {}),
+        ...(options.image_input && Array.isArray(options.image_input) && options.image_input.length
+          ? { reference_image_urls: options.image_input.slice(0, 50) }
+          : {}),
+        ...(options.audio_input && Array.isArray(options.audio_input) && options.audio_input.length
+          ? { reference_audio_urls: options.audio_input.slice(0, 10) }
+          : {}),
+        ...(options.duration !== undefined && options.duration !== null
+          ? { duration: Number(options.duration) }
+          : {}),
+        ...(options.aspect_ratio ? { aspect_ratio: options.aspect_ratio } : {}),
+        ...(options.resolution ? { resolution: options.resolution } : {}),
+        ...(options.audio !== undefined ? { audio: !!options.audio } : {}),
+      };
+      return input;
+    }
+
     // input with all custom options
     input = {
       ...input,

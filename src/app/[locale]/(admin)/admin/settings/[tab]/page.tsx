@@ -11,7 +11,7 @@ import {
   parseHeroTemplateIds,
   parseTemplateIds,
 } from '@/shared/blocks/memereel/catalog';
-import { getChatModels, parseModelList, getRelayModels, getTaskRelayModels, getFalReferenceModel, getFalWanReferenceModel, getFalKlingV4ReferenceModel, getBaiduSeedanceModel } from '@/shared/lib/ai-models';
+import { getChatModels, parseModelList, getRelayModels, getTaskRelayModels, getFalReferenceModel, getFalWanReferenceModel, getFalKlingV4ReferenceModel, getFalHappyWanReferenceModel, getBaiduSeedanceModel } from '@/shared/lib/ai-models';
 import { localizeAdminValue } from '@/shared/lib/admin-copy';
 import { getConfigsFresh, saveConfigs } from '@/shared/models/config';
 import { getUserInfo } from '@/shared/models/user';
@@ -48,10 +48,11 @@ export default async function SettingsPage({
   // per-family model gating: the checkbox (可用模型) and select (默认模型)
   // options are the currently connected video models, mirroring the generator
   // dialog's list order (relay → task-relay → Kling Reference → Wan Reference
-  // → Baidu Seedance)
+  // → Kling v4 → Happy Wan → Baidu Seedance)
   const falRefOption = getFalReferenceModel(configs);
   const falWanOption = getFalWanReferenceModel(configs);
   const falV4Option = getFalKlingV4ReferenceModel(configs);
+  const falHappyWanOption = getFalHappyWanReferenceModel(configs);
   const baiduSeedanceOption = getBaiduSeedanceModel(configs);
   const videoModelOptions = [
     ...getRelayModels(configs, 'video'),
@@ -59,6 +60,7 @@ export default async function SettingsPage({
     ...(falRefOption ? [falRefOption] : []),
     ...(falWanOption ? [falWanOption] : []),
     ...(falV4Option ? [falV4Option] : []),
+    ...(falHappyWanOption ? [falHappyWanOption] : []),
     ...(baiduSeedanceOption ? [baiduSeedanceOption] : []),
   ].map((m) => ({ title: m.label, value: m.value }));
   for (const setting of settings) {

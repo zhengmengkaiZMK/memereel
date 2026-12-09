@@ -8,12 +8,12 @@ import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/shared/
 import { Progress } from '@/shared/components/ui/progress';
 import { useAppContext } from '@/shared/contexts/app';
 import { useIsMobile } from '@/shared/hooks/use-mobile';
-import { getRelayModels, getTaskRelayModels, getFalReferenceModel, getFalWanReferenceModel, getFalKlingV4ReferenceModel, getBaiduSeedanceModel, BAIDU_SEEDANCE_MODEL } from '@/shared/lib/ai-models';
+import { getRelayModels, getTaskRelayModels, getFalReferenceModel, getFalWanReferenceModel, getFalKlingV4ReferenceModel, getFalHappyWanReferenceModel, getBaiduSeedanceModel, BAIDU_SEEDANCE_MODEL } from '@/shared/lib/ai-models';
 import { track } from '@/shared/lib/analytics';
 import { isPrivateFalVideoPath, videoDownloadUrl } from '@/shared/lib/private-video-url';
 import { TemplateDef } from './templates';
 import { StarterPackDialog } from './starter-pack-dialog';
-import { getVideoGenerationCost, getOmniVideoCost, getFalReferenceVideoCost, getFalWanReferenceVideoCost, getFalKlingV4VideoCost, hasVideoPricingConfig } from '@/shared/lib/video-cost';
+import { getVideoGenerationCost, getOmniVideoCost, getFalReferenceVideoCost, getFalWanReferenceVideoCost, getFalKlingV4VideoCost, getFalHappyWanVideoCost, hasVideoPricingConfig } from '@/shared/lib/video-cost';
 import { checkImageSpec, measureImage, measureImageFile, formatRatio, type ImageMeta, type ImageRequirementIssue } from '@/shared/lib/image-requirements';
 import { LazyVideo, type LazyVideoHandle } from '@/shared/blocks/common/lazy-video';
 
@@ -86,6 +86,8 @@ export function TemplateGenerator({
   const falWanList = falWanModel ? [falWanModel] : [];
   const falV4Model = getFalKlingV4ReferenceModel(configs);
   const falV4List = falV4Model ? [falV4Model] : [];
+  const falHappyWanModel = getFalHappyWanReferenceModel(configs);
+  const falHappyWanList = falHappyWanModel ? [falHappyWanModel] : [];
   const baiduSeedanceModel = getBaiduSeedanceModel(configs);
   const baiduSeedanceList = baiduSeedanceModel ? [baiduSeedanceModel] : [];
   const relayList = configs.media_relay_enabled === 'true' ? relay : [];
@@ -125,13 +127,13 @@ export function TemplateGenerator({
     try { const v = JSON.parse(raw); return Array.isArray(v) ? v.filter((x: unknown) => typeof x === 'string') : []; } catch { return []; }
   })();
   const familyDefaultModel = (configs[`viral_family_default_model_${family}`] as string | undefined)?.trim() || '';
-  const models = relayList.length || taskRelayList.length || falRefList.length || falWanList.length || falV4List.length || baiduSeedanceList.length ? [...relayList, ...taskRelayList, ...falRefList, ...falWanList, ...falV4List, ...baiduSeedanceList] : defaults;
+  const models = relayList.length || taskRelayList.length || falRefList.length || falWanList.length || falV4List.length || falHappyWanList.length || baiduSeedanceList.length ? [...relayList, ...taskRelayList, ...falRefList, ...falWanList, ...falV4List, ...falHappyWanList, ...baiduSeedanceList] : defaults;
   // family gating: only admin-checked models are selectable for this family;
   // if the checked list no longer intersects the connected models (e.g. a
   // relay source was disabled after checking), fall back to the full list so
   // the dialog stays usable — the generate route still enforces the list
   const gatedModels = models.filter((m) => familyAllowedModels.includes(m.value));
-  const referenceModels = [...falWanList, ...falV4List, ...baiduSeedanceList, ...falRefList];
+  const referenceModels = [...falWanList, ...falV4List, ...falHappyWanList, ...baiduSeedanceList, ...falRefList];
   const availableModels = gatedModels.length ? gatedModels : models;
   const hasMotionReference = !!(activeVariant?.video || configs[`viral_family_reference_video_${family}`]?.trim() || template.referenceVideo);
   const photoModels = availableModels.filter((candidate) =>
@@ -159,6 +161,8 @@ export function TemplateGenerator({
   const isFalWan = ['fal', 'baidu'].includes(model?.provider || '') && !!falWanModel && model.value === falWanModel.value;
   // fal Kling v4 Reference: fal channel only, 720p/1080p tiers, 3-30s, no audio switch — audio is generated natively
   const isFalV4 = model?.provider === 'fal' && !!falV4Model && model.value === falV4Model.value;
+  // fal Happy Wan Reference: fal channel only, 720p only, 2-15s, adaptive/16:9/9:16/1:1, native audio switch (default on)
+  const isFalHappyWan = model?.provider === 'fal' && !!falHappyWanModel && model.value === falHappyWanModel.value;
   // baidu Seedance 2.5: net-new model, same dialog behavior as the Wan reference
   const isBaiduSeedance = model?.provider === 'baidu' && model.value === BAIDU_SEEDANCE_MODEL;
   // gemini-omni-1.1-flash: 3-10s, 360p/720p/1080p, reference clips capped at 10s
@@ -168,7 +172,9 @@ export function TemplateGenerator({
     ? ['720p']
     : isFalV4
       ? ['720p', '1080p']
-      : isFalWan || isBaiduSeedance
+      : isFalHappyWan
+        ? ['720p']
+        : isFalWan || isBaiduSeedance
       ? ['480p', '720p', '1080p']
       : !isTaskRelay
         ? ['480p', '720p', '1080p']
@@ -183,17 +189,19 @@ export function TemplateGenerator({
     ? [activeVariant.duration]
     : isFalV4 || isBaiduSeedance
       ? [5, 10, 15, 20, 30]
-      : isFalWan
+      : isFalHappyWan
+        ? [5, 10, 15]
+        : isFalWan
         ? wanDurations
         : isFalRef
           ? (model.provider === 'baidu' ? [3, 5, 8] : [3, 5, 8, 10, 12, 15])
           : isOmni ? [4, 6, 8, 10] : [8, 12, 15];
   // Pimpwalk's walk-in reads in a short clip. Kling v4 accepts 3 seconds;
   // other templates keep the shared duration list.
-  const durationOptions = template.id === 'pimpwalk-entrance' && !activeVariant?.duration && (isFalV4 || isBaiduSeedance || isFalWan || isFalRef || isOmni)
+  const durationOptions = template.id === 'pimpwalk-entrance' && !activeVariant?.duration && (isFalV4 || isBaiduSeedance || isFalWan || isFalRef || isOmni || isFalHappyWan)
     ? [...new Set([3, ...baseDurationOptions])].sort((a, b) => a - b)
     : baseDurationOptions;
-  const ratioOptions = (isFalWan || isBaiduSeedance)
+  const ratioOptions = (isFalWan || isBaiduSeedance || isFalHappyWan)
     ? ['adaptive', '16:9', '9:16', '1:1']
     : isFalRef || isFalV4 ? ['auto', '16:9', '9:16', '1:1'] : isOmni ? ['16:9', '9:16'] : ['16:9', '9:16', '1:1'];
   const keepAudio = configs.fal_kling_reference_keep_audio !== 'false';
@@ -309,7 +317,9 @@ export function TemplateGenerator({
     ? getFalReferenceVideoCost(activeDuration, configs)
     : isFalV4
       ? getFalKlingV4VideoCost(activeResolution, activeDuration, configs)
-      : isFalWan || isBaiduSeedance
+      : isFalHappyWan
+        ? getFalHappyWanVideoCost(activeResolution, activeDuration, configs)
+        : isFalWan || isBaiduSeedance
       ? getFalWanReferenceVideoCost(activeResolution, activeDuration, configs)
       : isOmni
         ? getOmniVideoCost(activeResolution, activeDuration, configs)
@@ -477,7 +487,7 @@ export function TemplateGenerator({
     const usable = images.slice(0, slotCount);
     const input = single ? usable.slice(0, 1) : usable;
     if (!input.length || input.some((v) => !v)) { setError(text('Please upload the reference images.', '请先上传参考图片。')); return; }
-    if ((isFalRef || isFalWan || isFalV4 || isBaiduSeedance) && !refVideo) {
+    if ((isFalRef || isFalWan || isFalV4 || isFalHappyWan || isBaiduSeedance) && !refVideo) {
       setError(text('This template has no reference video configured yet. Please try again later.', '该模板尚未配置参考视频，请稍后再试。'));
       return;
     }
@@ -547,14 +557,14 @@ export function TemplateGenerator({
   // (prompt, reference video/audio, flags) is byte-identical to the request.
   function buildPayload(resolved: string[]) {
     if (!model) return null;
-    const videoInput = isFalRef || isFalWan || isFalV4 || isBaiduSeedance
+    const videoInput = isFalRef || isFalWan || isFalV4 || isFalHappyWan || isBaiduSeedance
       ? [refVideo]
       : isTaskRelay && !isOmni && refVideo
         ? [refVideo]
         : [];
     const isMinimax = isTaskRelay && model.value === 'MiniMax-H3';
     const audioRef = isMinimax && configs.minimax_h3_reference_audio_enabled !== 'false' ? familyRefAudio : '';
-    const scene = isFalRef || isFalWan || isFalV4 || isBaiduSeedance ? 'video-to-video' : 'image-to-video';
+    const scene = isFalRef || isFalWan || isFalV4 || isFalHappyWan || isBaiduSeedance ? 'video-to-video' : 'image-to-video';
     const wanAudioOn = Boolean(familyRefAudio) || wanAllowGenerated;
     const options: Record<string, unknown> = isFalRef
       ? { image_input: resolved, video_input: videoInput, duration: activeDuration, aspect_ratio: activeRatio, keep_audio: keepAudio }
@@ -562,7 +572,9 @@ export function TemplateGenerator({
         ? { image_input: resolved, video_input: videoInput, ...(familyRefAudio ? { audio_input: [familyRefAudio] } : {}), duration: activeDuration, aspect_ratio: activeRatio, resolution: activeResolution, audio: wanAudioOn }
         : isFalV4
           ? { image_input: resolved, video_input: videoInput, duration: activeDuration, aspect_ratio: activeRatio, resolution: activeResolution }
-          : isBaiduSeedance
+          : isFalHappyWan
+            ? { image_input: resolved, video_input: videoInput, ...(familyRefAudio ? { audio_input: [familyRefAudio] } : {}), duration: activeDuration, aspect_ratio: activeRatio, resolution: activeResolution, audio: true }
+            : isBaiduSeedance
           ? { image_input: resolved, video_input: videoInput, duration: activeDuration, aspect_ratio: activeRatio, resolution: activeResolution }
           : { image_input: resolved, ...(videoInput.length ? { video_input: videoInput } : {}), ...(audioRef ? { audio_input: [audioRef] } : {}), duration: activeDuration, aspect_ratio: activeRatio, resolution: activeResolution };
     return { mediaType: 'video', scene, provider: model.provider, model: model.value, prompt, options, family };

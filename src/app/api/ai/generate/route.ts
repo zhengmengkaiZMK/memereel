@@ -1,6 +1,6 @@
 import { envConfigs } from '@/config';
 import { AIMediaType } from '@/extensions/ai';
-import { getRelayModels, getTaskRelayModels, getFalReferenceModel, getFalWanReferenceModel, getFalKlingV4ReferenceModel, getBaiduSeedanceModel, BAIDU_SEEDANCE_MODEL, FAL_KLING_REFERENCE_DEFAULT_MODEL, FAL_WAN_REFERENCE_DEFAULT_MODEL, FAL_KLING_V4_DEFAULT_MODEL } from '@/shared/lib/ai-models';
+import { getRelayModels, getTaskRelayModels, getFalReferenceModel, getFalWanReferenceModel, getFalKlingV4ReferenceModel, getFalHappyWanReferenceModel, getBaiduSeedanceModel, BAIDU_SEEDANCE_MODEL, FAL_KLING_REFERENCE_DEFAULT_MODEL, FAL_WAN_REFERENCE_DEFAULT_MODEL, FAL_KLING_V4_DEFAULT_MODEL, FAL_HAPPY_WAN_DEFAULT_MODEL } from '@/shared/lib/ai-models';
 import { getAllConfigs } from '@/shared/models/config';
 import { getUuid } from '@/shared/lib/hash';
 import { canUse1080p } from '@/shared/lib/plan-entitlements';
@@ -10,7 +10,7 @@ import { getRemainingCredits } from '@/shared/models/credit';
 import { getUserInfo } from '@/shared/models/user';
 import { getAIService } from '@/shared/services/ai';
 import { resignReferenceUrl } from '@/shared/services/private-uploads';
-import { getVideoGenerationCost, getOmniVideoCost, getFalReferenceVideoCost, getFalWanReferenceVideoCost, getFalKlingV4VideoCost } from '@/shared/lib/video-cost';
+import { getVideoGenerationCost, getOmniVideoCost, getFalReferenceVideoCost, getFalWanReferenceVideoCost, getFalKlingV4VideoCost, getFalHappyWanVideoCost } from '@/shared/lib/video-cost';
 import { falVideoTaskResponse } from '@/shared/services/private-fal-videos';
 
 export async function POST(request: Request) {
@@ -347,6 +347,79 @@ export async function POST(request: Request) {
         aspect_ratio: options?.aspect_ratio || 'auto',
         resolution: options?.resolution || '720p',
       };
+    } else if (
+      provider === 'fal' &&
+      model === (configs.fal_happy_wan_model?.trim() || FAL_HAPPY_WAN_DEFAULT_MODEL)
+    ) {
+      // Happy Wan Reference-to-Video (fal channel only) — dedicated whitelist
+      // so the generic fal image-to-video flow is untouched. Admin switch
+      // gates the model. Upstream: 2-15s integer duration, 720p only,
+      // aspect_ratio adaptive/16:9/9:16/1:1, up to 50 reference images and
+      // up to 10 reference videos (2-45s each) + up to 10 reference audios;
+      // we keep the family convention of exactly one motion video and user
+      // photos, same as the Kling v4 / Wan reference flows. Native
+      // generated-audio switch is forwarded (default on).
+      const configured = getFalHappyWanReferenceModel(configs);
+      if (!configured || configured.value !== model) {
+        throw new Error('model is not configured');
+      }
+      if (mediaType !== AIMediaType.VIDEO || scene !== 'video-to-video') {
+        throw new Error('Happy Wan Reference only supports video-to-video');
+      }
+
+      const storageOrigins = [configs.r2_domain, configs.s3_domain, configs.r2_endpoint, configs.s3_endpoint]
+        .filter(Boolean).map((url) => new URL(url).origin);
+      const allowedOrigins = [...storageOrigins, new URL(envConfigs.app_url).origin];
+      const validateUrl = (rawUrl: string) => {
+        const parsed = new URL(rawUrl);
+        if (parsed.protocol !== 'https:' || parsed.username || parsed.password || !allowedOrigins.includes(parsed.origin)) {
+          throw new Error('Reference material must come from a configured HTTPS domain');
+        }
+      };
+
+      const videos = options?.video_input;
+      if (!Array.isArray(videos) || videos.length !== 1 || typeof videos[0] !== 'string') {
+        throw new Error('Please provide exactly one reference video for Happy Wan Reference');
+      }
+      validateUrl(videos[0]);
+
+      const images = options?.image_input;
+      if (images !== undefined && images !== null) {
+        if (!Array.isArray(images) || images.length < 1 || images.length > 50) {
+          throw new Error('Please provide between one and fifty reference images');
+        }
+        for (const imageUrl of images) validateUrl(imageUrl);
+      }
+
+      const audios = options?.audio_input;
+      if (audios !== undefined && audios !== null) {
+        if (!Array.isArray(audios) || audios.length < 1 || audios.length > 10) {
+          throw new Error('Please provide between one and ten reference audios');
+        }
+        for (const audioUrl of audios) validateUrl(audioUrl);
+      }
+
+      // Happy Wan supports 2-15s output at 720p.
+      const duration = Number(options?.duration);
+      if (!Number.isInteger(duration) || duration < 2 || duration > 15) {
+        throw new Error('Duration must be a whole number between 2 and 15 seconds');
+      }
+      if (options?.aspect_ratio && !['adaptive', '16:9', '9:16', '1:1'].includes(options.aspect_ratio)) {
+        throw new Error('Aspect ratio must be adaptive, 16:9, 9:16 or 1:1');
+      }
+      if (options?.resolution && options.resolution !== '720p') {
+        throw new Error('Resolution must be 720p');
+      }
+
+      options = {
+        video_input: videos,
+        ...(Array.isArray(images) && images.length ? { image_input: images } : {}),
+        ...(Array.isArray(audios) && audios.length ? { audio_input: audios } : {}),
+        duration,
+        aspect_ratio: options?.aspect_ratio || 'adaptive',
+        resolution: '720p',
+        audio: options?.audio !== false,
+      };
     } else if (provider === 'baidu' && model === BAIDU_SEEDANCE_MODEL) {
       // Baidu Cloud Seedance 2.5 — net-new video-to-video model, same
       // reference-material contract as the Wan reference flow (one family
@@ -486,14 +559,19 @@ export async function POST(request: Request) {
         const isFalKlingV4 =
           provider === 'fal' &&
           model === (configs.fal_kling_v4_model?.trim() || FAL_KLING_V4_DEFAULT_MODEL);
+        const isFalHappyWan =
+          provider === 'fal' &&
+          model === (configs.fal_happy_wan_model?.trim() || FAL_HAPPY_WAN_DEFAULT_MODEL);
         const isBaiduSeedance = provider === 'baidu' && model === BAIDU_SEEDANCE_MODEL;
         costCredits = isFalReference
           ? getFalReferenceVideoCost(options?.duration, configs)
           : isFalKlingV4
             ? getFalKlingV4VideoCost(options?.resolution, options?.duration, configs)
-            : isFalWanReference || isBaiduSeedance
-              ? getFalWanReferenceVideoCost(options?.resolution, options?.duration, configs)
-              : 10;
+            : isFalHappyWan
+              ? getFalHappyWanVideoCost(options?.resolution, options?.duration, configs)
+              : isFalWanReference || isBaiduSeedance
+                ? getFalWanReferenceVideoCost(options?.resolution, options?.duration, configs)
+                : 10;
       } else {
         throw new Error('invalid scene');
       }

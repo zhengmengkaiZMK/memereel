@@ -35,8 +35,8 @@ import { Tabs, TabsList, TabsTrigger } from '@/shared/components/ui/tabs';
 import { Textarea } from '@/shared/components/ui/textarea';
 import { videoDownloadUrl } from '@/shared/lib/private-video-url';
 import { useAppContext } from '@/shared/contexts/app';
-import { getRelayModels, getFalReferenceModel, getFalWanReferenceModel, getFalKlingV4ReferenceModel } from '@/shared/lib/ai-models';
-import { getFalReferenceVideoCost, getFalWanReferenceVideoCost, getFalKlingV4VideoCost } from '@/shared/lib/video-cost';
+import { getRelayModels, getFalReferenceModel, getFalWanReferenceModel, getFalKlingV4ReferenceModel, getFalHappyWanReferenceModel } from '@/shared/lib/ai-models';
+import { getFalReferenceVideoCost, getFalWanReferenceVideoCost, getFalKlingV4VideoCost, getFalHappyWanVideoCost } from '@/shared/lib/video-cost';
 
 interface VideoGeneratorProps {
   maxSizeMB?: number;
@@ -246,10 +246,11 @@ export function VideoGenerator({
   const falRefModel = useMemo(() => getFalReferenceModel(configs), [configs]);
   const falWanModel = useMemo(() => getFalWanReferenceModel(configs), [configs]);
   const falV4Model = useMemo(() => getFalKlingV4ReferenceModel(configs), [configs]);
+  const falHappyWanModel = useMemo(() => getFalHappyWanReferenceModel(configs), [configs]);
   // Unconfigured Replicate and Kie entries stay hidden. The live Fal reference
   // models are the ones this account can actually run.
   const MODEL_OPTIONS = useMemo(() => {
-    const references = [falV4Model, falWanModel, falRefModel].filter((item): item is NonNullable<typeof item> => !!item);
+    const references = [falV4Model, falHappyWanModel, falWanModel, falRefModel].filter((item): item is NonNullable<typeof item> => !!item);
     const seen = new Set<string>();
     return [...relayModels, ...references].filter((item) => {
       const key = `${item.provider}:${item.value}`;
@@ -257,7 +258,7 @@ export function VideoGenerator({
       seen.add(key);
       return true;
     });
-  }, [relayModels, falRefModel, falWanModel, falV4Model]);
+  }, [relayModels, falRefModel, falWanModel, falV4Model, falHappyWanModel]);
   const PROVIDER_OPTIONS = useMemo(() => {
     const labels: Record<string, string> = { fal: 'Fal', baidu: 'Baidu', 'media-relay': 'Relay' };
     const seen = new Set<string>();
@@ -301,27 +302,35 @@ export function VideoGenerator({
     ['fal', 'baidu'].includes(provider) && !!falWanModel && model === falWanModel.value;
   const isFalV4 =
     provider === 'fal' && !!falV4Model && model === falV4Model.value;
-  const isReferenceModel = isFalRef || isFalWan || isFalV4;
+  const isFalHappyWan =
+    provider === 'fal' && !!falHappyWanModel && model === falHappyWanModel.value;
+  const isReferenceModel = isFalRef || isFalWan || isFalV4 || isFalHappyWan;
   const durationOptions = isFalV4
     ? ['5', '10', '15', '20', '30']
-    : isFalWan
+    : isFalHappyWan
+      ? ['5', '10', '15']
+      : isFalWan
       ? ['5', '10', '15']
       : isFalRef
         ? (provider === 'baidu' ? ['3', '5', '8'] : ['3', '5', '8', '10', '12', '15'])
         : ['6', '8', '10', '12'];
   const ratioOptions = isFalWan
     ? ['adaptive', '16:9', '9:16', '1:1']
-    : isFalRef || isFalV4
+    : isFalHappyWan
+      ? ['adaptive', '16:9', '9:16', '1:1']
+      : isFalRef || isFalV4
       ? ['auto', '16:9', '9:16', '1:1']
       : ['16:9', '1:1', '9:16'];
-  const resolutionOptions = isFalV4 ? ['720p', '1080p'] : isFalWan ? ['480p', '720p', '1080p'] : ['480p', '720p'];
+  const resolutionOptions = isFalV4 ? ['720p', '1080p'] : isFalHappyWan ? ['720p'] : isFalWan ? ['480p', '720p', '1080p'] : ['480p', '720p'];
   const displayCost = isFalRef
     ? getFalReferenceVideoCost(Number(duration), configs)
     : isFalV4
       ? getFalKlingV4VideoCost(resolution, Number(duration), configs)
-      : isFalWan
-        ? getFalWanReferenceVideoCost(resolution, Number(duration), configs)
-        : costCredits;
+      : isFalHappyWan
+        ? getFalHappyWanVideoCost(resolution, Number(duration), configs)
+        : isFalWan
+          ? getFalWanReferenceVideoCost(resolution, Number(duration), configs)
+          : costCredits;
 
   useEffect(() => {
     if (!durationOptions.includes(duration)) setDuration(durationOptions[0]);
@@ -641,8 +650,12 @@ export function VideoGenerator({
           options.keep_audio = configs.fal_kling_reference_keep_audio !== 'false';
           delete options.resolution;
         }
-        if (isFalV4 || isFalWan) {
+        if (isFalV4 || isFalWan || isFalHappyWan) {
           options.resolution = resolution;
+        }
+        if (isFalHappyWan) {
+          options.aspect_ratio = aspectRatio;
+          options.audio = true;
         }
       }
 
