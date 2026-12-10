@@ -202,6 +202,22 @@ export async function SiteShell({ children }: { children: React.ReactNode }) {
                 />
               </a>
               <a
+                href="https://www.justsimple.tools"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="meme-footer-badge"
+                aria-label="Listed on JustSimple Tools"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/media/badges/justsimple-tools-badge.svg"
+                  alt="Listed on JustSimple Tools"
+                  width={106}
+                  height={28}
+                  loading="lazy"
+                />
+              </a>
+              <a
                 href="https://okeiai.com/"
                 title="Okei AI Tools Directory"
                 target="_blank"
