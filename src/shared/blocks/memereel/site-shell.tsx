@@ -154,6 +154,22 @@ export async function SiteShell({ children }: { children: React.ReactNode }) {
                 />
               </a>
               <a
+                href="https://hunt0.com/products/ai-meme-video-generator-turn-photos-into-meme-videos-memereel"
+                target="_blank"
+                rel="noopener nofollow"
+                className="meme-footer-badge"
+                aria-label="Find us on HUNT0"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/media/badges/hunt0-find-us-on-dark.svg"
+                  alt="Find us on HUNT0"
+                  width={90}
+                  height={28}
+                  loading="lazy"
+                />
+              </a>
+              <a
                 href="https://okeiai.com/"
                 title="Okei AI Tools Directory"
                 target="_blank"

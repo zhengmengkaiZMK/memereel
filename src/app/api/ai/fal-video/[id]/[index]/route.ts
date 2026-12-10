@@ -6,6 +6,8 @@ import { getUserInfo } from '@/shared/models/user';
 import {
   falVideoFiles,
   isFalVideoTask,
+  serveLocalFalVideo,
+  writeLocalFalVideo,
 } from '@/shared/services/private-fal-videos';
 import { hasAllPermissions } from '@/shared/services/rbac';
 
@@ -54,8 +56,15 @@ async function handle(
     }
   }
 
-  const url = falVideoFiles(task)[Number(index)];
+  const indexNum = Number(index);
+  const url = falVideoFiles(task)[indexNum];
   if (!url) return empty(404);
+
+  // Serve the archived copy from our own R2 when present — fal deletes its
+  // CDN files shortly after generation, so the archive is the durable source.
+  const local = await serveLocalFalVideo(request, task.id, indexNum);
+  if (local) return local;
+
   const { fal_api_key: apiKey } = await getAllConfigs(true);
   if (!apiKey) return empty(503);
 
@@ -117,6 +126,10 @@ async function handle(
       if (contentRange) headers.set('Content-Range', contentRange);
       return new Response(bytes, { status: 206, headers });
     }
+    // Full-body response: archive the clip into our own R2 so playback and
+    // shares keep working after fal deletes the CDN file. Partial (206)
+    // responses must never overwrite the archive.
+    await writeLocalFalVideo(task.id, indexNum, bytes);
     return new Response(bytes, { status: 200, headers });
   } catch (error) {
     console.error(

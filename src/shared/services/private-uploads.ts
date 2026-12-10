@@ -18,6 +18,15 @@ type PrivateImageBucket = {
     body: ReadableStream<Uint8Array>;
     httpMetadata?: { contentType?: string };
   } | null>;
+  get(
+    key: string,
+    options: { range: { offset?: number; length?: number } }
+  ): Promise<{
+    body: ReadableStream<Uint8Array>;
+    size: number;
+    httpMetadata?: { contentType?: string };
+  } | null>;
+  head(key: string): Promise<{ size: number } | null>;
 };
 
 export function getPrivateImageBucket(): PrivateImageBucket | undefined {

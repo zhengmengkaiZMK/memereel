@@ -15,6 +15,7 @@ import { getChatModels, parseModelList, getRelayModels, getTaskRelayModels, getF
 import { localizeAdminValue } from '@/shared/lib/admin-copy';
 import { getConfigsFresh, saveConfigs } from '@/shared/models/config';
 import { getUserInfo } from '@/shared/models/user';
+import { resignReferenceUrl } from '@/shared/services/private-uploads';
 import {
   getSettingGroups,
   getSettings,
@@ -41,6 +42,19 @@ export default async function SettingsPage({
   // fresh read: the admin must see (and re-save) current values, never a
   // stale isolate cache snapshot
   const configs = await getConfigsFresh();
+
+  // The upload widgets (video/audio/image) preview the stored value directly.
+  // Values under /api/storage/reference/ carry HMAC signatures with a limited
+  // lifetime, so by the time the admin revisits the page the stored signature
+  // has expired and the preview 404s even though the object is still in R2.
+  // Re-sign at render time — the widgets then always play; if the form is
+  // saved the fresh signature is simply persisted (generation re-signs again
+  // before submitting to the provider, so nothing else depends on it).
+  for (const [name, value] of Object.entries(configs)) {
+    if (typeof value === 'string' && value.includes('/api/storage/reference/')) {
+      configs[name] = await resignReferenceUrl(value, 86400);
+    }
+  }
 
   const settingGroups = await getSettingGroups();
   const settings = await getSettings();
