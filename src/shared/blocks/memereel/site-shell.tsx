@@ -170,6 +170,22 @@ export async function SiteShell({ children }: { children: React.ReactNode }) {
                 />
               </a>
               <a
+                href="https://fazier.com/launches/www.memereel.io"
+                target="_blank"
+                rel="noopener nofollow"
+                className="meme-footer-badge"
+                aria-label="Launched on Fazier"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/media/badges/fazier-launched-dark.svg"
+                  alt="Launched on Fazier"
+                  width={66}
+                  height={28}
+                  loading="lazy"
+                />
+              </a>
+              <a
                 href="https://okeiai.com/"
                 title="Okei AI Tools Directory"
                 target="_blank"

@@ -98,6 +98,12 @@ export function TemplateGenerator({
   // dialog and are accepted by the generate route. Empty/unset → show all
   // (compatibility fallback for families the admin has not configured yet).
   const family = template.family;
+  // Fixed-length templates (e.g. the 22s Coincidance duet): the choreography
+  // tracks the song beat-for-beat, so the dialog offers exactly the clip
+  // length and models that cannot reach it are filtered out below.
+  const fixedClip = template.fixedDuration && template.preferredDuration && template.preferredDuration >= 2 && template.preferredDuration <= 30
+    ? template.preferredDuration
+    : null;
   // multi-video families: the admin fills up to 4 reference-video slots
   // (viral_family_video_N_<family>), each with its own prompt, duration,
   // photo count and label. Presence-driven — a family becomes multi-video as
@@ -136,11 +142,26 @@ export function TemplateGenerator({
   const gatedModels = models.filter((m) => familyAllowedModels.includes(m.value));
   const referenceModels = [...falWanList, ...falV4List, ...falHappyWanList, ...baiduSeedanceList, ...falRefList];
   const availableModels = gatedModels.length ? gatedModels : models;
+  // Fixed-length templates: keep only models whose upstream duration range
+  // reaches the clip length (anything over 15s means Kling v4 / Seedance
+  // 2.5). If no connected model qualifies, keep the list untouched so the
+  // dialog stays usable — the generate route still rejects invalid durations.
+  const clipSafeModels = fixedClip
+    ? (() => {
+        const capable = availableModels.filter((candidate) => {
+          const isV4 = candidate.provider === 'fal' && !!falV4Model && candidate.value === falV4Model.value;
+          const isSeedance = candidate.provider === 'baidu' && candidate.value === BAIDU_SEEDANCE_MODEL;
+          const maxDuration = isV4 || isSeedance ? 30 : 15;
+          return fixedClip <= maxDuration;
+        });
+        return capable.length ? capable : availableModels;
+      })()
+    : availableModels;
   const hasMotionReference = !!(activeVariant?.video || configs[`viral_family_reference_video_${family}`]?.trim() || template.referenceVideo);
-  const photoModels = availableModels.filter((candidate) =>
+  const photoModels = clipSafeModels.filter((candidate) =>
     !referenceModels.some((reference) => reference.value === candidate.value && reference.provider === candidate.provider)
   );
-  const allowedModels = preferReference && !hasMotionReference && photoModels.length ? photoModels : availableModels;
+  const allowedModels = preferReference && !hasMotionReference && photoModels.length ? photoModels : clipSafeModels;
   const preferredReference = preferReference && hasMotionReference
     ? referenceModels.find((reference) => allowedModels.includes(reference))
     : undefined;
@@ -181,13 +202,20 @@ export function TemplateGenerator({
           ? ['360p', '720p', '1080p']
           : model!.value.toLowerCase() === 'minimax-h3' ? ['768P', '2K'] : ['720p'];
   const preferredDuration = template.preferredDuration ?? 8;
+  // A template whose own clip defines the length (e.g. the 22s Coincidance
+  // duet) must be able to offer exactly that length on models that accept
+  // arbitrary durations in the 3-30s range (Kling v4, Baidu Seedance).
+  const clipDuration =
+    preferredDuration >= 3 && preferredDuration <= 30 ? [preferredDuration] : [];
   const wanDurations = preferredDuration >= 2 && preferredDuration <= 15
     ? [...new Set([5, 10, 15, preferredDuration])].sort((a, b) => a - b)
     : [5, 10, 15];
   const baseDurationOptions = activeVariant?.duration
     ? [activeVariant.duration]
-    : isFalV4 || isBaiduSeedance
-      ? [5, 10, 15, 20, 30]
+    : fixedClip
+      ? [fixedClip]
+      : isFalV4 || isBaiduSeedance
+      ? [...new Set([5, 10, 15, 20, 30, ...clipDuration])].sort((a, b) => a - b)
       : isFalHappyWan
         ? [5, 10, 15]
         : isFalWan

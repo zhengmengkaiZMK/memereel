@@ -143,6 +143,11 @@ export const relatedTemplateIds = {
     'shake-it-off-dance',
     'tiny-desk-outstanding',
   ],
+  'wow-you-can-really-dance': [
+    'shake-it-off-dance',
+    'ba-ba-ba-dance',
+    'bby-wow-dance',
+  ],
 } satisfies Record<TemplateId, readonly [TemplateId, TemplateId, TemplateId]>;
 
 // References for cultural and creative context. Social posts and view counts
@@ -211,6 +216,13 @@ export const contextSources: Partial<
     name: [
       'Marvel · the call clip from the final Doomsday trailer, not licensed site footage',
       'Marvel · 《毁灭日》终极预告的集结片段，不是本站授权素材',
+    ],
+  },
+  'wow-you-can-really-dance': {
+    url: 'https://www.youtube.com/watch?v=nBHkIWAJitg',
+    name: [
+      'Handsome Dancer · Coincidance, the song the trend sings, not licensed site footage',
+      'Handsome Dancer 的《Coincidance》，这个趋势唱的原曲，不是本站授权素材',
     ],
   },
 };

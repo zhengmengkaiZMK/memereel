@@ -294,6 +294,10 @@
     "to-me-my-x-men": {
       "name": "To Me My X-Men",
       "description": "喊出《毁灭日》预告里独眼龙的号令，让你的七个人依次集结到场。"
+    },
+    "wow-you-can-really-dance": {
+      "name": "Wow You Can Really Dance AI",
+      "description": "用你的照片唱响 Coincidance 对唱——两位演唱者，外加一个偷偷跳舞的公文包舞者。"
     }
   },
   "faq": {

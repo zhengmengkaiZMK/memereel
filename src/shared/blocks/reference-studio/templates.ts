@@ -6,6 +6,8 @@ export interface TemplateDef {
   prompt: string;
   aspectRatio?: string;
   preferredDuration?: number;
+  /** Lock the dialog to exactly preferredDuration (clip-length templates). */
+  fixedDuration?: boolean;
   slots?: 1 | 2 | 3 | 4 | 5 | 6 | 7;
   /** English and Chinese names for each photo the template requires. */
   uploadLabels?: readonly (readonly [string, string])[];

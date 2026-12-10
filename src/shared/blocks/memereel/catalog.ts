@@ -320,11 +320,23 @@ const templates = [
     prompt:
       'A person lifts two fingers to their temple and makes the call while smoke drifts behind them. The camera whips through the haze and one teammate after another turns and runs into formation, each holding their pose for about a second, ending on the assembled team. Keep the trailer battle setting and the original sound.',
   },
+  {
+    id: 'wow-you-can-really-dance',
+    category: 'dance',
+    duration: 22,
+    aspectRatio: '16:9',
+    // The duet choreography tracks the song beat-for-beat — the dialog offers
+    // exactly 22s and nothing else.
+    fixedDuration: true,
+    prompt:
+      'Recreate the Coincidance duet under a night overpass: the first singer looks up in disbelief and sings "wow, you can really dance" to the second, who sings the line back with a shrug. The two then meet in the middle, trade the moves side by side and dance in step while a third person with a briefcase dances behind them. Keep the night scene, the cuts, the split screen and the original song.',
+  },
 ] as const satisfies readonly {
   id: string;
   category: Category;
   duration: number;
   aspectRatio: '9:16' | '16:9' | '1:1';
+  fixedDuration?: boolean;
   prompt: string;
 }[];
 
@@ -514,6 +526,14 @@ const photoUploads: Record<
       ['Last one in', '压轴到场'],
     ],
   },
+  'wow-you-can-really-dance': {
+    slots: 3,
+    labels: [
+      ['Singer 1 (sings first)', '第一演唱者（先唱）'],
+      ['Singer 2 (sings back)', '第二演唱者（接唱）'],
+      ['Briefcase dancer', '公文包舞者'],
+    ],
+  },
   'wassup-in-a-minute': {
     slots: 4,
     labels: [
@@ -549,7 +569,10 @@ export function getMemeCatalog({
   }
 
   const t = locale === 'zh' ? zh : en;
-  return templates.map(({ id, category, prompt, duration, aspectRatio }) => {
+  // `as const` keeps most entries without fixedDuration, so the union type
+  // omits the key — collect it from the rest spread instead of destructuring.
+  return templates.map(({ id, category, prompt, duration, aspectRatio, ...rest }) => {
+    const fixedDuration = (rest as { fixedDuration?: boolean }).fixedDuration;
     const family = id.replaceAll('-', '_');
     const base = `/media/templates/${id}`;
     const poster = `${base}.webp`;
@@ -590,6 +613,7 @@ export function getMemeCatalog({
         referenceVideo,
         aspectRatio,
         preferredDuration: duration,
+        fixedDuration,
         slots: photos?.slots ?? 1,
         uploadLabels: photos?.labels,
       },

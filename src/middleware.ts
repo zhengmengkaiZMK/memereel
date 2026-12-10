@@ -60,6 +60,17 @@ function reportCrawlerHit(request: NextRequest, event: NextFetchEvent) {
 export async function middleware(request: NextRequest, event: NextFetchEvent) {
   reportCrawlerHit(request, event);
 
+  // External sharing/scraping tools append a junk `__pvhp` tracking param to
+  // our URLs. Nothing on the site reads it; it only spawns duplicate URLs that
+  // GSC lists under "Alternate page with proper canonical tag". 301 to the
+  // clean URL so the variants collapse into the canonical page. UTM params are
+  // attribution-critical and must survive; only truly dead params go here.
+  if (request.nextUrl.searchParams.has('__pvhp')) {
+    const clean = new URL(request.nextUrl.href);
+    clean.searchParams.delete('__pvhp');
+    return NextResponse.redirect(clean, 301);
+  }
+
   const { pathname } = request.nextUrl;
 
   // Resolve the locale before checking account routes.

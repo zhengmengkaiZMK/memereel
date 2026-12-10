@@ -25,6 +25,7 @@ import { TemplateStudio } from '@/shared/blocks/memereel/template-studio';
 import { ShakeItOffSeries } from '@/shared/blocks/memereel/series-shake-it-off';
 import { HeWannaPayFullPriceSeries } from '@/shared/blocks/memereel/series-he-wanna-pay';
 import { ToMeMyXMenSeries } from '@/shared/blocks/memereel/series-to-me-my-x-men';
+import { WowYouCanReallyDanceSeries } from '@/shared/blocks/memereel/series-wow-you-can-really-dance';
 import { getLanguageAlternates, getMetadata } from '@/shared/lib/seo';
 
 type RouteProps = Readonly<{
@@ -94,6 +95,17 @@ export default async function TemplatePage({ params }: RouteProps) {
     const seriesCopy = getTemplateDetail(template.id, locale);
     return (
       <ToMeMyXMenSeries
+        locale={locale}
+        template={template}
+        headline={seriesCopy.headline}
+        summary={seriesCopy.summary}
+      />
+    );
+  }
+  if (template.id === 'wow-you-can-really-dance') {
+    const seriesCopy = getTemplateDetail(template.id, locale);
+    return (
+      <WowYouCanReallyDanceSeries
         locale={locale}
         template={template}
         headline={seriesCopy.headline}
