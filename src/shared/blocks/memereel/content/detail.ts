@@ -148,6 +148,11 @@ export const relatedTemplateIds = {
     'ba-ba-ba-dance',
     'bby-wow-dance',
   ],
+  'elf-on-the-shelf': [
+    'dance-with-santa',
+    'santa-nice-list',
+    'charlie-brown-christmas',
+  ],
 } satisfies Record<TemplateId, readonly [TemplateId, TemplateId, TemplateId]>;
 
 // References for cultural and creative context. Social posts and view counts
@@ -223,6 +228,13 @@ export const contextSources: Partial<
     name: [
       'Handsome Dancer · Coincidance, the song the trend sings, not licensed site footage',
       'Handsome Dancer 的《Coincidance》，这个趋势唱的原曲，不是本站授权素材',
+    ],
+  },
+  'elf-on-the-shelf': {
+    url: 'https://en.wikipedia.org/wiki/Elf_on_the_Shelf',
+    name: [
+      'Wikipedia · the Elf on the Shelf Christmas tradition the trend plays with',
+      '维基百科：这个趋势玩梗的 Elf on the Shelf 圣诞传统',
     ],
   },
 };

@@ -26,6 +26,7 @@ import { ShakeItOffSeries } from '@/shared/blocks/memereel/series-shake-it-off';
 import { HeWannaPayFullPriceSeries } from '@/shared/blocks/memereel/series-he-wanna-pay';
 import { ToMeMyXMenSeries } from '@/shared/blocks/memereel/series-to-me-my-x-men';
 import { WowYouCanReallyDanceSeries } from '@/shared/blocks/memereel/series-wow-you-can-really-dance';
+import { ElfOnTheShelfSeries } from '@/shared/blocks/memereel/series-elf-on-the-shelf';
 import { getLanguageAlternates, getMetadata } from '@/shared/lib/seo';
 
 type RouteProps = Readonly<{
@@ -106,6 +107,17 @@ export default async function TemplatePage({ params }: RouteProps) {
     const seriesCopy = getTemplateDetail(template.id, locale);
     return (
       <WowYouCanReallyDanceSeries
+        locale={locale}
+        template={template}
+        headline={seriesCopy.headline}
+        summary={seriesCopy.summary}
+      />
+    );
+  }
+  if (template.id === 'elf-on-the-shelf') {
+    const seriesCopy = getTemplateDetail(template.id, locale);
+    return (
+      <ElfOnTheShelfSeries
         locale={locale}
         template={template}
         headline={seriesCopy.headline}

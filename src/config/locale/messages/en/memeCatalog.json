@@ -298,6 +298,10 @@
     "wow-you-can-really-dance": {
       "name": "Wow You Can Really Dance AI",
       "description": "Sing the Coincidance duet with your photos — two singers, one secret briefcase dancer."
+    },
+    "elf-on-the-shelf": {
+      "name": "Elf on the Shelf AI",
+      "description": "Make your scout elf come alive from one photo — it flies to your sleeping child, hugs them and poses on their head."
     }
   },
   "faq": {

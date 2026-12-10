@@ -1367,6 +1367,14 @@ html:has(.meme-site, .meme-admin, .meme-auth) {
 .meme-series-photo figcaption, .meme-series-result figcaption { color: var(--meme-muted); font-size: .78rem; line-height: 1.45; }
 .meme-series-result .meme-sample-media { border-radius: .55rem; overflow: hidden; border: 1px solid var(--meme-accent); background: var(--meme-paper); }
 .meme-series-result .meme-sample-media video, .meme-series-result .meme-sample-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* before/after two-up: the uploaded photo on the left, the generated clip on the right */
+.meme-series-versus { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; align-items: start; margin: 1.2rem 0 0; }
+.meme-series-versus-item { display: grid; gap: .45rem; margin: 0; }
+.meme-series-versus-item img { width: 100%; height: auto; border-radius: .55rem; border: 1px solid var(--meme-line); background: var(--meme-paper); }
+.meme-series-versus-item figcaption { color: var(--meme-muted); font-size: .78rem; line-height: 1.45; font-weight: 600; }
+.meme-series-versus-item .meme-sample-media { position: relative; border-radius: .55rem; overflow: hidden; border: 1px solid var(--meme-accent); background: var(--meme-paper); aspect-ratio: 9 / 16; }
+.meme-series-versus-item .meme-sample-media video, .meme-series-versus-item .meme-sample-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 640px) { .meme-series-versus { grid-template-columns: 1fr; } }
 .meme-series-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; }
 .meme-series-clip { display: grid; gap: .3rem; }
 .meme-series-clip .meme-sample-media { position: relative; border-radius: .55rem; overflow: hidden; border: 1px solid var(--meme-line); background: var(--meme-paper); aspect-ratio: 9 / 16; }

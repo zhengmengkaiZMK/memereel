@@ -331,6 +331,17 @@ const templates = [
     prompt:
       'Recreate the Coincidance duet under a night overpass: the first singer looks up in disbelief and sings "wow, you can really dance" to the second, who sings the line back with a shrug. The two then meet in the middle, trade the moves side by side and dance in step while a third person with a briefcase dances behind them. Keep the night scene, the cuts, the split screen and the original song.',
   },
+  {
+    id: 'elf-on-the-shelf',
+    category: 'holiday',
+    duration: 14,
+    aspectRatio: '9:16',
+    // The scout elf's flight, shoulder hug and head pose are timed to the
+    // trend audio — the dialog offers exactly 14s and nothing else.
+    fixedDuration: true,
+    prompt:
+      'Keep the photo as the first frame exactly as it is: the scout elf doll, the sleeping child, the couch, the blankets and the phone camera angle all stay unchanged. Then the elf comes alive: soft purple and gold sparkles swirl around it while it blinks and looks around, it flies up and lands gently on the sleeping child\'s shoulder and hugs them, then climbs up and lies on top of their head, smiles at the camera and flashes a peace sign, before settling back into place. The child stays fast asleep the whole time — eyes closed, slow breathing, no movement. Only the elf moves. Real vertical 9:16 phone video look, fixed camera, no cuts, no text, no watermark.',
+  },
 ] as const satisfies readonly {
   id: string;
   category: Category;
@@ -532,6 +543,12 @@ const photoUploads: Record<
       ['Singer 1 (sings first)', '第一演唱者（先唱）'],
       ['Singer 2 (sings back)', '第二演唱者（接唱）'],
       ['Briefcase dancer', '公文包舞者'],
+    ],
+  },
+  'elf-on-the-shelf': {
+    slots: 1,
+    labels: [
+      ['Sleeping child with their elf', '熟睡的孩子和 shelf 小精灵'],
     ],
   },
   'wassup-in-a-minute': {

@@ -298,6 +298,10 @@
     "wow-you-can-really-dance": {
       "name": "Wow You Can Really Dance AI",
       "description": "用你的照片唱响 Coincidance 对唱——两位演唱者，外加一个偷偷跳舞的公文包舞者。"
+    },
+    "elf-on-the-shelf": {
+      "name": "Elf on the Shelf AI",
+      "description": "一张照片让你家的 shelf 小精灵活过来——飞向熟睡的孩子、拥抱、再爬上头顶摆姿势。"
     }
   },
   "faq": {
