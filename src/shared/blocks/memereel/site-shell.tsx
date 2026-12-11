@@ -202,6 +202,22 @@ export async function SiteShell({ children }: { children: React.ReactNode }) {
                 />
               </a>
               <a
+                href="https://www.pavelaunch.com/p/d6e70fe1-1dee-41af-93d3-ef9063213c96"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="meme-footer-badge"
+                aria-label="Featured on PaveLaunch"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/media/badges/pavelaunch-featured.png"
+                  alt="Featured on PaveLaunch"
+                  width={104}
+                  height={28}
+                  loading="lazy"
+                />
+              </a>
+              <a
                 href="https://okeiai.com/"
                 title="Okei AI Tools Directory"
                 target="_blank"

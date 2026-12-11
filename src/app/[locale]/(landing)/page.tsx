@@ -89,10 +89,20 @@ export default async function HomePage({ params }: HomePageProps) {
           </h1>
           <p>{t('description')}</p>
           <div className="meme-actions">
-            <a className="meme-button" href="#create">
+            <a
+              className="meme-button meme-create-cta-desktop"
+              href="#create"
+            >
               <Clapperboard size={18} />
               {t('cta')}
             </a>
+            <Link
+              className="meme-button meme-create-cta-mobile"
+              href="/templates"
+            >
+              <Clapperboard size={18} />
+              {t('cta')}
+            </Link>
             <Link className="meme-button meme-button-plain" href="/templates">
               <LayoutGrid size={17} />
               {t('secondary')}
@@ -120,7 +130,7 @@ export default async function HomePage({ params }: HomePageProps) {
       <HowItWorks />
       <section
         id="create"
-        className="meme-wrap meme-section"
+        className="meme-wrap meme-section meme-home-create"
         aria-labelledby="generator-heading"
       >
         <div className="meme-section-heading">

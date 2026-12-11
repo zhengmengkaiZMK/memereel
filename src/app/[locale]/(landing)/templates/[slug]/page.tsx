@@ -27,6 +27,9 @@ import { HeWannaPayFullPriceSeries } from '@/shared/blocks/memereel/series-he-wa
 import { ToMeMyXMenSeries } from '@/shared/blocks/memereel/series-to-me-my-x-men';
 import { WowYouCanReallyDanceSeries } from '@/shared/blocks/memereel/series-wow-you-can-really-dance';
 import { ElfOnTheShelfSeries } from '@/shared/blocks/memereel/series-elf-on-the-shelf';
+import { ChickenBananaSeries } from '@/shared/blocks/memereel/series-chicken-banana';
+import { TheBoxSeries } from '@/shared/blocks/memereel/series-the-box';
+import { SantaGiftAiSeries } from '@/shared/blocks/memereel/series-santa-gift-ai';
 import { getLanguageAlternates, getMetadata } from '@/shared/lib/seo';
 
 type RouteProps = Readonly<{
@@ -118,6 +121,39 @@ export default async function TemplatePage({ params }: RouteProps) {
     const seriesCopy = getTemplateDetail(template.id, locale);
     return (
       <ElfOnTheShelfSeries
+        locale={locale}
+        template={template}
+        headline={seriesCopy.headline}
+        summary={seriesCopy.summary}
+      />
+    );
+  }
+  if (template.id === 'chicken-banana') {
+    const seriesCopy = getTemplateDetail(template.id, locale);
+    return (
+      <ChickenBananaSeries
+        locale={locale}
+        template={template}
+        headline={seriesCopy.headline}
+        summary={seriesCopy.summary}
+      />
+    );
+  }
+  if (template.id === 'the-box') {
+    const seriesCopy = getTemplateDetail(template.id, locale);
+    return (
+      <TheBoxSeries
+        locale={locale}
+        template={template}
+        headline={seriesCopy.headline}
+        summary={seriesCopy.summary}
+      />
+    );
+  }
+  if (template.id === 'santa-gift') {
+    const seriesCopy = getTemplateDetail(template.id, locale);
+    return (
+      <SantaGiftAiSeries
         locale={locale}
         template={template}
         headline={seriesCopy.headline}

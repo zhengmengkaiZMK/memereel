@@ -175,6 +175,17 @@ html:has(.meme-site, .meme-admin, .meme-auth) {
 .meme-reel-controls button:hover { color: var(--meme-accent); background: var(--meme-inset); }
 
 .meme-section { padding-block: clamp(2.5rem, 5vw, 4.7rem); scroll-margin-top: 4.3rem; }
+
+/* The homepage "Create your meme video" generator is desktop-only: the
+   embedded player is a poor fit on small screens, so mobile visitors are
+   routed to the templates page instead via the mobile CTA variant. */
+.meme-create-cta-desktop { display: inline-flex; }
+.meme-create-cta-mobile { display: none; }
+@media (max-width: 767.98px) {
+  .meme-home-create { display: none; }
+  .meme-create-cta-desktop { display: none; }
+  .meme-create-cta-mobile { display: inline-flex; }
+}
 .meme-section + .meme-section { padding-top: 0; }
 .meme-section-heading { margin-bottom: 1.45rem; }
 .meme-section-heading-row { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: .9rem; }
@@ -1375,6 +1386,16 @@ html:has(.meme-site, .meme-admin, .meme-auth) {
 .meme-series-versus-item .meme-sample-media { position: relative; border-radius: .55rem; overflow: hidden; border: 1px solid var(--meme-accent); background: var(--meme-paper); aspect-ratio: 9 / 16; }
 .meme-series-versus-item .meme-sample-media video, .meme-series-versus-item .meme-sample-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
 @media (max-width: 640px) { .meme-series-versus { grid-template-columns: 1fr; } }
+.meme-series-uploads { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.meme-series-upload { display: grid; gap: .35rem; }
+.meme-series-upload span { color: var(--meme-muted); font-size: .74rem; line-height: 1.45; }
+.meme-series-clip .meme-series-note { font-size: .76rem; }
+.meme-series-versus-wide { grid-template-columns: minmax(0, .8fr) minmax(0, 1.6fr); }
+.meme-series-versus-wide .meme-sample-media { aspect-ratio: 16 / 9; }
+.meme-series-squad-wide { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.meme-series-list-wide { grid-template-columns: minmax(0, 520px); }
+.meme-series-list-wide .meme-sample-media { aspect-ratio: 16 / 9; }
+@media (max-width: 640px) { .meme-series-versus-wide, .meme-series-squad-wide { grid-template-columns: 1fr; } }
 .meme-series-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; }
 .meme-series-clip { display: grid; gap: .3rem; }
 .meme-series-clip .meme-sample-media { position: relative; border-radius: .55rem; overflow: hidden; border: 1px solid var(--meme-line); background: var(--meme-paper); aspect-ratio: 9 / 16; }

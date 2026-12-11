@@ -153,6 +153,13 @@ export const relatedTemplateIds = {
     'santa-nice-list',
     'charlie-brown-christmas',
   ],
+  'chicken-banana': [
+    'gta-6-jet-ski-dog',
+    'dance-with-santa',
+    'santa-nice-list',
+  ],
+  'the-box': ['to-me-my-x-men', 'hotel-lobby', 'he-wanna-pay-full-price'],
+  'santa-gift': ['santa-nice-list', 'dance-with-santa', 'elf-on-the-shelf'],
 } satisfies Record<TemplateId, readonly [TemplateId, TemplateId, TemplateId]>;
 
 // References for cultural and creative context. Social posts and view counts
@@ -235,6 +242,27 @@ export const contextSources: Partial<
     name: [
       'Wikipedia · the Elf on the Shelf Christmas tradition the trend plays with',
       '维基百科：这个趋势玩梗的 Elf on the Shelf 圣诞传统',
+    ],
+  },
+  'chicken-banana': {
+    url: 'https://tw.news.yahoo.com/chicken-banana%E6%84%8F%E6%80%9D%E6%98%AF%E4%BB%80%E9%BA%BC%EF%BC%9F%E7%94%B1%E4%BE%86%E7%82%BA%E4%BD%95%EF%BC%9Fchicken-banana%E9%98%BF%E5%AC%B7%E6%98%AF%E8%AA%B0%EF%BC%9F-065336796.html',
+    name: [
+      'Yahoo News · where the Chicken Banana song and its two-move dance came from, not licensed site footage',
+      'Yahoo 新闻：Chicken Banana 歌曲与两个动作的舞蹈起源，不是本站授权素材',
+    ],
+  },
+  'the-box': {
+    url: 'https://trending.knowyourmeme.com/memes/im-a-2020-president-candidate',
+    name: [
+      'Know Your Meme · the 2020 president candidate meme the trend remakes, not licensed site footage',
+      'Know Your Meme：这个趋势重做的 2020 总统候选人梗，不是本站授权素材',
+    ],
+  },
+  'santa-gift': {
+    url: 'https://www.instagram.com/yapayzekatasarliyor/',
+    name: [
+      'Instagram · @yapayzekatasarliyor, the reel the trend started from, not licensed site footage',
+      'Instagram · @yapayzekatasarliyor，这个趋势起源的那条 Reel，不是本站授权素材',
     ],
   },
 };

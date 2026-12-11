@@ -302,6 +302,18 @@
     "elf-on-the-shelf": {
       "name": "Elf on the Shelf AI",
       "description": "一张照片让你家的 shelf 小精灵活过来——飞向熟睡的孩子、拥抱、再爬上头顶摆姿势。"
+    },
+    "chicken-banana": {
+      "name": "Chicken Banana AI",
+      "description": "两张宠物照片、两套服装：你家宠物在圣诞客厅里站着跳 Chicken Banana。"
+    },
+    "the-box": {
+      "name": "The Box AI",
+      "description": "一张照片让你当主角：停车场跳舞、身后跑车在火球中翻腾，然后走上讲台说唱 2020 总统候选人。"
+    },
+    "santa-gift": {
+      "name": "Santa Gift AI",
+      "description": "一张你车的照片：吊车用巨大的红蝴蝶结把它放到雪中烟囱上，圣诞老人挥手指挥。"
     }
   },
   "faq": {

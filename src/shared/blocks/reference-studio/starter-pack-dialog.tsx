@@ -218,7 +218,7 @@ function PackChoices({
           >
             <span className="min-w-0">
               <span className="flex flex-wrap items-center gap-2">
-                <span className="text-sm font-semibold">{pack.name}</span>
+                <span className="text-sm font-semibold text-zinc-900">{pack.name}</span>
                 {pack.badge ? (
                   <span className="rounded-full border border-orange-200 bg-orange-50 px-2 py-0.5 text-xs font-medium text-orange-700">
                     {pack.badge}
@@ -231,10 +231,10 @@ function PackChoices({
                 ) : null}
               </span>
               {compact ? null : (
-                <span className="mt-0.5 block text-2xl font-semibold tracking-tight">
+                <span className="mt-0.5 block text-2xl font-semibold tracking-tight text-zinc-900">
                   {pack.price}
                   {pack.original ? (
-                    <s className="ml-2 text-base font-medium text-zinc-400">{pack.original}</s>
+                    <s className="ml-2 text-base font-medium text-zinc-500">{pack.original}</s>
                   ) : null}
                   <span className="ml-1 text-sm font-normal text-zinc-500">
                     {t('once', '一次性')}
@@ -249,9 +249,9 @@ function PackChoices({
             <span className="flex shrink-0 items-center gap-3">
               {compact ? (
                 <span className="text-right">
-                  <span className="block text-xl font-semibold">{pack.price}</span>
+                  <span className="block text-xl font-semibold text-zinc-900">{pack.price}</span>
                   {pack.original ? (
-                    <s className="block text-sm font-medium text-zinc-400">{pack.original}</s>
+                    <s className="block text-sm font-medium text-zinc-500">{pack.original}</s>
                   ) : (
                     <span className="block text-xs text-zinc-500">{t('once', '一次性')}</span>
                   )}

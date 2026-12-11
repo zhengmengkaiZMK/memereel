@@ -318,5 +318,29 @@
     "scene": "Elf on the Shelf AI is a fourteen-second clip built from one photo: your elf doll sits exactly where it sits in real life, purple and gold sparkles swirl around it, it blinks awake, flies to the shoulder of the sleeping child in the frame, hugs them, climbs on top of their head, smiles at the camera and flashes a peace sign, then settles back so nothing looks touched. Upload one clear photo — your elf and the sleeping child. The photo only casts the scene; the sparkles, the flight and the timing come from the template video.",
     "guideTitle": "One photo decides whether the magic lands",
     "guideBody": "Shoot vertical, 9:16, with the elf fully in frame — face, hat, both arms and both legs. A photo of the elf beside or on a sleeping child is the trend's classic setup, and a sleeping adult works just as well. Keep the elf away from the frame edges, use the room's normal evening light, and make sure the elf is the only elf in the shot."
+  },
+  "chicken-banana": {
+    "metaTitle": "Chicken Banana AI Video Generator",
+    "headline": "Chicken Banana AI: Put Your Pets in the Chicken and Banana Costumes",
+    "summary": "Upload two pet photos and the Chicken Banana AI video dresses them for the dance: photo 1 stands up in the roast-chicken costume, photo 2 zips into the banana suit, and the two bounce, lift their paws over their heads and step side to side on the beat in a Christmas living room. Sixteen seconds, vertical, with the song.",
+    "scene": "Chicken Banana AI is a sixteen-second pet dance built from two photos. Your first pet becomes the dancer on the left, upright on its hind legs in the brown roast-chicken costume with drumstick ears and a red snowflake scarf. Your second pet becomes the dancer on the right in the yellow banana costume with a Santa hat. The room, the lit tree, the wreath and the presents come from the template clip; the bounce, the paws over the head and the side steps stay on the beat of the Chicken Banana song.",
+    "guideTitle": "Two clear pet photos decide the whole dance",
+    "guideBody": "Give each pet its own photo with the face clearly visible and the whole body in frame if you have it. Front-facing, even light, no other animals in the shot. The costumes, the room and the moves come from the template — your photos only decide who is dancing."
+  },
+  "the-box": {
+    "metaTitle": "The Box AI Video Generator",
+    "headline": "The Box AI: Dance Past the Exploding Car and Take the Podium",
+    "summary": "Upload one photo and you are the lead of The Box AI video: you rap and dance in a night parking lot, a sports car flips in a fireball behind you while you walk toward the camera, then you stand at a press podium and rap the 2020 president candidate line like a serious candidate. Fourteen seconds, widescreen, with the song.",
+    "scene": "The Box AI is a fourteen-second parody of the music video, built from one photo. Your photo becomes the lead in every shot: the close-up rap into the lens, the loose arm swings in the empty industrial lot at night, the calm walk toward the camera while a yellow sports car flips through the air in a huge orange fireball behind you, and the deadpan podium rap in front of a blue curtain. The lot, the car, the fireball, the podium and the cuts come from the template clip; the face and the clothes come from your photo.",
+    "guideTitle": "One clear photo decides the whole performance",
+    "guideBody": "Use a sharp, front-facing photo where the face is clearly visible — that face has to survive a close-up, a wide shot and a medium shot in fourteen seconds. The lead wears the clothes from your photo, so a full-body shot tells the model more than a headshot. A pet, a toy or a character works too: it stands upright, keeps its own shape and opens a mouth to rap."
+  },
+  "santa-gift": {
+    "metaTitle": "Santa Gift AI Video Generator",
+    "headline": "Santa Gift AI: Put Your Own Car on the Roof This Christmas",
+    "summary": "Upload one photo of your car and the Santa Gift AI video turns it into Santa's present: a snowy house in Christmas lights seen through a window at night, a crane lowering your car in a giant red bow onto the chimney, and Santa waving it down. Ten seconds, vertical, with the sound.",
+    "scene": "Santa Gift AI is a ten-second Christmas reel built from one photo. The clip opens through a window at night on a snowy house in warm string lights, pushes in on the roof, and a yellow crane lowers the gift in red straps with a giant red bow onto the brick chimney while Santa stands beside it and waves it down. The house, the snow, the crane, the bow and Santa come from the template clip; the gift is whatever your photo shows — a car, a motorbike, a boat, or an object that comes out about as big as a car.",
+    "guideTitle": "One photo of the gift decides the whole joke",
+    "guideBody": "Show the whole gift in daylight, from behind at an angle for a car, with nothing standing in front of it. The video shows the gift from behind and from the side, so the tail lights and one flank are what tell the model which car it is. Crop out other vehicles and clutter, and blur the number plate if you would rather not show it."
   }
 }

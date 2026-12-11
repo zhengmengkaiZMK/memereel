@@ -104,7 +104,16 @@ export async function CreateCallout() {
           <h2 id="get-started">{t('title')}</h2>
           <p>{t('description')}</p>
         </div>
-        <Link className="meme-button" href="/#create">
+        <Link
+          className="meme-button meme-create-cta-desktop"
+          href="/#create"
+        >
+          {t('action')} <ArrowRight size={17} />
+        </Link>
+        <Link
+          className="meme-button meme-create-cta-mobile"
+          href="/templates"
+        >
           {t('action')} <ArrowRight size={17} />
         </Link>
       </div>

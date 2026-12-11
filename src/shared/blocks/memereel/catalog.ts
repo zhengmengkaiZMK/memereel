@@ -342,6 +342,39 @@ const templates = [
     prompt:
       'Keep the photo as the first frame exactly as it is: the scout elf doll, the sleeping child, the couch, the blankets and the phone camera angle all stay unchanged. Then the elf comes alive: soft purple and gold sparkles swirl around it while it blinks and looks around, it flies up and lands gently on the sleeping child\'s shoulder and hugs them, then climbs up and lies on top of their head, smiles at the camera and flashes a peace sign, before settling back into place. The child stays fast asleep the whole time — eyes closed, slow breathing, no movement. Only the elf moves. Real vertical 9:16 phone video look, fixed camera, no cuts, no text, no watermark.',
   },
+  {
+    id: 'chicken-banana',
+    category: 'pets',
+    duration: 16,
+    aspectRatio: '9:16',
+    // The bounce, the paws-over-the-head and the side steps land on the
+    // Chicken Banana beat — the dialog offers exactly 16s and nothing else.
+    fixedDuration: true,
+    prompt:
+      'Replace both dancers in the reference video with the pets from the two photos: photo 1 becomes the dancer on the left in the brown roast-chicken costume with the drumstick ears and the red snowflake scarf, photo 2 becomes the dancer on the right in the yellow banana costume with the Santa hat. Keep each pet\'s species, breed, face shape, eyes, ears, muzzle, fur colors, fur length and markings, standing upright on its hind legs with the natural body volume of that animal — never flattened, squashed or stretched. The costumes stay exactly as in the reference. Keep the Christmas living room, the tree, the wreath, the presents, the wooden floor, the bounces, the paws over the head and the side steps on the beat, the motion and the camera exactly as in the reference. No text, no logos, no watermark.',
+  },
+  {
+    id: 'the-box',
+    category: 'cinematic',
+    duration: 14,
+    aspectRatio: '16:9',
+    // The parking-lot dance, the fireball and the podium line are cut to the
+    // song — the dialog offers exactly 14s and nothing else.
+    fixedDuration: true,
+    prompt:
+      'Replace the lead in the reference video with the subject of the photo, which can be a person, a pet, a toy, a character or an object. Recreate the reference shot for shot: the same night parking lot, the same yellow sports car flipping in the fireball, the same camera moves, cuts, timing, dance moves, hand moves and mouth moves. The only change is the lead, in every shot. A person keeps the exact face from the photo — face shape, eyes, eyebrows, nose, mouth, skin tone, age, hair and any beard or glasses — and wears the clothes from the photo, plain dark trousers and sneakers if the photo shows only the upper body. An animal keeps its species, breed, face, ears, fur colors and markings, stands upright on its hind legs and rests its front paws on the podium. Anything else keeps its own shape, colors and material, with a mouth that opens to rap. Keep the press room generic: a plain wooden podium with no seal, no emblem and no badge, and a plain blue curtain with no words or letters. Only replace the lead; keep everything else the same. No dialogue, no text, no captions, no logos, no flags, no watermark.',
+  },
+  {
+    id: 'santa-gift',
+    category: 'holiday',
+    duration: 10,
+    aspectRatio: '9:16',
+    // The crane lowers the gift on the reel's own timing and Santa's wave
+    // lands with the sound — the dialog offers exactly 10s and nothing else.
+    fixedDuration: true,
+    prompt:
+      'Recreate the reference video shot for shot: a photorealistic phone clip at night in deep snow, a cozy house with warm string lights along the roof edges, a big yellow mobile crane, the same camera, the same push-in, framing, timing and moves. The only change is the gift: the black SUV that hangs from the crane in the reference is now the subject of the photo. The gift is the subject of the photo, whatever it is, copied exactly so its owner knows it at once — a car keeps its make, model, color and wheels; an object keeps its shape and material; an animal keeps its species and markings and rides in a soft padded red harness, calm and safe. Take only the subject from the photo, never its background. Keep the red straps, the giant red bow, the brick chimney, the snow, Santa waving it down and the sound exactly as in the reference. No text, no logos, no watermark.',
+  },
 ] as const satisfies readonly {
   id: string;
   category: Category;
@@ -550,6 +583,21 @@ const photoUploads: Record<
     labels: [
       ['Sleeping child with their elf', '熟睡的孩子和 shelf 小精灵'],
     ],
+  },
+  'chicken-banana': {
+    slots: 2,
+    labels: [
+      ['Pet 1 — wears the chicken costume', '宠物 1——穿鸡装'],
+      ['Pet 2 — wears the banana costume', '宠物 2——穿香蕉装'],
+    ],
+  },
+  'the-box': {
+    slots: 1,
+    labels: [['The lead — face visible', '主角——脸部清晰']],
+  },
+  'santa-gift': {
+    slots: 1,
+    labels: [['Your gift — the whole car or object in view', '你的礼物——整车或整件物品入镜']],
   },
   'wassup-in-a-minute': {
     slots: 4,

@@ -302,6 +302,18 @@
     "elf-on-the-shelf": {
       "name": "Elf on the Shelf AI",
       "description": "Make your scout elf come alive from one photo — it flies to your sleeping child, hugs them and poses on their head."
+    },
+    "chicken-banana": {
+      "name": "Chicken Banana AI",
+      "description": "Two pet photos, two costumes: your pets stand up and dance the Chicken Banana in a Christmas living room."
+    },
+    "the-box": {
+      "name": "The Box AI",
+      "description": "One photo makes you the lead: a parking-lot dance, a car flipping in a fireball behind you, then the 2020 president candidate podium."
+    },
+    "santa-gift": {
+      "name": "Santa Gift AI",
+      "description": "One photo of your car: a crane lowers it in a giant red bow onto a snowy chimney while Santa waves it down."
     }
   },
   "faq": {
