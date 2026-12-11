@@ -170,33 +170,17 @@ export async function SiteShell({ children }: { children: React.ReactNode }) {
                 />
               </a>
               <a
-                href="https://fazier.com/launches/www.memereel.io"
+                href="https://firstlook.tools"
                 target="_blank"
-                rel="noopener nofollow"
+                rel="noopener noreferrer"
                 className="meme-footer-badge"
-                aria-label="Launched on Fazier"
+                aria-label="Featured on First Look"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/media/badges/fazier-launched-dark.svg"
-                  alt="Launched on Fazier"
-                  width={66}
-                  height={28}
-                  loading="lazy"
-                />
-              </a>
-              <a
-                href="https://fazier.com/launches/www.memereel.io"
-                target="_blank"
-                rel="noopener nofollow"
-                className="meme-footer-badge"
-                aria-label="Featured on Fazier"
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/media/badges/fazier-featured-dark.svg"
-                  alt="Featured on Fazier"
-                  width={118}
+                  src="/media/badges/firstlook-featured-dark.svg"
+                  alt="Featured on First Look"
+                  width={102}
                   height={28}
                   loading="lazy"
                 />
