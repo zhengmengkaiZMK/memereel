@@ -218,6 +218,22 @@ export async function SiteShell({ children }: { children: React.ReactNode }) {
                 />
               </a>
               <a
+                href="https://submitaitools.org/memereel.io/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="meme-footer-badge"
+                aria-label="Listed on SubmitAITools"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/media/badges/submitaitools-badge.png"
+                  alt="memereel.io"
+                  width={84}
+                  height={28}
+                  loading="lazy"
+                />
+              </a>
+              <a
                 href="https://okeiai.com/"
                 title="Okei AI Tools Directory"
                 target="_blank"

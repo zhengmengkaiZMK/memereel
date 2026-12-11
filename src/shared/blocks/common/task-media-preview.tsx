@@ -33,7 +33,7 @@ export function TaskMediaPreview({
         if (!open) setSelected(null);
       }}
     >
-      <div className="flex w-64 flex-wrap gap-2">
+      <div className="flex w-full max-w-64 flex-wrap gap-2">
         {urls.map((url, index) => (
           <div key={url} className="flex w-full flex-col items-stretch gap-2">
             <div className="meme-history-media">

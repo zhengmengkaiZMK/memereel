@@ -7,7 +7,9 @@ import { AITaskStatus } from '@/extensions/ai';
 import { AudioPlayer } from '@/shared/blocks/common';
 import { AITasksAutoRefresh } from '@/shared/blocks/common/task-auto-refresh';
 import { TaskMediaPreview } from '@/shared/blocks/common/task-media-preview';
+import { Pagination } from '@/shared/blocks/common/pagination';
 import { TableCard } from '@/shared/blocks/table';
+import { Time } from '@/shared/blocks/table/time';
 import { AITask, getAITasks, getAITasksCount } from '@/shared/models/ai_task';
 import { getUserInfo } from '@/shared/models/user';
 import { refreshPendingAITasks } from '@/shared/services/ai';
@@ -31,7 +33,7 @@ function GeneratingVideoPlaceholder() {
   return (
     <div
       aria-hidden="true"
-      className="flex h-32 w-64 items-center justify-center rounded-lg border border-zinc-200 bg-gradient-to-br from-zinc-100 via-zinc-50 to-amber-50 dark:border-zinc-700 dark:from-zinc-800 dark:via-zinc-800 dark:to-zinc-900"
+      className="flex h-32 w-64 max-w-full items-center justify-center rounded-lg border border-zinc-200 bg-gradient-to-br from-zinc-100 via-zinc-50 to-amber-50 dark:border-zinc-700 dark:from-zinc-800 dark:via-zinc-800 dark:to-zinc-900"
     >
       <Video className="h-8 w-8 text-zinc-400 dark:text-zinc-600" />
     </div>
@@ -93,6 +95,86 @@ function mediaUrls(value: unknown, type: 'image' | 'video', depth = 0): string[]
   return [];
 }
 
+/** The "result" cell body, shared by the desktop table column and the mobile
+ *  card list so both surfaces always render the same thing. */
+function TaskResultMedia({ item }: { item: AITask }) {
+  const parsedInfo = parseTaskData(item.taskInfo);
+  if (item.mediaType === 'image' || item.mediaType === 'video') {
+    const primary = mediaUrls(parsedInfo, item.mediaType);
+    const urls = isFalVideoTask(item)
+      ? privateFalVideoLinks(item)
+      : [...new Set(primary.length ? primary : mediaUrls(parseTaskData(item.taskResult), item.mediaType))];
+    if (urls.length) {
+      return <TaskMediaPreview urls={urls} mediaType={item.mediaType} />;
+    }
+  }
+  // generating videos have no media yet — show a static image tile
+  // instead of an empty dash so the row height stays predictable
+  if (item.mediaType === 'video' && GENERATING_STATUSES.includes(item.status as AITaskStatus)) {
+    return <GeneratingVideoPlaceholder />;
+  }
+  if (parsedInfo) {
+    const taskInfo = parsedInfo;
+    if (taskInfo.errorMessage) {
+      return (
+        <div className="text-sm text-red-500">
+          Failed: {taskInfo.errorMessage}
+        </div>
+      );
+    } else if (taskInfo.songs && taskInfo.songs.length > 0) {
+      const songs: any[] = taskInfo.songs.filter(
+        (song: any) => song.audioUrl
+      );
+      if (songs.length > 0) {
+        return (
+          <div className="flex flex-col gap-2">
+            {songs.map((song: any) => (
+              <AudioPlayer
+                key={song.id}
+                src={song.audioUrl}
+                title={song.title}
+                className="w-full max-w-80"
+              />
+            ))}
+          </div>
+        );
+      }
+    }
+  }
+  return <span className="text-muted-foreground">-</span>;
+}
+
+/** Mobile layout: one bordered card per task. The six-column table cannot
+ *  fit a phone screen without sideways scrolling, so below the md breakpoint
+ *  the page renders this stacked list instead (see the md:hidden wrapper). */
+function TaskCard({ item, t }: { item: AITask; t: (key: string) => string }) {
+  const generating = GENERATING_STATUSES.includes(item.status as AITaskStatus);
+  return (
+    <div className="bg-card rounded-xl border p-4">
+      <TaskResultMedia item={item} />
+      <div className="mt-3 flex flex-wrap items-center gap-2">
+        <StatusBadge status={item.status} t={t} />
+        <span className="text-muted-foreground text-xs">{item.mediaType}</span>
+        <span className="text-muted-foreground text-xs">·</span>
+        <span className="text-muted-foreground text-xs">
+          {item.costCredits} {t('fields.cost_credits')}
+        </span>
+      </div>
+      <div className="text-muted-foreground mt-2 flex items-center justify-between gap-3 text-xs">
+        <Time value={item.createdAt} />
+        {generating && (
+          <Link
+            className="text-foreground hover:text-primary inline-flex items-center gap-1 text-xs font-medium"
+            href={`/activity/ai-tasks/${item.id}/refresh`}
+          >
+            {t('list.buttons.refresh')}
+          </Link>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export default async function AiTasksPage({
   searchParams,
 }: {
@@ -139,55 +221,7 @@ export default async function AiTasksPage({
         name: 'result',
         title: t('fields.result'),
         className: 'min-w-[240px]',
-        callback: (item: AITask) => {
-          const parsedInfo = parseTaskData(item.taskInfo);
-          if (item.mediaType === 'image' || item.mediaType === 'video') {
-            const primary = mediaUrls(parsedInfo, item.mediaType);
-            const urls = isFalVideoTask(item)
-              ? privateFalVideoLinks(item)
-              : [...new Set(primary.length ? primary : mediaUrls(parseTaskData(item.taskResult), item.mediaType))];
-            if (urls.length) {
-              return <TaskMediaPreview urls={urls} mediaType={item.mediaType} />;
-            }
-          }
-          // generating videos have no media yet — show a static image tile
-          // instead of an empty dash so the row height stays predictable
-          if (item.mediaType === 'video' && GENERATING_STATUSES.includes(item.status as AITaskStatus)) {
-            return <GeneratingVideoPlaceholder />;
-          }
-          if (parsedInfo) {
-            const taskInfo = parsedInfo;
-            if (taskInfo.errorMessage) {
-              return (
-                <div className="text-red-500">
-                  Failed: {taskInfo.errorMessage}
-                </div>
-              );
-            } else if (taskInfo.songs && taskInfo.songs.length > 0) {
-              const songs: any[] = taskInfo.songs.filter(
-                (song: any) => song.audioUrl
-              );
-              if (songs.length > 0) {
-                return (
-                  <div className="flex flex-col gap-2">
-                    {songs.map((song: any) => (
-                      <AudioPlayer
-                        key={song.id}
-                        src={song.audioUrl}
-                        title={song.title}
-                        className="w-80"
-                      />
-                    ))}
-                  </div>
-                );
-              }
-            } else {
-              return '-';
-            }
-          }
-
-          return '-';
-        },
+        callback: (item: AITask) => <TaskResultMedia item={item} />,
       },
       {
         name: 'status',
@@ -221,11 +255,9 @@ export default async function AiTasksPage({
     data: aiTasks,
     emptyMessage: t('list.empty_message'),
     // fixed-height area: 5 preview-sized rows ≈ 1200px keeps every page (full,
-    // last-partial or empty) at the same height. No artificial min-width here:
-    // cells are whitespace-nowrap, so the table only scrolls when the real
-    // content cannot fit — dropping provider/model left a forced 960px floor
-    // that scrolled on any screen narrower than that for no reason.
-    wrapperClassName: 'min-h-[1200px]',
+    // last-partial or empty) at the same height. Desktop only — the mobile
+    // card list sizes itself, so the floor would leave a blank stretch there.
+    wrapperClassName: 'md:min-h-[1200px]',
     pagination: {
       total,
       page,
@@ -240,7 +272,27 @@ export default async function AiTasksPage({
           GENERATING_STATUSES.includes(task.status as AITaskStatus)
         )}
       />
-      <TableCard title={t('list.title')} table={table} />
+      {/* Mobile: the six-column table would force sideways scrolling on a
+          phone, so it only renders from md up; cards replace it below. */}
+      <div className="md:hidden">
+        {aiTasks.length > 0 ? (
+          <div className="space-y-4">
+            {aiTasks.map((task) => (
+              <TaskCard key={task.id} item={task} t={t} />
+            ))}
+          </div>
+        ) : (
+          <div className="text-muted-foreground rounded-xl border border-dashed py-10 text-center text-sm">
+            {t('list.empty_message')}
+          </div>
+        )}
+        <div className="mt-6">
+          <Pagination total={total} page={page} limit={limit} />
+        </div>
+      </div>
+      <div className="hidden md:block">
+        <TableCard title={t('list.title')} table={table} />
+      </div>
     </div>
   );
 }
