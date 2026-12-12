@@ -386,6 +386,14 @@ const templates = [
     prompt:
       'Recreate the reference video shot for shot: a fan-made opening title sequence styled after a Vice City crime game, wide 16:9, about 11 seconds. A tilted sunset band in pink and orange with palm tree silhouettes slides across a deep purple frame, and cut-out portraits with thin white edges slide in from the sides and stack along the band while the camera slowly pushes in: the subject of photo 1 takes the first and largest position, then photo 2, photo 3, photo 4 and photo 5 take the following positions in upload order. Each portrait keeps the exact face, hairstyle, skin tone, glasses and clothing from its photo so the person is recognisable at once. At about six seconds the band wipes into the bold pink-and-orange game title card, a second band slides in carrying the next portrait, and the clip ends on a row of square cover tiles that reuse the portraits as game-cover art. Keep the sunset palette, the purple border, the white cut-out edges, the timing and the original sound exactly as in the reference. No watermark, no other text.',
   },
+  {
+    id: 'waterfall-bob-haircut',
+    category: 'style',
+    duration: 5,
+    aspectRatio: '9:16',
+    prompt:
+      'Replace the person in the café selfie with the person in the uploaded portrait. Start with their original hair. As they smile and turn slightly, shorten the hair smoothly into a waterfall bob just above the shoulders, with soft S-shaped bends and full ends. Keep their face, hair color, the window light and the camera angle steady. Follow the reference timing in one vertical shot. No text or cuts.',
+  },
 ] as const satisfies readonly {
   id: string;
   category: Category;
@@ -619,6 +627,10 @@ const photoUploads: Record<
       ['Fourth slide-in', '第四个滑入'],
       ['Title-card guest & cover tiles', '标题卡嘉宾与封面瓷砖'],
     ],
+  },
+  'waterfall-bob-haircut': {
+    slots: 1,
+    labels: [['One portrait with hair and shoulders visible', '一张露出头发和双肩的单人照']],
   },
   'wassup-in-a-minute': {
     slots: 4,

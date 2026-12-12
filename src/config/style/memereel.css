@@ -1687,3 +1687,29 @@ html:has(.meme-share-page) body {
 .meme-share-admin-trend span:nth-child(2) { background: #8eb4ff; }
 .meme-share-admin-trend span:nth-child(3) { background: #f0b429; }
 .meme-share-admin-trend small { align-self: end; }
+
+/* Keep the portrait and the moving haircut at the same scale on phones. */
+.bob-series { padding-top: 1rem; }
+.bob-series #generator { scroll-margin-top: 5rem; }
+.bob-series h2 { text-wrap: balance; }
+.bob-series .meme-detail-steps h3 { margin: 0 0 .4rem; }
+.bob-series .meme-detail-steps p { color: var(--meme-muted); font-size: .93rem; line-height: 1.65; }
+.bob-clip .tv-still { position: absolute; inset: 0; pointer-events: none; }
+.bob-comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 1.4fr);
+  align-items: start;
+  gap: clamp(.6rem, 2vw, 1.4rem);
+}
+.bob-notes { display: grid; gap: .75rem; justify-items: start; align-self: center; }
+.bob-notes h3 { margin: 0; }
+.bob-notes p { color: var(--meme-muted); font-size: .93rem; line-height: 1.65; }
+.bob-clip { grid-template-columns: minmax(6rem, 18%) 1fr; gap: 1rem; }
+.bob-clip .meme-template-duration { inset: auto .4rem .4rem auto; color: white; }
+@media (max-width: 760px) {
+  .bob-comparison { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bob-comparison .bob-notes { grid-column: 1 / -1; }
+  .bob-clip { align-items: center; }
+  .bob-clip .bob-notes { gap: .4rem; }
+  .bob-clip p { font-size: .82rem; }
+}

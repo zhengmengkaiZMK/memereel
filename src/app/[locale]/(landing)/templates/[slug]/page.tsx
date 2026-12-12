@@ -30,6 +30,7 @@ import { ElfOnTheShelfSeries } from '@/shared/blocks/memereel/series-elf-on-the-
 import { ChickenBananaSeries } from '@/shared/blocks/memereel/series-chicken-banana';
 import { TheBoxSeries } from '@/shared/blocks/memereel/series-the-box';
 import { SantaGiftAiSeries } from '@/shared/blocks/memereel/series-santa-gift-ai';
+import { WaterfallBobSeries } from '@/shared/blocks/memereel/series-waterfall-bob';
 import { Gta6IntroSeries } from '@/shared/blocks/memereel/series-gta-6-intro';
 import { getLanguageAlternates, getMetadata } from '@/shared/lib/seo';
 
@@ -62,6 +63,7 @@ export async function generateMetadata({ params }: RouteProps) {
   return getMetadata({
     title: copy.metaTitle,
     description: copy.summary,
+    keywords: template.id === 'waterfall-bob-haircut' ? template.name[0] : undefined,
     canonicalUrl: templatePath(template.id),
     imageUrl: template.posterLarge,
   })({ params });
@@ -161,6 +163,9 @@ export default async function TemplatePage({ params }: RouteProps) {
         summary={seriesCopy.summary}
       />
     );
+  }
+  if (template.id === 'waterfall-bob-haircut') {
+    return <WaterfallBobSeries locale={locale} template={template} />;
   }
   if (template.id === 'gta-6-intro') {
     const seriesCopy = getTemplateDetail(template.id, locale);

@@ -318,6 +318,10 @@
     "gta-6-intro": {
       "name": "GTA 6 Intro AI",
       "description": "把最多五位你的人滑进同人 Vice City 开场——日落色带、标题卡、封面瓷砖——十一秒完成。"
+    },
+    "waterfall-bob-haircut": {
+      "name": "Waterfall Bob Haircut",
+      "description": "上传一张单人照，看看长发在咖啡馆自拍里变成肩上微卷波波头的效果。"
     }
   },
   "faq": {
