@@ -314,6 +314,10 @@
     "santa-gift": {
       "name": "Santa Gift AI",
       "description": "One photo of your car: a crane lowers it in a giant red bow onto a snowy chimney while Santa waves it down."
+    },
+    "gta-6-intro": {
+      "name": "GTA 6 Intro AI",
+      "description": "Slide up to five of your people into the fan-made Vice City opening — sunset band, title card, cover tiles — in eleven seconds."
     }
   },
   "faq": {

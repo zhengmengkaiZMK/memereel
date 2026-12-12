@@ -375,6 +375,17 @@ const templates = [
     prompt:
       'Recreate the reference video shot for shot: a photorealistic phone clip at night in deep snow, a cozy house with warm string lights along the roof edges, a big yellow mobile crane, the same camera, the same push-in, framing, timing and moves. The only change is the gift: the black SUV that hangs from the crane in the reference is now the subject of the photo. The gift is the subject of the photo, whatever it is, copied exactly so its owner knows it at once — a car keeps its make, model, color and wheels; an object keeps its shape and material; an animal keeps its species and markings and rides in a soft padded red harness, calm and safe. Take only the subject from the photo, never its background. Keep the red straps, the giant red bow, the brick chimney, the snow, Santa waving it down and the sound exactly as in the reference. No text, no logos, no watermark.',
   },
+  {
+    id: 'gta-6-intro',
+    category: 'cinematic',
+    duration: 11,
+    aspectRatio: '16:9',
+    // The band slide-in, the title-card wipe and the cover tiles are cut to
+    // the trend audio — the dialog offers exactly 11s and nothing else.
+    fixedDuration: true,
+    prompt:
+      'Recreate the reference video shot for shot: a fan-made opening title sequence styled after a Vice City crime game, wide 16:9, about 11 seconds. A tilted sunset band in pink and orange with palm tree silhouettes slides across a deep purple frame, and cut-out portraits with thin white edges slide in from the sides and stack along the band while the camera slowly pushes in: the subject of photo 1 takes the first and largest position, then photo 2, photo 3, photo 4 and photo 5 take the following positions in upload order. Each portrait keeps the exact face, hairstyle, skin tone, glasses and clothing from its photo so the person is recognisable at once. At about six seconds the band wipes into the bold pink-and-orange game title card, a second band slides in carrying the next portrait, and the clip ends on a row of square cover tiles that reuse the portraits as game-cover art. Keep the sunset palette, the purple border, the white cut-out edges, the timing and the original sound exactly as in the reference. No watermark, no other text.',
+  },
 ] as const satisfies readonly {
   id: string;
   category: Category;
@@ -598,6 +609,16 @@ const photoUploads: Record<
   'santa-gift': {
     slots: 1,
     labels: [['Your gift — the whole car or object in view', '你的礼物——整车或整件物品入镜']],
+  },
+  'gta-6-intro': {
+    slots: 5,
+    labels: [
+      ['The lead — opens the sunset band', '主角——开场日落色带'],
+      ['Second slide-in', '第二个滑入'],
+      ['Third slide-in', '第三个滑入'],
+      ['Fourth slide-in', '第四个滑入'],
+      ['Title-card guest & cover tiles', '标题卡嘉宾与封面瓷砖'],
+    ],
   },
   'wassup-in-a-minute': {
     slots: 4,

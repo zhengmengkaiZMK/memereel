@@ -26,6 +26,8 @@ export const indexableBlogArticles = [
   'make-a-chicken-banana-ai-video',
   'make-the-box-ai-video',
   'make-a-santa-gift-ai-video',
+  'make-a-gta-6-intro-video',
+  'why-the-gta-6-intro-trend-went-viral',
 ] as const;
 
 export function isIndexableBlogArticle(slug: string) {

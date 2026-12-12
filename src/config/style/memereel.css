@@ -1441,6 +1441,29 @@ html:has(.meme-site, .meme-admin, .meme-auth) {
 @media (max-width: 800px) { .meme-series-meaning { grid-template-columns: 1fr; } .meme-series-squad { grid-template-columns: 1fr 1fr 1fr; } }
 @media (max-width: 520px) { .meme-series-squad { grid-template-columns: 1fr 1fr; } }
 
+/* GTA 6 Intro series: landscape cast grid, frame strip, wide result and
+   clarification cards. Sibling of .meme-series-squad / .meme-series-result
+   for 16:9 source material. */
+.meme-series-cast { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .6rem; }
+.meme-series-cast .meme-series-photo { display: grid; gap: .3rem; }
+.meme-series-cast .meme-series-photo img { width: 100%; height: auto; border-radius: .5rem; border: 1px solid var(--meme-line); background: var(--meme-paper); }
+.meme-series-cast .meme-series-photo span { color: var(--meme-muted); font-size: .74rem; line-height: 1.35; }
+.meme-series-frames { list-style: none; margin: .8rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .5rem; }
+.meme-series-frames .meme-series-photo img { width: 100%; height: auto; border-radius: .5rem; border: 1px solid var(--meme-line); background: var(--meme-paper); }
+.meme-series-result-wide { margin: 1.2rem auto 0; max-width: 40rem; display: grid; gap: .4rem; }
+.meme-series-result-wide .meme-sample-media { border-radius: .55rem; overflow: hidden; border: 1px solid var(--meme-accent); background: var(--meme-paper); aspect-ratio: 16 / 9; }
+.meme-series-result-wide .meme-sample-media video, .meme-series-result-wide .meme-sample-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.meme-series-result-wide figcaption { color: var(--meme-muted); font-size: .78rem; line-height: 1.45; text-align: center; }
+.meme-series-clarify { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin-top: 1.2rem; }
+.meme-series-clarify > div { border: 1px solid var(--meme-line); border-radius: .65rem; padding: .85rem .95rem; background: var(--meme-paper); }
+.meme-series-clarify h3 { margin: 0 0 .35rem; font-size: .92rem; font-weight: 750; }
+.meme-series-clarify p { margin: 0; color: var(--meme-muted); font-size: .82rem; line-height: 1.6; }
+.meme-series-list-landscape { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.meme-series-list-landscape .meme-sample-media { aspect-ratio: 16 / 9; }
+@media (max-width: 800px) { .meme-series-cast { grid-template-columns: 1fr 1fr 1fr; } .meme-series-frames { grid-template-columns: 1fr 1fr; } .meme-series-clarify { grid-template-columns: 1fr; } .meme-series-list-landscape { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .meme-series-cast { grid-template-columns: 1fr 1fr; } }
+
+
 .meme-share-bar,
 .meme-share-page {
   min-width: 0;

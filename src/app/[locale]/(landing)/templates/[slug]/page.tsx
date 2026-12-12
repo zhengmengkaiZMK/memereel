@@ -30,6 +30,7 @@ import { ElfOnTheShelfSeries } from '@/shared/blocks/memereel/series-elf-on-the-
 import { ChickenBananaSeries } from '@/shared/blocks/memereel/series-chicken-banana';
 import { TheBoxSeries } from '@/shared/blocks/memereel/series-the-box';
 import { SantaGiftAiSeries } from '@/shared/blocks/memereel/series-santa-gift-ai';
+import { Gta6IntroSeries } from '@/shared/blocks/memereel/series-gta-6-intro';
 import { getLanguageAlternates, getMetadata } from '@/shared/lib/seo';
 
 type RouteProps = Readonly<{
@@ -154,6 +155,17 @@ export default async function TemplatePage({ params }: RouteProps) {
     const seriesCopy = getTemplateDetail(template.id, locale);
     return (
       <SantaGiftAiSeries
+        locale={locale}
+        template={template}
+        headline={seriesCopy.headline}
+        summary={seriesCopy.summary}
+      />
+    );
+  }
+  if (template.id === 'gta-6-intro') {
+    const seriesCopy = getTemplateDetail(template.id, locale);
+    return (
+      <Gta6IntroSeries
         locale={locale}
         template={template}
         headline={seriesCopy.headline}

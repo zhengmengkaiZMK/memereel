@@ -342,5 +342,13 @@
     "scene": "Santa Gift AI is a ten-second Christmas reel built from one photo. The clip opens through a window at night on a snowy house in warm string lights, pushes in on the roof, and a yellow crane lowers the gift in red straps with a giant red bow onto the brick chimney while Santa stands beside it and waves it down. The house, the snow, the crane, the bow and Santa come from the template clip; the gift is whatever your photo shows — a car, a motorbike, a boat, or an object that comes out about as big as a car.",
     "guideTitle": "One photo of the gift decides the whole joke",
     "guideBody": "Show the whole gift in daylight, from behind at an angle for a car, with nothing standing in front of it. The video shows the gift from behind and from the side, so the tail lights and one flank are what tell the model which car it is. Crop out other vehicles and clutter, and blur the number plate if you would rather not show it."
+  },
+  "gta-6-intro": {
+    "metaTitle": "GTA 6 Intro AI Video Generator",
+    "headline": "GTA 6 Intro AI: Cast Your Friends as the Vice City Crew",
+    "summary": "Upload up to five photos and the GTA 6 Intro AI video slides them in as cut-out characters over the Vice City sunset band, wipes to the bold title card and ends on the cover tiles — the fan-made opening sequence, starring your crew. Eleven seconds, widescreen 16:9, with the sound.",
+    "scene": "GTA 6 Intro AI is an eleven-second fan-made title sequence built from your photos. A tilted sunset band in pink and orange with palm silhouettes slides across a deep purple frame, and cut-out portraits with thin white edges slide in and stack along the band while the camera pushes in — photo one takes the lead position, photos two to five follow in upload order. At about six seconds the band wipes into the bold game title card, a second band carries the next portrait, and the clip ends on square cover tiles. Your photos only cast the characters; the sunset palette, the timing and the original sound stay from the template video.",
+    "guideTitle": "How to cast a lineup that reads in one second",
+    "guideBody": "Each cut-out gets about a second of screen time, so use one person per photo, face clearly visible, front-on and well lit. Photo one opens the band and gets the most screen time — put the lead there. The order you upload decides the slide-in order, and clean outlines against a simple background cut better than busy group shots."
   }
 }

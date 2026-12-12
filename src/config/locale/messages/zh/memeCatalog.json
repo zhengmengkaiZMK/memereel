@@ -314,6 +314,10 @@
     "santa-gift": {
       "name": "Santa Gift AI",
       "description": "一张你车的照片：吊车用巨大的红蝴蝶结把它放到雪中烟囱上，圣诞老人挥手指挥。"
+    },
+    "gta-6-intro": {
+      "name": "GTA 6 Intro AI",
+      "description": "把最多五位你的人滑进同人 Vice City 开场——日落色带、标题卡、封面瓷砖——十一秒完成。"
     }
   },
   "faq": {
