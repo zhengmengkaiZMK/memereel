@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { RiGithubFill, RiGoogleFill } from 'react-icons/ri';
 import { toast } from 'sonner';
 
-import { signIn } from '@/core/auth/client';
+import { signIn, useSession } from '@/core/auth/client';
 import { defaultLocale } from '@/config/locale';
 import { Button } from '@/shared/components/ui/button';
 import { useAppContext } from '@/shared/contexts/app';
@@ -26,7 +26,8 @@ export function SocialProviders({
   const t = useTranslations('common.sign');
   const locale = useLocale();
 
-  const { setIsShowSignModal } = useAppContext();
+  const { signModalMode, setIsShowSignModal } = useAppContext();
+  const { refetch } = useSession();
   const popupRef = useRef<Window | null>(null);
   const popupTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
@@ -50,22 +51,28 @@ export function SocialProviders({
 
   const handleAuthCallback = useCallback(() => {
     cleanupPopup();
-    setIsShowSignModal(false);
-    // Hard reload the page so the browser picks up the new session cookie
-    window.location.reload();
-  }, [cleanupPopup, setIsShowSignModal]);
+    if (signModalMode) {
+      // Keep the generator, selected photo and settings mounted during OAuth.
+      refetch();
+    } else {
+      window.location.reload();
+    }
+  }, [cleanupPopup, refetch, signModalMode]);
 
   // Listen for localStorage event from the popup callback page
   // (works even when COOP blocks window.opener / postMessage)
   useEffect(() => {
     const onStorage = (event: StorageEvent) => {
-      if (event.key === 'auth-callback-success') {
+      if (event.key === 'auth-callback-success' && event.newValue) {
         handleAuthCallback();
       }
     };
     window.addEventListener('storage', onStorage);
-    return () => window.removeEventListener('storage', onStorage);
-  }, [handleAuthCallback]);
+    return () => {
+      window.removeEventListener('storage', onStorage);
+      cleanupPopup();
+    };
+  }, [cleanupPopup, handleAuthCallback]);
 
   const handleSignIn = async ({ provider }: { provider: string }) => {
     setLoading(true);
@@ -127,7 +134,9 @@ export function SocialProviders({
   if (configs.google_auth_enabled === 'true') {
     providers.push({
       name: 'google',
-      title: t('google_sign_in_title'),
+      title: signModalMode === 'sign-up'
+        ? t('social_sign_up_title', { provider: 'Google' })
+        : t('google_sign_in_title'),
       icon: <RiGoogleFill />,
       onClick: () => handleSignIn({ provider: 'google' }),
     });
@@ -136,7 +145,9 @@ export function SocialProviders({
   if (configs.github_auth_enabled === 'true') {
     providers.push({
       name: 'github',
-      title: t('github_sign_in_title'),
+      title: signModalMode === 'sign-up'
+        ? t('social_sign_up_title', { provider: 'GitHub' })
+        : t('github_sign_in_title'),
       icon: <RiGithubFill />,
       onClick: () => handleSignIn({ provider: 'github' }),
     });

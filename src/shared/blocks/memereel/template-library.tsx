@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { ArrowUpRight, Search } from 'lucide-react';
-import { useFormatter, useLocale, useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 
 import { Link } from '@/core/i18n/navigation';
 import { LazyVideo } from '@/shared/blocks/common/lazy-video';
@@ -21,16 +21,10 @@ type TemplateCardProps = Readonly<{
 
 function TemplateCard({ template, editorial }: TemplateCardProps) {
   const t = useTranslations('memeCatalog');
-  const format = useFormatter();
   const zh = useLocale() === 'zh';
   const { name, description, category, trend, id, video, poster, duration } =
     template;
   const title = name[zh ? 1 : 0];
-  const date = (value: string) =>
-    format.dateTime(new Date(value + 'T00:00:00Z'), {
-      dateStyle: 'medium',
-      timeZone: 'UTC',
-    });
 
   return (
     <article className="meme-template">
@@ -56,60 +50,21 @@ function TemplateCard({ template, editorial }: TemplateCardProps) {
           <ArrowUpRight size={19} />
         </span>
       </div>
-      <div className="meme-template-body">
-        <h3>
-          <Link
-            className="meme-template-name"
-            href={templatePath(id)}
-            prefetch={false}
-          >
-            {title}
-          </Link>
-        </h3>
+      <Link
+        className="meme-template-body"
+        href={templatePath(id)}
+        prefetch={false}
+        aria-label={`${t('useTemplate')} · ${title}`}
+      >
+        <h3>{title}</h3>
         <p>{description}</p>
-        {editorial &&
-          (trend ? (
-            <dl className="meme-trend-meta">
-              <div>
-                <dt>{t('source')}</dt>
-                <dd>
-                  <a href={trend.source} target="_blank" rel="noreferrer">
-                    {trend.platform} ↗
-                  </a>
-                </dd>
-              </div>
-              <div>
-                <dt>{t('views')}</dt>
-                <dd>
-                  {trend.views === undefined
-                    ? t('unavailable')
-                    : format.number(trend.views)}
-                </dd>
-              </div>
-              <div>
-                <dt>{t('added')}</dt>
-                <dd>
-                  <time dateTime={trend.addedAt}>{date(trend.addedAt)}</time>
-                </dd>
-              </div>
-              {trend.checkedAt && (
-                <div>
-                  <dt>{t('checked')}</dt>
-                  <dd>
-                    <time dateTime={trend.checkedAt}>
-                      {date(trend.checkedAt)}
-                    </time>
-                  </dd>
-                </div>
-              )}
-            </dl>
-          ) : (
-            <p className="meme-demo-note">{t('sampleCard')}</p>
-          ))}
-        <span className="meme-text-link">
-          {t('useTemplate')} <ArrowUpRight size={15} />
+        {editorial && !trend && (
+          <p className="meme-demo-note">{t('sampleCard')}</p>
+        )}
+        <span className="meme-button">
+          {t('useTemplate')} <ArrowUpRight size={18} aria-hidden="true" />
         </span>
-      </div>
+      </Link>
     </article>
   );
 }

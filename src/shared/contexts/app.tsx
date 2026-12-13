@@ -27,13 +27,15 @@ import { User, type UserCredits } from '@/shared/models/user';
  */
 export type ConfigsStatus = 'idle' | 'loading' | 'ready' | 'error';
 
+type SignModalMode = 'sign-in' | 'sign-up';
+
 export interface ContextValue {
   user: User | null;
   setUser: (user: User | null) => void;
   isCheckSign: boolean;
   setIsCheckSign: (isCheckSign: boolean) => void;
-  isShowSignModal: boolean;
-  setIsShowSignModal: (show: boolean) => void;
+  signModalMode: SignModalMode | null;
+  setIsShowSignModal: (show: boolean, mode?: SignModalMode) => void;
   isShowPaymentModal: boolean;
   setIsShowPaymentModal: (show: boolean) => void;
   configs: Record<string, string>;
@@ -61,20 +63,27 @@ export const AppContextProvider = ({ children }: { children: ReactNode }) => {
   const creditRequestRef = useRef(0);
   const pathname = usePathname();
 
+  // show sign modal
+  const [signModalMode, setSignModalMode] = useState<SignModalMode | null>(null);
+  const setIsShowSignModal = useCallback(
+    (show: boolean, mode: SignModalMode = 'sign-in') => {
+      setSignModalMode(show ? mode : null);
+    },
+    []
+  );
+
   const setUser = useCallback((next: User | null) => {
     if (!next || (userRef.current && next.id !== userRef.current.id)) {
       creditRequestRef.current += 1;
       latestCredits.current = null;
     }
+    if (next) setSignModalMode(null);
     userRef.current = next;
     setUserState(next);
   }, []);
 
   // is check sign (true during SSR and initial render to avoid hydration mismatch when auth is enabled)
   const [isCheckSign, setIsCheckSign] = useState(!!envConfigs.auth_secret);
-
-  // show sign modal
-  const [isShowSignModal, setIsShowSignModal] = useState(false);
 
   // show payment modal
   const [isShowPaymentModal, setIsShowPaymentModal] = useState(false);
@@ -300,7 +309,7 @@ export const AppContextProvider = ({ children }: { children: ReactNode }) => {
       setUser,
       isCheckSign,
       setIsCheckSign,
-      isShowSignModal,
+      signModalMode,
       setIsShowSignModal,
       isShowPaymentModal,
       setIsShowPaymentModal,
@@ -314,7 +323,8 @@ export const AppContextProvider = ({ children }: { children: ReactNode }) => {
     [
       user,
       isCheckSign,
-      isShowSignModal,
+      signModalMode,
+      setIsShowSignModal,
       isShowPaymentModal,
       configs,
       configsStatus,

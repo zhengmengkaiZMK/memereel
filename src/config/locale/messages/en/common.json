@@ -18,6 +18,7 @@
     "no_account": "Don't have an account?",
     "already_have_account": "Already have an account?",
     "email_sign_in": "Sign in with Email",
+    "social_sign_up_title": "Sign up with {provider}",
     "google_sign_in_title": "Sign in with Google",
     "github_sign_in_title": "Sign in with GitHub",
     "close_title": "Close",

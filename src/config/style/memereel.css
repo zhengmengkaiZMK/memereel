@@ -201,12 +201,12 @@ html:has(.meme-site, .meme-admin, .meme-auth) {
 
 .meme-template-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.7rem, 2vw, 1.35rem); }
 .meme-template-grid-trends { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.meme-template { position: relative; display: flex; flex-direction: column; overflow: hidden; background: var(--meme-panel); border: 1px solid var(--meme-line); border-radius: .7rem; }
+.meme-template { position: relative; isolation: isolate; display: flex; flex-direction: column; overflow: hidden; background: var(--meme-panel); border: 1px solid var(--meme-line); border-radius: .7rem; }
 .meme-template:hover, .meme-template:focus-within { border-color: color-mix(in srgb, var(--meme-focus) 52%, var(--meme-line)); }
-.meme-template-media { position: relative; isolation: isolate; width: 100%; aspect-ratio: 3 / 3.45; overflow: hidden; background: var(--meme-inset); }
+.meme-template-media { position: relative; width: 100%; aspect-ratio: 3 / 3.45; overflow: hidden; background: var(--meme-inset); }
 .meme-template-grid-trends .meme-template-media { aspect-ratio: 1; }
 .meme-template-media img { position: absolute; inset: 0; height: 100%; width: 100%; object-fit: contain; }
-.meme-template-media .meme-template-backdrop { z-index: -1; object-fit: cover; filter: blur(16px) brightness(.62); transform: scale(1.14); pointer-events: none; }
+.meme-template-media .meme-template-backdrop { object-fit: cover; filter: blur(16px) brightness(.62); transform: scale(1.14); pointer-events: none; }
 .meme-template-media::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, #10101566, transparent 38%, transparent 62%, #1010159e); }
 .meme-template-label, .meme-template-duration, .meme-template-play { position: absolute; z-index: 1; display: grid; place-items: center; background: #101015dc; color: var(--meme-ink); border-radius: .32rem; white-space: nowrap; pointer-events: none; }
 .meme-template-label, .meme-template-duration { top: .65rem; padding: .18rem .42rem; font-size: .7rem; }
@@ -214,17 +214,22 @@ html:has(.meme-site, .meme-admin, .meme-auth) {
 .meme-template-duration { right: .65rem; font-family: var(--font-mono); }
 .meme-template-play { bottom: .62rem; right: .62rem; width: 2.4rem; height: 2.4rem; border-radius: 50%; color: var(--meme-accent); border: 1px solid #f6f5f23b; }
 .meme-template:hover .meme-template-play { background: var(--meme-accent); color: var(--meme-on-accent); }
-.meme-template-body { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: start; padding: .9rem; cursor: pointer; }
-.meme-template-name { color: inherit; }
-.meme-template-name::after { content: ''; position: absolute; inset: 0; z-index: 1; }
-.meme-template-body .meme-trend-meta a { position: relative; z-index: 2; }
-.meme-template-body h3 { font-family: var(--meme-heading); font-weight: 800; font-size: 1.045rem; line-height: 1.28; }
+/* Stretch the detail link across the preview, below the sound control (z-index 3). */
+.meme-template-body { flex: 1; display: flex; flex-direction: column; padding: .9rem; color: inherit; }
+.meme-template-body::after { content: ''; position: absolute; inset: 0; z-index: 2; }
+.meme-template-body:focus-visible { outline-offset: -3px; }
+.meme-template-body h3 { text-wrap: balance; overflow-wrap: anywhere; font-family: var(--meme-heading); font-weight: 800; font-size: 1.045rem; line-height: 1.28; }
 .meme-template-body p { margin-block: .37rem .72rem; color: var(--meme-muted); font-size: .83rem; line-height: 1.55; }
-.meme-template-body .meme-text-link { margin-top: auto; padding-top: .2rem; }
+.meme-template-body .meme-button {
+  margin-top: auto;
+  width: 100%;
+  min-height: 2.9rem;
+  padding-inline: .35rem;
+  gap: .35rem;
+  font-size: clamp(.86rem, 3.6vw, 1rem);
+}
+.meme-template-body:is(:hover, :focus-visible) .meme-button { background: var(--meme-accent-hover); }
 .meme-template-body .meme-demo-note { color: var(--meme-focus); font-size: .77rem; }
-.meme-trend-meta { display: grid; gap: .35rem; margin-bottom: .8rem; font-size: .77rem; }
-.meme-trend-meta > div { display: flex; gap: .5rem; justify-content: space-between; }
-.meme-trend-meta dt { color: var(--meme-muted); }
 .meme-preview-dialog { max-height: 94dvh; overflow: auto; background: var(--meme-panel); border-color: var(--meme-line); color: var(--meme-ink); }
 .meme-preview-dialog video { width: 100%; max-height: 58dvh; object-fit: contain; background: var(--meme-paper); border-radius: .55rem; }
 
@@ -410,6 +415,12 @@ html:has(.meme-site, .meme-admin, .meme-auth) {
   .meme-hero-media::after { background: linear-gradient(90deg, #101015ed, #10101586 66%, #10101540), linear-gradient(0deg, #101015d9, transparent 65%); }
   .meme-hero-reel { grid-column: 1; grid-row: 2; width: min(100%, 26rem); justify-self: start; }
   .meme-template-grid, .meme-template-grid-trends { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .meme-template-body p:first-of-type {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+  }
   .meme-step-grid, .meme-tools { grid-template-columns: minmax(0, 1fr); }
   .meme-library-tools > .meme-select { margin-left: 0; }
   .meme-final-cta { display: grid; grid-template-columns: auto minmax(0, 1fr); }
@@ -426,6 +437,9 @@ html:has(.meme-site, .meme-admin, .meme-auth) {
   .meme-template-label { left: .35rem; }
   .meme-template-duration { right: .35rem; }
   .meme-credit-table :is(td, th) { padding-inline: .23rem; font-size: .8rem; }
+}
+@media (max-width: 365px) {
+  .meme-template-body .meme-button svg { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .meme-template-media img { transition: none; }
@@ -888,14 +902,6 @@ html:has(.meme-site, .meme-admin, .meme-auth) {
   max-height: 30rem;
 }
 
-.meme-studio-preview-actions {
-  display: flex;
-  justify-content: space-between;
-  gap: .5rem;
-  margin-top: .65rem;
-}
-
-.meme-studio-preview-actions button,
 .meme-studio-options button {
   display: inline-flex;
   align-items: center;
@@ -910,7 +916,6 @@ html:has(.meme-site, .meme-admin, .meme-auth) {
   font-size: .83rem;
 }
 
-.meme-studio-preview-actions button:hover,
 .meme-studio-options button:hover:enabled {
   color: var(--meme-ink);
   border-color: var(--meme-muted);
@@ -1364,6 +1369,89 @@ html:has(.meme-site, .meme-admin, .meme-auth) {
   }
 }
 
+/* Phone template pages keep the complete introduction below the controls. */
+@media (max-width: 779px) {
+  .meme-series > section:has(> .reference-embed),
+  .meme-detail:has(> .reference-embed) {
+    display: flex;
+    flex-direction: column;
+    padding-top: .6rem;
+  }
+
+  :is(.meme-series, .meme-detail) .meme-detail-heading { display: contents; }
+  :is(.meme-series, .meme-detail) .meme-detail-heading h1 {
+    font-size: clamp(1.25rem, 5.7vw, 1.65rem);
+    margin-bottom: .6rem;
+  }
+  :is(.meme-series, .meme-detail) .meme-detail-heading p { order: 1; }
+  .meme-detail .meme-detail-guide { order: 2; }
+  .meme-detail .meme-detail-crumbs { margin-bottom: .5rem; }
+
+  :is(.meme-series, .meme-detail) .reference-embed {
+    margin: 0 0 .8rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+
+    .gen-modal { gap: .5rem; }
+    .meme-studio-preview { padding: 0; border: 0; }
+    .meme-studio-preview-title[data-preview] { display: none; }
+    .gp-video video { aspect-ratio: 16 / 9; max-height: clamp(9rem, 26svh, 16rem); }
+
+    .meme-studio-inputs { gap: .55rem; padding: .65rem; }
+    .meme-studio-legend { margin-bottom: .3rem; font-size: .85rem; }
+    .meme-studio-upload .up-row {
+      gap: .35rem;
+      grid-template-columns: repeat(auto-fit, minmax(30%, 1fr));
+    }
+    .meme-studio-upload .up-row:has(> :nth-child(7)) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .meme-studio-upload .up-card {
+      min-width: 0;
+      min-height: 2.8rem;
+      flex-direction: row;
+      gap: .32rem;
+      padding: .28rem;
+      text-align: start;
+    }
+    .meme-studio-upload .up-ph { width: 1.65rem; height: 1.65rem; }
+    .meme-studio-upload .up-row:has(> :nth-child(5)) .up-card {
+      flex-direction: column;
+      gap: .15rem;
+      text-align: center;
+    }
+    .meme-studio-upload .up-row:has(> :nth-child(5)) .up-ph { width: 1.25rem; height: 1.25rem; }
+    .meme-studio-upload .up-txt { padding: 0; line-height: 1.2; overflow-wrap: anywhere; }
+    .meme-studio-upload .up-txt b { font-size: .74rem; }
+    .meme-studio-upload .up-card:only-child .up-txt b { font-size: .82rem; }
+    .meme-studio-upload .up-txt small:not([data-uploading]) { display: none; }
+    .meme-studio-upload .gen-hint { margin-top: .3rem; font-size: .7rem; }
+
+    .meme-studio-parameter-grid { grid-template-columns: minmax(0, 1fr); gap: .32rem; }
+    .meme-studio-option-row {
+      grid-template-columns: 4.6rem minmax(0, 1fr);
+      align-items: center;
+      padding: 0;
+      border: 0;
+      background: transparent;
+    }
+    .meme-studio-options { gap: .25rem; }
+    .meme-studio-options button { padding: .24rem .25rem; min-height: 2.1rem; }
+    .meme-studio-actions { padding-top: .5rem; }
+    .meme-studio-actions .credits { margin-top: .3rem; }
+  }
+}
+
+@media (max-width: 779px) and (max-height: 740px) {
+  :is(.meme-series, .meme-detail) .reference-embed {
+    .gp-video video { max-height: 22svh; }
+    .meme-studio-inputs { gap: .4rem; padding: .5rem; }
+    .meme-studio-settings legend { position: absolute; clip-path: inset(50%); }
+    .meme-studio-actions { padding-top: .35rem; }
+  }
+}
+
 /* Shake It Off Dance series page */
 .meme-series { display: grid; gap: 1.5rem; padding-bottom: 2.5rem; }
 .meme-series-body { max-width: 62rem; display: grid; gap: 1.4rem; }
@@ -1689,7 +1777,7 @@ html:has(.meme-share-page) body {
 .meme-share-admin-trend small { align-self: end; }
 
 /* Keep the portrait and the moving haircut at the same scale on phones. */
-.bob-series { padding-top: 1rem; }
+@media (min-width: 780px) { .bob-series { padding-top: 1rem; } }
 .bob-series #generator { scroll-margin-top: 5rem; }
 .bob-series h2 { text-wrap: balance; }
 .bob-series .meme-detail-steps h3 { margin: 0 0 .4rem; }

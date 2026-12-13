@@ -10,6 +10,7 @@ function createGetSessionThrottledFetch({
 }): typeof fetch {
   const inFlight = new Map<string, Promise<Response>>();
   let lastStartedAt = 0;
+  let readingSession = false;
 
   function isGetSessionRequest(input: RequestInfo | URL, init?: RequestInit) {
     const method =
@@ -49,12 +50,19 @@ function createGetSessionThrottledFetch({
 
   return async (input, init) => {
     if (!minIntervalMs || !isGetSessionRequest(input, init)) {
-      return fetch(input, init);
+      const response = await fetch(input, init);
+      // A read already sent before signup may still return the guest session.
+      // A throttled read waiting to start will use the new cookie.
+      if (readingSession && response.ok && init?.method?.toUpperCase() === 'POST') {
+        inFlight.clear();
+        readingSession = false;
+      }
+      return response;
     }
 
     const key = getDedupeKey(input);
     const existing = inFlight.get(key);
-    if (existing) return existing;
+    if (existing) return (await existing).clone();
 
     const now = Date.now();
     const waitMs = Math.max(0, lastStartedAt + minIntervalMs - now);
@@ -63,10 +71,14 @@ function createGetSessionThrottledFetch({
       if (waitMs > 0) {
         await new Promise((r) => setTimeout(r, waitMs));
       }
+      readingSession = true;
       lastStartedAt = Date.now();
       return fetch(input, init);
     })().finally(() => {
-      inFlight.delete(key);
+      if (inFlight.get(key) === promise) {
+        readingSession = false;
+        inFlight.delete(key);
+      }
     });
 
     inFlight.set(key, promise);

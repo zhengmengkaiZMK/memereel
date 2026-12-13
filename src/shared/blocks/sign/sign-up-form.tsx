@@ -34,7 +34,7 @@ export function SignUpForm({
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const { configs, setIsShowSignModal, setUser, fetchUserInfo } = useAppContext();
+  const { configs, setIsShowSignModal } = useAppContext();
 
   const isGoogleAuthEnabled = configs.google_auth_enabled === 'true';
   const isGithubAuthEnabled = configs.github_auth_enabled === 'true';
@@ -129,20 +129,9 @@ export function SignUpForm({
 
               setIsShowSignModal(false);
               router.push(`${base}${verifyPath}`);
-              return;
             }
-
-            try {
-              const res: any = await authClient.getSession();
-              const freshUser = res?.data?.user ?? res?.user ?? null;
-              if (freshUser) {
-                setUser(freshUser);
-                fetchUserInfo();
-              }
-            } catch {}
-            setIsShowSignModal(false);
-            setLoading(false);
-            router.refresh();
+            // Better Auth refreshes useSession after this callback returns.
+            // The provider closes the dialog when the signed-in user arrives.
           },
           onError: (e: any) => {
             track('signup_failed', {
@@ -210,7 +199,8 @@ export function SignUpForm({
                 id="signup-password"
                 type="password"
                 placeholder={t('password_placeholder')}
-                autoComplete="password"
+                autoComplete="new-password"
+                required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
               />
@@ -237,12 +227,13 @@ export function SignUpForm({
         <div className="flex w-full justify-center border-t py-4">
           <p className="text-center text-xs text-neutral-500">
             {t('already_have_account')}
-            <span
-              className="cursor-pointer underline dark:text-white/70"
+            <button
+              type="button"
+              className="ms-1 cursor-pointer underline dark:text-white/70"
               onClick={onSwitchToSignIn}
             >
               {t('sign_in_title')}
-            </span>
+            </button>
           </p>
         </div>
       )}

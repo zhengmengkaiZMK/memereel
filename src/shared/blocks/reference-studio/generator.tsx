@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Download, ImagePlus, Play, Sparkles } from 'lucide-react';
+import { Download, ImagePlus, Sparkles } from 'lucide-react';
 import { useLocale } from 'next-intl';
 import { Link, useRouter } from '@/core/i18n/navigation';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/shared/components/ui/dialog';
@@ -16,7 +16,7 @@ import { TemplateDef } from './templates';
 import { StarterPackDialog } from './starter-pack-dialog';
 import { getVideoGenerationCost, getOmniVideoCost, getFalReferenceVideoCost, getFalWanReferenceVideoCost, getFalKlingV4VideoCost, getFalHappyWanVideoCost, hasVideoPricingConfig } from '@/shared/lib/video-cost';
 import { checkImageSpec, measureImage, measureImageFile, formatRatio, type ImageMeta, type ImageRequirementIssue } from '@/shared/lib/image-requirements';
-import { LazyVideo, type LazyVideoHandle } from '@/shared/blocks/common/lazy-video';
+import { LazyVideo } from '@/shared/blocks/common/lazy-video';
 
 const defaults = [
   { value: 'google/veo-3.1', label: 'Veo 3.1 · Replicate', provider: 'replicate' },
@@ -67,7 +67,7 @@ export function TemplateGenerator({
 }: TemplateGeneratorProps) {
   const zh = useLocale() === 'zh';
   const text = (en: string, cn: string) => zh ? cn : en;
-  const { user, configs, configsStatus, fetchConfigs, setIsShowSignModal, fetchUserCredits, isCheckSign } = useAppContext();
+  const { user, configs, configsStatus, fetchConfigs, signModalMode, setIsShowSignModal, fetchUserCredits, isCheckSign } = useAppContext();
   const router = useRouter();
   const isMobile = useIsMobile();
   const [showStarterPack, setShowStarterPack] = useState(false);
@@ -78,7 +78,7 @@ export function TemplateGenerator({
   useEffect(() => {
     if (embedded) setEmbedHydrated(true);
   }, [embedded]);
-  const checkingAccount = embedded ? !embedHydrated || isCheckSign : isCheckSign;
+  const checkingAccount = (embedded && !embedHydrated) || isCheckSign;
   const relay = getRelayModels(configs, 'video').filter((m) => m.scenes.includes('image-to-video'));
   const taskRelay = getTaskRelayModels(configs, 'video').filter((m) => m.scenes.includes('image-to-video'));
   const falRefModel = getFalReferenceModel(configs);
@@ -387,7 +387,6 @@ export function TemplateGenerator({
   const [shareTaskId, setShareTaskId] = useState<string | null>(null);
   const [error, setError] = useState('');
   const [downloading, setDownloading] = useState(false);
-  const previewRef = useRef<LazyVideoHandle | null>(null);
   const lock = useRef(false);
   const creditsRef = useRef(fetchUserCredits);
   creditsRef.current = fetchUserCredits;
@@ -485,9 +484,30 @@ export function TemplateGenerator({
     })();
     return () => { cancelled = true; };
   }, [template.id, zh]);
+  // Keep the chosen file in memory only while the account dialog is open.
+  // Signing up resumes the upload, never a billable generation.
+  const pendingPhoto = useRef<{ file: File; index: number; templateId: string } | null>(null);
+  useEffect(() => {
+    const pending = pendingPhoto.current;
+    if (!pending) return;
+    if (!user && signModalMode && pending.templateId === template.id) return;
+    pendingPhoto.current = null;
+    if (user && pending.templateId === template.id) void upload(pending.file, pending.index);
+  }, [user, signModalMode, template.id]);
+
+  function requestAccount(surface: 'upload' | 'generator') {
+    track('signup_wall', { template: family, surface });
+    if (!embedded) onOpenChange(false);
+    setIsShowSignModal(true, preferReference ? 'sign-up' : 'sign-in');
+  }
+
   async function upload(file: File | undefined, index: number) {
     if (!file) return;
-    if (!user) { track('signup_wall', { template: family, surface: 'upload' }); onOpenChange(false); setIsShowSignModal(true); return; }
+    if (!user) {
+      if (embedded && preferReference) pendingPhoto.current = { file, index, templateId: template.id };
+      requestAccount('upload');
+      return;
+    }
     if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 10 * 1024 * 1024) {
       setError(text('Use a JPG, PNG or WebP image under 10 MB.', '请上传 10 MB 以内的 JPG、PNG 或 WebP 图片。')); return;
     }
@@ -523,11 +543,16 @@ export function TemplateGenerator({
     return payload.data.urls[0];
   }
   async function generate() {
-    // 1) must be signed in — reuse the framework sign modal
-    if (!user) { track('signup_wall', { template: family, surface: 'generator' }); if (!embedded) onOpenChange(false); setIsShowSignModal(true); return; }
+    if (!user) return requestAccount('generator');
     if (lock.current || !model) return;
     if (preferReference && creditState !== 'known') {
       setError(text('Credit pricing is unavailable. Reload before generating.', '积分价格暂不可用，请刷新后再生成。'));
+      return;
+    }
+    // The session can arrive before the balance. Avoid treating that as zero.
+    if (preferReference && !user.credits) {
+      void fetchUserCredits();
+      setError(text('Checking your balance. Please try again in a moment.', '正在查询积分余额，请稍后重试。'));
       return;
     }
     // 2) credits / plan check — not enough: send the user to the pricing page
@@ -748,7 +773,7 @@ export function TemplateGenerator({
                 </span>
                 <span className="up-txt">
                   <b>{slotLabel ? text(slotLabel[0], slotLabel[1]) : slotCount === 1 ? text('Select a photo', '选择照片') : text(`Photo ${index + 1}`, `照片 ${index + 1}`)}</b>
-                  <small>{uploading[index] ? text('Uploading…', '上传中…') : images[index] ? text('Uploaded. Click to replace.', '已上传，点击更换。') : text('Click or drop a photo here', '点击或拖入照片')}</small>
+                  <small aria-live="polite" data-uploading={uploading[index] || undefined}>{uploading[index] ? text('Uploading…', '上传中…') : images[index] ? text('Uploaded. Click to replace.', '已上传，点击更换。') : text('Click or drop a photo here', '点击或拖入照片')}</small>
                 </span>
               </label>;
             })}
@@ -814,7 +839,7 @@ export function TemplateGenerator({
         </div>
       </div>
       <div className="meme-studio-preview">
-        <div className="meme-studio-preview-title">
+        <div className="meme-studio-preview-title" data-preview={!result || undefined}>
           {embedded ? <h2>{title}</h2> : <DialogTitle>{title}</DialogTitle>}
           <span>{result ? text('Your result', '生成结果') : text('Template preview', '模板预览')}</span>
         </div>
@@ -830,16 +855,9 @@ export function TemplateGenerator({
               aria-label={text('Generated video', '生成的视频')}
             />
           ) : activePreviewVideo ? (
-            <LazyVideo key={activePreviewVideo} ref={previewRef} src={activePreviewVideo} poster={activePoster ?? undefined} priority controls ariaLabel={title} />
+            <LazyVideo key={activePreviewVideo} src={activePreviewVideo} poster={activePoster ?? undefined} priority controls ariaLabel={title} />
           ) : <div className="meme-studio-placeholder">{text('Preview coming soon', '预览即将提供')}</div>}
         </div>
-        {!result && activePreviewVideo && (
-          <div className="meme-studio-preview-actions">
-            <button type="button" onClick={() => previewRef.current?.playFromGesture()}>
-              <Play size={15} aria-hidden="true" /> {text('Play preview', '播放预览')}
-            </button>
-          </div>
-        )}
         {result && <div className="result-actions"><button className="btn btn-primary" disabled={downloading} onClick={download}><Download size={16} />{text('Download', '下载视频')}</button></div>}
         {result && shareTaskId && <VideoShareBar taskId={shareTaskId} templateFamily={template.family} page="result" />}
       </div>
