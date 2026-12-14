@@ -52,6 +52,8 @@ type TemplateGeneratorProps = Readonly<{
   preferModel?: string;
   embedded?: boolean;
   preferReference?: boolean;
+  /** Template detail pages: attempt audible autoplay for the preview video. */
+  previewStartsUnmuted?: boolean;
   onBusyChange?: (busy: boolean) => void;
 }>;
 
@@ -63,6 +65,7 @@ export function TemplateGenerator({
   preferModel,
   embedded = false,
   preferReference = false,
+  previewStartsUnmuted = false,
   onBusyChange,
 }: TemplateGeneratorProps) {
   const zh = useLocale() === 'zh';
@@ -855,7 +858,7 @@ export function TemplateGenerator({
               aria-label={text('Generated video', '生成的视频')}
             />
           ) : activePreviewVideo ? (
-            <LazyVideo key={activePreviewVideo} src={activePreviewVideo} poster={activePoster ?? undefined} priority controls ariaLabel={title} />
+            <LazyVideo key={activePreviewVideo} src={activePreviewVideo} poster={activePoster ?? undefined} priority controls sound={previewStartsUnmuted} startUnmuted={previewStartsUnmuted} ariaLabel={title} />
           ) : <div className="meme-studio-placeholder">{text('Preview coming soon', '预览即将提供')}</div>}
         </div>
         {result && <div className="result-actions"><button className="btn btn-primary" disabled={downloading} onClick={download}><Download size={16} />{text('Download', '下载视频')}</button></div>}

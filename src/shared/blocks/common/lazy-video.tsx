@@ -242,6 +242,12 @@ type LazyVideoProps = {
   posterOnly?: boolean;
   /** Visible control for opt-in audio. Place outside links and buttons. */
   sound?: boolean;
+  /**
+   * Attempt unmuted autoplay once mounted (e.g. a detail page's template
+   * preview). Browsers that block audible autoplay fall back to muted via
+   * the existing play-rejection path. Reduced motion / Save-Data stay muted.
+   */
+  startUnmuted?: boolean;
   /** Keep selection thumbnails on their covers until explicitly played. */
   onDemand?: boolean;
   muted?: boolean;
@@ -281,6 +287,7 @@ const ActiveLazyVideo = forwardRef<
     priority = false,
     quality = 'full',
     sound = false,
+    startUnmuted = false,
     onDemand = false,
     muted: mutedProp,
     loop = true,
@@ -413,6 +420,13 @@ const ActiveLazyVideo = forwardRef<
     };
     players.set(id, player);
     ensureListeners();
+    // Opt-in audible start: flip to unmuted after mount (keeps SSR/hydration
+    // consistent) so the playback effect attempts sound. If the browser
+    // blocks audible autoplay the play() rejection mutes and retries.
+    if (startUnmuted && mutedProp === undefined && !mediaHold()) {
+      mutedRef.current = false;
+      setMutedState(false);
+    }
     const el = ref.current;
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -438,7 +452,7 @@ const ActiveLazyVideo = forwardRef<
       release(ref.current);
       queueMicrotask(reconcile);
     };
-  }, [id, priority, card, onDemand, sound, src]);
+  }, [id, priority, card, onDemand, sound, startUnmuted, src]);
 
   useEffect(() => {
     const el = ref.current;
@@ -541,6 +555,10 @@ const ActiveLazyVideo = forwardRef<
         }}
         onPlaying={() => {
           const player = players.get(id);
+          // An initially unmuted player registers itself so a later audible
+          // preview elsewhere mutes this one.
+          if (sound && !mutedRef.current && mutedProp === undefined)
+            claimPreviewSound(id, mutePreview);
           if (!card || !player?.attached) return;
           clearTimeout(player.timer);
           setFrameReady(true);

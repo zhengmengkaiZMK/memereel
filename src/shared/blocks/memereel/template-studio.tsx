@@ -12,6 +12,7 @@ export function TemplateStudio({
       open
       embedded
       preferReference
+      previewStartsUnmuted
       onOpenChange={() => {}}
     />
   );
