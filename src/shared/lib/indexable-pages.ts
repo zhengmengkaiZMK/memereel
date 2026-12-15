@@ -30,6 +30,8 @@ export const indexableBlogArticles = [
   'why-the-gta-6-intro-trend-went-viral',
   'make-a-waterfall-bob-haircut-video',
   'why-the-waterfall-bob-haircut-trend-went-viral',
+  'make-a-headbop-ai-video',
+  'why-the-headbop-ai-trend-went-viral',
 ] as const;
 
 export function isIndexableBlogArticle(slug: string) {

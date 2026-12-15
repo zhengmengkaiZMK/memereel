@@ -32,6 +32,7 @@ import { TheBoxSeries } from '@/shared/blocks/memereel/series-the-box';
 import { SantaGiftAiSeries } from '@/shared/blocks/memereel/series-santa-gift-ai';
 import { WaterfallBobSeries } from '@/shared/blocks/memereel/series-waterfall-bob';
 import { Gta6IntroSeries } from '@/shared/blocks/memereel/series-gta-6-intro';
+import { HeadbopAiSeries } from '@/shared/blocks/memereel/series-headbop-ai';
 import { getLanguageAlternates, getMetadata } from '@/shared/lib/seo';
 
 type RouteProps = Readonly<{
@@ -171,6 +172,17 @@ export default async function TemplatePage({ params }: RouteProps) {
     const seriesCopy = getTemplateDetail(template.id, locale);
     return (
       <Gta6IntroSeries
+        locale={locale}
+        template={template}
+        headline={seriesCopy.headline}
+        summary={seriesCopy.summary}
+      />
+    );
+  }
+  if (template.id === 'headbop-ai') {
+    const seriesCopy = getTemplateDetail(template.id, locale);
+    return (
+      <HeadbopAiSeries
         locale={locale}
         template={template}
         headline={seriesCopy.headline}

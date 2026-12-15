@@ -322,6 +322,10 @@
     "waterfall-bob-haircut": {
       "name": "Waterfall Bob Haircut",
       "description": "Try a soft, shoulder-skimming bob in a five-second café selfie with one portrait."
+    },
+    "headbop-ai": {
+      "name": "Headbop AI",
+      "description": "Two cut-out heads in headphones bop to the beat over a pastel equalizer — upload two photos and your duo nods along in five seconds."
     }
   },
   "faq": {

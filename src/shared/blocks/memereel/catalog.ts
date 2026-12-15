@@ -394,11 +394,24 @@ const templates = [
     prompt:
       'Replace the person in the café selfie with the person in the uploaded portrait. Start with their original hair. As they smile and turn slightly, shorten the hair smoothly into a waterfall bob just above the shoulders, with soft S-shaped bends and full ends. Keep their face, hair color, the window light and the camera angle steady. Follow the reference timing in one vertical shot. No text or cuts.',
   },
+  {
+    id: 'headbop-ai',
+    category: 'comedy',
+    duration: 5,
+    // The duo sample is 1000×800 (5:4); 'auto' keeps the output on the
+    // reference video's own frame instead of forcing 16:9 or 1:1.
+    aspectRatio: 'auto',
+    // The two heads land their nods on the phonk beat — the dialog offers
+    // exactly 5s and nothing else.
+    fixedDuration: true,
+    prompt:
+      'Recreate the reference video shot for shot: two cut-out head-and-shoulder portraits with thin white sticker edges bob their heads side to side on every beat of an upbeat track, over a mint-to-purple pastel gradient with floating music notes, sparkles, stars and a row of pastel equalizer bars along the bottom. The subject of photo 1 takes the left head, the subject of photo 2 takes the right head. Each head keeps the exact face, hairstyle, skin tone, glasses and any accessories from its photo so the person is recognisable at once; keep the white sticker outline, the gentle head-bob motion, the floating notes, the equalizer bars and the original sound exactly as in the reference. No text, no watermark.',
+  },
 ] as const satisfies readonly {
   id: string;
   category: Category;
   duration: number;
-  aspectRatio: '9:16' | '16:9' | '1:1';
+  aspectRatio: '9:16' | '16:9' | '1:1' | 'auto';
   fixedDuration?: boolean;
   prompt: string;
 }[];
@@ -631,6 +644,13 @@ const photoUploads: Record<
   'waterfall-bob-haircut': {
     slots: 1,
     labels: [['One portrait with hair and shoulders visible', '一张露出头发和双肩的单人照']],
+  },
+  'headbop-ai': {
+    slots: 2,
+    labels: [
+      ['Head 1 — bops on the left', '头像 1——在左边点头'],
+      ['Head 2 — bops on the right', '头像 2——在右边点头'],
+    ],
   },
   'wassup-in-a-minute': {
     slots: 4,

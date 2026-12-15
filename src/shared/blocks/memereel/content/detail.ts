@@ -162,6 +162,7 @@ export const relatedTemplateIds = {
   'santa-gift': ['santa-nice-list', 'dance-with-santa', 'elf-on-the-shelf'],
   'gta-6-intro': ['gta-6-jet-ski-dog', 'gta-6-style', 'gta-5-goodbye'],
   'waterfall-bob-haircut': ['sasha-la-catrina', '365-elevator-trend', 'hotel-lobby'],
+  'headbop-ai': ['bby-wow-dance', 'chicken-banana', 'gta-6-intro'],
 } satisfies Record<TemplateId, readonly [TemplateId, TemplateId, TemplateId]>;
 
 // References for cultural and creative context. Social posts and view counts

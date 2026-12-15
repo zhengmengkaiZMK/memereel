@@ -322,6 +322,10 @@
     "waterfall-bob-haircut": {
       "name": "Waterfall Bob Haircut",
       "description": "上传一张单人照，看看长发在咖啡馆自拍里变成肩上微卷波波头的效果。"
+    },
+    "headbop-ai": {
+      "name": "Headbop AI",
+      "description": "两个白边抠图头像戴着耳机跟节拍点头，粉彩均衡器做背景——上传两张照片，五秒生成你们的双人点头视频。"
     }
   },
   "faq": {
