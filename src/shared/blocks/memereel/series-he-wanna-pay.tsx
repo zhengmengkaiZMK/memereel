@@ -194,6 +194,10 @@ const copy: Record<'en' | 'zh', SeriesCopy> = {
         q: 'Who says “That is the scenario of the best case”?',
         a: 'The salesmen say it in the sketch, right after the customer offers to pay in full — a deadpan pause before the celebration. The line became a second meme of its own in late 2026, used as a caption for any piece of good news.',
       },
+      {
+        q: 'Can MemeReel guarantee the result matches the original video 100%?',
+        a: 'Every video effect on MemeReel is rigorously tested before it goes live, but current AI technology still hallucinates at times — a small share of results may show slight distortion, invented motion, or unexpected approach toward people or objects you did not specify. MemeReel cannot 100% guarantee that the finished clip matches the preview frame by frame.',
+      },
     ],
     next: 'Ready to run the Bubu Mobile counter?',
   },
@@ -286,6 +290,10 @@ const copy: Record<'en' | 'zh', SeriesCopy> = {
       {
         q: '「That is the scenario of the best case」是谁说的？',
         a: '是小品里的销售员说的——顾客提出付全款之后、庆祝开始之前，一拍面无表情的停顿里甩出的台词。2026 年 11 月底这句话自己长成了第二个梗，专门用来配各种好消息。',
+      },
+      {
+        q: '网站能否100%保证成品效果与原片完全一致？',
+        a: 'MemeReel 的视频生成效果都是经过严格测试后上线的，但是由于目前 AI 技术仍然存在一定的幻觉，小部分成片可能存在轻微变形、编造动作，或意外接近你并未指定的人或物情况。MemeReel 不能 100% 保证成片与预览逐帧一致。',
       },
     ],
     next: '准备好站上 Bubu Mobile 的柜台了吗？',

@@ -290,6 +290,10 @@ const copy: Record<'en' | 'zh', SeriesCopy> = {
         q: 'My teammates came out in the wrong order or a face drifted. How do I fix it?',
         a: 'Three fixes cover most cases. If the arrival order is wrong, re-upload the photos in the order you want them to run in — caller first, then each teammate. If a face drifts mid-clip, use a higher-contrast photo with even lighting and no other people in frame. If it keeps failing, switch to another available model in the generator.',
       },
+      {
+        q: 'Can MemeReel guarantee the result matches the original video 100%?',
+        a: 'Every video effect on MemeReel is rigorously tested before it goes live, but current AI technology still hallucinates at times — a small share of results may show slight distortion, invented motion, or unexpected approach toward people or objects you did not specify. MemeReel cannot 100% guarantee that the finished clip matches the preview frame by frame.',
+      },
     ],
     next: 'Ready to make the call?',
   },
@@ -387,6 +391,10 @@ const copy: Record<'en' | 'zh', SeriesCopy> = {
       {
         q: '队友到场顺序错了，或者人脸变了，怎么解决？',
         a: '三种情况分别处理：到场顺序不对，按你希望的出场顺序重新上传照片——发号者在最前，然后是每位队友；人脸中途变化，换一张光线均匀、对比度更高、画面里没有其他人的照片；反复失败就在生成器里换一个模型。',
+      },
+      {
+        q: '网站能否100%保证成品效果与原片完全一致？',
+        a: 'MemeReel 的视频生成效果都是经过严格测试后上线的，但是由于目前 AI 技术仍然存在一定的幻觉，小部分成片可能存在轻微变形、编造动作，或意外接近你并未指定的人或物情况。MemeReel 不能 100% 保证成片与预览逐帧一致。',
       },
     ],
     next: '准备好发号了吗？',

@@ -250,6 +250,10 @@ const copy: Record<'en' | 'zh', SeriesCopy> = {
         q: 'Where was the Shake It Off dance filmed?',
         a: 'In a metro station, most likely in Moscow — the route map above the dancers in @s_ava11’s second clip lists Moscow stations. The AI versions reuse the same marble hall, often with Christmas garlands added in newer clips.',
       },
+      {
+        q: 'Can MemeReel guarantee the result matches the original video 100%?',
+        a: 'Every video effect on MemeReel is rigorously tested before it goes live, but current AI technology still hallucinates at times — a small share of results may show slight distortion, invented motion, or unexpected approach toward people or objects you did not specify. MemeReel cannot 100% guarantee that the finished clip matches the preview frame by frame.',
+      },
     ],
     next: 'Ready to take the front spot in the Shake It Off dance?',
   },
@@ -330,6 +334,10 @@ const copy: Record<'en' | 'zh', SeriesCopy> = {
       {
         q: 'Shake It Off 舞蹈是在哪里拍的？',
         a: '在地铁站里，大概率是莫斯科——@s_ava11 第二条视频中舞者头顶的线路图列出了莫斯科的车站。AI 版本沿用同一座大理石车站，较新的版本还加了圣诞花环。',
+      },
+      {
+        q: '网站能否100%保证成品效果与原片完全一致？',
+        a: 'MemeReel 的视频生成效果都是经过严格测试后上线的，但是由于目前 AI 技术仍然存在一定的幻觉，小部分成片可能存在轻微变形、编造动作，或意外接近你并未指定的人或物情况。MemeReel 不能 100% 保证成片与预览逐帧一致。',
       },
     ],
     next: '准备好站进 Shake It Off 舞蹈的前排了吗？',

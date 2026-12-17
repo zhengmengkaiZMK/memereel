@@ -229,6 +229,10 @@ const copy: Record<'en' | 'zh', SeriesCopy> = {
         q: 'Can I post the video on TikTok or Instagram?',
         a: 'Yes — the 10-second vertical MP4 has no watermark and already has its sound. Keep the platform’s AI label on when you post, and blur the number plate in your photo if you would rather not share it.',
       },
+      {
+        q: 'Can MemeReel guarantee the result matches the original video 100%?',
+        a: 'Every video effect on MemeReel is rigorously tested before it goes live, but current AI technology still hallucinates at times — a small share of results may show slight distortion, invented motion, or unexpected approach toward people or objects you did not specify. MemeReel cannot 100% guarantee that the finished clip matches the preview frame by frame.',
+      },
     ],
     next: 'Ready to put your car on the chimney?',
   },
@@ -355,6 +359,10 @@ const copy: Record<'en' | 'zh', SeriesCopy> = {
       {
         q: '可以发到 TikTok 或 Instagram 吗？',
         a: '可以——10 秒竖屏 MP4 无水印，声音已经配好。发布时保留平台的 AI 标识，不想分享车牌的话先在照片里把它模糊掉。',
+      },
+      {
+        q: '网站能否100%保证成品效果与原片完全一致？',
+        a: 'MemeReel 的视频生成效果都是经过严格测试后上线的，但是由于目前 AI 技术仍然存在一定的幻觉，小部分成片可能存在轻微变形、编造动作，或意外接近你并未指定的人或物情况。MemeReel 不能 100% 保证成片与预览逐帧一致。',
       },
     ],
     next: '准备好把你的车放上烟囱了吗？',

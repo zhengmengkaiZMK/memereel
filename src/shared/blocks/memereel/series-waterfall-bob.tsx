@@ -150,6 +150,16 @@ export async function WaterfallBobSeries({
         '保留长发开场，注明 AI 试发型，把「留长还是剪短？」放在头顶上方。别让投票贴纸挡住肩线，方便朋友对比。'
       ),
     ],
+    [
+      t(
+        'Can MemeReel guarantee the result matches the original video 100%?',
+        '网站能否100%保证成品效果与原片完全一致？'
+      ),
+      t(
+        'Every video effect on MemeReel is rigorously tested before it goes live, but current AI technology still hallucinates at times — a small share of results may show slight distortion, invented motion, or unexpected approach toward people or objects you did not specify. MemeReel cannot 100% guarantee that the finished clip matches the preview frame by frame.',
+        'MemeReel 的视频生成效果都是经过严格测试后上线的，但是由于目前 AI 技术仍然存在一定的幻觉，小部分成片可能存在轻微变形、编造动作，或意外接近你并未指定的人或物情况。MemeReel 不能 100% 保证成片与预览逐帧一致。'
+      ),
+    ],
   ];
   const tutorial = t(
     'How to make a Waterfall Bob Haircut video',

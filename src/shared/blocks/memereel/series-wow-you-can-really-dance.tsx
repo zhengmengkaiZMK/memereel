@@ -262,6 +262,10 @@ const copy: Record<'en' | 'zh', SeriesCopy> = {
         q: 'Can I post the video on TikTok or Instagram?',
         a: 'Yes — the 22-second MP4 comes with the song and no watermark. Keep the AI label on when you post, and check the platform\'s commercial music rules first if you are posting from a brand or business account.',
       },
+      {
+        q: 'Can MemeReel guarantee the result matches the original video 100%?',
+        a: 'Every video effect on MemeReel is rigorously tested before it goes live, but current AI technology still hallucinates at times — a small share of results may show slight distortion, invented motion, or unexpected approach toward people or objects you did not specify. MemeReel cannot 100% guarantee that the finished clip matches the preview frame by frame.',
+      },
     ],
     next: 'Ready to sing the line?',
   },
@@ -381,6 +385,10 @@ const copy: Record<'en' | 'zh', SeriesCopy> = {
       {
         q: '可以发到 TikTok 或 Instagram 吗？',
         a: '可以——22 秒的 MP4 自带原曲、无水印。发布时保留 AI 标识；如果是品牌或企业账号，先查一下平台的商用音乐规则。',
+      },
+      {
+        q: '网站能否100%保证成品效果与原片完全一致？',
+        a: 'MemeReel 的视频生成效果都是经过严格测试后上线的，但是由于目前 AI 技术仍然存在一定的幻觉，小部分成片可能存在轻微变形、编造动作，或意外接近你并未指定的人或物情况。MemeReel 不能 100% 保证成片与预览逐帧一致。',
       },
     ],
     next: '准备好唱这句了吗？',

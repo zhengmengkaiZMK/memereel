@@ -331,6 +331,10 @@ const copy: Record<'en' | 'zh', SeriesCopy> = {
         q: 'Who should I cast in my intro?',
         a: 'Whoever your caption promises: your friend group, your K-pop bias list, your football five-a-side, your pets, the whole office. The joke works because the format bills everyone like a game cover — so cast against type and let the quiet one take the lead slot.',
       },
+      {
+        q: 'Can MemeReel guarantee the result matches the original video 100%?',
+        a: 'Every video effect on MemeReel is rigorously tested before it goes live, but current AI technology still hallucinates at times — a small share of results may show slight distortion, invented motion, or unexpected approach toward people or objects you did not specify. MemeReel cannot 100% guarantee that the finished clip matches the preview frame by frame.',
+      },
     ],
     next: 'Ready to cast your crew?',
   },
@@ -453,6 +457,10 @@ const copy: Record<'en' | 'zh', SeriesCopy> = {
       {
         q: '我的开场该排谁？',
         a: '排你的文案承诺的人：朋友团、你的追星名单、五人制球队、宠物、全办公室。这个格式的笑点在于它像游戏封面一样给每个人署名——所以反着选角，让最安静的那位当主角。',
+      },
+      {
+        q: '网站能否100%保证成品效果与原片完全一致？',
+        a: 'MemeReel 的视频生成效果都是经过严格测试后上线的，但是由于目前 AI 技术仍然存在一定的幻觉，小部分成片可能存在轻微变形、编造动作，或意外接近你并未指定的人或物情况。MemeReel 不能 100% 保证成片与预览逐帧一致。',
       },
     ],
     next: '准备好排你的班底了吗？',
