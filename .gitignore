@@ -78,6 +78,3 @@ src/config/db/migrations*
 .workbuddy/
 .stitch/
 logo-proposals/
-
-# cloudflare resource identifiers (kept local only; use wrangler.toml.example as template)
-wrangler.toml
