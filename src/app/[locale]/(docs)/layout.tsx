@@ -3,6 +3,7 @@ import type { Translations } from 'fumadocs-ui/i18n';
 import { DocsLayout } from 'fumadocs-ui/layouts/notebook';
 import { RootProvider } from 'fumadocs-ui/provider';
 
+import { localeNames } from '@/config/locale';
 import { source } from '@/core/docs/source';
 
 import { baseOptions } from './layout.config';
@@ -14,16 +15,17 @@ const zh: Partial<Translations> = {
 };
 // available languages that will be displayed on UI
 // make sure `locale` is consistent with your i18n config
-const locales = [
-  {
-    name: 'English',
-    locale: 'en',
-  },
-  {
-    name: '简体中文',
-    locale: 'zh',
-  },
-];
+const locales = Object.entries(localeNames).map(([locale, name]) => ({ locale, name }));
+const translations: Record<string, Partial<Translations>> = {
+  zh,
+  ja: { search: '検索' },
+  ko: { search: '검색' },
+  it: { search: 'Cerca' },
+  fr: { search: 'Rechercher' },
+  pt: { search: 'Pesquisar' },
+  ar: { search: 'بحث' },
+  id: { search: 'Cari' },
+};
 
 export default async function DocsRootLayout({
   children,
@@ -40,7 +42,7 @@ export default async function DocsRootLayout({
       i18n={{
         locale: lang,
         locales,
-        translations: { zh }[lang],
+        translations: translations[lang],
       }}
       search={{
         options: {

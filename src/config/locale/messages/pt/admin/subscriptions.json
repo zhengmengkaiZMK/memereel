@@ -1,0 +1,27 @@
+{
+  "fields": {
+    "subscription_no": "Número de assinatura",
+    "user": "Utilizador",
+    "amount": "Montante",
+    "interval": "Interval",
+    "provider": "Provedor",
+    "created_at": "Criado em",
+    "current_period_start": "Início do período corrente",
+    "current_period_end": "Fim do período corrente",
+    "status": "Estado",
+    "description": "Descrição",
+    "action": "Ação"
+  },
+  "list": {
+    "title": "Assinaturas",
+    "crumbs": {
+      "admin": "Administrador",
+      "subscriptions": "Assinaturas"
+    },
+    "tabs": {
+      "all": "Todos",
+      "month": "Mês",
+      "year": "Ano"
+    }
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "sidebar": {
+    "header": {
+      "brand": {
+        "title": "ShipAny Chat",
+        "logo": {
+          "src": "/logo.svg",
+          "alt": "ShipAny Chat"
+        },
+        "url": "/chat"
+      },
+      "show_trigger": false
+    },
+    "buttons": [
+      {
+        "title": "Nouveau chat",
+        "icon": "Plus",
+        "url": "/chat",
+        "variant": "outline"
+      }
+    ],
+    "main_navs": [
+      {
+        "items": [
+          {
+            "title": "Histoire",
+            "icon": "History",
+            "url": "/chat/history"
+          }
+        ]
+      }
+    ],
+    "bottom_nav": {
+      "items": []
+    },
+    "user": {
+      "nav": {
+        "items": [
+          {
+            "title": "Profil",
+            "url": "/settings/profile",
+            "icon": "User",
+            "target": "_blank"
+          }
+        ]
+      },
+      "show_email": false,
+      "show_signout": true,
+      "signout_callback": "/chat",
+      "signin_callback": "/chat"
+    },
+    "footer": {
+      "nav": {
+        "items": [
+          {
+            "title": "Home",
+            "url": "/",
+            "icon": "Home",
+            "target": "_blank"
+          },
+          {
+            "title": "GitHub",
+            "url": "https://github.com/your-app-name",
+            "icon": "Github",
+            "target": "_blank"
+          },
+          {
+            "title": "Twitter",
+            "url": "https://twitter.com/your-app-name",
+            "icon": "RiTwitterXFill",
+            "target": "_blank"
+          },
+          {
+            "title": "Discord",
+            "url": "https://discord.gg/your-app-name",
+            "icon": "RiDiscordFill",
+            "target": "_blank"
+          },
+          {
+            "title": "Email",
+            "url": "mailto:support@your-domain.com",
+            "icon": "Mail",
+            "target": "_blank"
+          }
+        ]
+      },
+      "show_theme": true,
+      "show_locale": false
+    },
+    "variant": "sidebar"
+  },
+  "library": {
+    "title": "Bibliothèque",
+    "icon": "History",
+    "url": "/chat/history",
+    "more": "Plus",
+    "actions": {
+      "edit_title": "Modifier le titre",
+      "share": "Part",
+      "delete": "Supprimer"
+    }
+  },
+  "generator": {
+    "title": "Que puis-je faire pour vous aujourd'hui?",
+    "input_placeholder": "Tu peux me demander n'importe quoi"
+  },
+  "history": {
+    "title": "Historique de chat",
+    "description": "Revoyez vos conversations précédentes.",
+    "empty": "Pas de conversations encore.",
+    "error": "Échec du chargement des conversations.",
+    "retry": "Essayez à nouveau",
+    "signin": "Connectez-vous pour afficher votre historique de discussion.",
+    "summary": "Showing {from}-{to} de {total}",
+    "perPage": "Par page",
+    "prev": "Précédent",
+    "next": "Suivant",
+    "open": "Ouvrir le chat",
+    "untitled": "Conversation sans titre"
+  }
+}

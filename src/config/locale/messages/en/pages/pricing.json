@@ -283,6 +283,8 @@
     "current_plan": "Current Plan",
     "processing": "Processing",
     "discount": "{percent}% OFF",
-    "credits_badge": "{count, number} credits"
+    "credits_badge": "{count, number} credits",
+    "checkout_failed": "Checkout failed. Please try again.",
+    "currency": "Currency"
   }
 }

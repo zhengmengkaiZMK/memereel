@@ -1,0 +1,94 @@
+{
+  "metadata": {
+    "title": "Studio vidéo IA | MemeReel",
+    "description": "Créez un court clip à partir d'une invite de texte ou d'une photo. Utilisez la vidéo de référence avec les modèles compatibles."
+  },
+  "page": {
+    "title": "Studio vidéo IA",
+    "description": "Créez un court clip à partir d'une invite de texte ou d'une photo. Utilisez la vidéo de référence avec les modèles compatibles."
+  },
+  "generator": {
+    "title": "Générateur de vidéo",
+    "description": "Générer des vidéos avec des modèles d'IA, prendre en charge le texte-à-vidéo, image-à-vidéo et vidéo-à-vidéo.",
+    "tabs": {
+      "text-to-video": "Texte à la vidéo",
+      "image-to-video": "Image à la vidéo",
+      "video-to-video": "Vidéo à la vidéo"
+    },
+    "form": {
+      "provider": "Fournisseur",
+      "model": "Modèle",
+      "select_provider": "Sélectionner un fournisseur",
+      "select_model": "Sélectionner un modèle",
+      "prompt": "Prompt",
+      "prompt_placeholder": "Décrivez le contenu vidéo, tel que la scène, l'action, le style, etc.",
+      "reference_image": "Image de référence",
+      "reference_image_placeholder": "Télécharger une image de référence pour la génération de vidéo",
+      "reference_images_r2v": "R2V prend en charge 1 à 7 images de référence. Utilisation {image1}, {image2} Ce mode ne verrouille pas la première image, mais permet de reproduire la première image.",
+      "reference_video": "URL de la vidéo de référence",
+      "reference_video_placeholder": "Entrez l'URL de la vidéo de référence",
+      "reference_video_file": "Vidéo de référence",
+      "reference_video_file_hint": "Téléchargez un clip MP4, MOV ou WebM, le modèle suit son mouvement et remplace la personne par votre photo.",
+      "uploading_video": "Chargement de la vidéo…",
+      "auto_ratio": "Auto",
+      "no_models": "Aucun modèle vidéo n'est encore configuré.",
+      "some_images_failed_to_upload": "L'image n'a pas pu être téléchargée, veuillez la supprimer et la télécharger à nouveau",
+      "duration": "Durée",
+      "aspect_ratio": "Rapport d'aspect",
+      "resolution": "Résolution",
+      "prompt_too_long": "L'invite est trop longue, veuillez supprimer du contenu"
+    },
+    "download": "Télécharger",
+    "generate": "Générer la vidéo",
+    "checking_account": "Vérification du compte…",
+    "loading": "En savoir plus...",
+    "generating": "Génération en cours…",
+    "sign_in_to_generate": "Connectez-vous pour générer une vidéo",
+    "credits_cost": "Coût {credits} crédits",
+    "credits_remaining": "Restants {credits} crédits",
+    "buy_credits": "Acheter des crédits",
+    "progress": "Progrès",
+    "generated_videos": "Aperçu de la vidéo",
+    "ready_to_generate": "Prêt à générer",
+    "ready_for_generating": "Prêt pour la génération",
+    "no_videos_generated": "Aucune vidéo générée",
+    "generation": "La génération de la vidéo a dépassé le délai.",
+    "generated": "Vidéo générée avec succès",
+    "downloaded": "Vidéo téléchargée",
+    "noOutput": "Le fournisseur n'a renvoyé aucune vidéo. Veuillez réessayer.",
+    "noCredit": "Crédits insuffisants. Veuillez recharger pour continuer à créer.",
+    "promptRequired": "Veuillez entrer une invite avant de générer.",
+    "modelError": "Le fournisseur ou le modèle n'est pas configuré correctement.",
+    "reference": "Veuillez télécharger une image de référence avant de générer.",
+    "downloadError": "Télécharger la vidéo",
+    "videoUrl": "Veuillez fournir une URL de référence vidéo avant de générer.",
+    "statusError": "Impossible de vérifier la progression. Veuillez réessayer.",
+    "submitError": "La génération a échoué. Veuillez réessayer.",
+    "tooMany": "Veuillez ne pas télécharger plus de {max} Images de référence."
+  },
+  "facts": {
+    "exampleTitle": "Exemple",
+    "inputLabel": "Entrées",
+    "outputLabel": "Produit",
+    "input": "Texte vers vidéo, vertical 9:16. Invite : « Mettez le sujet téléchargé dans la peau d’un rendez-vous qui ne laissera jamais son partenaire payer. Suivez-le dans un restaurant confortable alors qu’il se précipite pour intercepter la facture de manière de plus en plus dramatique. »",
+    "outputCaption": "Clipart publié pour cette incitation: Never Let Her Pay, 11 secondes, vertical. Sur cette page, vous écrivez votre propre incitation et recevez un nouveau clip.Pour créer ce mème à partir d'une photo, ouvrez le modèle.",
+    "templateLink": "Ne jamais la laisser payer template",
+    "scopeTitle": "Ce que cette page prend en charge",
+    "scope": [
+      "Téléchargez une photo et un clip de référence, écrivez une invite, puis choisissez la durée, le rapport et la résolution.",
+      "Le formulaire liste les modèles de référence qui sont activés: Kling v4 Reference, Wan 3.0 Reference et Kling O3 Pro Reference.",
+      "La vidéo texte-vidéo et la vidéo photo uniquement apparaissent après la configuration d'un modèle de relais vidéo.",
+      "Les photos de référence sur cette page peuvent avoir une taille maximale de 10 Mo.Les clips de référence peuvent être des MP4, MOV ou WebM."
+    ],
+    "priceTitle": "Crédits et limites",
+    "price": [
+      "Connectez-vous avant de générer.",
+      "Le texte vers vidéo coûte 6 crédits, et le vidéo vers vidéo coûte 10 crédits, à moins que le modèle de référence sélectionné ne soit facturé à la seconde.",
+      "La conversion d'image en vidéo est facturée en fonction de la résolution et de la durée. Aux tarifs par défaut, 720p pendant 8 secondes coûte 10 crédits.Le bouton générer affiche le coût exact avant de soumettre.",
+      "Si votre solde est inférieur au coût, la génération ne démarre pas.",
+      "Une tâche échouée ou annulée renvoie les crédits qu'elle a utilisés.",
+      "Les packs de crédits uniques ne se renouvellent pas automatiquement. Les abonnements sont facultatifs."
+    ],
+    "pricingLink": "Prix"
+  }
+}

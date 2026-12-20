@@ -1,7 +1,8 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 import { envConfigs } from '@/config';
-import { defaultLocale, locales } from '@/config/locale';
+import { defaultLocale } from '@/config/locale';
+import { indexableLocales } from './indexable-pages';
 
 // get metadata for page component
 export function getMetadata(
@@ -50,6 +51,7 @@ export function getMetadata(
     // canonical url
     const path = options.canonicalUrl || '/';
     const canonicalUrl = getCanonicalUrl(path, locale);
+    const index = !options.noIndex && indexableLocales(new URL(path, envConfigs.app_url).pathname).includes(locale);
 
     const title =
       passedMetadata.title || translatedMetadata.title || defaultMetadata.title;
@@ -87,9 +89,7 @@ export function getMetadata(
         defaultMetadata.keywords,
       alternates: {
         canonical: canonicalUrl,
-        languages: options.noIndex
-          ? undefined
-          : getLanguageAlternates(path),
+        languages: index ? getLanguageAlternates(path) : undefined,
       },
 
       openGraph: {
@@ -111,7 +111,7 @@ export function getMetadata(
       },
 
       robots: {
-        index: options.noIndex ? false : true,
+        index,
         follow: options.follow ?? !options.noIndex,
       },
     };
@@ -129,7 +129,7 @@ export function localizedSiteUrl(path: string, locale: string) {
 export function getLanguageAlternates(canonicalUrl: string): Record<string, string> {
   const path = new URL(canonicalUrl, envConfigs.app_url).pathname;
   const languages = Object.fromEntries(
-    locales.map((locale) => [locale, localizedSiteUrl(path, locale)])
+    indexableLocales(path).map((locale) => [locale, localizedSiteUrl(path, locale)])
   );
   if (languages[defaultLocale]) languages['x-default'] = languages[defaultLocale];
   return languages;

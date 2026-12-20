@@ -33,7 +33,7 @@ import { SantaGiftAiSeries } from '@/shared/blocks/memereel/series-santa-gift-ai
 import { WaterfallBobSeries } from '@/shared/blocks/memereel/series-waterfall-bob';
 import { Gta6IntroSeries } from '@/shared/blocks/memereel/series-gta-6-intro';
 import { HeadbopAiSeries } from '@/shared/blocks/memereel/series-headbop-ai';
-import { getLanguageAlternates, getMetadata } from '@/shared/lib/seo';
+import { localizedSiteUrl, getMetadata } from '@/shared/lib/seo';
 
 type RouteProps = Readonly<{
   params: Promise<{ locale: string; slug: string }>;
@@ -52,7 +52,7 @@ async function getTemplate(locale: string, slug: string) {
     ({ id }) => templatePath(id) === `/templates/${slug}`
   );
   if (!template) notFound();
-  const name = template.name[locale === 'zh' ? 1 : 0];
+  const name = template.name;
   return { catalog, template, name };
 }
 
@@ -60,11 +60,11 @@ export async function generateMetadata({ params }: RouteProps) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
   const { template } = await getTemplate(locale, slug);
-  const copy = getTemplateDetail(template.id, locale);
+  const copy = await getTemplateDetail(template.id, locale);
   return getMetadata({
     title: copy.metaTitle,
     description: copy.summary,
-    keywords: template.id === 'waterfall-bob-haircut' ? template.name[0] : undefined,
+    keywords: template.id === 'waterfall-bob-haircut' ? 'Waterfall Bob Haircut' : undefined,
     canonicalUrl: templatePath(template.id),
     imageUrl: template.posterLarge,
   })({ params });
@@ -78,7 +78,7 @@ export default async function TemplatePage({ params }: RouteProps) {
   // generator first, then showcase, story and FAQ — so search engines see
   // distinct page structures instead of templated copies.
   if (template.id === 'shake-it-off-dance') {
-    const seriesCopy = getTemplateDetail(template.id, locale);
+    const seriesCopy = await getTemplateDetail(template.id, locale);
     return (
       <ShakeItOffSeries
         locale={locale}
@@ -89,7 +89,7 @@ export default async function TemplatePage({ params }: RouteProps) {
     );
   }
   if (template.id === 'he-wanna-pay-full-price') {
-    const seriesCopy = getTemplateDetail(template.id, locale);
+    const seriesCopy = await getTemplateDetail(template.id, locale);
     return (
       <HeWannaPayFullPriceSeries
         locale={locale}
@@ -100,7 +100,7 @@ export default async function TemplatePage({ params }: RouteProps) {
     );
   }
   if (template.id === 'to-me-my-x-men') {
-    const seriesCopy = getTemplateDetail(template.id, locale);
+    const seriesCopy = await getTemplateDetail(template.id, locale);
     return (
       <ToMeMyXMenSeries
         locale={locale}
@@ -111,7 +111,7 @@ export default async function TemplatePage({ params }: RouteProps) {
     );
   }
   if (template.id === 'wow-you-can-really-dance') {
-    const seriesCopy = getTemplateDetail(template.id, locale);
+    const seriesCopy = await getTemplateDetail(template.id, locale);
     return (
       <WowYouCanReallyDanceSeries
         locale={locale}
@@ -122,7 +122,7 @@ export default async function TemplatePage({ params }: RouteProps) {
     );
   }
   if (template.id === 'elf-on-the-shelf') {
-    const seriesCopy = getTemplateDetail(template.id, locale);
+    const seriesCopy = await getTemplateDetail(template.id, locale);
     return (
       <ElfOnTheShelfSeries
         locale={locale}
@@ -133,7 +133,7 @@ export default async function TemplatePage({ params }: RouteProps) {
     );
   }
   if (template.id === 'chicken-banana') {
-    const seriesCopy = getTemplateDetail(template.id, locale);
+    const seriesCopy = await getTemplateDetail(template.id, locale);
     return (
       <ChickenBananaSeries
         locale={locale}
@@ -144,7 +144,7 @@ export default async function TemplatePage({ params }: RouteProps) {
     );
   }
   if (template.id === 'the-box') {
-    const seriesCopy = getTemplateDetail(template.id, locale);
+    const seriesCopy = await getTemplateDetail(template.id, locale);
     return (
       <TheBoxSeries
         locale={locale}
@@ -155,7 +155,7 @@ export default async function TemplatePage({ params }: RouteProps) {
     );
   }
   if (template.id === 'santa-gift') {
-    const seriesCopy = getTemplateDetail(template.id, locale);
+    const seriesCopy = await getTemplateDetail(template.id, locale);
     return (
       <SantaGiftAiSeries
         locale={locale}
@@ -169,7 +169,7 @@ export default async function TemplatePage({ params }: RouteProps) {
     return <WaterfallBobSeries locale={locale} template={template} />;
   }
   if (template.id === 'gta-6-intro') {
-    const seriesCopy = getTemplateDetail(template.id, locale);
+    const seriesCopy = await getTemplateDetail(template.id, locale);
     return (
       <Gta6IntroSeries
         locale={locale}
@@ -180,7 +180,7 @@ export default async function TemplatePage({ params }: RouteProps) {
     );
   }
   if (template.id === 'headbop-ai') {
-    const seriesCopy = getTemplateDetail(template.id, locale);
+    const seriesCopy = await getTemplateDetail(template.id, locale);
     return (
       <HeadbopAiSeries
         locale={locale}
@@ -194,14 +194,13 @@ export default async function TemplatePage({ params }: RouteProps) {
     getTranslations('memeCatalog'),
     getFormatter(),
   ]);
-  const languageIndex = locale === 'zh' ? 1 : 0;
-  const copy = getTemplateDetail(template.id, locale);
+  const copy = await getTemplateDetail(template.id, locale);
   const contextSource = contextSources[template.id];
   const related = relatedTemplateIds[template.id]
     .map((id) => catalog.find((item) => item.id === id))
     .filter((item) => item !== undefined);
-  const url = getLanguageAlternates(templatePath(template.id))[locale];
-  const libraryUrl = getLanguageAlternates('/templates')[locale];
+  const url = localizedSiteUrl(templatePath(template.id), locale);
+  const libraryUrl = localizedSiteUrl('/templates', locale);
   const title = copy.metaTitle;
   const image = new URL(template.posterLarge, envConfigs.app_url).href;
   const breadcrumbs = {
@@ -304,7 +303,7 @@ export default async function TemplatePage({ params }: RouteProps) {
                 target="_blank"
                 rel="noreferrer"
               >
-                {contextSource.name[languageIndex]}{' '}
+                {locale === 'en' || locale === 'zh' ? contextSource.name[locale === 'zh' ? 1 : 0] : t('detail.source', { platform: new URL(contextSource.url).hostname.replace(/^www\./, '') })}{' '}
                 <ArrowUpRight size={15} aria-hidden="true" />
               </a>
             )}
@@ -390,7 +389,7 @@ export default async function TemplatePage({ params }: RouteProps) {
                         loading="lazy"
                         decoding="async"
                       />
-                      <span>{item.name[languageIndex]}</span>
+                      <span>{item.name}</span>
                       <ArrowUpRight size={16} aria-hidden="true" />
                     </Link>
                   </li>

@@ -1,0 +1,15 @@
+{
+  "pagination": "Total: {total}, Página: {page} / {pages}",
+  "paginationLabel": "paginação",
+  "copied": "Copiado",
+  "openMenu": "Abrir o menu",
+  "morePages": "Mais páginas »",
+  "accessDenied": "Acesso negado |",
+  "notFound": {
+    "user": "Página não encontrada",
+    "post": "Página não encontrada",
+    "category": "Página não encontrada",
+    "role": "Página não encontrada"
+  },
+  "markdownFile": "Selecione um arquivo Markdown (.md, .markdown ou .txt)"
+}

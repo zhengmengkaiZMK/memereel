@@ -40,7 +40,18 @@
     "generated_images": "Image Preview",
     "ready_to_generate": "Ready to Generate",
     "ready_for_generating": "Ready for Generating",
-    "no_images_generated": "No Images Generated"
+    "no_images_generated": "No Images Generated",
+    "generation": "Image generation timed out. Please try again.",
+    "generated": "Image generated successfully",
+    "downloaded": "Image downloaded",
+    "noOutput": "The provider returned no images. Please retry.",
+    "noCredit": "Insufficient credits. Please top up to keep creating.",
+    "promptRequired": "Please enter a prompt before generating.",
+    "modelError": "Provider or model is not configured correctly.",
+    "reference": "Please upload reference images before generating.",
+    "downloadError": "Failed to download image",
+    "statusError": "Unable to check progress. Please try again.",
+    "submitError": "Generation failed. Please try again."
   },
   "facts": {
     "exampleTitle": "Example",

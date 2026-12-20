@@ -1,4 +1,12 @@
 import moment from 'moment';
+import 'moment/locale/zh-cn';
+import 'moment/locale/ja';
+import 'moment/locale/ko';
+import 'moment/locale/it';
+import 'moment/locale/fr';
+import 'moment/locale/pt';
+import 'moment/locale/ar';
+import 'moment/locale/id';
 import { useLocale } from 'next-intl';
 
 export function Time({

@@ -1,0 +1,59 @@
+{
+  "fields": {
+    "subscription_no": "購読番号",
+    "interval": "請求周期",
+    "provider": "プロバイダー",
+    "current_period": "現在の期間",
+    "plan": "プラン",
+    "status": "ステータス",
+    "amount": "金額",
+    "created_at": "作成日",
+    "end_time": "終了時間",
+    "action": "アクション"
+  },
+  "view": {
+    "title": "現在のプラン",
+    "tip": "次回の自動更新日：{date}",
+    "end_tip": "契約終了日：{date}",
+    "no_subscription": "計画なし",
+    "buttons": {
+      "adjust": "プランを変更",
+      "subscribe": "購読",
+      "manage": "購読を管理",
+      "cancel": "購読キャンセル"
+    }
+  },
+  "list": {
+    "title": "購読履歴",
+    "tabs": {
+      "all": "すべて",
+      "active": "アクティブ",
+      "pending_cancel": "キャンセル待ち",
+      "canceled": "キャンセル",
+      "trialing": "裁判",
+      "paused": "一時停止",
+      "expired": "失効"
+    }
+  },
+  "cancel": {
+    "title": "購読キャンセル",
+    "description": "本当に購読をキャンセルしますか？ 購読は現在の決済期間が終了するまで有効になります。その後は、費用が発生しません。",
+    "fields": {
+      "subscription_no": "購読番号",
+      "subscription_amount": "購読金額",
+      "interval_cycle": "間隔サイクル",
+      "subscription_created_at": "購読は で作成されました",
+      "current_period": "現在の期間",
+      "start_at": "開始日",
+      "end_at": "終了日時"
+    },
+    "crumbs": {
+      "settings": "設定",
+      "billing": "請求",
+      "cancel": "購読キャンセル"
+    },
+    "buttons": {
+      "confirm_cancel": "キャンセルを確認"
+    }
+  }
+}

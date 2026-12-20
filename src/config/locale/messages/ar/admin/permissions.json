@@ -1,0 +1,19 @@
+{
+  "fields": {
+    "id": "ID",
+    "code": "الرمز",
+    "title": "العنوان",
+    "resource": "الموارد",
+    "action": "إجراءات",
+    "description": "وصف المشروع",
+    "created_at": "أنشئ في",
+    "updated_at": "مستكملة في"
+  },
+  "list": {
+    "title": "الإذن",
+    "crumbs": {
+      "admin": "الإدارية",
+      "permissions": "الإذن"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "fields": {
+    "transaction_no": "N. di transazione",
+    "description": "Descrizione",
+    "type": "Tipo",
+    "scene": "Scena",
+    "credits": "Crediti",
+    "expires_at": "Scade a",
+    "created_at": "Creato a",
+    "action": "Azione"
+  },
+  "list": {
+    "title": "Credits Records - 1999",
+    "tabs": {
+      "all": "Tutti",
+      "grant": "Sovvenzione",
+      "consume": "Consumare"
+    }
+  },
+  "view": {
+    "title": "Saldo dei crediti",
+    "buttons": {
+      "purchase": "Acquistare crediti"
+    }
+  },
+  "topup": {
+    "description": "Ricarica in qualsiasi momento. I crediti non scadono mai."
+  }
+}

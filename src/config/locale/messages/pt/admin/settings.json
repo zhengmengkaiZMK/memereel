@@ -1,0 +1,76 @@
+{
+  "homeEditorial": {
+    "title": "Editor’s Picks",
+    "description": "Escolha os modelos de vídeo que serão exibidos na página inicial. Eles aparecem na ordem em que você os seleciona.",
+    "templates": "Modelos em destaque"
+  },
+  "homeHero": {
+    "title": "Página inicial Carousel",
+    "description": "Escolha três vídeos para o carrossel da página inicial. Apenas clipes originais com pelo menos 720 pixels no lado mais curto são listados.Para alterar a ordem de reprodução, desmarque as seleções e marque-as novamente na ordem.",
+    "templates": "Carousel vídeos de",
+    "invalidSelection": "Selecione exatamente três vídeos HD para salvar o carrossel."
+  },
+  "groups": {
+    "email_auth": "Email Auth",
+    "google_auth": "Google Auth",
+    "github_auth": "Autenticação no Github",
+    "basic_payment": "Pagamento básico",
+    "pricing": "Pacotes de crédito únicos",
+    "subscription_pricing": "Preços de subscrição",
+    "credit_topups": "Recargas de crédito",
+    "stripe": "Stripe",
+    "creem": "Creio",
+    "paypal": "Paypal",
+    "resend": "Reenviar",
+    "r2": "Cloudflare R2",
+    "s3": "AWS S3",
+    "openrouter": "OpenRouter",
+    "replicate": "Replicar",
+    "fal": "Paredes",
+    "google_analytics": "Utilização do Google Analytics",
+    "clarity": "Clareza",
+    "plausible": "Plausivel",
+    "openpanel": "OpenPanel",
+    "vercel_analytics": "Vercel Analytics em Português",
+    "adsense": "AdSense",
+    "affonso": "Affonso",
+    "promotekit": "PromoteKit",
+    "tawk": "Tawk",
+    "crisp": "Crisp",
+    "credit": "Crédito",
+    "appinfo": "Informações do App",
+    "user_role": "Função do usuário",
+    "top_banner": "Top Banner de"
+  },
+  "pricingDescriptions": {
+    "packs": "Defina o valor do checkout em centavos e o número de créditos para cada pacote, o preço exibido segue o valor do checkout.",
+    "subscriptions": "Defina o valor e o crédito concedido para cada assinatura mensal e anual.Deixe os campos em branco para usar os padrões internos.",
+    "topups": "Defina os créditos concedidos por dólar americano para recargas de assinatura."
+  },
+  "edit": {
+    "title": "Configurações",
+    "saved": "Configurações salvas",
+    "crumbs": {
+      "admin": "Administrador",
+      "settings": "Configurações"
+    },
+    "tabs": {
+      "general": "Geral",
+      "auth": "Auth",
+      "payment": "Pagamento",
+      "credit": "Crédito",
+      "email": "Correio electrónico",
+      "storage": "Armazenamento",
+      "ai": "AI Negócios",
+      "multi_video_ai": "Multi-Video AI Negócios",
+      "ai_providers": "Fornecedores de Modelos",
+      "analytics": "Análise",
+      "ads": "Anúncios",
+      "affiliate": "Afiliado",
+      "customer_service": "Serviço ao cliente"
+    },
+    "buttons": {
+      "submit": "Salvar"
+    }
+  }
+}

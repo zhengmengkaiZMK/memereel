@@ -1,0 +1,24 @@
+{
+  "fields": {
+    "title": "Título",
+    "status": "Estado",
+    "model": "Modelo",
+    "provider": "Provedor",
+    "created_at": "Criado em",
+    "action": "Ação"
+  },
+  "list": {
+    "title": "AI Chats em Português",
+    "tabs": {
+      "all": "Todos",
+      "pending": "Pendente",
+      "completed": "Concluído",
+      "failed": "Falhou"
+    },
+    "buttons": {
+      "view": "Ver o Chat",
+      "new": "Novo chat"
+    },
+    "empty_message": "Nenhum chat encontrado"
+  }
+}

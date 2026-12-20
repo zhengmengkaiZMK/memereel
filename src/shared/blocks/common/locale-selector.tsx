@@ -32,9 +32,12 @@ export function LocaleSelector({
   }, []);
 
   const handleSwitchLanguage = (value: string) => {
-    if (value !== currentLocale) {
-      // Update localStorage to sync with locale detector
+    // Private browsing may deny storage. Switching still works for this visit.
+    try {
       cacheSet('locale', value);
+      document.cookie = `NEXT_LOCALE=${value}; Path=/; Max-Age=31536000; SameSite=Lax`;
+    } catch {}
+    if (value !== currentLocale) {
       const query = searchParams?.toString?.() ?? '';
       const href = `${pathname}${query ? `?${query}` : ''}${window.location.hash}`;
       router.push(href, {
@@ -70,23 +73,23 @@ export function LocaleSelector({
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         {type === 'icon' ? (
-          <Button variant="ghost" size="icon" className="h-auto w-auto p-0">
+          <Button variant="ghost" size="icon" className="h-auto w-auto p-0" aria-label={localeNames[currentLocale]}>
             <Languages size={18} />
           </Button>
         ) : (
-          <Button variant="outline" size="sm" className="hover:bg-primary/10">
+          <Button variant="outline" size="sm" className="meme-locale-trigger hover:bg-primary/10" aria-label={localeNames[currentLocale]} translate="no">
             <Globe size={16} />
             {localeNames[currentLocale]}
           </Button>
         )}
       </DropdownMenuTrigger>
-      <DropdownMenuContent>
+      <DropdownMenuContent translate="no" align="end">
         {Object.keys(localeNames).map((locale) => (
           <DropdownMenuItem
             key={locale}
             onClick={() => handleSwitchLanguage(locale)}
           >
-            <span>{localeNames[locale]}</span>
+            <span lang={locale} dir="auto">{localeNames[locale]}</span>
             {locale === currentLocale && (
               <Check size={16} className="text-primary" />
             )}

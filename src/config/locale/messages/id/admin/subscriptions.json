@@ -1,0 +1,27 @@
+{
+  "fields": {
+    "subscription_no": "No. Langganan",
+    "user": "Pengguna",
+    "amount": "Jumlah",
+    "interval": "Interval",
+    "provider": "Penyedia",
+    "created_at": "Diciptakan Pada",
+    "current_period_start": "Periode saat ini dimulai",
+    "current_period_end": "Akhir Periode Saat Ini",
+    "status": "Status",
+    "description": "Deskripsi",
+    "action": "Aksi"
+  },
+  "list": {
+    "title": "Langganan",
+    "crumbs": {
+      "admin": "Admin",
+      "subscriptions": "Langganan"
+    },
+    "tabs": {
+      "all": "Semua",
+      "month": "Bulan",
+      "year": "Tahun"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "fields": {
+    "title": "Titre",
+    "key": "Key",
+    "created_at": "Créé à",
+    "action": "Action"
+  },
+  "list": {
+    "title": "Clés d'API",
+    "empty_message": "Pas de clés API",
+    "buttons": {
+      "add": "Créer une clé API",
+      "edit": "Modifier",
+      "delete": "Supprimer"
+    }
+  },
+  "add": {
+    "title": "Créer une clé API",
+    "crumbs": {
+      "apikeys": "Clés d'API",
+      "add": "Créer une clé API"
+    },
+    "buttons": {
+      "submit": "Créer"
+    }
+  },
+  "edit": {
+    "title": "Modifier la clé API",
+    "crumbs": {
+      "apikeys": "Clés d'API",
+      "edit": "Modifier la clé API"
+    },
+    "buttons": {
+      "submit": "Update"
+    }
+  },
+  "delete": {
+    "title": "Supprimer la clé API",
+    "crumbs": {
+      "apikeys": "Clés d'API",
+      "delete": "Supprimer la clé API"
+    },
+    "buttons": {
+      "submit": "Confirmer la suppression"
+    }
+  }
+}

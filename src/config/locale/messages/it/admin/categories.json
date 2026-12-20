@@ -1,0 +1,52 @@
+{
+  "fields": {
+    "slug": "Lumaca",
+    "title": "Titolo",
+    "description": "Descrizione",
+    "status": "Stato",
+    "created_at": "Creato a",
+    "updated_at": "Aggiornato a"
+  },
+  "list": {
+    "title": "Categorie",
+    "crumbs": {
+      "admin": "Amministratore",
+      "categories": "Categorie"
+    },
+    "buttons": {
+      "add": "Aggiungi una categoria",
+      "edit": "Modifica categoria",
+      "view": "Visualizza la categoria",
+      "delete": "Elimina categoria"
+    },
+    "tabs": {
+      "all": "Tutti",
+      "published": "Pubblicato",
+      "pending": "In sospeso",
+      "draft": "Bozza",
+      "archived": "Archiviato"
+    }
+  },
+  "add": {
+    "title": "Aggiungi una categoria",
+    "crumbs": {
+      "admin": "Amministratore",
+      "categories": "Categorie",
+      "add": "Aggiungi una categoria"
+    },
+    "buttons": {
+      "submit": "Aggiungi una categoria"
+    }
+  },
+  "edit": {
+    "title": "Modifica categoria",
+    "crumbs": {
+      "admin": "Amministratore",
+      "categories": "Categorie",
+      "edit": "Modifica categoria"
+    },
+    "buttons": {
+      "submit": "Modifica categoria"
+    }
+  }
+}

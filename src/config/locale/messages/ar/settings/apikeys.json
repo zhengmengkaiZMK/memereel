@@ -1,0 +1,47 @@
+{
+  "fields": {
+    "title": "العنوان",
+    "key": "Key",
+    "created_at": "أنشئ في",
+    "action": "إجراءات"
+  },
+  "list": {
+    "title": "مفاتيح API",
+    "empty_message": "لا مفاتيح API",
+    "buttons": {
+      "add": "إنشاء مفتاح API",
+      "edit": "تحرير",
+      "delete": "تحذف"
+    }
+  },
+  "add": {
+    "title": "إنشاء مفتاح API",
+    "crumbs": {
+      "apikeys": "مفاتيح API",
+      "add": "إنشاء مفتاح API"
+    },
+    "buttons": {
+      "submit": "إنشاء"
+    }
+  },
+  "edit": {
+    "title": "تحرير مفتاح API",
+    "crumbs": {
+      "apikeys": "مفاتيح API",
+      "edit": "تحرير مفتاح API"
+    },
+    "buttons": {
+      "submit": "آخر المستجدات"
+    }
+  },
+  "delete": {
+    "title": "حذف مفتاح API",
+    "crumbs": {
+      "apikeys": "مفاتيح API",
+      "delete": "حذف مفتاح API"
+    },
+    "buttons": {
+      "submit": "تأكيد الحذف"
+    }
+  }
+}

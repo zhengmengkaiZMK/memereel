@@ -1,0 +1,53 @@
+{
+  "fields": {
+    "order_no": "No d’ordre",
+    "user": "Utilisateur",
+    "amount": "Montant",
+    "product": "Produit",
+    "description": "Description",
+    "type": "Type",
+    "provider": "Fournisseur",
+    "created_at": "Créé à",
+    "status": "Statut",
+    "action": "Action"
+  },
+  "list": {
+    "title": "Paiements",
+    "crumbs": {
+      "admin": "Admin",
+      "payments": "Paiements"
+    },
+    "tabs": {
+      "all": "Toutes",
+      "subscription": "Abonnement",
+      "one-time": "Une fois"
+    },
+    "filters": {
+      "status": {
+        "title": "Statut",
+        "options": {
+          "all": "Toutes",
+          "paid": "Payé",
+          "created": "Création",
+          "failed": "Échoué"
+        }
+      },
+      "provider": {
+        "title": "Fournisseur",
+        "options": {
+          "all": "Toutes",
+          "stripe": "Stripe",
+          "creem": "Creem",
+          "lemonsqueezy": "Lemonsqueezy",
+          "paypal": "Paypal"
+        }
+      }
+    },
+    "search": {
+      "order_no": {
+        "title": "No d’ordre",
+        "placeholder": "No d’ordre"
+      }
+    }
+  }
+}

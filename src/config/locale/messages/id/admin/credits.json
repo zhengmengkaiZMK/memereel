@@ -1,0 +1,27 @@
+{
+  "fields": {
+    "transaction_no": "No Transaksi",
+    "user": "Pengguna",
+    "amount": "Jumlah",
+    "remaining": "Sisa",
+    "type": "Jenis",
+    "scene": "Acara",
+    "description": "Deskripsi",
+    "created_at": "Diciptakan Pada",
+    "expires_at": "Berakhir pada",
+    "metadata": "Metadata",
+    "action": "Aksi"
+  },
+  "list": {
+    "title": "Kredit",
+    "crumbs": {
+      "admin": "Admin",
+      "credits": "Kredit"
+    },
+    "tabs": {
+      "all": "Semua",
+      "grant": "Grant",
+      "consume": "Konsumsi"
+    }
+  }
+}

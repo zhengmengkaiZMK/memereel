@@ -1,0 +1,47 @@
+{
+  "fields": {
+    "title": "Título",
+    "key": "Key",
+    "created_at": "Criado em",
+    "action": "Ação"
+  },
+  "list": {
+    "title": "Chaves da API",
+    "empty_message": "Sem chaves de API",
+    "buttons": {
+      "add": "Criar API Key",
+      "edit": "Editar",
+      "delete": "Apagar"
+    }
+  },
+  "add": {
+    "title": "Criar API Key",
+    "crumbs": {
+      "apikeys": "Chaves da API",
+      "add": "Criar API Key"
+    },
+    "buttons": {
+      "submit": "Criar"
+    }
+  },
+  "edit": {
+    "title": "Editar API Key",
+    "crumbs": {
+      "apikeys": "Chaves da API",
+      "edit": "Editar API Key"
+    },
+    "buttons": {
+      "submit": "Atualização"
+    }
+  },
+  "delete": {
+    "title": "Excluir API Key",
+    "crumbs": {
+      "apikeys": "Chaves da API",
+      "delete": "Excluir API Key"
+    },
+    "buttons": {
+      "submit": "Confirmar a eliminação"
+    }
+  }
+}

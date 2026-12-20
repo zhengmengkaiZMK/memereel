@@ -1,3 +1,4 @@
+import { defaultLocale, locales } from '@/config/locale';
 import {
   PaymentInterval,
   PaymentOrder,
@@ -34,12 +35,13 @@ export async function POST(req: Request) {
     const {
       product_id,
       currency,
-      locale,
+      locale: requestedLocale,
       payment_provider,
       metadata,
       amount_usd,
       return_url,
     } = await req.json();
+    const locale = locales.includes(requestedLocale) ? requestedLocale : defaultLocale;
     if (!product_id) {
       return respErr('product_id is required');
     }
@@ -87,7 +89,7 @@ export async function POST(req: Request) {
       };
     } else {
       // subscription plan: amount comes from pricing JSON with admin overrides
-      const plans = await getPricingPlans(locale || 'en');
+      const plans = await getPricingPlans(locale);
       pricingItem = plans.find((item: PricingItem) => item.product_id === product_id);
 
       if (!pricingItem) {
@@ -227,7 +229,7 @@ export async function POST(req: Request) {
     }
 
     let callbackBaseUrl = `${configs.app_url}`;
-    if (locale && locale !== configs.default_locale) {
+    if (locale !== defaultLocale) {
       callbackBaseUrl += `/${locale}`;
     }
 

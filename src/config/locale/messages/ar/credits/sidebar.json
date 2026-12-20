@@ -1,0 +1,40 @@
+{
+  "title": "الأرصدة الدائنة",
+  "nav": {
+    "items": [
+      {
+        "title": "ألف - لمحة عامة",
+        "url": "/credits",
+        "icon": "Coins"
+      },
+      {
+        "title": "شراء ائتمان",
+        "url": "/credits/topup",
+        "icon": "ShoppingCart"
+      }
+    ]
+  },
+  "top_nav": {
+    "items": [
+      {
+        "title": "النشاط",
+        "url": "/activity",
+        "icon": "Activity"
+      },
+      {
+        "title": "الأرصدة الدائنة",
+        "url": "/credits",
+        "icon": "Coins"
+      },
+      {
+        "title": "الإعدادات",
+        "url": "/settings",
+        "icon": "Settings"
+      }
+    ]
+  },
+  "support": {
+    "label": "هل تحتاج إلى مساعدة؟",
+    "email": "البريد الإلكتروني: support@memereel.io"
+  }
+}

@@ -1,0 +1,422 @@
+{
+  "hero": {
+    "select": "Tunjukkan {name}",
+    "previous": "Klip sebelumnya",
+    "next": "Klip berikutnya",
+    "play": "Putar video latar",
+    "pause": "Jeda video latar",
+    "demoClip": "Video contoh",
+    "trendClip": "Klip yang direkomendasikan"
+  },
+  "editorial": {
+    "title": "Pilihan editor",
+    "description": "Editor kami memilih template video meme yang terinspirasi dari favorit terbaru di TikTok, X, dan platform sosial lainnya. Pilih template dan gunakan foto Anda sendiri untuk membuat versi Anda.",
+    "all": "Lihat semua pilihan"
+  },
+  "steps": {
+    "title": "Bagaimana cara kerjanya",
+    "description": "Dari foto menjadi video pendek dalam tiga langkah.",
+    "pick": {
+      "title": "Pilih template",
+      "description": "Pilih video dari <picks>Pilihan editor</picks> atau <templates>Semua templat</templates> untuk membuka pembuat video."
+    },
+    "upload": {
+      "title": "Tambahkan foto Anda",
+      "description": "Unggah foto yang jelas dari diri Anda, teman, atau hewan peliharaan sebagai JPG, PNG, atau WebP. Jaga ukurannya 10 MB atau kurang dan setidaknya 300 × 300 piksel. Foto sehari-hari dengan wajah yang terlihat jelas dan latar belakang yang tidak berantakan bekerja dengan baik.",
+      "details": "Pengaturan video sudah ditetapkan. Anda dapat mengaturnya di generator jika Anda membutuhkan hasil yang berbeda."
+    },
+    "download": {
+      "title": "Buat dan unduh",
+      "description": "MemeReel menghasilkan versi Anda, siap untuk diunduh dan dibagikan ketika selesai.",
+      "details": "Periksa biaya kredit sebelum menghasilkan. Bervariasi dengan resolusi dan durasi. Lihat <pricing>Harga</pricing> untuk rincian."
+    }
+  },
+  "generator": {
+    "title": "Buat video meme Anda",
+    "description": "Pilih template, unggah foto, dan buat versi Anda.",
+    "pick": "Templat video",
+    "loading": "Memuat generator video…",
+    "featured": "Template yang direkomendasikan"
+  },
+  "suggested": {
+    "title": "Cari template berikutnya",
+    "description": "Jelajahi tampilan yang berbeda, dari adegan sinematik hingga video hewan peliharaan.",
+    "all": "Semua templat"
+  },
+  "cta": {
+    "title": "Buat video meme pertamamu hari ini",
+    "description": "Pilih klip, tambahkan foto, dan jadikan itu milikmu.",
+    "action": "Mulai membuat"
+  },
+  "trends": {
+    "title": "Video meme pilihan editor",
+    "description": "Editor memilih template video pendek yang baru-baru ini populer di TikTok, Instagram, dan YouTube. Pilih meme yang Anda sukai dan buat versi Anda sendiri dalam satu langkah.",
+    "picksTitle": "Template untuk dicoba",
+    "picksDescription": "Klik Gunakan template untuk mulai membuat.",
+    "metadata": {
+      "title": "Video meme pilihan editor | MemeReel",
+      "description": "Editor memilih template video pendek yang baru-baru ini populer di TikTok, Instagram, dan YouTube. Pilih meme yang Anda sukai dan buat versi Anda sendiri dalam satu langkah."
+    }
+  },
+  "library": {
+    "title": "Templat video meme",
+    "description": "Lihat template video meme, lihat setiap adegan, dan gunakan foto Anda sendiri untuk membuat video meme.",
+    "metadata": {
+      "title": "Templat video meme | MemeReel",
+      "description": "Lihat template video meme, lihat setiap adegan, dan gunakan foto Anda sendiri untuk membuat video meme."
+    }
+  },
+  "influencer": {
+    "title": "Penyair",
+    "description": "Mulai dengan gambar karakter, lalu cast karakter itu dalam video pendek.",
+    "image": "Buat gambar karakter",
+    "video": "Buat video karakter",
+    "metadata": {
+      "title": "Penyair",
+      "description": "Mulai dengan gambar karakter, lalu cast karakter itu dalam video pendek."
+    }
+  },
+  "search": "Cari templat",
+  "categoryLabel": "Kategori template",
+  "sort": "Isi template",
+  "sortLatest": "Urutan Katalog",
+  "sortDate": "Unggah Terbaru",
+  "sortPopular": "Menurut tampilan sumber yang direkam",
+  "results": "Jumlah templat: {count}",
+  "empty": "Tidak ada template yang cocok dengan pencarian Anda.",
+  "previewName": "Pralihat {name}",
+  "useTemplate": "Gunakan templat",
+  "useNamedTemplate": "Gunakan templat {name}",
+  "source": "Sumber",
+  "views": "Tampilan sumber",
+  "added": "Ditambahkan",
+  "checked": "Terakhir diperiksa",
+  "unavailable": "Verifikasi menunggu",
+  "sampleCard": "Demo · pratinjau template",
+  "categories": {
+    "all": "Semua",
+    "pets": "Hewan peliharaan",
+    "cinematic": "Sinematis",
+    "comedy": "Komedi",
+    "style": "Gaya",
+    "dance": "Menari",
+    "holiday": "Hari libur"
+  },
+  "pricing": {
+    "title": "Kredit dan langganan",
+    "description": "Paket kredit tidak diperpanjang otomatis. Langganan bersifat opsional. Bandingkan tarif dan paket.",
+    "homeTitle": "Harga",
+    "homeBilling": "Paket tidak diperpanjang otomatis. Langganan bersifat opsional. Lihat <pricing>harga</pricing>.",
+    "subsTitle": "Langganan",
+    "subsDescription": "Pilih kredit bulanan atau tahunan untuk proyek Anda.",
+    "once": "Paket sekali bayar",
+    "subscription": "Langganan",
+    "details": "Lihat semua rencana dan pilihan pembayaran",
+    "credits": "{count, number} kredit",
+    "videoCount": "Sekitar {count} video 720p berdurasi 15 detik ({baseline, number} kredit per video). Video lebih panjang memerlukan lebih banyak kredit. Lihat biaya pastinya pada tombol pembuatan.",
+    "clipAccess": "Gunakan pustaka template penuh",
+    "standard": "Hanya menghasilkan video 480p dan 720p",
+    "hd": "Ekspor 720p dan 1080p pada model yang didukung, tanpa tanda air MemeReel",
+    "guideTitle": "Harga generasi video",
+    "guideDescription": "Biaya bergantung pada durasi dan resolusi. Video referensi gratis. Kredit dikembalikan jika gagal atau dibatalkan. Tabel menggunakan contoh video 15 detik pada 720p ({baseline, number} kredit). Periksa biaya sebelum membuat video.",
+    "resolution": "Resolusi",
+    "creditsLabel": "Kredit",
+    "estimate": "Perbandingan paket kredit satu kali",
+    "faqTitle": "Pertanyaan paket kredit",
+    "grantOnce": "{count, number} kredit sekali bayar",
+    "grantMonth": "{count, number} kredit per bulan",
+    "grantYear": "{count, number} kredit per tahun",
+    "renderQueue": "Baris tunggu render standar",
+    "buyMore": "Beli lebih banyak kredit kapanpun",
+    "usageTitle": "Kredit per detik keluaran",
+    "perSecond": "Kredit per detik",
+    "fifteenSecond": "Video 15 detik",
+    "packGuide": "Harga dalam USD. Pada 720p, satu kredit setara {seconds} detik ({rate} kredit per detik, {baseline, number} per 15 detik). Paket tidak kedaluwarsa. Kredit dikembalikan jika gagal atau dibatalkan. Kredit yang tidak terpakai tidak bisa diuangkan.",
+    "packName": "Paket kredit",
+    "priceUsd": "Harga (USD)",
+    "estimateColumn": "Video 720p / 15s",
+    "expiry": "Luput",
+    "failed": "Gagal membuat",
+    "noExpiry": "Tidak pernah habis",
+    "creditReturn": "Kredit dikembalikan",
+    "listPrice": "Harga daftar",
+    "salePrice": "Sekarang"
+  },
+  "items": {
+    "never-let-her-pay": {
+      "name": "Biar aku yang bayar",
+      "description": "Pergi ke panjang absurd untuk mengambil tagihan sebelum tanggal Anda bisa."
+    },
+    "ba-ba-ba-dance": {
+      "name": "Tarian Ba Ba Ba",
+      "description": "Hit viral ba-ba-ba groove dengan seorang teman di tengah perpustakaan."
+    },
+    "aura-farming": {
+      "name": "Aura Farming di perahu",
+      "description": "Berdiri di depan perahu naga balap dan menanam beberapa aura serius."
+    },
+    "gta-6-jet-ski-dog": {
+      "name": "Anjing naik jet ski GTA 6",
+      "description": "Pergilah ke pantai Vice City dengan jet ski dengan seorang pria yang baik."
+    },
+    "santa-nice-list": {
+      "name": "Daftar anak baik Sinterklas",
+      "description": "Santa memeriksa bola saljunya dan menemukanmu di daftar yang bagus."
+    },
+    "flower-bouquet-with-face": {
+      "name": "Buket bunga berwajah",
+      "description": "Sebuah karangan bunga di mana setiap bunga adalah wajahmu. aneh, manis dan sangat berbagi."
+    },
+    "grandpa-handles-dinner": {
+      "name": "Kakek menyiapkan makan malam",
+      "description": "POV: Kakek mengambil alih makan malam dan membawa keluar ikan raksasa."
+    },
+    "first-time-fancy-cafe": {
+      "name": "Pertama kali ke kafe mewah",
+      "description": "POV: kunjungan pertama Anda ke kafe minimalis dan Anda tidak tahu di mana untuk duduk."
+    },
+    "hotel-lobby": {
+      "name": "Duet di lobi hotel",
+      "description": "Dua teman, satu mikrofon tergantung dan set oranye yang tegas."
+    },
+    "365-elevator-trend": {
+      "name": "Tren lift 365",
+      "description": "Dua orang, satu lift, dan saat itu vs sekarang saat yang ditetapkan untuk 365 suara."
+    },
+    "twilight-baseball-scene": {
+      "name": "Adegan bisbol Twilight",
+      "description": "Melangkah ke dalam suasana badai-lapangan bisbol adegan dari saga vampir."
+    },
+    "sasha-la-catrina": {
+      "name": "Transformasi Sasha La Catrina",
+      "description": "Sembunyikan wajahmu, lalu tunjukkan wajah Catrina yang penuh dengan Hari Orang Mati."
+    },
+    "dance-with-santa": {
+      "name": "Menari bersama Sinterklas",
+      "description": "Berpakaian dan menari berdampingan dengan Santa di depan pohon."
+    },
+    "bicep-heart": {
+      "name": "Hati dengan otot lengan",
+      "description": "Lengkungkan kedua bisep dan lipat mereka menjadi jantung kuat dan manis."
+    },
+    "gta-6-style": {
+      "name": "Gaya GTA 6",
+      "description": "Bintang di GTA 6 trailer Anda sendiri, dengan convertibles, speedboats dan neon sunsets."
+    },
+    "hand-of-god": {
+      "name": "Tangan Tuhan",
+      "description": "Tangan emas raksasa menjangkau dari langit dan mengangkatmu ke cahaya."
+    },
+    "tiktok-dance": {
+      "name": "Tarian TikTok",
+      "description": "Pahat rutinitas TikTok yang sedang tren di studio tari cermin."
+    },
+    "vossi-bop-dance": {
+      "name": "Tarian Vossi Bop",
+      "description": "Lakukan Vossi Bop dengan seragam sekolahmu di jembatan saat matahari terbenam."
+    },
+    "pimpwalk-entrance": {
+      "name": "Masuk ala Pimpwalk",
+      "description": "Buat masukan yang paling dramatis melalui pintu belakang panggung."
+    },
+    "wassup-in-a-minute": {
+      "name": "Transformasi anime Wassup",
+      "description": "Berubah menjadi karakter anime yang membuang uang tunai."
+    },
+    "alors-on-danse": {
+      "name": "Tarian Alors On Danse",
+      "description": "Seseorang menekan play di laptop dan seluruh kru mulai menari."
+    },
+    "bby-wow-dance": {
+      "name": "Tarian Bby Wow",
+      "description": "Bertemu di pesta dan mencuri perhatian dengan gerakan bby wow."
+    },
+    "bulin-47": {
+      "name": "Tarian klub Bulin 47",
+      "description": "Lompat ke kerumunan klub berwarna merah ketika Bulin 47 beat turun."
+    },
+    "burning-bridges": {
+      "name": "Pesta kantor Burning Bridges",
+      "description": "Memimpin pesta kantor bernyanyi bersama seolah-olah ini hari terakhirmu di pekerjaan."
+    },
+    "charlie-brown-christmas": {
+      "name": "Natal Charlie Brown",
+      "description": "Ubah selfie Anda menjadi kartun liburan yang digambar tangan di atap bersalju."
+    },
+    "gangstas-paradise": {
+      "name": "Sekolah sihir Gangsta’s Paradise",
+      "description": "Belt keluar Gangsta Paradise di ruangan istana gelap dengan paduan suara berkacamata."
+    },
+    "give-it-all": {
+      "name": "Konser jalanan Give It All",
+      "description": "Ambil mikrofon di luar teater neon dan berikannya semua yang kau punya."
+    },
+    "gta-5-goodbye": {
+      "name": "Perpisahan GTA 5",
+      "description": "Sebuah perpisahan senja sinematik dengan krumu, langsung dari Los Santos."
+    },
+    "hit-the-road-dude": {
+      "name": "Hit the Road Dude di mobil",
+      "description": "Lean keluar jendela truk dan katakan pada mereka untuk menghantam jalan."
+    },
+    "huss-huss-huss": {
+      "name": "Tarian Huss Huss Huss",
+      "description": "Lompat, berputar dan tepuk tangan dengan suara Huss Huss Huss dengan teman."
+    },
+    "nostalgia": {
+      "name": "Iklan retro NostalgIA",
+      "description": "Kau akhirnya bisa menjadi bintang di iklan coklat itu dari masa kecilmu."
+    },
+    "ozil-goal": {
+      "name": "Gol ala Özil",
+      "description": "Dribbling melewati penjaga gawang dan slot rumah gol di bawah lampu stadion."
+    },
+    "pedra-do-sal": {
+      "name": "Pesta di Pedra do Sal",
+      "description": "Menari di pesta jalanan Pedra do Sal di Rio."
+    },
+    "tiny-desk-outstanding": {
+      "name": "Konser Tiny Desk",
+      "description": "Bertindak seperti legenda di balik Tiny Desk."
+    },
+    "window-peeper": {
+      "name": "Mengintip dari jendela",
+      "description": "Temukan seseorang makan sendirian melalui jendela, lalu mereka melihatmu."
+    },
+    "shake-it-off-dance": {
+      "name": "Shake It Off Dance",
+      "description": "Ambil tempat di depan dalam stasiun kereta bawah tanah Shake It Off tarian dengan hingga tiga foto."
+    },
+    "he-wanna-pay-full-price": {
+      "name": "He Wanna Pay Full Price",
+      "description": "Cast kedua penjual dari SNL toko telepon bernyanyi dengan dua foto."
+    },
+    "to-me-my-x-men": {
+      "name": "To Me My X-Men",
+      "description": "Buat panggilan Cyclops dari trailer Doomsday dan kirimkan sampai tujuh orangmu yang berlari."
+    },
+    "wow-you-can-really-dance": {
+      "name": "Wow You Can Really Dance AI",
+      "description": "Menyanyikan duet Coincidence dengan foto Anda - dua penyanyi, satu penari koper rahasia."
+    },
+    "elf-on-the-shelf": {
+      "name": "Elf on the Shelf AI",
+      "description": "Buat anak buahmu hidup dari satu foto — ia terbang ke anakmu yang tertidur, memeluk mereka dan berpose di atas kepala mereka."
+    },
+    "chicken-banana": {
+      "name": "Chicken Banana AI",
+      "description": "Dua foto hewan peliharaan, dua kostum: hewan peliharaan Anda berdiri dan menari Chicken Banana di ruang tamu Natal."
+    },
+    "the-box": {
+      "name": "The Box AI",
+      "description": "Satu foto membuat Anda memimpin: tarian di tempat parkir, mobil yang berputar di bola api di belakang Anda, lalu podium calon presiden 2020."
+    },
+    "santa-gift": {
+      "name": "Santa Gift AI",
+      "description": "Satu foto mobilmu: sebuah derek menurunkannya dalam busur merah raksasa ke cerobong salju sementara Santa mengayunkannya ke bawah."
+    },
+    "gta-6-intro": {
+      "name": "GTA 6 Intro AI",
+      "description": "Slide hingga lima orang Anda ke dalam fans-made Vice City opening - band matahari terbenam, kartu judul, cover ubin - dalam sebelas detik."
+    },
+    "waterfall-bob-haircut": {
+      "name": "Waterfall Bob Haircut",
+      "description": "Cobalah dengan rambut lembut, bahu-skimming bob dalam lima detik kafe selfie dengan satu potret."
+    },
+    "headbop-ai": {
+      "name": "Headbop AI",
+      "description": "Dua kepala yang dipotong-potong di dalam headphone bernyanyi dengan irama di atas equalizer pastel — unggah dua foto dan duo Anda akan mengangguk dalam lima detik."
+    }
+  },
+  "faq": {
+    "title": "Pertanyaan yang sering diajukan",
+    "items": [
+      {
+        "question": "Apa itu video meme yang viral?",
+        "answer": "Video meme yang menyebar adalah sebuah klip pendek yang baru-baru ini menyebar luas di platform seperti TikTok, X, Instagram, atau YouTube. Orang-orang menggunakan AI untuk menjaga gerakan, tembakan, atau kalimat yang dapat dikenali dan menciptakan diri mereka sendiri, teman, atau hewan peliharaan dalam versi mereka sendiri. Kombinasi dari berbagi secara luas dan semua remix yang membuat video menjadi viral meme."
+      },
+      {
+        "question": "Apakah gratis untuk menghasilkan video dengan MemeReel?",
+        "answer": "Anda dapat menjelajahi dan melihat pra-lihat template secara gratis. Generasi menggunakan kredit, termasuk kredit promosi yang tersedia di akun Anda."
+      },
+      {
+        "question": "Apa aku harus menulis perintahku sendiri?",
+        "answer": "Pilih template dan tambahkan foto Anda. Setiap template memiliki instruksi sendiri untuk adegan yang dipilih."
+      },
+      {
+        "question": "Bagaimana harga dihitung?",
+        "answer": "Lihatlah <pricing>panduan penggunaan kredit pada halaman Harga</pricing> untuk tingkat per detik default berdasarkan resolusi. Biaya kredit tergantung pada resolusi dan panjang klip Anda. Sebelum Anda menghasilkan, generator menunjukkan berapa banyak kredit yang akan digunakan."
+      },
+      {
+        "question": "Akankah aku mendapatkan uang kembali jika generasi gagal?",
+        "answer": "MemeReel mengembalikan kredit yang dikurangi untuk tugas ketika dicatat sebagai gagal atau dibatalkan."
+      },
+      {
+        "question": "Apakah MemeReel menyimpan data pribadi seperti foto-fotoku?",
+        "answer": "MemeReel menyimpan foto referensi Anda secara sementara di penyimpanan pribadi. Penyedia AI menggunakan tautan yang akan habis setelah satu jam untuk mengaksesnya untuk digenerasikan. Unggahan ini ditetapkan untuk habis satu hari setelah diupload. Salinan penyedia dan video yang digenerasikan mengikuti pengaturan pemeliharaan mereka sendiri. Lihat kami <privacy>Kebijakan Privasi</privacy> untuk rincian."
+      },
+      {
+        "question": "Bisakah aku membuat video dengan anjing atau kucingku?",
+        "answer": "Ya. Cobalah template yang ramah hewan peliharaan dan gunakan foto yang jelas yang menunjukkan wajah hewan peliharaan Anda."
+      },
+      {
+        "question": "Berapa seringkah Editor's Picks diperbarui?",
+        "answer": "Tim kami melacak platform sosial setiap hari untuk meme yang muncul. Ketika kami menemukan klip populer yang cocok dengan foto, kami membuat dan menilai template, lalu menambahkannya ke Editor’s Picks secepatnya setelah selesai."
+      },
+      {
+        "question": "Keterampilan teknis apa yang kubutuhkan?",
+        "answer": "Jika Anda dapat mengunggah foto, Anda dapat menggunakan MemeReel. Template mengendalikan pengaturan, dan generator menawarkan kontrol sederhana untuk pengaturan keluaran."
+      },
+      {
+        "question": "Bisakah aku mengunduh video yang dihasilkan?",
+        "answer": "Ya. Muat turun video yang berhasil dari panel hasil atau buka video dari sejarah penciptaan Anda."
+      },
+      {
+        "question": "Bisakah aku membatalkan paket kredit sekali pakai?",
+        "answer": "Paket satu kali tidak memiliki biaya berulang. Jika Anda membeli paket secara tidak sengaja, hubungi dukungan tentang pembelian Anda."
+      },
+      {
+        "question": "Apakah kredit yang tidak digunakan akan habis?",
+        "answer": "Kredit paket satu kali tidak memiliki batas waktu kadaluarsa. Kredit langganan mengikuti periode tagihan, dan hadiah lain mungkin memiliki batas waktu kadaluarsa sendiri."
+      }
+    ]
+  },
+  "openTemplate": "Buka {name} template",
+  "detail": {
+    "title": "{name} Templat Video AI",
+    "metaTitle": "{name} Template Video AI",
+    "aspect": "Rasio aspek template",
+    "previewLength": "Durasi pratinjau",
+    "duration": "{seconds} dtk",
+    "photoCount": "Foto yang dibutuhkan",
+    "what": "Apa itu templat {name}?",
+    "how": "Buat video {name} sendiri",
+    "uploadStep": "Pilih foto",
+    "uploadStepMany": "Pilih {count} foto",
+    "photoRequirements": "Gunakan satu foto JPG, PNG atau WebP, hingga 10 MB dan setidaknya 300 piksel di setiap sisi.",
+    "photoRequirementsMany": "Unggah {count} Foto JPG, PNG atau WebP. Setiap berkas dapat berukuran hingga 10 MB, dan setiap sisi harus setidaknya 300 piksel.",
+    "settingsStep": "Atur video Anda",
+    "generateStep": "Menciptakan dan memeriksa hasil",
+    "source": "Lihat {platform} post",
+    "views": "{count, number} tayangan",
+    "related": "Templat video terkait",
+    "pricing": "Bagaimana kredit dihitung?",
+    "pricingAnswer": "Biaya tergantung pada model penciptaan, durasi keluaran dan resolusi. Periksa kutipan kredit hidup dalam pencipta untuk pengaturan yang Anda pilih. Panduan harga menjelaskan bagaimana kredit bekerja.",
+    "pricingLink": "Lihat harga kredit",
+    "contents": "Pada halaman ini",
+    "navOverview": "Tempat kejadian",
+    "navHow": "Bagaimana membuatnya",
+    "navFaq": "Pertanyaan umum",
+    "guide": "{name} panduan template",
+    "create": "Gunakan template ini",
+    "context": "Mengapa adegan itu berhasil",
+    "ideas": "Buatlah sendiri",
+    "faq": "{name} FAQ",
+    "settingsAnswer": "Mulai dengan template {aspect} bingkai. Pilih model, durasi dan resolusi dari pilihan yang tersedia. Template menyediakan prompt dan generator menunjukkan kredit quote Anda sebelum Anda mengirimkan.",
+    "generateAnswer": "Klik Buat Video. Ketika hasil muncul, perhatikan sebelum mengunduh.",
+    "next": "Bersedia untuk membuat Anda {name} Video?",
+    "beats": "Apa yang harus diperhatikan dalam pratinjau",
+    "previewDisclosure": "Demo template menggambarkan adegan dan gerakan. Rincian karakter dan bingkai pada keluaran Anda bervariasi dengan foto dan model.",
+    "requirements": "Layar dan pralihat tanpa akun. Untuk menghasilkan, masuk dan konfirmasikan kredit yang ditampilkan sebelum Anda mengirim. Kredit yang dikurangi untuk tugas dikembalikan ketika dicatat sebagai gagal atau dibatalkan."
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "metadata": {
+    "title": "ザ・ミームリール・ジャーナル",
+    "description": "短編映像の企画、写真の作成、AIメディアの使用に関する実践ノート。"
+  },
+  "page": {
+    "title": "ザ・ミームリール・ジャーナル",
+    "sections": {
+      "blog": {
+        "id": "blog",
+        "title": "ザ・ミームリール・ジャーナル",
+        "description": "短編映像の企画、写真の作成、AIメディアの使用に関する実践ノート。"
+      }
+    }
+  },
+  "messages": {
+    "all": "すべて",
+    "no_content": "コンテンツなし",
+    "crumb": "ブログ",
+    "toc": "目次",
+    "by": "著者",
+    "published": "発行",
+    "updated": "更新",
+    "related": "関連リソース",
+    "guides": "操作ガイド",
+    "pricing": "価格",
+    "editors": "編集部"
+  }
+}

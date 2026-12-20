@@ -450,7 +450,7 @@ export function VideoGenerator({
           Date.now() - generationStartTime > GENERATION_TIMEOUT
         ) {
           resetTaskState();
-          toast.error('Video generation timed out. Please try again.');
+          toast.error(t('generation'));
           return true;
         }
 
@@ -506,7 +506,7 @@ export function VideoGenerator({
 
         if (currentStatus === AITaskStatus.SUCCESS) {
           if (videoUrls.length === 0) {
-            toast.error('The provider returned no videos. Please retry.');
+            toast.error(t('noOutput'));
           } else {
             setGeneratedVideos(
               videoUrls.map((url, index) => ({
@@ -517,7 +517,7 @@ export function VideoGenerator({
                 prompt: task.prompt ?? undefined,
               }))
             );
-            toast.success('Video generated successfully');
+            toast.success(t('generated'));
           }
 
           setProgress(100);
@@ -540,7 +540,7 @@ export function VideoGenerator({
         return false;
       } catch (error: any) {
         console.error('Error polling video task:', error);
-        toast.error(`Query task failed: ${error.message}`);
+        toast.error(t('statusError'));
         resetTaskState();
 
         fetchUserCredits();
@@ -594,23 +594,23 @@ export function VideoGenerator({
     }
 
     if (remainingCredits < displayCost) {
-      toast.error('Insufficient credits. Please top up to keep creating.');
+      toast.error(t('noCredit'));
       return;
     }
 
     const trimmedPrompt = prompt.trim();
     if (!trimmedPrompt) {
-      toast.error('Please enter a prompt before generating.');
+      toast.error(t('promptRequired'));
       return;
     }
 
     if (!provider || !model) {
-      toast.error('Provider or model is not configured correctly.');
+      toast.error(t('modelError'));
       return;
     }
 
     if (isImageToVideoMode && referenceImageUrls.length === 0) {
-      toast.error('Please upload a reference image before generating.');
+      toast.error(t('reference'));
       return;
     }
 
@@ -618,12 +618,12 @@ export function VideoGenerator({
       ? (model === 'grok-imagine-video-1.5' ? 7 : 1)
       : 3;
     if (isImageToVideoMode && referenceImageUrls.length > maxReferenceImages) {
-      toast.error(`Please upload no more than ${maxReferenceImages} reference images.`);
+      toast.error(t('tooMany', { max: maxReferenceImages }));
       return;
     }
 
     if (isVideoToVideoMode && !referenceVideoUrl) {
-      toast.error('Please provide a reference video URL before generating.');
+      toast.error(t('videoUrl'));
       return;
     }
 
@@ -702,7 +702,7 @@ export function VideoGenerator({
               prompt: trimmedPrompt,
             }))
           );
-          toast.success('Video generated successfully');
+          toast.success(t('generated'));
           setProgress(100);
           resetTaskState();
           await fetchUserCredits();
@@ -716,7 +716,7 @@ export function VideoGenerator({
       await fetchUserCredits();
     } catch (error: any) {
       console.error('Failed to generate video:', error);
-      toast.error(`Failed to generate video: ${error.message}`);
+      toast.error(t('submitError'));
       resetTaskState();
     }
   };
@@ -742,10 +742,10 @@ export function VideoGenerator({
       link.click();
       document.body.removeChild(link);
       setTimeout(() => URL.revokeObjectURL(blobUrl), 200);
-      toast.success('Video downloaded');
+      toast.success(t('downloaded'));
     } catch (error) {
       console.error('Failed to download video:', error);
-      toast.error('Failed to download video');
+      toast.error(t('downloadError'));
     } finally {
       setDownloadingVideoId(null);
     }
@@ -951,6 +951,7 @@ export function VideoGenerator({
                   <Button
                     size="lg"
                     className="w-full"
+                    translate="no"
                     onClick={handleGenerate}
                     disabled={
                       isGenerating ||

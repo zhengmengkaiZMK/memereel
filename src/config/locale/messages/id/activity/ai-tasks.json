@@ -1,0 +1,38 @@
+{
+  "fields": {
+    "title": "Judul",
+    "media_type": "Tipe Media",
+    "provider": "Penyedia",
+    "model": "Model",
+    "prompt": "Prompt",
+    "options": "Opsi",
+    "status": "Status",
+    "result": "Hasil",
+    "cost_credits": "Kredit terpakai",
+    "created_at": "Diciptakan Pada",
+    "action": "Aksi"
+  },
+  "list": {
+    "title": "Riwayat",
+    "tabs": {
+      "all": "Semua",
+      "music": "Musik",
+      "image": "Gambar",
+      "video": "Video",
+      "audio": "Audio",
+      "text": "Teks"
+    },
+    "buttons": {
+      "view": "Lihat Tugas",
+      "refresh": "Segarkan Tugas"
+    },
+    "status": {
+      "generating": "Membuat",
+      "completed": "Selesai",
+      "failed": "Gagal",
+      "canceled": "Dibatalkan"
+    },
+    "auto_refresh": "Membuat tugas diperbarui secara otomatis",
+    "empty_message": "Tidak ada tugas yang ditemukan"
+  }
+}

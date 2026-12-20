@@ -1,0 +1,18 @@
+{
+  "fields": {
+    "email": "メール",
+    "name": "ネーム",
+    "avatar": "アバター"
+  },
+  "edit": {
+    "title": "プロファイル",
+    "description": "プロファイルを更新",
+    "crumbs": {
+      "settings": "設定",
+      "profile": "プロファイル"
+    },
+    "buttons": {
+      "submit": "保存"
+    }
+  }
+}

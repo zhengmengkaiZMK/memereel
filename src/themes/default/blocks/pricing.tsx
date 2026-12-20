@@ -327,7 +327,7 @@ export function Pricing({
       window.location.href = checkoutUrl;
     } catch (e: any) {
       console.log('checkout failed: ', e);
-      toast.error('checkout failed: ' + e.message);
+      toast.error(t('checkout_failed'));
 
       setIsLoading(false);
       setProductId(null);
@@ -457,7 +457,7 @@ export function Pricing({
                           size="sm"
                           className="border-muted-foreground/30 bg-background/50 h-6 min-w-[60px] px-2 text-xs"
                         >
-                          <SelectValue placeholder="Currency" />
+                          <SelectValue placeholder={t('currency')} />
                         </SelectTrigger>
                         <SelectContent>
                           {currencies.map((currency) => (
@@ -516,6 +516,8 @@ export function Pricing({
                   ) : (
                     <Button
                       onClick={() => handlePayment(item)}
+                      translate="no"
+                      data-product-id={item.product_id}
                       disabled={isLoading}
                       variant={item.is_featured ? 'default' : 'outline'}
                       className="h-10 w-full"

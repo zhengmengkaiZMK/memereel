@@ -1,0 +1,290 @@
+{
+  "metadata": {
+    "title": "Kredit dan langganan | MemeReel",
+    "description": "Paket kredit tidak diperpanjang otomatis. Langganan bersifat opsional. Bandingkan tarif dan paket."
+  },
+  "page": {
+    "title": "Kredit dan Langganan",
+    "sections": {
+      "pricing": {
+        "id": "pricing",
+        "title": "Kredit untuk setiap jenis proyek",
+        "description": "Bandingkan kredit satu kali dan rencana berulang untuk AI gambar dan video generasi.",
+        "groups": [
+          {
+            "name": "monthly",
+            "title": "Bulanan",
+            "is_featured": true,
+            "description": "Dapatkan tambahan kredit setiap bulan."
+          },
+          {
+            "name": "yearly",
+            "title": "Tahunan",
+            "label": "Diskon 20%",
+            "description": "Membayar sekali setahun untuk bantuan kredit tahunan Anda."
+          },
+          {
+            "name": "once",
+            "title": "Sekali bayar",
+            "description": "Paket kredit satu kali tidak diperbarui secara otomatis. Langganan adalah opsi."
+          }
+        ],
+        "items": [
+          {
+            "title": "Starter",
+            "description": "Anggaran kredit berulang",
+            "features": [
+              "Generasi gambar dan video"
+            ],
+            "interval": "month",
+            "amount": 990,
+            "currency": "USD",
+            "price": "$9.9",
+            "original_price": "",
+            "unit": " /bulan",
+            "is_featured": false,
+            "button": {
+              "title": "Langganan Starter",
+              "url": "",
+              "icon": "RiFlashlightFill"
+            },
+            "product_id": "starter-monthly",
+            "product_name": "MemeReel Starter",
+            "credits": 90,
+            "valid_days": 30,
+            "group": "monthly",
+            "plan_name": "Starter"
+          },
+          {
+            "title": "Plus",
+            "description": "Anggaran kredit berulang",
+            "features": [
+              "Generasi gambar dan video"
+            ],
+            "interval": "month",
+            "amount": 1990,
+            "currency": "USD",
+            "price": "$19.9",
+            "original_price": "",
+            "unit": " /bulan",
+            "is_featured": false,
+            "button": {
+              "title": "Langganan Plus",
+              "url": "",
+              "icon": "RiFlashlightFill"
+            },
+            "product_id": "plus-monthly",
+            "product_name": "MemeReel Plus",
+            "credits": 200,
+            "valid_days": 30,
+            "group": "monthly",
+            "plan_name": "Plus"
+          },
+          {
+            "title": "Pro",
+            "description": "Anggaran kredit berulang",
+            "features": [
+              "Generasi gambar dan video"
+            ],
+            "interval": "month",
+            "amount": 3990,
+            "currency": "USD",
+            "price": "$39.9",
+            "original_price": "",
+            "unit": " /bulan",
+            "is_featured": true,
+            "button": {
+              "title": "Langganan Pro",
+              "url": "",
+              "icon": "RiFlashlightFill"
+            },
+            "product_id": "pro-monthly",
+            "product_name": "MemeReel Pro",
+            "credits": 500,
+            "valid_days": 30,
+            "group": "monthly",
+            "plan_name": "Pro"
+          },
+          {
+            "title": "Starter",
+            "description": "Anggaran kredit berulang",
+            "features": [
+              "Generasi gambar dan video"
+            ],
+            "interval": "year",
+            "amount": 9490,
+            "currency": "USD",
+            "price": "$94.9",
+            "original_price": "$118.8",
+            "unit": " /tahun",
+            "is_featured": false,
+            "button": {
+              "title": "Langganan Starter",
+              "url": "",
+              "icon": "RiFlashlightFill"
+            },
+            "product_id": "starter-yearly",
+            "product_name": "MemeReel Starter",
+            "credits": 1080,
+            "valid_days": 365,
+            "group": "yearly",
+            "plan_name": "Starter"
+          },
+          {
+            "title": "Plus",
+            "description": "Anggaran kredit berulang",
+            "features": [
+              "Generasi gambar dan video"
+            ],
+            "interval": "year",
+            "amount": 18900,
+            "currency": "USD",
+            "price": "$189",
+            "original_price": "$238.8",
+            "unit": " /tahun",
+            "is_featured": false,
+            "button": {
+              "title": "Langganan Plus",
+              "url": "",
+              "icon": "RiFlashlightFill"
+            },
+            "product_id": "plus-yearly",
+            "product_name": "MemeReel Plus",
+            "credits": 2400,
+            "valid_days": 365,
+            "group": "yearly",
+            "plan_name": "Plus"
+          },
+          {
+            "title": "Pro",
+            "description": "Anggaran kredit berulang",
+            "features": [
+              "Generasi gambar dan video"
+            ],
+            "interval": "year",
+            "amount": 37900,
+            "currency": "USD",
+            "price": "$379",
+            "original_price": "$478.8",
+            "unit": " /tahun",
+            "is_featured": true,
+            "button": {
+              "title": "Langganan Pro",
+              "url": "",
+              "icon": "RiFlashlightFill"
+            },
+            "product_id": "pro-yearly",
+            "product_name": "MemeReel Pro",
+            "credits": 6000,
+            "valid_days": 365,
+            "group": "yearly",
+            "plan_name": "Pro"
+          },
+          {
+            "title": "Starter",
+            "description": "",
+            "features": [
+              "Generasi gambar dan video"
+            ],
+            "interval": "one-time",
+            "amount": 990,
+            "currency": "USD",
+            "price": "$9.9",
+            "original_price": "",
+            "unit": " sekali bayar",
+            "is_featured": false,
+            "button": {
+              "title": "Beli Starter",
+              "url": ""
+            },
+            "product_id": "credits-once-starter",
+            "product_name": "MemeReel Starter",
+            "credits": 90,
+            "valid_days": 0,
+            "group": "once",
+            "plan_name": "Starter"
+          },
+          {
+            "title": "Popular",
+            "description": "",
+            "features": [
+              "Generasi gambar dan video"
+            ],
+            "interval": "one-time",
+            "amount": 1990,
+            "currency": "USD",
+            "price": "$19.9",
+            "unit": " sekali bayar",
+            "is_featured": true,
+            "button": {
+              "title": "Beli Popular",
+              "url": ""
+            },
+            "product_id": "credits-once-popular",
+            "product_name": "MemeReel Popular",
+            "credits": 200,
+            "valid_days": 0,
+            "group": "once",
+            "plan_name": "Popular",
+            "label": "Paling populer"
+          },
+          {
+            "title": "Creator",
+            "description": "",
+            "features": [
+              "Generasi gambar dan video"
+            ],
+            "interval": "one-time",
+            "amount": 3990,
+            "currency": "USD",
+            "price": "$39.9",
+            "unit": " sekali bayar",
+            "is_featured": false,
+            "button": {
+              "title": "Beli Creator",
+              "url": ""
+            },
+            "product_id": "credits-once-creator",
+            "product_name": "MemeReel Creator",
+            "credits": 480,
+            "valid_days": 0,
+            "group": "once",
+            "plan_name": "Creator"
+          },
+          {
+            "title": "Max",
+            "description": "",
+            "features": [
+              "Generasi gambar dan video"
+            ],
+            "interval": "one-time",
+            "amount": 6990,
+            "currency": "USD",
+            "price": "$69.9",
+            "original_price": "",
+            "unit": " sekali bayar",
+            "is_featured": false,
+            "button": {
+              "title": "Beli Max",
+              "url": ""
+            },
+            "product_id": "credits-once-max",
+            "product_name": "MemeReel Max",
+            "credits": 950,
+            "valid_days": 0,
+            "group": "once",
+            "plan_name": "Max"
+          }
+        ]
+      }
+    }
+  },
+  "messages": {
+    "current_plan": "Rencana Saat Ini",
+    "processing": "Memproses…",
+    "discount": "Diskon {percent}%",
+    "credits_badge": "{count, number} kredit",
+    "checkout_failed": "Pembayaran gagal. Silakan coba lagi.",
+    "currency": "Mata uang"
+  }
+}

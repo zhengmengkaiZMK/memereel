@@ -7,17 +7,16 @@ import { getAllConfigs } from '@/shared/models/config';
 import { getMemeCatalog } from './catalog';
 
 export const loadCatalog = cache(async (locale: string) => {
-  const [en, zh, configs] = await Promise.all([
-    getTranslations({ locale: 'en', namespace: 'memeCatalog' }),
-    getTranslations({ locale: 'zh', namespace: 'memeCatalog' }),
+  const [t, studio, configs] = await Promise.all([
+    getTranslations({ locale, namespace: 'memeCatalog' }),
+    getTranslations({ locale, namespace: 'studio' }),
     getAllConfigs(),
   ]);
 
   return getMemeCatalog({
-    en,
-    zh,
+    t,
+    studio,
     configs,
     appUrl: envConfigs.app_url,
-    locale,
   });
 });

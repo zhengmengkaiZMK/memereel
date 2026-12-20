@@ -1,0 +1,31 @@
+{
+  "fields": {
+    "order_no": "رقم الطلب",
+    "user": "المستعمل",
+    "amount": "المبلغ",
+    "product_name": "اسم المنتج",
+    "price": "السعر",
+    "paid_amount": "المبلغ المدفوع",
+    "discount_amount": "مبلغ الخصم",
+    "description": "وصف المشروع",
+    "type": "النوع",
+    "provider": "مقدّم الخدمة",
+    "created_at": "أنشئ في",
+    "status": "الحالة",
+    "action": "إجراءات",
+    "actions": {
+      "view_invoice": "عرض الفاتورة"
+    },
+    "paid": "مدفوع"
+  },
+  "list": {
+    "title": "المدفوعات",
+    "description": "انظر مدفوعاتك",
+    "tabs": {
+      "all": "جميع الوظائف",
+      "one-time": "لمرة واحدة",
+      "subscription": "الاشتراك",
+      "renew": "تجديد"
+    }
+  }
+}

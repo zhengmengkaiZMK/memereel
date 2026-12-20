@@ -1,3 +1,5 @@
+import { localizedSiteUrl } from '@/shared/lib/seo';
+import { getSeriesText } from './content/series';
 import { ArrowUpRight, ChevronDown, ChevronRight, ImagePlus } from 'lucide-react';
 
 import { Link } from '@/core/i18n/navigation';
@@ -521,7 +523,7 @@ const copy: Record<'en' | 'zh', SeriesCopy> = {
 
 type SeriesCopyKeys = keyof SeriesCopy;
 
-export function HeadbopAiSeries({
+export async function HeadbopAiSeries({
   locale,
   template,
   headline,
@@ -532,15 +534,17 @@ export function HeadbopAiSeries({
   headline: string;
   summary: string;
 }>) {
+  const { localize, label, site } = await getSeriesText(locale);
   const zh = locale === 'zh';
   const t = <K extends SeriesCopyKeys>(key: K): SeriesCopy[K] =>
-    copy[zh ? 'zh' : 'en'][key];
-  const name = template.name[zh ? 1 : 0];
-  const url = new URL(templatePath(template.id), envConfigs.app_url).href;
+    zh ? copy.zh[key] : localize(copy.en[key]);
+  const name = template.name;
+  const url = localizedSiteUrl(templatePath(template.id), locale);
   const base = new URL(`${BASE}/`, envConfigs.app_url).href;
 
   const faqSchema = {
     '@type': 'FAQPage',
+    inLanguage: locale,
     '@id': `${url}#faq`,
     mainEntity: t('faq').map(({ q, a }) => ({
       '@type': 'Question',
@@ -557,8 +561,8 @@ export function HeadbopAiSeries({
       position: index + 1,
       item: {
         '@type': 'VideoObject',
-        name: clip.name[zh ? 1 : 0],
-        description: `${name} · ${clip.name[zh ? 1 : 0]} · ${clip.note[zh ? 1 : 0]}`,
+        name: label(clip.name),
+        description: `${name} · ${label(clip.name)} · ${label(clip.note)}`,
         thumbnailUrl: `${base}${clip.slug}-poster.jpg`,
         contentUrl: `${base}${clip.slug}.mp4`,
         duration: 'PT10S',
@@ -572,7 +576,7 @@ export function HeadbopAiSeries({
   };
 
   return (
-    <div className="meme-series">
+    <main className="meme-series">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -590,7 +594,7 @@ export function HeadbopAiSeries({
 
       <article className="meme-wrap meme-series-body">
         <nav className="meme-detail-crumbs" aria-label={name}>
-          <Link href="/templates">Templates</Link>
+          <Link href="/templates">{site('templates')}</Link>
           <ChevronRight size={14} aria-hidden="true" />
           <span aria-current="page">{name}</span>
         </nav>
@@ -606,13 +610,13 @@ export function HeadbopAiSeries({
               <li key={photo.src} className="meme-series-photo">
                 <img
                   src={photo.src}
-                  alt={photo.alt[zh ? 1 : 0]}
+                  alt={label(photo.alt)}
                   width={450}
                   height={550}
                   loading="lazy"
                   decoding="async"
                 />
-                <span>{photo.label[zh ? 1 : 0]}</span>
+                <span>{label(photo.label)}</span>
               </li>
             ))}
           </ul>
@@ -624,14 +628,14 @@ export function HeadbopAiSeries({
                 sound
               />
             </div>
-            <figcaption>{zh ? '用这两张照片生成的 Headbop AI 效果' : 'The Headbop AI result built from these two portraits'}</figcaption>
+            <figcaption>{zh ? '用这两张照片生成的 Headbop AI 效果' : localize('The Headbop AI result built from these two portraits')}</figcaption>
           </figure>
           <ul className="meme-series-frames">
             {RESULT_FRAMES.map((frame) => (
               <li key={frame.src} className="meme-series-photo">
                 <img
                   src={frame.src}
-                  alt={frame.alt[zh ? 1 : 0]}
+                  alt={label(frame.alt)}
                   width={1000}
                   height={800}
                   loading="lazy"
@@ -693,8 +697,8 @@ export function HeadbopAiSeries({
                   />
                   <span className="meme-template-duration">0:10</span>
                 </div>
-                <b>{clip.name[zh ? 1 : 0]}</b>
-                <span>{clip.note[zh ? 1 : 0]}</span>
+                <b>{label(clip.name)}</b>
+                <span>{label(clip.note)}</span>
               </li>
             ))}
           </ul>
@@ -727,7 +731,7 @@ export function HeadbopAiSeries({
             {TIMELINE.map((item) => (
               <li key={item.date}>
                 <time dateTime={item.date}>{item.date}</time>
-                <span>{zh ? item.zh : item.en}</span>
+                <span>{label([item.en, item.zh])}</span>
               </li>
             ))}
           </ol>
@@ -760,7 +764,7 @@ export function HeadbopAiSeries({
           <p>
             {t('creditsBody')}{' '}
             <Link className="meme-text-link" href="/pricing#credits">
-              Pricing <ArrowUpRight size={15} aria-hidden="true" />
+              {site('pricing')} <ArrowUpRight size={15} aria-hidden="true" />
             </Link>
           </p>
         </section>
@@ -787,6 +791,6 @@ export function HeadbopAiSeries({
           </a>
         </div>
       </article>
-    </div>
+    </main>
   );
 }

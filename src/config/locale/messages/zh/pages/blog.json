@@ -17,6 +17,13 @@
     "all": "全部",
     "no_content": "暂无内容",
     "crumb": "博客",
-    "toc": "目录"
+    "toc": "目录",
+    "by": "作者",
+    "published": "发布于",
+    "updated": "更新于",
+    "related": "相关资源",
+    "guides": "使用教程",
+    "pricing": "定价",
+    "editors": "编辑团队"
   }
 }

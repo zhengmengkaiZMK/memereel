@@ -1,0 +1,45 @@
+{
+  "title": "設定",
+  "nav": {
+    "items": [
+      {
+        "title": "プロファイル",
+        "url": "/settings/profile",
+        "icon": "User"
+      },
+      {
+        "title": "請求",
+        "url": "/settings/billing",
+        "icon": "CreditCard"
+      },
+      {
+        "title": "支払い履歴",
+        "url": "/settings/payments",
+        "icon": "DollarSign"
+      }
+    ]
+  },
+  "top_nav": {
+    "items": [
+      {
+        "title": "アクティビティ",
+        "url": "/activity",
+        "icon": "Activity"
+      },
+      {
+        "title": "クレジット",
+        "url": "/credits",
+        "icon": "Coins"
+      },
+      {
+        "title": "設定",
+        "url": "/settings",
+        "icon": "Settings"
+      }
+    ]
+  },
+  "support": {
+    "label": "助けが必要ですか？",
+    "email": "支援@memereel.io"
+  }
+}

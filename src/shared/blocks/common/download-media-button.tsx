@@ -1,6 +1,6 @@
 'use client';
 
-import { useLocale } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { Download } from 'lucide-react';
 
@@ -29,9 +29,9 @@ export function DownloadMediaButton({
   mediaType: 'image' | 'video';
   className?: string;
 }) {
-  const zh = useLocale().startsWith('zh');
+  const t = useTranslations('studio');
   const [busy, setBusy] = useState(false);
-  const label = zh ? '下载' : 'Download';
+  const label = t('download');
 
   async function handleClick(event: React.MouseEvent) {
     // keep the parent preview trigger from opening the dialog
@@ -69,7 +69,7 @@ export function DownloadMediaButton({
       onClick={handleClick}
     >
       <Download className="h-4 w-4" />
-      {busy ? (zh ? '下载中…' : 'Downloading…') : label}
+      {busy ? (t('downloading')) : label}
     </Button>
   );
 }

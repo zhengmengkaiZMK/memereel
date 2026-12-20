@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { useLocale } from 'next-intl';
+import { useTranslations } from 'next-intl';
 
 import { DownloadMediaButton } from '@/shared/blocks/common/download-media-button';
 import { LazyVideo } from '@/shared/blocks/common/lazy-video';
@@ -21,10 +21,10 @@ export function TaskMediaPreview({
   urls: string[];
   mediaType: 'image' | 'video';
 }) {
-  const zh = useLocale().startsWith('zh');
+  const t = useTranslations('studio');
   const [selected, setSelected] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
-  const label = zh ? '打开预览' : 'Open preview';
+  const label = t('preview');
 
   return (
     <Dialog
@@ -92,7 +92,7 @@ export function TaskMediaPreview({
       <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-4xl">
         <DialogTitle>{label}</DialogTitle>
         <DialogDescription>
-          {zh ? '生成结果' : 'Generated result'}
+          {t('result')}
         </DialogDescription>
         {selected &&
           (mediaType === 'image' ? (
@@ -116,9 +116,7 @@ export function TaskMediaPreview({
           ))}
         {failed && (
           <p role="alert" className="text-destructive text-sm">
-            {zh
-              ? '媒体加载失败，链接可能已过期，请尝试打开原文件。'
-              : 'Media could not load. The link may have expired; try opening the original file.'}
+            {t('loadError')}
           </p>
         )}
         {selected && (
@@ -128,7 +126,7 @@ export function TaskMediaPreview({
             )}
             <Button asChild variant="outline">
               <a href={selected} target="_blank" rel="noopener noreferrer">
-                {zh ? '打开原文件' : 'Open original file'}
+                {t('openOriginal')}
               </a>
             </Button>
           </div>

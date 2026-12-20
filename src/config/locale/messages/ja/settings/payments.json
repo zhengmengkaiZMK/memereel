@@ -1,0 +1,31 @@
+{
+  "fields": {
+    "order_no": "順番番号",
+    "user": "ユーザ",
+    "amount": "金額",
+    "product_name": "商品名",
+    "price": "料金",
+    "paid_amount": "支払金額",
+    "discount_amount": "割引額",
+    "description": "説明",
+    "type": "種類",
+    "provider": "プロバイダー",
+    "created_at": "作成日",
+    "status": "ステータス",
+    "action": "アクション",
+    "actions": {
+      "view_invoice": "請求書を表示"
+    },
+    "paid": "支払い済み"
+  },
+  "list": {
+    "title": "支払い履歴",
+    "description": "支払いを見る",
+    "tabs": {
+      "all": "すべて",
+      "one-time": "ワンタイム",
+      "subscription": "購読",
+      "renew": "更新"
+    }
+  }
+}

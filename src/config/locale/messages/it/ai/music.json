@@ -1,0 +1,46 @@
+{
+  "metadata": {
+    "title": "Studio musicale IA | MemeReel",
+    "description": "Comporre una traccia audio da una descrizione scritta con un modello configurato."
+  },
+  "page": {
+    "title": "Studio musicale IA",
+    "description": "Comporre una traccia audio da una descrizione scritta con un modello configurato."
+  },
+  "generator": {
+    "title": "Generatore di musica",
+    "prompt": "Prompt",
+    "prompt_placeholder": "Una storia d'amore di Romeo e Giulietta",
+    "generate": "Generare musica",
+    "loading": "Ancora una volta...",
+    "generating": "Caricamento in corso...",
+    "sign_in_to_generate": "Accedi per generare musica",
+    "credits_cost": "{credits} Costo dei crediti",
+    "credits_remaining": "{credits} Crediti rimanenti",
+    "buy_credits": "Acquistare i crediti",
+    "generation_progress": "Progresso della generazione",
+    "time_cost": "Questo può richiedere fino a 2-3 minuti...",
+    "generated_song": "Canzone generata",
+    "ready_to_play": "Pronto a giocare",
+    "audio_generating": "Caricamento in corso...",
+    "generating_song": "Caricamento in corso...",
+    "waiting_generation": "Attendi mentre creiamo il tuo capolavoro",
+    "no_song_generated": "Nessuna canzone generata",
+    "downloading": "Caricamento in corso...",
+    "download_success": "Download completato con successo",
+    "download_failed": "Non è stato possibile scaricare l'audio",
+    "form": {
+      "custom_mode": "Modalità personalizzata",
+      "title": "Titolo",
+      "title_placeholder": "Il Suono del Silenzio",
+      "style": "Stile di vita",
+      "style_placeholder": "indie, elettronica, synths, 120bpm, distorto",
+      "instrumental": "Strumentale",
+      "prompt": "Prompt",
+      "prompt_placeholder": "Una canzone popolare di paese sull'amore",
+      "model": "Modello",
+      "lyrics": "Testi",
+      "lyrics_placeholder": "Scrivi i tuoi testi, due versi (8 righe) per il miglior risultato"
+    }
+  }
+}

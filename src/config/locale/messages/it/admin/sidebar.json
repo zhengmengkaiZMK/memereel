@@ -1,0 +1,145 @@
+{
+  "header": {
+    "brand": {
+      "title": "MemeReel",
+      "logo": {
+        "src": "/logo.svg",
+        "alt": "MemeReel"
+      },
+      "url": "/admin"
+    },
+    "show_trigger": false
+  },
+  "main_navs": [
+    {
+      "items": [
+        {
+          "title": "Panoramica",
+          "url": "/admin",
+          "icon": "LayoutDashboard"
+        }
+      ]
+    },
+    {
+      "title": "Studio & contenuti",
+      "items": [
+        {
+          "title": "Attività di AI",
+          "url": "/admin/ai-tasks",
+          "icon": "Brain"
+        },
+        {
+          "title": "Condividi le statistiche",
+          "url": "/admin/shares",
+          "icon": "Share2"
+        },
+        {
+          "title": "AI chats",
+          "url": "/admin/chats",
+          "icon": "MessageCircle"
+        },
+        {
+          "title": "Posti",
+          "url": "/admin/posts",
+          "icon": "FileText"
+        },
+        {
+          "title": "Categorie",
+          "url": "/admin/categories",
+          "icon": "Folder"
+        }
+      ]
+    },
+    {
+      "title": "Pagamenti & crediti",
+      "items": [
+        {
+          "title": "Pagamenti",
+          "url": "/admin/payments",
+          "icon": "DollarSign"
+        },
+        {
+          "title": "Abbonamenti",
+          "url": "/admin/subscriptions",
+          "icon": "CreditCard"
+        },
+        {
+          "title": "Crediti",
+          "url": "/admin/credits",
+          "icon": "Coins"
+        }
+      ]
+    },
+    {
+      "title": "Utenti & autorizzazioni",
+      "items": [
+        {
+          "title": "Utenti",
+          "url": "/admin/users",
+          "icon": "User"
+        },
+        {
+          "title": "Ruoli",
+          "url": "/admin/roles",
+          "icon": "Users"
+        },
+        {
+          "title": "Autorizzazioni",
+          "url": "/admin/permissions",
+          "icon": "ShieldCheck"
+        }
+      ]
+    },
+    {
+      "title": "Sistema",
+      "items": [
+        {
+          "title": "Impostazioni",
+          "url": "/admin/settings/general",
+          "icon": "Settings"
+        },
+        {
+          "title": "Chiavi di API",
+          "url": "/admin/apikeys",
+          "icon": "Key"
+        }
+      ]
+    }
+  ],
+  "user": {
+    "nav": {
+      "items": [
+        {
+          "title": "Profilo",
+          "url": "/settings/profile",
+          "icon": "User",
+          "target": "_blank"
+        }
+      ]
+    },
+    "show_email": false,
+    "show_signout": true,
+    "signout_callback": "/"
+  },
+  "footer": {
+    "nav": {
+      "items": [
+        {
+          "title": "Visualizza il sito",
+          "url": "/",
+          "icon": "ExternalLink",
+          "target": "_blank"
+        }
+      ]
+    }
+  },
+  "variant": "sidebar",
+  "workspace": {
+    "overview": "Panoramica",
+    "admin": "Amministrazione",
+    "description": "Gestisci generazioni, contenuti, pagamenti e accesso da un unico spazio di lavoro.",
+    "site": "Visualizza il sito",
+    "sections": "In questa pagina",
+    "empty": "Il ruolo non ha sezioni di gestione aggiuntive."
+  }
+}

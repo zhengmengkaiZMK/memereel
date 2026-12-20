@@ -424,6 +424,8 @@ export function templatePath(id: TemplateId) {
   return `/templates/${templateSlug(id)}`;
 }
 
+export const homeCreatePath = templatePath('to-me-my-x-men');
+
 const trendDetails = z.object({
   platform: z.string().trim().min(1),
   source: z.url({ protocol: /^https$/ }),
@@ -438,7 +440,7 @@ type TrendDetails = z.infer<typeof trendDetails>;
 export interface CatalogTemplate {
   id: TemplateId;
   category: Category;
-  name: readonly [string, string];
+  name: string;
   description: string;
   /** Small WebP cover (short side 480px) for cards and thumbnails. */
   poster: string;
@@ -501,164 +503,164 @@ const photoUploads: Record<
   string,
   {
     slots: 1 | 2 | 3 | 4 | 5 | 6 | 7;
-    labels: readonly (readonly [string, string])[];
+    labels: readonly string[];
   }
 > = {
   'never-let-her-pay': {
     slots: 2,
     labels: [
-      ['The diner (star)', '买单的主角'],
-      ['The waiter', '餐厅服务员'],
+      'theDinerStar',
+      'theWaiter',
     ],
   },
   'ba-ba-ba-dance': {
     slots: 2,
     labels: [
-      ['Left Dancer', '左舞者'],
-      ['Right Dancer', '右舞者'],
+      'leftDancer',
+      'rightDancer',
     ],
   },
   'first-time-fancy-cafe': {
     slots: 2,
     labels: [
-      ['Left role (Man)', '左边角色（男士）'],
-      ['Right role (Woman)', '右边角色（女士）'],
+      'leftRoleMan',
+      'rightRoleWoman',
     ],
   },
   'hotel-lobby': {
     slots: 2,
     labels: [
-      ['Performer 1', '主角 A'],
-      ['Performer 2', '主角 B'],
+      'performer1',
+      'performer2',
     ],
   },
   '365-elevator-trend': {
     slots: 2,
     labels: [
-      ['Elevator singer', '电梯里唱歌的人'],
-      ['Walk-in guest', '走进去的人'],
+      'elevatorSinger',
+      'walkInGuest',
     ],
   },
   'pimpwalk-entrance': {
     slots: 2,
     labels: [
-      ['Who walks in', '进门的人'],
-      ['Who holds the door', '拉门的人'],
+      'whoWalksIn',
+      'whoHoldsTheDoor',
     ],
   },
   'alors-on-danse': {
     slots: 2,
     labels: [
-      ['Keyboard Player', '弹键盘的人'],
-      ['Dance Partner', '伴舞的人'],
+      'keyboardPlayer',
+      'dancePartner',
     ],
   },
   'gangstas-paradise': {
     slots: 2,
     labels: [
-      ['Rapper photo', '说唱者照片'],
-      ['Singer photo', '演唱者照片'],
+      'rapperPhoto',
+      'singerPhoto',
     ],
   },
   'huss-huss-huss': {
     slots: 2,
     labels: [
-      ['Left dancer photo', '左边舞者照片'],
-      ['Right dancer photo', '右边舞者照片'],
+      'leftDancerPhoto',
+      'rightDancerPhoto',
     ],
   },
   'tiny-desk-outstanding': {
     slots: 3,
     labels: [
-      ['Center Lead', '中间主角'],
-      ['Left Role', '左边角色'],
-      ['Right Role', '右边角色'],
+      'centerLead',
+      'leftRole',
+      'rightRole',
     ],
   },
   'shake-it-off-dance': {
     slots: 3,
     labels: [
-      ['Front dancer', '前排主角'],
-      ['Back left dancer', '后排左侧舞者'],
-      ['Back right dancer', '后排右侧舞者'],
+      'frontDancer',
+      'backLeftDancer',
+      'backRightDancer',
     ],
   },
   'he-wanna-pay-full-price': {
     slots: 2,
     labels: [
-      ['Salesman 1', '销售员 1'],
-      ['Salesman 2', '销售员 2'],
+      'salesman1',
+      'salesman2',
     ],
   },
   'to-me-my-x-men': {
     slots: 7,
     labels: [
-      ['Makes the call', '发号者'],
-      ['First to arrive', '第一个到场'],
-      ['Second in', '第二个到场'],
-      ['Third in', '第三个到场'],
-      ['Fourth in', '第四个到场'],
-      ['Fifth in', '第五个到场'],
-      ['Last one in', '压轴到场'],
+      'makesTheCall',
+      'firstToArrive',
+      'secondIn',
+      'thirdIn',
+      'fourthIn',
+      'fifthIn',
+      'lastOneIn',
     ],
   },
   'wow-you-can-really-dance': {
     slots: 3,
     labels: [
-      ['Singer 1 (sings first)', '第一演唱者（先唱）'],
-      ['Singer 2 (sings back)', '第二演唱者（接唱）'],
-      ['Briefcase dancer', '公文包舞者'],
+      'singer1SingsFirst',
+      'singer2SingsBack',
+      'briefcaseDancer',
     ],
   },
   'elf-on-the-shelf': {
     slots: 1,
     labels: [
-      ['Sleeping child with their elf', '熟睡的孩子和 shelf 小精灵'],
+      'sleepingChildWithTheirElf',
     ],
   },
   'chicken-banana': {
     slots: 2,
     labels: [
-      ['Pet 1 — wears the chicken costume', '宠物 1——穿鸡装'],
-      ['Pet 2 — wears the banana costume', '宠物 2——穿香蕉装'],
+      'pet1WearsTheChickenCostume',
+      'pet2WearsTheBananaCostume',
     ],
   },
   'the-box': {
     slots: 1,
-    labels: [['The lead — face visible', '主角——脸部清晰']],
+    labels: ['theLeadFaceVisible'],
   },
   'santa-gift': {
     slots: 1,
-    labels: [['Your gift — the whole car or object in view', '你的礼物——整车或整件物品入镜']],
+    labels: ['yourGiftTheWholeCarOr'],
   },
   'gta-6-intro': {
     slots: 5,
     labels: [
-      ['The lead — opens the sunset band', '主角——开场日落色带'],
-      ['Second slide-in', '第二个滑入'],
-      ['Third slide-in', '第三个滑入'],
-      ['Fourth slide-in', '第四个滑入'],
-      ['Title-card guest & cover tiles', '标题卡嘉宾与封面瓷砖'],
+      'theLeadOpensTheSunsetBand',
+      'secondSlideIn',
+      'thirdSlideIn',
+      'fourthSlideIn',
+      'titleCardGuestCoverTiles',
     ],
   },
   'waterfall-bob-haircut': {
     slots: 1,
-    labels: [['One portrait with hair and shoulders visible', '一张露出头发和双肩的单人照']],
+    labels: ['onePortraitWithHairAndShoulders'],
   },
   'headbop-ai': {
     slots: 2,
     labels: [
-      ['Head 1 — bops on the left', '头像 1——在左边点头'],
-      ['Head 2 — bops on the right', '头像 2——在右边点头'],
+      'head1BopsOnTheLeft',
+      'head2BopsOnTheRight',
     ],
   },
   'wassup-in-a-minute': {
     slots: 4,
     labels: [
-      ['Character 1', '角色 1'],
-      ['Character 2', '角色 2'],
-      ['Character 3', '角色 3'],
-      ['Character 4', '角色 4'],
+      'character1',
+      'character2',
+      'character3',
+      'character4',
     ],
   },
 };
@@ -668,15 +670,13 @@ type Translator = (key: string) => string;
 export function getMemeCatalog({
   configs,
   appUrl,
-  en,
-  zh,
-  locale,
+  t,
+  studio,
 }: {
   configs: Record<string, string>;
   appUrl: string;
-  en: Translator;
-  zh: Translator;
-  locale: string;
+  t: Translator;
+  studio: Translator;
 }): CatalogTemplate[] {
   let trends: Record<string, unknown> = {};
   try {
@@ -686,7 +686,6 @@ export function getMemeCatalog({
     // A malformed optional editorial setting leaves the demo catalog usable.
   }
 
-  const t = locale === 'zh' ? zh : en;
   // `as const` keeps most entries without fixedDuration, so the union type
   // omits the key — collect it from the rest spread instead of destructuring.
   return templates.map(({ id, category, prompt, duration, aspectRatio, ...rest }) => {
@@ -705,7 +704,7 @@ export function getMemeCatalog({
     const referenceVideo = appUrl.startsWith('https://')
       ? new URL(sampleVideo, appUrl).href
       : undefined;
-    const name = [en(`items.${id}.name`), zh(`items.${id}.name`)] as const;
+    const name = t(`items.${id}.name`);
     const photos = photoUploads[id];
     const entry = trendDetails.safeParse(trends[id]);
 
@@ -733,7 +732,7 @@ export function getMemeCatalog({
         preferredDuration: duration,
         fixedDuration,
         slots: photos?.slots ?? 1,
-        uploadLabels: photos?.labels,
+        uploadLabels: photos?.labels.map((key) => studio(key)),
       },
     };
   });

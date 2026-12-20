@@ -44,5 +44,31 @@
   "templates": "All Templates",
   "influencer": "AI Influencer",
   "menu": "Open menu",
-  "signInHistory": "Sign in to see your generation history."
+  "signInHistory": "Sign in to see your generation history.",
+  "klingCost": "For five seconds on Kling v4, budget {standard} credits at 720p or {hd} at 1080p. ",
+  "sampleFrame": "{title} (frame at {time} of the example video)",
+  "samplePhoto": "Photo {slot}: {title}",
+  "notFound": "Page not found",
+  "backHome": "Back to Home",
+  "accessDenied": "Access denied",
+  "share": {
+    "cp": "Copy",
+    "sms": "Messages",
+    "more": "Share",
+    "send": "Send it to a friend",
+    "manual": "Press and hold the link to copy it.",
+    "copied": "Link copied!",
+    "enabled": "Sharing is on.",
+    "disabled": "Sharing is off. The public page is now unavailable.",
+    "stop": "Turn off public link",
+    "restart": "Turn public link back on",
+    "mine": "Make my own",
+    "save": "Open this page in Safari or Chrome, or press and hold the video to save it.",
+    "unavailable": "This video is no longer available.",
+    "create": "Make your own meme video",
+    "title": "I made a fun video",
+    "named": "I made a fun {name} video",
+    "lead": "I made this video on MemeReel with my own photo. It turned out really fun — watch it, then make yours and send it to a friend.",
+    "copy": "Watch it, then make your own with your photo"
+  }
 }

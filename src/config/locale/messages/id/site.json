@@ -1,0 +1,74 @@
+{
+  "imageGenerator": "Generator Gambar",
+  "videoGenerator": "Generator Video",
+  "navigation": "Navigasi Utama",
+  "video": "Video Studio",
+  "image": "Image Studio",
+  "pricing": "Harga",
+  "blog": "Blog",
+  "activity": "Riwayat",
+  "account": "Akun",
+  "resources": "Sumber Daya",
+  "docs": "Panduan",
+  "reference": "Referensi Studio",
+  "privacy": "Kebijakan Privasi",
+  "terms": "Ketentuan Layanan",
+  "footer": {
+    "tools": "Alat penciptaan",
+    "latestTemplates": "Templat terbaru",
+    "support": "Dukungan",
+    "help": "Pertanyaan tentang MemeReel? Email kami kapanpun.",
+    "legal": "Legal"
+  },
+  "home": {
+    "title": "Pembuat video meme AI | MemeReel",
+    "headline": "Ubah fotomu menjadi",
+    "accent": "video meme dengan AI",
+    "description": "Pilih templat, unggah foto, lalu buat dan unduh video mememu. Pengaturan untuk setiap adegan sudah disiapkan.",
+    "cta": "Buat sekarang",
+    "secondary": "Lihat templat",
+    "metadata": {
+      "title": "Pembuat video meme AI | MemeReel",
+      "description": "Pilih templat, unggah foto, lalu buat dan unduh video mememu. Pengaturan untuk setiap adegan sudah disiapkan."
+    }
+  },
+  "subscriptions": {
+    "title": "Langganan MemeReel",
+    "description": "Bandingkan kredit berulang untuk video dan gambar AI."
+  },
+  "referenceStudio": {
+    "title": "Referensi Video Studio | MemeReel",
+    "description": "Gunakan gerakan dalam klip yang dikonfigurasi sebagai panduan untuk video yang menampilkan subjek Anda sendiri."
+  },
+  "trends": "Pilihan editor",
+  "templates": "Semua templat",
+  "influencer": "Penyair",
+  "menu": "Buka menu",
+  "signInHistory": "Log masuk untuk melihat sejarah generasi Anda.",
+  "klingCost": "Di Kling v4, video 5 detik memerlukan {standard} kredit pada 720p atau {hd} kredit pada 1080p. ",
+  "sampleFrame": "{title} (frame pada {time} contoh video)",
+  "samplePhoto": "Foto {slot}: {title}",
+  "notFound": "Halaman tidak ditemukan",
+  "backHome": "Kembali ke Home",
+  "accessDenied": "Akses ditolak",
+  "share": {
+    "cp": "Salin",
+    "sms": "Pesan",
+    "more": "Bagikan",
+    "send": "Kirim ke teman",
+    "manual": "Tekan dan tahan tautan untuk menyalinnya.",
+    "copied": "Link disalin!",
+    "enabled": "Berbagi sudah diaktifkan.",
+    "disabled": "Berbagi dimatikan. Halaman publik sekarang tidak tersedia.",
+    "stop": "Matikan tautan publik",
+    "restart": "Hidupkan kembali tautan publik",
+    "mine": "Buatlah sendiri",
+    "save": "Buka halaman ini di Safari atau Chrome, atau tekan dan tahan video untuk menyimpannya.",
+    "unavailable": "Video ini tidak lagi tersedia.",
+    "create": "Buat video meme sendiri",
+    "title": "Aku membuat video lucu",
+    "named": "Aku membuat kesenangan {name} video",
+    "lead": "Saya membuat video ini di MemeReel dengan foto saya sendiri. Ternyata sangat menyenangkan — tonton, kemudian buat video Anda sendiri dan kirim ke teman.",
+    "copy": "Lihatlah, lalu buatlah sendiri dengan fotomu"
+  }
+}

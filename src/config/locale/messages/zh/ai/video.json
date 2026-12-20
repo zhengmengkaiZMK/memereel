@@ -51,7 +51,20 @@
     "generated_videos": "视频预览",
     "ready_to_generate": "准备生成",
     "ready_for_generating": "准备生成",
-    "no_videos_generated": "没有生成视频"
+    "no_videos_generated": "没有生成视频",
+    "generation": "视频生成超时，请重试。",
+    "generated": "视频生成成功",
+    "downloaded": "视频已下载",
+    "noOutput": "未返回生成结果，请重试。",
+    "noCredit": "积分不足，请充值后再试。",
+    "promptRequired": "请先输入提示词。",
+    "modelError": "服务商或模型配置有误。",
+    "reference": "请先上传参考图片。",
+    "downloadError": "下载失败",
+    "videoUrl": "请先输入参考视频链接。",
+    "statusError": "暂时无法查询进度，请重试。",
+    "submitError": "生成失败，请重试。",
+    "tooMany": "请最多上传 {max} 张参考图片。"
   },
   "facts": {
     "exampleTitle": "示例",

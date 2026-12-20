@@ -1,0 +1,27 @@
+{
+  "fields": {
+    "subscription_no": "رقم الاشتراك",
+    "user": "المستعمل",
+    "amount": "المبلغ",
+    "interval": "Interval",
+    "provider": "مقدّم الخدمة",
+    "created_at": "أنشئ في",
+    "current_period_start": "بداية الفترة الحالية",
+    "current_period_end": "نهاية الفترة الحالية",
+    "status": "الحالة",
+    "description": "وصف المشروع",
+    "action": "إجراءات"
+  },
+  "list": {
+    "title": "الاشتراكات",
+    "crumbs": {
+      "admin": "الإدارية",
+      "subscriptions": "الاشتراكات"
+    },
+    "tabs": {
+      "all": "جميع الوظائف",
+      "month": "الشهر",
+      "year": "السنة"
+    }
+  }
+}

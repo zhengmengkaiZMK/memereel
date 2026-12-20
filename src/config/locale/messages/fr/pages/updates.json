@@ -1,0 +1,16 @@
+{
+  "metadata": {
+    "title": "Notes de publication | MemeReel",
+    "description": "Changements à l'espace de travail MemeReel et aux outils de génération."
+  },
+  "page": {
+    "sections": {
+      "updates": {
+        "id": "updates",
+        "title": "Notes de version",
+        "description": "Changements à l'espace de travail MemeReel et aux outils de génération."
+      }
+    },
+    "title": "Notes de version"
+  }
+}

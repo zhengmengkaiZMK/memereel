@@ -1808,3 +1808,57 @@ html:has(.meme-share-page) body {
   .bob-clip .bob-notes { gap: .4rem; }
   .bob-clip p { font-size: .82rem; }
 }
+
+/* Localized labels must leave room for the media and the action itself. */
+.meme-header .meme-locale-trigger { max-inline-size: 10.75rem; }
+.meme-studio-actions .btn-gen, .meme-template-body .meme-button {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.meme-studio-actions .btn-gen { height: auto; min-height: 2.8rem; }
+.meme-studio-actions .btn-gen > svg { flex-shrink: 0; }
+.meme-hero-copy, .meme-studio-option-row { min-width: 0; }
+.meme-hero-copy { overflow-wrap: anywhere; }
+:lang(ar) .meme-brand, :lang(ar) .meme-studio-options,
+:lang(ar) .meme-template-duration, :lang(ar) video { direction: ltr; }
+html[dir='rtl'] .meme-nav { margin-right: 0; margin-left: auto; }
+html[dir='rtl'] .meme-account { margin-left: 0; margin-right: auto; }
+html[dir='rtl'] .meme-hero-media::after { transform: scaleX(-1); }
+html[dir='rtl'] .meme-hero-media video { object-position: left center; }
+html[dir='rtl'] .meme-site :is(h1,h2,h3) { letter-spacing: normal; line-height: 1.35; }
+html[dir='rtl'] .meme-site :is(.lucide-arrow-right,.lucide-chevron-right,.lucide-chevron-left) { transform: scaleX(-1); }
+html[dir='rtl'] .meme-site :is(th,td,.up-txt,.meme-studio-option-row) { text-align: start; }
+@media (max-width: 600px) {
+  .meme-header .meme-account .meme-locale-trigger { font-size: 0; gap: 0; }
+  .meme-header .meme-account .meme-locale-trigger svg { width: 1rem; height: 1rem; }
+  .meme-header-inner .meme-account { min-width: 0; }
+  .meme-nav a { white-space: normal; overflow-wrap: anywhere; }
+}
+@media (max-width: 600px) {
+  .meme-plan-tabs > div { width: 100%; min-width: 0; }
+  .meme-plan-tabs [role='tablist'] {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    height: auto;
+    align-items: stretch;
+  }
+  .meme-plan-tabs [role='tab'] {
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    flex-direction: column;
+    padding: .4rem .2rem;
+    gap: .15rem;
+    line-height: 1.2;
+  }
+  .meme-plan-tabs [role='tab'] > span { margin: 0; padding-inline: .25rem; white-space: normal; }
+}
+@media (max-width: 410px) {
+  .meme-header-inner { width: calc(100% - 1.25rem); }
+  .meme-header .meme-brand { gap: .25rem; }
+  .meme-header .meme-account > button { padding-inline: .35rem; }
+}
+@media (max-width: 355px) {
+  .meme-header .meme-brand-mark { display: none; }
+}

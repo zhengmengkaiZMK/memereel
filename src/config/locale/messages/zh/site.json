@@ -44,5 +44,31 @@
   "templates": "全部模板",
   "influencer": "AI 网红",
   "menu": "打开菜单",
-  "signInHistory": "登录后即可查看生成记录。"
+  "signInHistory": "登录后即可查看生成记录。",
+  "klingCost": "以 Kling v4 生成 5 秒为例，720p 需要 {standard} 积分，1080p 需要 {hd} 积分。",
+  "sampleFrame": "{title}（示例视频 {time} 截帧）",
+  "samplePhoto": "照片 {slot}：{title}",
+  "notFound": "页面不存在",
+  "backHome": "返回首页",
+  "accessDenied": "没有访问权限",
+  "share": {
+    "cp": "复制",
+    "sms": "短信",
+    "more": "分享",
+    "send": "发送给朋友",
+    "manual": "长按链接即可复制。",
+    "copied": "链接已复制！",
+    "enabled": "已开启分享。",
+    "disabled": "已关闭分享，公开页面已无法访问。",
+    "stop": "关闭公开链接",
+    "restart": "重新开启公开链接",
+    "mine": "制作我的视频",
+    "save": "请在 Safari 或 Chrome 中打开此页面，或长按视频保存。",
+    "unavailable": "该视频已无法访问。",
+    "create": "制作自己的梗视频",
+    "title": "我做了个好玩的视频",
+    "named": "我做了个好玩的 {name} 视频",
+    "lead": "我用自己的照片在 MemeReel 做了这条视频。看看效果，你也来试试，发给朋友吧。",
+    "copy": "看完也用你的照片做一条吧"
+  }
 }

@@ -1,0 +1,40 @@
+{
+  "title": "크레딧",
+  "nav": {
+    "items": [
+      {
+        "title": "개요",
+        "url": "/credits",
+        "icon": "Coins"
+      },
+      {
+        "title": "크레딧 구매하기",
+        "url": "/credits/topup",
+        "icon": "ShoppingCart"
+      }
+    ]
+  },
+  "top_nav": {
+    "items": [
+      {
+        "title": "활동",
+        "url": "/activity",
+        "icon": "Activity"
+      },
+      {
+        "title": "크레딧",
+        "url": "/credits",
+        "icon": "Coins"
+      },
+      {
+        "title": "설정",
+        "url": "/settings",
+        "icon": "Settings"
+      }
+    ]
+  },
+  "support": {
+    "label": "도움이 필요하십니까?",
+    "email": "메모리 카드 용량"
+  }
+}

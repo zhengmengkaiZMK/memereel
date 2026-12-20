@@ -1,7 +1,4 @@
 import type { TemplateId } from '../catalog';
-import englishDetails from './en.json';
-import chineseDetails from './zh.json';
-
 type TemplateDetail = {
   metaTitle: string;
   headline: string;
@@ -11,16 +8,12 @@ type TemplateDetail = {
   guideBody: string;
 };
 
-const details = {
-  en: englishDetails,
-  zh: chineseDetails,
-} satisfies Record<'en' | 'zh', Record<TemplateId, TemplateDetail>>;
-
-export function getTemplateDetail(
+export async function getTemplateDetail(
   id: TemplateId,
   locale: string
-): TemplateDetail {
-  return details[locale === 'zh' ? 'zh' : 'en'][id];
+): Promise<TemplateDetail> {
+  const details: Record<TemplateId, TemplateDetail> = (await import(`./${locale}.json`)).default;
+  return details[id];
 }
 
 // Pick alternatives that share a setting, technique, or use for the finished clip.

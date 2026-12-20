@@ -1,0 +1,45 @@
+{
+  "title": "الإعدادات",
+  "nav": {
+    "items": [
+      {
+        "title": "موجز",
+        "url": "/settings/profile",
+        "icon": "User"
+      },
+      {
+        "title": "الفوترة",
+        "url": "/settings/billing",
+        "icon": "CreditCard"
+      },
+      {
+        "title": "المدفوعات",
+        "url": "/settings/payments",
+        "icon": "DollarSign"
+      }
+    ]
+  },
+  "top_nav": {
+    "items": [
+      {
+        "title": "النشاط",
+        "url": "/activity",
+        "icon": "Activity"
+      },
+      {
+        "title": "الأرصدة الدائنة",
+        "url": "/credits",
+        "icon": "Coins"
+      },
+      {
+        "title": "الإعدادات",
+        "url": "/settings",
+        "icon": "Settings"
+      }
+    ]
+  },
+  "support": {
+    "label": "هل تحتاج إلى مساعدة؟",
+    "email": "البريد الإلكتروني: support@memereel.io"
+  }
+}

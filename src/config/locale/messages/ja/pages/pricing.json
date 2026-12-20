@@ -1,0 +1,290 @@
+{
+  "metadata": {
+    "title": "クレジットと定期購入 | MemeReel",
+    "description": "クレジットパックは買い切りで、自動更新はありません。定期購入は任意です。料金とプランをご確認ください。"
+  },
+  "page": {
+    "title": "クレジットとサブスクリプション",
+    "sections": {
+      "pricing": {
+        "id": "pricing",
+        "title": "プロジェクトごとのクレジット",
+        "description": "AI画像・ビデオ生成に対する一時クレジットと繰り返し計画を比較した。",
+        "groups": [
+          {
+            "name": "monthly",
+            "title": "月払い",
+            "is_featured": true,
+            "description": "毎月新しいクレジットを得る。"
+          },
+          {
+            "name": "yearly",
+            "title": "年払い",
+            "label": "20%オフ",
+            "description": "年間の学費を年に一度払う。"
+          },
+          {
+            "name": "once",
+            "title": "買い切り",
+            "description": "1 回のクレジットパッケージは自動的に更新されません。サブスクリプションはオプションです。"
+          }
+        ],
+        "items": [
+          {
+            "title": "Starter",
+            "description": "繰り返し借入金",
+            "features": [
+              "画像・ビデオ生成"
+            ],
+            "interval": "month",
+            "amount": 990,
+            "currency": "USD",
+            "price": "$9.9",
+            "original_price": "",
+            "unit": " /月",
+            "is_featured": false,
+            "button": {
+              "title": "Starter に登録",
+              "url": "",
+              "icon": "RiFlashlightFill"
+            },
+            "product_id": "starter-monthly",
+            "product_name": "MemeReel Starter",
+            "credits": 90,
+            "valid_days": 30,
+            "group": "monthly",
+            "plan_name": "Starter"
+          },
+          {
+            "title": "Plus",
+            "description": "繰り返し借入金",
+            "features": [
+              "画像・ビデオ生成"
+            ],
+            "interval": "month",
+            "amount": 1990,
+            "currency": "USD",
+            "price": "$19.9",
+            "original_price": "",
+            "unit": " /月",
+            "is_featured": false,
+            "button": {
+              "title": "Plus に登録",
+              "url": "",
+              "icon": "RiFlashlightFill"
+            },
+            "product_id": "plus-monthly",
+            "product_name": "MemeReel Plus",
+            "credits": 200,
+            "valid_days": 30,
+            "group": "monthly",
+            "plan_name": "Plus"
+          },
+          {
+            "title": "Pro",
+            "description": "繰り返し借入金",
+            "features": [
+              "画像・ビデオ生成"
+            ],
+            "interval": "month",
+            "amount": 3990,
+            "currency": "USD",
+            "price": "$39.9",
+            "original_price": "",
+            "unit": " /月",
+            "is_featured": true,
+            "button": {
+              "title": "Pro に登録",
+              "url": "",
+              "icon": "RiFlashlightFill"
+            },
+            "product_id": "pro-monthly",
+            "product_name": "MemeReel Pro",
+            "credits": 500,
+            "valid_days": 30,
+            "group": "monthly",
+            "plan_name": "Pro"
+          },
+          {
+            "title": "Starter",
+            "description": "繰り返し借入金",
+            "features": [
+              "画像・ビデオ生成"
+            ],
+            "interval": "year",
+            "amount": 9490,
+            "currency": "USD",
+            "price": "$94.9",
+            "original_price": "$118.8",
+            "unit": " /年",
+            "is_featured": false,
+            "button": {
+              "title": "Starter に登録",
+              "url": "",
+              "icon": "RiFlashlightFill"
+            },
+            "product_id": "starter-yearly",
+            "product_name": "MemeReel Starter",
+            "credits": 1080,
+            "valid_days": 365,
+            "group": "yearly",
+            "plan_name": "Starter"
+          },
+          {
+            "title": "Plus",
+            "description": "繰り返し借入金",
+            "features": [
+              "画像・ビデオ生成"
+            ],
+            "interval": "year",
+            "amount": 18900,
+            "currency": "USD",
+            "price": "$189",
+            "original_price": "$238.8",
+            "unit": " /年",
+            "is_featured": false,
+            "button": {
+              "title": "Plus に登録",
+              "url": "",
+              "icon": "RiFlashlightFill"
+            },
+            "product_id": "plus-yearly",
+            "product_name": "MemeReel Plus",
+            "credits": 2400,
+            "valid_days": 365,
+            "group": "yearly",
+            "plan_name": "Plus"
+          },
+          {
+            "title": "Pro",
+            "description": "繰り返し借入金",
+            "features": [
+              "画像・ビデオ生成"
+            ],
+            "interval": "year",
+            "amount": 37900,
+            "currency": "USD",
+            "price": "$379",
+            "original_price": "$478.8",
+            "unit": " /年",
+            "is_featured": true,
+            "button": {
+              "title": "Pro に登録",
+              "url": "",
+              "icon": "RiFlashlightFill"
+            },
+            "product_id": "pro-yearly",
+            "product_name": "MemeReel Pro",
+            "credits": 6000,
+            "valid_days": 365,
+            "group": "yearly",
+            "plan_name": "Pro"
+          },
+          {
+            "title": "Starter",
+            "description": "",
+            "features": [
+              "画像・ビデオ生成"
+            ],
+            "interval": "one-time",
+            "amount": 990,
+            "currency": "USD",
+            "price": "$9.9",
+            "original_price": "",
+            "unit": " 買い切り",
+            "is_featured": false,
+            "button": {
+              "title": "Starter を購入",
+              "url": ""
+            },
+            "product_id": "credits-once-starter",
+            "product_name": "MemeReel Starter",
+            "credits": 90,
+            "valid_days": 0,
+            "group": "once",
+            "plan_name": "Starter"
+          },
+          {
+            "title": "Popular",
+            "description": "",
+            "features": [
+              "画像・ビデオ生成"
+            ],
+            "interval": "one-time",
+            "amount": 1990,
+            "currency": "USD",
+            "price": "$19.9",
+            "unit": " 買い切り",
+            "is_featured": true,
+            "button": {
+              "title": "Popular を購入",
+              "url": ""
+            },
+            "product_id": "credits-once-popular",
+            "product_name": "MemeReel Popular",
+            "credits": 200,
+            "valid_days": 0,
+            "group": "once",
+            "plan_name": "Popular",
+            "label": "もっとも人気のある"
+          },
+          {
+            "title": "Creator",
+            "description": "",
+            "features": [
+              "画像・ビデオ生成"
+            ],
+            "interval": "one-time",
+            "amount": 3990,
+            "currency": "USD",
+            "price": "$39.9",
+            "unit": " 買い切り",
+            "is_featured": false,
+            "button": {
+              "title": "Creator を購入",
+              "url": ""
+            },
+            "product_id": "credits-once-creator",
+            "product_name": "MemeReel Creator",
+            "credits": 480,
+            "valid_days": 0,
+            "group": "once",
+            "plan_name": "Creator"
+          },
+          {
+            "title": "Max",
+            "description": "",
+            "features": [
+              "画像・ビデオ生成"
+            ],
+            "interval": "one-time",
+            "amount": 6990,
+            "currency": "USD",
+            "price": "$69.9",
+            "original_price": "",
+            "unit": " 買い切り",
+            "is_featured": false,
+            "button": {
+              "title": "Max を購入",
+              "url": ""
+            },
+            "product_id": "credits-once-max",
+            "product_name": "MemeReel Max",
+            "credits": 950,
+            "valid_days": 0,
+            "group": "once",
+            "plan_name": "Max"
+          }
+        ]
+      }
+    }
+  },
+  "messages": {
+    "current_plan": "現在の計画",
+    "processing": "処理中…",
+    "discount": "{percent}%オフ",
+    "credits_badge": "{count, number} クレジット",
+    "checkout_failed": "決済に失敗しました。もう一度お試しください。",
+    "currency": "通貨"
+  }
+}

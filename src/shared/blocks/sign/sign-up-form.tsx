@@ -92,7 +92,7 @@ export function SignUpForm({
     }
 
     if (!email || !password || !name) {
-      toast.error('email, password and name are required');
+      toast.error(t('missing_signup'));
       return;
     }
 
@@ -138,13 +138,13 @@ export function SignUpForm({
               method: 'email',
               reason: String(e?.error?.message || 'unknown').slice(0, 120),
             });
-            toast.error(e?.error?.message || 'sign up failed');
+            toast.error(e?.error?.message || t('signup_error'));
             setLoading(false);
           },
         }
       );
     } catch (e: any) {
-      toast.error(e?.message || 'sign up failed');
+      toast.error(e?.message || t('signup_error'));
       setLoading(false);
     }
   };

@@ -1,0 +1,59 @@
+{
+  "fields": {
+    "subscription_no": "No. Langganan",
+    "interval": "Periode tagihan",
+    "provider": "Penyedia",
+    "current_period": "Periode saat ini",
+    "plan": "Rencana",
+    "status": "Status",
+    "amount": "Jumlah",
+    "created_at": "Diciptakan Pada",
+    "end_time": "Waktu Akhir",
+    "action": "Aksi"
+  },
+  "view": {
+    "title": "Paket saat ini",
+    "tip": "Langganan diperpanjang otomatis pada {date}.",
+    "end_tip": "Langganan berakhir pada {date}.",
+    "no_subscription": "Tidak ada rencana",
+    "buttons": {
+      "adjust": "Ubah paket",
+      "subscribe": "Langganan",
+      "manage": "Manajemen Langganan",
+      "cancel": "Batalkan Langganan"
+    }
+  },
+  "list": {
+    "title": "Sejarah Langganan",
+    "tabs": {
+      "all": "Semua",
+      "active": "Aktif",
+      "pending_cancel": "Tertunda Batalkan",
+      "canceled": "Dibatalkan",
+      "trialing": "Menguji",
+      "paused": "Dijeda",
+      "expired": "Luput"
+    }
+  },
+  "cancel": {
+    "title": "Batalkan Langganan",
+    "description": "Apakah Anda yakin ingin membatalkan langganan Anda? Langganan Anda akan tetap aktif sampai akhir periode tagihan saat ini, dan tidak akan ada biaya lagi setelah itu.",
+    "fields": {
+      "subscription_no": "No. Langganan",
+      "subscription_amount": "Jumlah Langganan",
+      "interval_cycle": "Interval Siklus",
+      "subscription_created_at": "Langganan Diciptakan Pada",
+      "current_period": "Periode saat ini",
+      "start_at": "Mulai pada",
+      "end_at": "Akhir Pada"
+    },
+    "crumbs": {
+      "settings": "Pengaturan",
+      "billing": "Penagihan",
+      "cancel": "Batalkan Langganan"
+    },
+    "buttons": {
+      "confirm_cancel": "Konfirmasi Batalkan"
+    }
+  }
+}

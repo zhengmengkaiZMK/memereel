@@ -1,0 +1,290 @@
+{
+  "metadata": {
+    "title": "النقاط والاشتراكات | MemeReel",
+    "description": "لا تتجدد باقات النقاط تلقائيًا. الاشتراك اختياري. قارن الأسعار والباقات والخطط."
+  },
+  "page": {
+    "title": "الائتمانات والاشتراكات",
+    "sections": {
+      "pricing": {
+        "id": "pricing",
+        "title": "أرصدة لكل نوع من المشاريع",
+        "description": "مقارنة الأرصدة غير المتكررة والخطط المتكررة لصور الذكاء الاصطناعي وتوليد الفيديو.",
+        "groups": [
+          {
+            "name": "monthly",
+            "title": "شهري",
+            "is_featured": true,
+            "description": "حصل على رصيد جديد كل شهر"
+          },
+          {
+            "name": "yearly",
+            "title": "سنوي",
+            "label": "خصم 20٪",
+            "description": "دفع مرة واحدة في السنة لحسابك السنوي."
+          },
+          {
+            "name": "once",
+            "title": "دفعة واحدة",
+            "description": "لا تجدد حزم الائتمانات التي يتم الحصول عليها مرة واحدة تلقائيا."
+          }
+        ],
+        "items": [
+          {
+            "title": "Starter",
+            "description": "مخصصات الائتمان المتكررة",
+            "features": [
+              "إنتاج الصور والفيديو"
+            ],
+            "interval": "month",
+            "amount": 990,
+            "currency": "USD",
+            "price": "$9.9",
+            "original_price": "",
+            "unit": " /شهر",
+            "is_featured": false,
+            "button": {
+              "title": "اشترك في Starter",
+              "url": "",
+              "icon": "RiFlashlightFill"
+            },
+            "product_id": "starter-monthly",
+            "product_name": "MemeReel Starter",
+            "credits": 90,
+            "valid_days": 30,
+            "group": "monthly",
+            "plan_name": "Starter"
+          },
+          {
+            "title": "Plus",
+            "description": "مخصصات الائتمان المتكررة",
+            "features": [
+              "إنتاج الصور والفيديو"
+            ],
+            "interval": "month",
+            "amount": 1990,
+            "currency": "USD",
+            "price": "$19.9",
+            "original_price": "",
+            "unit": " /شهر",
+            "is_featured": false,
+            "button": {
+              "title": "اشترك في Plus",
+              "url": "",
+              "icon": "RiFlashlightFill"
+            },
+            "product_id": "plus-monthly",
+            "product_name": "MemeReel Plus",
+            "credits": 200,
+            "valid_days": 30,
+            "group": "monthly",
+            "plan_name": "Plus"
+          },
+          {
+            "title": "Pro",
+            "description": "مخصصات الائتمان المتكررة",
+            "features": [
+              "إنتاج الصور والفيديو"
+            ],
+            "interval": "month",
+            "amount": 3990,
+            "currency": "USD",
+            "price": "$39.9",
+            "original_price": "",
+            "unit": " /شهر",
+            "is_featured": true,
+            "button": {
+              "title": "اشترك في Pro",
+              "url": "",
+              "icon": "RiFlashlightFill"
+            },
+            "product_id": "pro-monthly",
+            "product_name": "MemeReel Pro",
+            "credits": 500,
+            "valid_days": 30,
+            "group": "monthly",
+            "plan_name": "Pro"
+          },
+          {
+            "title": "Starter",
+            "description": "مخصصات الائتمان المتكررة",
+            "features": [
+              "إنتاج الصور والفيديو"
+            ],
+            "interval": "year",
+            "amount": 9490,
+            "currency": "USD",
+            "price": "$94.9",
+            "original_price": "$118.8",
+            "unit": " /سنة",
+            "is_featured": false,
+            "button": {
+              "title": "اشترك في Starter",
+              "url": "",
+              "icon": "RiFlashlightFill"
+            },
+            "product_id": "starter-yearly",
+            "product_name": "MemeReel Starter",
+            "credits": 1080,
+            "valid_days": 365,
+            "group": "yearly",
+            "plan_name": "Starter"
+          },
+          {
+            "title": "Plus",
+            "description": "مخصصات الائتمان المتكررة",
+            "features": [
+              "إنتاج الصور والفيديو"
+            ],
+            "interval": "year",
+            "amount": 18900,
+            "currency": "USD",
+            "price": "$189",
+            "original_price": "$238.8",
+            "unit": " /سنة",
+            "is_featured": false,
+            "button": {
+              "title": "اشترك في Plus",
+              "url": "",
+              "icon": "RiFlashlightFill"
+            },
+            "product_id": "plus-yearly",
+            "product_name": "MemeReel Plus",
+            "credits": 2400,
+            "valid_days": 365,
+            "group": "yearly",
+            "plan_name": "Plus"
+          },
+          {
+            "title": "Pro",
+            "description": "مخصصات الائتمان المتكررة",
+            "features": [
+              "إنتاج الصور والفيديو"
+            ],
+            "interval": "year",
+            "amount": 37900,
+            "currency": "USD",
+            "price": "$379",
+            "original_price": "$478.8",
+            "unit": " /سنة",
+            "is_featured": true,
+            "button": {
+              "title": "اشترك في Pro",
+              "url": "",
+              "icon": "RiFlashlightFill"
+            },
+            "product_id": "pro-yearly",
+            "product_name": "MemeReel Pro",
+            "credits": 6000,
+            "valid_days": 365,
+            "group": "yearly",
+            "plan_name": "Pro"
+          },
+          {
+            "title": "Starter",
+            "description": "",
+            "features": [
+              "إنتاج الصور والفيديو"
+            ],
+            "interval": "one-time",
+            "amount": 990,
+            "currency": "USD",
+            "price": "$9.9",
+            "original_price": "",
+            "unit": " دفعة واحدة",
+            "is_featured": false,
+            "button": {
+              "title": "شراء Starter",
+              "url": ""
+            },
+            "product_id": "credits-once-starter",
+            "product_name": "MemeReel Starter",
+            "credits": 90,
+            "valid_days": 0,
+            "group": "once",
+            "plan_name": "Starter"
+          },
+          {
+            "title": "Popular",
+            "description": "",
+            "features": [
+              "إنتاج الصور والفيديو"
+            ],
+            "interval": "one-time",
+            "amount": 1990,
+            "currency": "USD",
+            "price": "$19.9",
+            "unit": " دفعة واحدة",
+            "is_featured": true,
+            "button": {
+              "title": "شراء Popular",
+              "url": ""
+            },
+            "product_id": "credits-once-popular",
+            "product_name": "MemeReel Popular",
+            "credits": 200,
+            "valid_days": 0,
+            "group": "once",
+            "plan_name": "Popular",
+            "label": "أكثرها شعبية"
+          },
+          {
+            "title": "Creator",
+            "description": "",
+            "features": [
+              "إنتاج الصور والفيديو"
+            ],
+            "interval": "one-time",
+            "amount": 3990,
+            "currency": "USD",
+            "price": "$39.9",
+            "unit": " دفعة واحدة",
+            "is_featured": false,
+            "button": {
+              "title": "شراء Creator",
+              "url": ""
+            },
+            "product_id": "credits-once-creator",
+            "product_name": "MemeReel Creator",
+            "credits": 480,
+            "valid_days": 0,
+            "group": "once",
+            "plan_name": "Creator"
+          },
+          {
+            "title": "Max",
+            "description": "",
+            "features": [
+              "إنتاج الصور والفيديو"
+            ],
+            "interval": "one-time",
+            "amount": 6990,
+            "currency": "USD",
+            "price": "$69.9",
+            "original_price": "",
+            "unit": " دفعة واحدة",
+            "is_featured": false,
+            "button": {
+              "title": "شراء Max",
+              "url": ""
+            },
+            "product_id": "credits-once-max",
+            "product_name": "MemeReel Max",
+            "credits": 950,
+            "valid_days": 0,
+            "group": "once",
+            "plan_name": "Max"
+          }
+        ]
+      }
+    }
+  },
+  "messages": {
+    "current_plan": "الخطة الحالية",
+    "processing": "جارٍ المعالجة…",
+    "discount": "خصم {percent}٪",
+    "credits_badge": "{count, number} نقطة",
+    "checkout_failed": "تعذّر الدفع. حاول مرة أخرى.",
+    "currency": "العملة"
+  }
+}

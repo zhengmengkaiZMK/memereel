@@ -1,0 +1,46 @@
+{
+  "metadata": {
+    "title": "Estúdio de música com IA | MemeReel",
+    "description": "Componha uma faixa de áudio a partir de uma descrição escrita com um modelo configurado."
+  },
+  "page": {
+    "title": "Estúdio de música com IA",
+    "description": "Componha uma faixa de áudio a partir de uma descrição escrita com um modelo configurado."
+  },
+  "generator": {
+    "title": "Gerador de música",
+    "prompt": "Prompt",
+    "prompt_placeholder": "Uma história de amor de Romeu e Julieta",
+    "generate": "Gerar música",
+    "loading": "Ainda não...",
+    "generating": "A gerar...",
+    "sign_in_to_generate": "Faça login para gerar música",
+    "credits_cost": "{credits} custo dos créditos",
+    "credits_remaining": "{credits} 100 créditos restantes",
+    "buy_credits": "Comprar créditos",
+    "generation_progress": "Progresso da geração",
+    "time_cost": "Isso pode levar até 2-3 minutos...",
+    "generated_song": "Canção gerada",
+    "ready_to_play": "Pronto para jogar",
+    "audio_generating": "A gerar áudio...",
+    "generating_song": "A gerar música...",
+    "waiting_generation": "Por favor, aguarde enquanto criamos sua obra-prima",
+    "no_song_generated": "Nenhuma música gerada",
+    "downloading": "Ainda não...",
+    "download_success": "Download concluído com sucesso",
+    "download_failed": "Falha ao baixar o áudio",
+    "form": {
+      "custom_mode": "Modo personalizado",
+      "title": "Título",
+      "title_placeholder": "O Som do Silêncio",
+      "style": "Estilo de Música",
+      "style_placeholder": "indie, eletrônico, sintetizadores, 120bpm, distorcido",
+      "instrumental": "Instrumental",
+      "prompt": "Prompt",
+      "prompt_placeholder": "Uma canção popular sobre o amor",
+      "model": "Modelo",
+      "lyrics": "Letras",
+      "lyrics_placeholder": "Escreva suas próprias letras, dois versos (8 linhas) para o melhor resultado"
+    }
+  }
+}

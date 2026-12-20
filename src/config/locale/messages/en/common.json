@@ -42,12 +42,21 @@
     "verify_email_account_mismatch": "Signed in as {current}. This page is waiting for {expected}.",
     "resend_verification_countdown": "Resend verification email ({seconds}s)",
     "resend_verification_wait": "Please wait {seconds}s before resending.",
-    "back_to_sign_in": "Back to Sign In"
+    "back_to_sign_in": "Back to Sign In",
+    "missing_signup": "Enter your email, password and name.",
+    "missing_login": "Enter your email and password.",
+    "missing_email": "Enter your email.",
+    "signin_error": "Sign in failed. Check your email and password.",
+    "signup_error": "Could not create an account. Check the email and password and try again.",
+    "popup_error": "Popup blocked. Redirecting…",
+    "email_error": "Could not send the verification email."
   },
   "payment": {
     "choose_payment_method": "Choose Payment Method",
     "choose_payment_method_description": "",
-    "cancel_title": "Cancel"
+    "cancel_title": "Cancel",
+    "select_plan": "Select a plan first.",
+    "invalid": "This payment method is unavailable."
   },
   "locale_detector": {
     "title": "We detected your browser language is {locale}. Switch to it?",

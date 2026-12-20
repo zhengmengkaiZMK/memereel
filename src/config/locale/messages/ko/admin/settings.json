@@ -1,0 +1,76 @@
+{
+  "homeEditorial": {
+    "title": "홈페이지 편집자 선택",
+    "description": "홈페이지에 표시할 동영상 템플릿을 선택합니다. 체크한 순서대로 나타납니다. 모든 선택을 취소하면 섹션을 숨깁니다.",
+    "templates": "추천 템플릿"
+  },
+  "homeHero": {
+    "title": "홈페이지 카루셀",
+    "description": "홈페이지 카루셀에 사용할 3개의 비디오를 선택합니다. 짧은 면이 720 픽셀 이상인 원본 클립만 나열됩니다. 재생 순서를 변경하려면 선택을 취소하고 순서대로 다시 확인하십시오.",
+    "templates": "카루셀 비디오",
+    "invalidSelection": "회전목마를 저장하려면 정확히 3개의 HD 비디오를 선택하십시오."
+  },
+  "groups": {
+    "email_auth": "전자 우편 인증",
+    "google_auth": "구글 인증",
+    "github_auth": "Github 인증",
+    "basic_payment": "기본 결제",
+    "pricing": "일회용 크레딧 팩",
+    "subscription_pricing": "구독 가격 정책",
+    "credit_topups": "신용 충전",
+    "stripe": "스트라이프",
+    "creem": "크림",
+    "paypal": "페이팔",
+    "resend": "다시 보내기",
+    "r2": "클라우드플레어 R2",
+    "s3": "AWS S3 호스팅",
+    "openrouter": "오픈라우터",
+    "replicate": "복제",
+    "fal": "벽",
+    "google_analytics": "구글 애널리틱스",
+    "clarity": "명확도",
+    "plausible": "틀림없음",
+    "openpanel": "열기",
+    "vercel_analytics": "Vercel 분석",
+    "adsense": "애드센스",
+    "affonso": "아프폰소",
+    "promotekit": "프로모트킷",
+    "tawk": "타우크",
+    "crisp": "깨끗함",
+    "credit": "크레딧",
+    "appinfo": "프로그램 정보",
+    "user_role": "사용자 역할",
+    "top_banner": "맨 위 배너"
+  },
+  "pricingDescriptions": {
+    "packs": "각 팩에 대한 크레딧의 수와 센트로 체크아웃 금액을 설정합니다. 표시된 가격은 체크아웃 금액을 따릅니다.",
+    "subscriptions": "각 월간 및 연간 구독에 대한 금액 및 크레딧 보너스를 설정합니다. 기본값을 사용하려면 필드를 비워 두십시오.",
+    "topups": "구독 충전에 대한 미국 달러 당 부여 크레딧을 설정합니다."
+  },
+  "edit": {
+    "title": "설정",
+    "saved": "설정 저장됨",
+    "crumbs": {
+      "admin": "관리자",
+      "settings": "설정"
+    },
+    "tabs": {
+      "general": "일반",
+      "auth": "인증",
+      "payment": "지불",
+      "credit": "크레딧",
+      "email": "메일",
+      "storage": "저장소",
+      "ai": "AI 비즈니스 플랫폼",
+      "multi_video_ai": "멀티 비디오 AI 비즈니스",
+      "ai_providers": "모델 제공자",
+      "analytics": "분석",
+      "ads": "광고",
+      "affiliate": "제휴",
+      "customer_service": "고객 서비스 센터"
+    },
+    "buttons": {
+      "submit": "저장"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "fields": {
+    "subscription_no": "Numero di abbonamento",
+    "interval": "Frequenza",
+    "provider": "Fornitore",
+    "current_period": "Periodo corrente",
+    "plan": "Piano",
+    "status": "Stato",
+    "amount": "Importo",
+    "created_at": "Creato a",
+    "end_time": "Ora di fine",
+    "action": "Azione"
+  },
+  "view": {
+    "title": "Piano attuale",
+    "tip": "Il tuo abbonamento si rinnoverà il {date}.",
+    "end_tip": "Il tuo abbonamento terminerà il {date}.",
+    "no_subscription": "Nessun piano",
+    "buttons": {
+      "adjust": "Cambia piano",
+      "subscribe": "Iscriviti",
+      "manage": "Gestisci l'abbonamento",
+      "cancel": "Annulla l'abbonamento"
+    }
+  },
+  "list": {
+    "title": "Storia degli abbonamenti",
+    "tabs": {
+      "all": "Tutti",
+      "active": "Attiva",
+      "pending_cancel": "In attesa Cancella",
+      "canceled": "Annullato",
+      "trialing": "Prova",
+      "paused": "In pausa",
+      "expired": "Scaduti"
+    }
+  },
+  "cancel": {
+    "title": "Annulla l'abbonamento",
+    "description": "L'abbonamento rimane attivo fino alla fine del periodo di fatturazione corrente e non verranno addebitati ulteriori costi dopo tale data.Se sei sicuro di voler annullare l'abbonamento, fai clic su Annulla.",
+    "fields": {
+      "subscription_no": "Numero di abbonamento",
+      "subscription_amount": "Importo di sottoscrizione",
+      "interval_cycle": "Ciclo di intervallo",
+      "subscription_created_at": "Abbonamento creato a",
+      "current_period": "Periodo corrente",
+      "start_at": "Inizia a",
+      "end_at": "Fine a"
+    },
+    "crumbs": {
+      "settings": "Impostazioni",
+      "billing": "Fatturazione",
+      "cancel": "Annulla l'abbonamento"
+    },
+    "buttons": {
+      "confirm_cancel": "Conferma Annulla"
+    }
+  }
+}

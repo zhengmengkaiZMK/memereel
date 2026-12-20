@@ -3,7 +3,7 @@
 import { useId, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { Check } from 'lucide-react';
-import { useLocale, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 
 import { LazyVideo } from '@/shared/blocks/common/lazy-video';
 import { TemplateGenerator } from '@/shared/blocks/reference-studio/generator';
@@ -22,7 +22,6 @@ export function HomeGenerator({
   featuredLabel,
 }: HomeGeneratorProps) {
   const t = useTranslations('memeCatalog.generator');
-  const zh = useLocale() === 'zh';
   const params = useSearchParams();
   const pickerId = useId();
   const quickPickId = useId();
@@ -56,7 +55,7 @@ export function HomeGenerator({
           >
             {templates.map(({ id, name }) => (
               <option key={id} value={id}>
-                {name[zh ? 1 : 0]}
+                {name}
               </option>
             ))}
           </select>
@@ -90,7 +89,7 @@ export function HomeGenerator({
               aria-pressed={selected.id === id}
               onClick={() => selectTemplate(id)}
             >
-              {name[zh ? 1 : 0]}
+              {name}
             </button>
           </div>
         ))}

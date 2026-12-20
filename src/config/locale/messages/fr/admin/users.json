@@ -1,0 +1,96 @@
+{
+  "fields": {
+    "id": "ID",
+    "name": "Nom",
+    "avatar": "Avatar",
+    "email": "Email",
+    "email_verified": "Email vérifié",
+    "remaining_credits": "Crédits restants",
+    "created_at": "Créé à",
+    "actions": "Actions",
+    "roles": "Rôles",
+    "ip": "IP",
+    "locale": "Locale",
+    "utm_source": "Source UTM"
+  },
+  "list": {
+    "title": "Utilisateurs",
+    "crumbs": {
+      "admin": "Admin",
+      "users": "Utilisateurs"
+    },
+    "buttons": {
+      "add": "Ajouter un utilisateur",
+      "edit": "Modifier l'utilisateur",
+      "view": "Voir l'utilisateur",
+      "delete": "Supprimer l'utilisateur",
+      "edit_roles": "Modifier les rôles",
+      "grant_credits": "Crédits de subvention",
+      "edit_credits": "Modifier les crédits"
+    },
+    "search": {
+      "email": {
+        "title": "Email",
+        "placeholder": "Email"
+      }
+    }
+  },
+  "edit": {
+    "title": "Modifier l'utilisateur",
+    "crumbs": {
+      "admin": "Admin",
+      "users": "Utilisateurs",
+      "edit": "Modifier"
+    },
+    "buttons": {
+      "submit": "Update"
+    }
+  },
+  "edit_roles": {
+    "title": "Modifier les rôles",
+    "crumbs": {
+      "admin": "Admin",
+      "users": "Utilisateurs",
+      "edit_roles": "Modifier les rôles"
+    },
+    "buttons": {
+      "submit": "Update"
+    }
+  },
+  "grant_credits": {
+    "title": "Crédits de subvention",
+    "crumbs": {
+      "admin": "Admin",
+      "users": "Utilisateurs",
+      "grant_credits": "Crédits de subvention"
+    },
+    "buttons": {
+      "submit": "Grant"
+    },
+    "fields": {
+      "credits": "Montant des crédits",
+      "valid_days": "Jours de validité des crédits",
+      "valid_days_tip": "0 signifie pas d'expiration",
+      "description": "Description de la subvention",
+      "description_placeholder": "Crédits de subventions administratives"
+    }
+  },
+  "edit_credits": {
+    "title": "Modifier les crédits",
+    "crumbs": {
+      "admin": "Admin",
+      "users": "Utilisateurs",
+      "edit_credits": "Modifier les crédits"
+    },
+    "buttons": {
+      "submit": "Mettre à jour le solde"
+    },
+    "fields": {
+      "current_credits": "Solde courant",
+      "credits": "New Balance 996",
+      "credits_tip": "Définissez le solde total des crédits de l'utilisateur à cette valeur. Entrez 0 pour effacer tous les crédits.La différence est accordée ou consommée automatiquement et enregistrée dans le grand livre des crédits.",
+      "description": "Description",
+      "description_placeholder": "Admin ajuster les crédits"
+    }
+  }
+}

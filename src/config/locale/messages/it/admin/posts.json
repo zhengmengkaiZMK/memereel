@@ -1,0 +1,68 @@
+{
+  "fields": {
+    "slug": "Lumaca",
+    "title": "Titolo",
+    "description": "Descrizione",
+    "image": "Immagine",
+    "content": "Contenuto",
+    "categories": "Categorie",
+    "tags": "Tag",
+    "author_name": "Nome dell'autore",
+    "author_role": "Ruolo dell'autore",
+    "author_image": "Autore Immagine",
+    "status": "Stato",
+    "created_at": "Creato a",
+    "updated_at": "Aggiornato a",
+    "deleted_at": "Cancellato a"
+  },
+  "list": {
+    "title": "Posti",
+    "crumbs": {
+      "admin": "Amministratore",
+      "posts": "Posti"
+    },
+    "buttons": {
+      "add": "Aggiungi un post",
+      "edit": "Modifica post",
+      "view": "View Post - 1",
+      "delete": "Elimina post"
+    },
+    "tabs": {
+      "all": "Tutti",
+      "published": "Pubblicato",
+      "pending": "In sospeso",
+      "draft": "Bozza",
+      "archived": "Archiviato"
+    }
+  },
+  "add": {
+    "title": "Aggiungi un post",
+    "crumbs": {
+      "admin": "Amministratore",
+      "posts": "Posti",
+      "add": "Aggiungi un post"
+    },
+    "buttons": {
+      "submit": "Aggiungi un post"
+    }
+  },
+  "edit": {
+    "title": "Modifica post",
+    "crumbs": {
+      "admin": "Amministratore",
+      "posts": "Posti",
+      "edit": "Modifica post"
+    },
+    "buttons": {
+      "submit": "Modifica post"
+    }
+  },
+  "delete": {
+    "description": "Sei sicuro di voler eliminare questo post?Il post sarà nascosto dalla lista degli amministratori e dalle pagine pubbliche.",
+    "confirm": "Conferma la cancellazione",
+    "cancel": "Annulla",
+    "success": "Post cancellato",
+    "failed": "Impossibile eliminare il post",
+    "not_found": "Articolo non trovato"
+  }
+}

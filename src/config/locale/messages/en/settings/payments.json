@@ -15,7 +15,8 @@
     "action": "Action",
     "actions": {
       "view_invoice": "View Invoice"
-    }
+    },
+    "paid": "Paid"
   },
   "list": {
     "title": "Payments",

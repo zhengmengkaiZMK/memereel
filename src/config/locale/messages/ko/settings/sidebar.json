@@ -1,0 +1,45 @@
+{
+  "title": "설정",
+  "nav": {
+    "items": [
+      {
+        "title": "프로필",
+        "url": "/settings/profile",
+        "icon": "User"
+      },
+      {
+        "title": "결제 관리",
+        "url": "/settings/billing",
+        "icon": "CreditCard"
+      },
+      {
+        "title": "결제 내역",
+        "url": "/settings/payments",
+        "icon": "DollarSign"
+      }
+    ]
+  },
+  "top_nav": {
+    "items": [
+      {
+        "title": "활동",
+        "url": "/activity",
+        "icon": "Activity"
+      },
+      {
+        "title": "크레딧",
+        "url": "/credits",
+        "icon": "Coins"
+      },
+      {
+        "title": "설정",
+        "url": "/settings",
+        "icon": "Settings"
+      }
+    ]
+  },
+  "support": {
+    "label": "도움이 필요하십니까?",
+    "email": "메모리 카드 용량"
+  }
+}

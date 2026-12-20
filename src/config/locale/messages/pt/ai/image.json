@@ -1,0 +1,80 @@
+{
+  "metadata": {
+    "title": "Estúdio de imagens com IA | MemeReel",
+    "description": "Gere uma imagem a partir de texto ou use uma foto de origem para orientar uma nova composição."
+  },
+  "page": {
+    "title": "Estúdio de imagens com IA",
+    "description": "Gere uma imagem a partir de texto ou use uma foto de origem para orientar uma nova composição."
+  },
+  "generator": {
+    "title": "Image Generator 2.0",
+    "description": "Gere imagens com modelos de IA, suporte texto-para-imagem e imagem-para-imagem.",
+    "tabs": {
+      "text-to-image": "Texto para Imagem",
+      "image-to-image": "Imagem para Imagem"
+    },
+    "form": {
+      "provider": "Provedor",
+      "model": "Modelo",
+      "select_provider": "Selecione o provedor",
+      "select_model": "Selecione o modelo",
+      "prompt": "Prompt",
+      "prompt_placeholder": "Descreva os detalhes da imagem, como cor, forma, textura, etc.",
+      "reference_image": "Imagem de referência",
+      "reference_image_placeholder": "Carregar imagens de referência, suportar várias imagens",
+      "reference_image_one": "Carregue uma foto de referência, até 5 MB",
+      "some_images_failed_to_upload": "Algumas imagens falharam ao carregar, por favor, exclua-as e carregue novamente",
+      "prompt_too_long": "O prompt é muito longo, por favor, exclua algum conteúdo"
+    },
+    "download": "Baixar",
+    "generate": "Gerar imagens",
+    "checking_account": "Verificando conta…",
+    "loading": "Ainda não...",
+    "generating": "Gerando…",
+    "sign_in_to_generate": "Faça login para gerar imagem",
+    "credits_cost": "Custo {credits} créditos",
+    "credits_remaining": "Restante {credits} créditos",
+    "buy_credits": "Comprar créditos",
+    "progress": "Progresso",
+    "generated_images": "Visualização de imagem",
+    "ready_to_generate": "Pronto para gerar",
+    "ready_for_generating": "Pronto para gerar",
+    "no_images_generated": "Nenhuma imagem gerada",
+    "generation": "Tempo limite de geração de imagem expirou. Tente novamente.",
+    "generated": "Imagem gerada com sucesso",
+    "downloaded": "Imagem baixada",
+    "noOutput": "O provedor não retornou nenhuma imagem. Tente novamente.",
+    "noCredit": "Créditos insuficientes. Por favor, reabasteça para continuar criando.",
+    "promptRequired": "Por favor, insira um prompt antes de gerar.",
+    "modelError": "O provedor ou modelo não está configurado corretamente.",
+    "reference": "Por favor, carregue imagens de referência antes de gerar.",
+    "downloadError": "Não foi possível baixar a imagem",
+    "statusError": "Não foi possível verificar o progresso. Tente novamente.",
+    "submitError": "Por favor, tente novamente mais tarde."
+  },
+  "facts": {
+    "exampleTitle": "Exemplo",
+    "inputLabel": "Entrada",
+    "outputLabel": "Saída",
+    "input": "Texto para imagem. Prompt: “Faça um buquê de flores embrulhado onde cada flor é o rosto da mesma pessoa.Os rostos olham para a câmera contra um fundo rosa suave.”",
+    "outputCaption": "Uma execução de texto para imagem retorna uma nova imagem para download para o seu prompt. Ela não substitui este arquivo de modelo. Para criar este meme a partir de uma foto, abra o modelo.",
+    "outputAlt": "Buquê de flores ainda, com um rosto em cada flor",
+    "templateLink": "Bouquet de flores com rostos modelo",
+    "scopeTitle": "O que esta página suporta",
+    "scope": [
+      "Texto para imagem, ou imagem para imagem com uma foto de referência.",
+      "O modelo habilitado é GPT Image. O formulário lista apenas os modelos que estão configurados.",
+      "Cada foto de referência nesta página pode ter até 5 MB."
+    ],
+    "priceTitle": "Créditos e limites",
+    "price": [
+      "Faça login antes de gerar.",
+      "Texto para imagem custa 2 créditos. Imagem para imagem custa 4 créditos.",
+      "Se o seu saldo estiver abaixo do custo, a geração não começa.",
+      "Uma tarefa com falha ou cancelada retorna os créditos que usou.",
+      "Os pacotes de crédito únicos não se renovam automaticamente. As assinaturas são opcionais."
+    ],
+    "pricingLink": "Preços"
+  }
+}

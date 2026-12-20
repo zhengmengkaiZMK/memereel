@@ -1,0 +1,31 @@
+{
+  "fields": {
+    "order_no": "Ordine n.",
+    "user": "Utente",
+    "amount": "Importo",
+    "product_name": "Nome del prodotto",
+    "price": "Prezzo",
+    "paid_amount": "Importo pagato",
+    "discount_amount": "Importo di sconto",
+    "description": "Descrizione",
+    "type": "Tipo",
+    "provider": "Fornitore",
+    "created_at": "Creato a",
+    "status": "Stato",
+    "action": "Azione",
+    "actions": {
+      "view_invoice": "Visualizza la fattura"
+    },
+    "paid": "Pagato"
+  },
+  "list": {
+    "title": "Pagamenti",
+    "description": "Visualizza i tuoi pagamenti",
+    "tabs": {
+      "all": "Tutti",
+      "one-time": "Una volta",
+      "subscription": "Abbonamento",
+      "renew": "Rinnova"
+    }
+  }
+}

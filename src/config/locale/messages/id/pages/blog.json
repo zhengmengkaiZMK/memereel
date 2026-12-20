@@ -1,0 +1,29 @@
+{
+  "metadata": {
+    "title": "The MemeReel Journal",
+    "description": "Catatan praktis tentang merencanakan adegan pendek, mempersiapkan foto, dan bekerja dengan media AI."
+  },
+  "page": {
+    "title": "The MemeReel Journal",
+    "sections": {
+      "blog": {
+        "id": "blog",
+        "title": "The MemeReel Journal",
+        "description": "Catatan praktis tentang merencanakan adegan pendek, mempersiapkan foto, dan bekerja dengan media AI."
+      }
+    }
+  },
+  "messages": {
+    "all": "Semua",
+    "no_content": "Tidak ada isi",
+    "crumb": "Blog",
+    "toc": "Tabel Isi",
+    "by": "Oleh",
+    "published": "Dipublikasikan",
+    "updated": "Diperbarui",
+    "related": "Sumber daya terkait",
+    "guides": "Panduan Cara-Cara",
+    "pricing": "Harga",
+    "editors": "Tim editorial"
+  }
+}

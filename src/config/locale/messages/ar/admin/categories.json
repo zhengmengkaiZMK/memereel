@@ -1,0 +1,52 @@
+{
+  "fields": {
+    "slug": ".. الحلزون",
+    "title": "العنوان",
+    "description": "وصف المشروع",
+    "status": "الحالة",
+    "created_at": "أنشئ في",
+    "updated_at": "مستكملة في"
+  },
+  "list": {
+    "title": "الفئات",
+    "crumbs": {
+      "admin": "الإدارية",
+      "categories": "الفئات"
+    },
+    "buttons": {
+      "add": "إضافة فئة",
+      "edit": "تعديل الفئة",
+      "view": "الفئة",
+      "delete": "تحذف الفئة"
+    },
+    "tabs": {
+      "all": "جميع الوظائف",
+      "published": "منشورة",
+      "pending": "معلقة",
+      "draft": "مشروع",
+      "archived": "المحفوظات"
+    }
+  },
+  "add": {
+    "title": "إضافة فئة",
+    "crumbs": {
+      "admin": "الإدارية",
+      "categories": "الفئات",
+      "add": "إضافة فئة"
+    },
+    "buttons": {
+      "submit": "إضافة فئة"
+    }
+  },
+  "edit": {
+    "title": "تعديل الفئة",
+    "crumbs": {
+      "admin": "الإدارية",
+      "categories": "الفئات",
+      "edit": "تعديل الفئة"
+    },
+    "buttons": {
+      "submit": "تعديل الفئة"
+    }
+  }
+}

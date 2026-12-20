@@ -1,0 +1,76 @@
+{
+  "homeEditorial": {
+    "title": "Situs web resmi Editor's Picks",
+    "description": "Pilih template video untuk ditampilkan pada halaman utama. Mereka muncul dalam urutan yang Anda tandai. Hapus semua pemilihan untuk menyembunyikan bagian.",
+    "templates": "Template yang direkomendasikan"
+  },
+  "homeHero": {
+    "title": "Situs web resmi Carousel",
+    "description": "Pilih tiga video untuk karusel halaman utama. Hanya klip asli dengan setidaknya 720 piksel di sisi yang lebih pendek yang terdaftar. Untuk mengubah urutan pemutaran, hapus pemilihan dan periksa mereka lagi dalam urutan.",
+    "templates": "Video Carousel",
+    "invalidSelection": "Pilih tepatnya tiga video HD untuk menyimpan karusel."
+  },
+  "groups": {
+    "email_auth": "Otentikasi Surel",
+    "google_auth": "Google Authenticator",
+    "github_auth": "Github Otoritas",
+    "basic_payment": "Pembayaran Dasar",
+    "pricing": "Paket kredit sekali pakai",
+    "subscription_pricing": "Harga langganan",
+    "credit_topups": "Kredit top-up",
+    "stripe": "Stripe",
+    "creem": "Creem",
+    "paypal": "Paypal",
+    "resend": "Kirim Ulang",
+    "r2": "Cloudflare R2",
+    "s3": "AWS S3",
+    "openrouter": "OpenRouter",
+    "replicate": "Replikasi",
+    "fal": "Fall",
+    "google_analytics": "Google Analytics",
+    "clarity": "Kejelasan",
+    "plausible": "Mungkin",
+    "openpanel": "OpenPanel",
+    "vercel_analytics": "Analisis Vercel",
+    "adsense": "Adsense",
+    "affonso": "Affonso",
+    "promotekit": "PromoteKit",
+    "tawk": "Tawk",
+    "crisp": "Terang",
+    "credit": "Kredit",
+    "appinfo": "Informasi Aplikasi",
+    "user_role": "Peran Pengguna",
+    "top_banner": "Banner Atas"
+  },
+  "pricingDescriptions": {
+    "packs": "Tetapkan jumlah checkout dalam sen dan jumlah kredit untuk setiap paket. Harga yang ditampilkan mengikuti jumlah checkout.",
+    "subscriptions": "Tetapkan jumlah dan kredit untuk setiap langganan bulanan dan tahunan. Biarkan medan kosong untuk menggunakan default tertanam.",
+    "topups": "Tetapkan kredit yang diberikan per dolar AS untuk pengisian ulang langganan."
+  },
+  "edit": {
+    "title": "Pengaturan",
+    "saved": "Pengaturan disimpan",
+    "crumbs": {
+      "admin": "Admin",
+      "settings": "Pengaturan"
+    },
+    "tabs": {
+      "general": "Umum",
+      "auth": "Autentikasi",
+      "payment": "Pembayaran",
+      "credit": "Kredit",
+      "email": "Email",
+      "storage": "Penyimpanan",
+      "ai": "Bisnis",
+      "multi_video_ai": "Bisnis AI Multi-Video",
+      "ai_providers": "Penyedia Model",
+      "analytics": "Analisis",
+      "ads": "Ad",
+      "affiliate": "Afiliasi",
+      "customer_service": "Layanan pelanggan"
+    },
+    "buttons": {
+      "submit": "Simpan"
+    }
+  }
+}

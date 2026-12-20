@@ -3,7 +3,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 import { getThemePage } from '@/core/theme';
 import { envConfigs } from '@/config';
-import { isIndexableBlogArticle } from '@/shared/lib/indexable-pages';
+import { indexableLocales, isIndexableBlogArticle } from '@/shared/lib/indexable-pages';
 import { getLanguageAlternates, localizedSiteUrl } from '@/shared/lib/seo';
 import { getPost } from '@/shared/models/post';
 import { DynamicPage } from '@/shared/types/blocks/landing';
@@ -26,7 +26,7 @@ export async function generateMetadata({
     notFound();
   }
 
-  const indexable = !post.fromCms && isIndexableBlogArticle(slug);
+  const indexable = !post.fromCms && isIndexableBlogArticle(slug) && indexableLocales(path).includes(locale);
   const ogImage = new URL(post.image || envConfigs.app_preview_image, envConfigs.app_url).href;
   const isoDate = post.published_at || undefined;
 
@@ -47,7 +47,7 @@ export async function generateMetadata({
       publishedTime: isoDate,
       authors: post.author_name ? [post.author_name] : undefined,
       images: ogImage ? [{ url: ogImage }] : undefined,
-      locale: locale === 'zh' ? 'zh_CN' : 'en_US',
+      locale: locale === 'zh' ? 'zh_CN' : locale === 'en' ? 'en_US' : locale,
     },
     twitter: {
       card: ogImage ? ('summary_large_image' as const) : ('summary' as const),
@@ -100,7 +100,7 @@ export default async function BlogDetailPage({
       url: envConfigs.app_url,
     },
     mainEntityOfPage: { '@type': 'WebPage', '@id': postUrl },
-    inLanguage: locale === 'zh' ? 'zh-CN' : 'en',
+    inLanguage: locale === 'zh' ? 'zh-CN' : locale,
   };
 
   // build page sections

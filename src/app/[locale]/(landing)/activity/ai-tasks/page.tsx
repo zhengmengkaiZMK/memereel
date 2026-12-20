@@ -97,7 +97,7 @@ function mediaUrls(value: unknown, type: 'image' | 'video', depth = 0): string[]
 
 /** The "result" cell body, shared by the desktop table column and the mobile
  *  card list so both surfaces always render the same thing. */
-function TaskResultMedia({ item }: { item: AITask }) {
+function TaskResultMedia({ item, t }: { item: AITask; t: (key: string) => string }) {
   const parsedInfo = parseTaskData(item.taskInfo);
   if (item.mediaType === 'image' || item.mediaType === 'video') {
     const primary = mediaUrls(parsedInfo, item.mediaType);
@@ -118,7 +118,7 @@ function TaskResultMedia({ item }: { item: AITask }) {
     if (taskInfo.errorMessage) {
       return (
         <div className="text-sm text-red-500">
-          Failed: {taskInfo.errorMessage}
+          {t('list.status.failed')}: {taskInfo.errorMessage}
         </div>
       );
     } else if (taskInfo.songs && taskInfo.songs.length > 0) {
@@ -151,10 +151,10 @@ function TaskCard({ item, t }: { item: AITask; t: (key: string) => string }) {
   const generating = GENERATING_STATUSES.includes(item.status as AITaskStatus);
   return (
     <div className="bg-card rounded-xl border p-4">
-      <TaskResultMedia item={item} />
+      <TaskResultMedia item={item} t={t} />
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <StatusBadge status={item.status} t={t} />
-        <span className="text-muted-foreground text-xs">{item.mediaType}</span>
+        <span className="text-muted-foreground text-xs">{t(`list.tabs.${item.mediaType}`)}</span>
         <span className="text-muted-foreground text-xs">·</span>
         <span className="text-muted-foreground text-xs">
           {item.costCredits} {t('fields.cost_credits')}
@@ -221,14 +221,14 @@ export default async function AiTasksPage({
         name: 'result',
         title: t('fields.result'),
         className: 'min-w-[240px]',
-        callback: (item: AITask) => <TaskResultMedia item={item} />,
+        callback: (item: AITask) => <TaskResultMedia item={item} t={t} />,
       },
       {
         name: 'status',
         title: t('fields.status'),
         callback: (item: AITask) => <StatusBadge status={item.status} t={t} />,
       },
-      { name: 'mediaType', title: t('fields.media_type'), type: 'label' },
+      { name: 'mediaType', title: t('fields.media_type'), callback: (item: AITask) => t(`list.tabs.${item.mediaType}`) },
       // provider / model deliberately omitted: users only need to know what was
       // generated and what it cost, not which upstream engine served the job
       { name: 'costCredits', title: t('fields.cost_credits'), type: 'label' },

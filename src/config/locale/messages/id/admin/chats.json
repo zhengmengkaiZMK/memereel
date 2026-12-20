@@ -1,0 +1,29 @@
+{
+  "fields": {
+    "title": "Judul",
+    "user": "Pengguna",
+    "status": "Status",
+    "model": "Model",
+    "provider": "Penyedia",
+    "created_at": "Diciptakan Pada",
+    "action": "Aksi"
+  },
+  "list": {
+    "title": "Percakapan AI",
+    "crumbs": {
+      "admin": "Admin",
+      "chats": "Percakapan AI"
+    },
+    "tabs": {
+      "all": "Semua",
+      "pending": "Tertunda",
+      "completed": "Selesai",
+      "failed": "Gagal"
+    },
+    "buttons": {
+      "view": "Lihat Percakapan",
+      "new": "Percakapan Baru"
+    },
+    "empty_message": "Tidak ada obrolan yang ditemukan"
+  }
+}

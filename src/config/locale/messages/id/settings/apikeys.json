@@ -1,0 +1,47 @@
+{
+  "fields": {
+    "title": "Judul",
+    "key": "Key",
+    "created_at": "Diciptakan Pada",
+    "action": "Aksi"
+  },
+  "list": {
+    "title": "Kunci API",
+    "empty_message": "Tidak ada Kunci API",
+    "buttons": {
+      "add": "Buat Kunci API",
+      "edit": "Edit",
+      "delete": "Hapus"
+    }
+  },
+  "add": {
+    "title": "Buat Kunci API",
+    "crumbs": {
+      "apikeys": "Kunci API",
+      "add": "Buat Kunci API"
+    },
+    "buttons": {
+      "submit": "Buat"
+    }
+  },
+  "edit": {
+    "title": "Sunting Kunci API",
+    "crumbs": {
+      "apikeys": "Kunci API",
+      "edit": "Sunting Kunci API"
+    },
+    "buttons": {
+      "submit": "Update"
+    }
+  },
+  "delete": {
+    "title": "Hapus Kunci API",
+    "crumbs": {
+      "apikeys": "Kunci API",
+      "delete": "Hapus Kunci API"
+    },
+    "buttons": {
+      "submit": "Konfirmasi Penghapusan"
+    }
+  }
+}

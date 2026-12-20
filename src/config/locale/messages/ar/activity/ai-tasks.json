@@ -1,0 +1,38 @@
+{
+  "fields": {
+    "title": "العنوان",
+    "media_type": "نوع الوسيلة",
+    "provider": "مقدّم الخدمة",
+    "model": "النموذج",
+    "prompt": "فورا",
+    "options": "الخيارات",
+    "status": "الحالة",
+    "result": "النتيجة",
+    "cost_credits": "النقاط المستخدمة",
+    "created_at": "أنشئ في",
+    "action": "إجراءات"
+  },
+  "list": {
+    "title": "سجل الإنشاء",
+    "tabs": {
+      "all": "جميع الوظائف",
+      "music": "الموسيقى",
+      "image": "الصورة",
+      "video": "فيديو",
+      "audio": "الصوت",
+      "text": "النص"
+    },
+    "buttons": {
+      "view": "عرض المهمة",
+      "refresh": "تحديث المهمة"
+    },
+    "status": {
+      "generating": "توليد",
+      "completed": "أنجزت",
+      "failed": "فشلت",
+      "canceled": "الملغاة"
+    },
+    "auto_refresh": "تجديد مهام توليد الوظائف تلقائيا",
+    "empty_message": "لم توجد مهام"
+  }
+}

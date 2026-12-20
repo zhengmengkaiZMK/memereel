@@ -53,11 +53,11 @@ export function PaymentProviders({
 
   const handlePayment = async ({ provider }: { provider: string }) => {
     if (!provider) {
-      toast.error('please select payment method');
+      toast.error(t('choose_payment_method'));
       return;
     }
     if (!pricingItem) {
-      toast.error('please select a pricing item');
+      toast.error(t('select_plan'));
       return;
     }
 
@@ -118,12 +118,13 @@ export function PaymentProviders({
       {providers.map((provider) => (
         <Button
           key={provider.name}
+          translate="no"
           variant="outline"
           className={cn('w-full gap-2')}
           disabled={loading}
           onClick={() => {
             if (!provider.onClick || !provider.name) {
-              toast.error('invalid payment method');
+              toast.error(t('invalid'));
               return;
             }
 

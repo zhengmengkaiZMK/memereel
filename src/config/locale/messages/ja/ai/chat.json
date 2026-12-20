@@ -1,0 +1,121 @@
+{
+  "sidebar": {
+    "header": {
+      "brand": {
+        "title": "どんなチャットでも送信",
+        "logo": {
+          "src": "/logo.svg",
+          "alt": "どんなチャットでも送信"
+        },
+        "url": "/chat"
+      },
+      "show_trigger": false
+    },
+    "buttons": [
+      {
+        "title": "新しいチャット",
+        "icon": "Plus",
+        "url": "/chat",
+        "variant": "outline"
+      }
+    ],
+    "main_navs": [
+      {
+        "items": [
+          {
+            "title": "歴史",
+            "icon": "History",
+            "url": "/chat/history"
+          }
+        ]
+      }
+    ],
+    "bottom_nav": {
+      "items": []
+    },
+    "user": {
+      "nav": {
+        "items": [
+          {
+            "title": "プロファイル",
+            "url": "/settings/profile",
+            "icon": "User",
+            "target": "_blank"
+          }
+        ]
+      },
+      "show_email": false,
+      "show_signout": true,
+      "signout_callback": "/chat",
+      "signin_callback": "/chat"
+    },
+    "footer": {
+      "nav": {
+        "items": [
+          {
+            "title": "ホーム",
+            "url": "/",
+            "icon": "Home",
+            "target": "_blank"
+          },
+          {
+            "title": "GitHub",
+            "url": "https://github.com/your-app-name",
+            "icon": "Github",
+            "target": "_blank"
+          },
+          {
+            "title": "Twitter",
+            "url": "https://twitter.com/your-app-name",
+            "icon": "RiTwitterXFill",
+            "target": "_blank"
+          },
+          {
+            "title": "Discord",
+            "url": "https://discord.gg/your-app-name",
+            "icon": "RiDiscordFill",
+            "target": "_blank"
+          },
+          {
+            "title": "メール",
+            "url": "mailto:support@your-domain.com",
+            "icon": "Mail",
+            "target": "_blank"
+          }
+        ]
+      },
+      "show_theme": true,
+      "show_locale": false
+    },
+    "variant": "sidebar"
+  },
+  "library": {
+    "title": "図書館",
+    "icon": "History",
+    "url": "/chat/history",
+    "more": "もっと",
+    "actions": {
+      "edit_title": "タイトルを編集",
+      "share": "共有",
+      "delete": "削除"
+    }
+  },
+  "generator": {
+    "title": "今日は何をお願いしますか。",
+    "input_placeholder": "何でも聞いてくれ"
+  },
+  "history": {
+    "title": "チャット履歴",
+    "description": "過去の会話を見直して 再会して",
+    "empty": "まだ会話はない",
+    "error": "会話を読み込めませんでした。",
+    "retry": "もう一度",
+    "signin": "チャット履歴を見るにはログインしてください。",
+    "summary": "ショー {from}-{to} の {total}",
+    "perPage": "ページ当たり",
+    "prev": "前の",
+    "next": "次の",
+    "open": "チャットを開く",
+    "untitled": "タイトルなしの会話"
+  }
+}

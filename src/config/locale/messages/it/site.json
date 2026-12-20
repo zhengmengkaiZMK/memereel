@@ -1,0 +1,74 @@
+{
+  "imageGenerator": "Generatore di immagini",
+  "videoGenerator": "Generatore di video",
+  "navigation": "Menu di navigazione principale",
+  "video": "Video Studio 2016",
+  "image": "Immagine Studio",
+  "pricing": "Prezzi",
+  "blog": "Blog",
+  "activity": "Cronologia",
+  "account": "Conto",
+  "resources": "Risorse",
+  "docs": "Guida",
+  "reference": "Studio di riferimento",
+  "privacy": "Politica sulla privacy",
+  "terms": "Termini di servizio",
+  "footer": {
+    "tools": "Strumenti di creazione",
+    "latestTemplates": "Gli ultimi modelli",
+    "support": "Supporto",
+    "help": "Domande su MemeReel? Inviaci un'email in qualsiasi momento.",
+    "legal": "Legale"
+  },
+  "home": {
+    "title": "Generatore di video meme con IA | MemeReel",
+    "headline": "Trasforma una foto in",
+    "accent": "un video meme con l’IA",
+    "description": "Scegli un modello, carica una foto e genera il tuo video meme. Le impostazioni della scena sono già pronte. Scarica il risultato quando vuoi.",
+    "cta": "Crea ora",
+    "secondary": "Sfoglia i modelli",
+    "metadata": {
+      "title": "Generatore di video meme con IA | MemeReel",
+      "description": "Scegli un modello, carica una foto e genera il tuo video meme. Le impostazioni della scena sono già pronte. Scarica il risultato quando vuoi."
+    }
+  },
+  "subscriptions": {
+    "title": "Abbonamenti a MemeReel",
+    "description": "Confronta le indennità di credito ricorrenti per video e immagini AI."
+  },
+  "referenceStudio": {
+    "title": "Video Studio | Il Giardino delle Idee",
+    "description": "Utilizza il movimento in una clip configurata come guida per un video con il tuo soggetto."
+  },
+  "trends": "Scelti per te",
+  "templates": "Tutti i modelli",
+  "influencer": "AI Influencer - 2",
+  "menu": "Apri il menu",
+  "signInHistory": "Accedi per vedere la cronologia delle tue generazioni.",
+  "klingCost": "Con Kling v4, 5 secondi costano {standard} crediti a 720p o {hd} a 1080p. ",
+  "sampleFrame": "{title} (frame at {time} (vedi esempio video)",
+  "samplePhoto": "Foto {slot}: {title}",
+  "notFound": "Pagina non trovata -",
+  "backHome": "Torna a Home",
+  "accessDenied": "Accesso negato",
+  "share": {
+    "cp": "Copia",
+    "sms": "Messaggi",
+    "more": "Condividere",
+    "send": "Invia ad un amico",
+    "manual": "Tieni premuto il link per copiarlo.",
+    "copied": "Il link è stato copiato!",
+    "enabled": "La condivisione è attivata.",
+    "disabled": "La pagina pubblica è ora non disponibile.",
+    "stop": "Disattivare il link pubblico",
+    "restart": "Riattivare il link pubblico",
+    "mine": "Crea il mio proprio",
+    "save": "Apri questa pagina in Safari o Chrome oppure tieni premuto il video per salvarlo.",
+    "unavailable": "Questo video non è più disponibile.",
+    "create": "Crea il tuo meme video",
+    "title": "Ho fatto un video divertente",
+    "named": "Ho fatto un divertimento {name} video",
+    "lead": "Ho fatto questo video su MemeReel con la mia foto, è stato davvero divertente — guardalo, poi fai il tuo e invialo ad un amico.",
+    "copy": "Guardalo, poi creane uno tuo con la tua foto"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "fields": {
+    "title": "Titre",
+    "user": "Utilisateur",
+    "status": "Statut",
+    "model": "Modèle",
+    "provider": "Fournisseur",
+    "created_at": "Créé à",
+    "action": "Action"
+  },
+  "list": {
+    "title": "AI Chats",
+    "crumbs": {
+      "admin": "Admin",
+      "chats": "AI Chats"
+    },
+    "tabs": {
+      "all": "Toutes",
+      "pending": "En attente",
+      "completed": "Achevée",
+      "failed": "Échoué"
+    },
+    "buttons": {
+      "view": "Voir le chat",
+      "new": "Nouveau chat"
+    },
+    "empty_message": "Aucun chat trouvé"
+  }
+}

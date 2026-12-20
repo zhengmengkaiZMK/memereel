@@ -17,6 +17,13 @@
     "all": "All",
     "no_content": "No Content",
     "crumb": "Blog",
-    "toc": "Table of Contents"
+    "toc": "Table of Contents",
+    "by": "By",
+    "published": "Published",
+    "updated": "Updated",
+    "related": "Related resources",
+    "guides": "How-to guides",
+    "pricing": "Pricing",
+    "editors": "Editorial team"
   }
 }

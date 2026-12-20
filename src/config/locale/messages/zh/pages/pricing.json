@@ -283,6 +283,8 @@
     "current_plan": "当前方案",
     "processing": "处理中",
     "discount": "{percent}% OFF",
-    "credits_badge": "{count, number} 积分"
+    "credits_badge": "{count, number} 积分",
+    "checkout_failed": "支付失败，请重试。",
+    "currency": "货币"
   }
 }

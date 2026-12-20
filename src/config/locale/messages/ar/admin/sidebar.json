@@ -1,0 +1,145 @@
+{
+  "header": {
+    "brand": {
+      "title": "MemeReel",
+      "logo": {
+        "src": "/logo.svg",
+        "alt": "MemeReel"
+      },
+      "url": "/admin"
+    },
+    "show_trigger": false
+  },
+  "main_navs": [
+    {
+      "items": [
+        {
+          "title": "ألف - لمحة عامة",
+          "url": "/admin",
+          "icon": "LayoutDashboard"
+        }
+      ]
+    },
+    {
+      "title": "الاستديو والمحتوى",
+      "items": [
+        {
+          "title": "مهام الذكاء الاصطناعي",
+          "url": "/admin/ai-tasks",
+          "icon": "Brain"
+        },
+        {
+          "title": "إحصاءات المشاركة",
+          "url": "/admin/shares",
+          "icon": "Share2"
+        },
+        {
+          "title": "اتصالات الذكاء الاصطناعي",
+          "url": "/admin/chats",
+          "icon": "MessageCircle"
+        },
+        {
+          "title": "الوظائف",
+          "url": "/admin/posts",
+          "icon": "FileText"
+        },
+        {
+          "title": "الفئات",
+          "url": "/admin/categories",
+          "icon": "Folder"
+        }
+      ]
+    },
+    {
+      "title": "المدفوعات والائتمانات",
+      "items": [
+        {
+          "title": "المدفوعات",
+          "url": "/admin/payments",
+          "icon": "DollarSign"
+        },
+        {
+          "title": "الاشتراكات",
+          "url": "/admin/subscriptions",
+          "icon": "CreditCard"
+        },
+        {
+          "title": "الأرصدة الدائنة",
+          "url": "/admin/credits",
+          "icon": "Coins"
+        }
+      ]
+    },
+    {
+      "title": "المستعملون والتصاريح",
+      "items": [
+        {
+          "title": "المستعملون",
+          "url": "/admin/users",
+          "icon": "User"
+        },
+        {
+          "title": "الأدوار",
+          "url": "/admin/roles",
+          "icon": "Users"
+        },
+        {
+          "title": "الإذن",
+          "url": "/admin/permissions",
+          "icon": "ShieldCheck"
+        }
+      ]
+    },
+    {
+      "title": "النظام",
+      "items": [
+        {
+          "title": "الإعدادات",
+          "url": "/admin/settings/general",
+          "icon": "Settings"
+        },
+        {
+          "title": "مفاتيح API",
+          "url": "/admin/apikeys",
+          "icon": "Key"
+        }
+      ]
+    }
+  ],
+  "user": {
+    "nav": {
+      "items": [
+        {
+          "title": "موجز",
+          "url": "/settings/profile",
+          "icon": "User",
+          "target": "_blank"
+        }
+      ]
+    },
+    "show_email": false,
+    "show_signout": true,
+    "signout_callback": "/"
+  },
+  "footer": {
+    "nav": {
+      "items": [
+        {
+          "title": "عرض الموقع",
+          "url": "/",
+          "icon": "ExternalLink",
+          "target": "_blank"
+        }
+      ]
+    }
+  },
+  "variant": "sidebar",
+  "workspace": {
+    "overview": "ألف - لمحة عامة",
+    "admin": "دال - الإدارة",
+    "description": "إدارة الأجيال، والمحتوى، والمدفوعات، والوصول من مساحة عمل واحدة.",
+    "site": "عرض الموقع",
+    "sections": "في هذه الصفحة",
+    "empty": "لا يوجد لأدوارك أقسام إدارية إضافية."
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "fields": {
+    "transaction_no": "No de transaction",
+    "user": "Utilisateur",
+    "amount": "Montant",
+    "remaining": "Restants",
+    "type": "Type",
+    "scene": "Scène",
+    "description": "Description",
+    "created_at": "Créé à",
+    "expires_at": "Expire à",
+    "metadata": "Métadonnées",
+    "action": "Action"
+  },
+  "list": {
+    "title": "Crédits",
+    "crumbs": {
+      "admin": "Admin",
+      "credits": "Crédits"
+    },
+    "tabs": {
+      "all": "Toutes",
+      "grant": "Grant",
+      "consume": "Consommation"
+    }
+  }
+}

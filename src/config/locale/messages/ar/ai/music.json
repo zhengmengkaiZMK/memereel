@@ -1,0 +1,46 @@
+{
+  "metadata": {
+    "title": "استوديو الموسيقى بالذكاء الاصطناعي | MemeReel",
+    "description": "إنشاء مسار صوت من وصف مكتوب باستخدام نموذج مكون."
+  },
+  "page": {
+    "title": "استوديو الموسيقى بالذكاء الاصطناعي",
+    "description": "إنشاء مسار صوت من وصف مكتوب باستخدام نموذج مكون."
+  },
+  "generator": {
+    "title": "مولد موسيقى",
+    "prompt": "فورا",
+    "prompt_placeholder": "قصة حب بين روميو و جولييت",
+    "generate": "توليد الموسيقى",
+    "loading": "أنا أحمل...",
+    "generating": "توليد...",
+    "sign_in_to_generate": "تسجيل الدخول لتوليد الموسيقى",
+    "credits_cost": "{credits} تكلفة الأرصدة الدائنة",
+    "credits_remaining": "{credits} الأرصدة الدائنة المتبقية",
+    "buy_credits": "شراء ائتمان",
+    "generation_progress": "منظمة التقدم في الجيل",
+    "time_cost": "قد يستغرق هذا دقيقتين أو ثلاث دقائق",
+    "generated_song": "أغنية مولدة",
+    "ready_to_play": "جاهز لللعب",
+    "audio_generating": "توليد الصوت...",
+    "generating_song": "توليد الأغنية...",
+    "waiting_generation": "أرجوك انتظر بينما نصنع لوحتك",
+    "no_song_generated": "لم يتم توليد أغنية",
+    "downloading": "تنزيل...",
+    "download_success": "تم التحميل بنجاح",
+    "download_failed": "فشل في تنزيل الصوت",
+    "form": {
+      "custom_mode": "الوضع العادي",
+      "title": "العنوان",
+      "title_placeholder": "صوت الصمت",
+      "style": "أسلوب الموسيقى",
+      "style_placeholder": "موسيقى إلكترونية، موسيقى موسيقية، موسيقى موسيقية",
+      "instrumental": "الوسائل",
+      "prompt": "فورا",
+      "prompt_placeholder": "أغنية شعبية عن الحب",
+      "model": "النموذج",
+      "lyrics": "كلمات",
+      "lyrics_placeholder": "اكتب كلمات أغانيك الخاصة، سطران (8 أسطر) لأفضل النتائج"
+    }
+  }
+}

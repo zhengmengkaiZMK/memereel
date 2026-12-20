@@ -1,0 +1,53 @@
+{
+  "fields": {
+    "order_no": "رقم الطلب",
+    "user": "المستعمل",
+    "amount": "المبلغ",
+    "product": "الناتج",
+    "description": "وصف المشروع",
+    "type": "النوع",
+    "provider": "مقدّم الخدمة",
+    "created_at": "أنشئ في",
+    "status": "الحالة",
+    "action": "إجراءات"
+  },
+  "list": {
+    "title": "المدفوعات",
+    "crumbs": {
+      "admin": "الإدارية",
+      "payments": "المدفوعات"
+    },
+    "tabs": {
+      "all": "جميع الوظائف",
+      "subscription": "الاشتراك",
+      "one-time": "لمرة واحدة"
+    },
+    "filters": {
+      "status": {
+        "title": "الحالة",
+        "options": {
+          "all": "جميع الوظائف",
+          "paid": "مدفوعة",
+          "created": "أنشئت",
+          "failed": "فشلت"
+        }
+      },
+      "provider": {
+        "title": "مقدّم الخدمة",
+        "options": {
+          "all": "جميع الوظائف",
+          "stripe": "ستريب",
+          "creem": "كريم",
+          "lemonsqueezy": "ليمونسكيزي",
+          "paypal": "باي بال"
+        }
+      }
+    },
+    "search": {
+      "order_no": {
+        "title": "رقم الطلب",
+        "placeholder": "رقم الطلب"
+      }
+    }
+  }
+}

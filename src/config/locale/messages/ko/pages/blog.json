@@ -1,0 +1,29 @@
+{
+  "metadata": {
+    "title": "MemeReel 저널 | MemeReel",
+    "description": "짧은 장면을 계획하고 사진을 준비하며 AI 미디어로 작업하는 방법에 대한 실용적인 노트."
+  },
+  "page": {
+    "title": "MemeReel 저널",
+    "sections": {
+      "blog": {
+        "id": "blog",
+        "title": "MemeReel 저널",
+        "description": "짧은 장면을 계획하고 사진을 준비하며 AI 미디어로 작업하는 방법에 대한 실용적인 노트."
+      }
+    }
+  },
+  "messages": {
+    "all": "모두",
+    "no_content": "내용 없음",
+    "crumb": "블로그",
+    "toc": "목차",
+    "by": "작성자",
+    "published": "게시됨",
+    "updated": "업데이트됨",
+    "related": "관련 리소스",
+    "guides": "참조 가이드",
+    "pricing": "가격",
+    "editors": "편집팀"
+  }
+}

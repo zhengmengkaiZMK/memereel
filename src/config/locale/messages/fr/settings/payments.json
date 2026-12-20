@@ -1,0 +1,31 @@
+{
+  "fields": {
+    "order_no": "No d’ordre",
+    "user": "Utilisateur",
+    "amount": "Montant",
+    "product_name": "Nom du produit",
+    "price": "Prix",
+    "paid_amount": "Montant payé",
+    "discount_amount": "Montant de l’escompte",
+    "description": "Description",
+    "type": "Type",
+    "provider": "Fournisseur",
+    "created_at": "Créé à",
+    "status": "Statut",
+    "action": "Action",
+    "actions": {
+      "view_invoice": "Voir la facture"
+    },
+    "paid": "Payé"
+  },
+  "list": {
+    "title": "Paiements",
+    "description": "Consultez vos paiements",
+    "tabs": {
+      "all": "Toutes",
+      "one-time": "Une fois",
+      "subscription": "Abonnement",
+      "renew": "Renouveler"
+    }
+  }
+}

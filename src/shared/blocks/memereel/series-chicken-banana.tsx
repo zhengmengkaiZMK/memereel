@@ -1,3 +1,5 @@
+import { localizedSiteUrl } from '@/shared/lib/seo';
+import { getSeriesText } from './content/series';
 import { ArrowUpRight, ChevronDown, ChevronRight, ImagePlus } from 'lucide-react';
 
 import { Link } from '@/core/i18n/navigation';
@@ -403,7 +405,7 @@ const copy: Record<'en' | 'zh', SeriesCopy> = {
 
 type SeriesCopyKeys = keyof SeriesCopy;
 
-export function ChickenBananaSeries({
+export async function ChickenBananaSeries({
   locale,
   template,
   headline,
@@ -414,11 +416,12 @@ export function ChickenBananaSeries({
   headline: string;
   summary: string;
 }>) {
+  const { localize, label, site } = await getSeriesText(locale);
   const zh = locale === 'zh';
   const t = <K extends SeriesCopyKeys>(key: K): SeriesCopy[K] =>
-    copy[zh ? 'zh' : 'en'][key];
-  const name = template.name[zh ? 1 : 0];
-  const url = new URL(templatePath(template.id), envConfigs.app_url).href;
+    zh ? copy.zh[key] : localize(copy.en[key]);
+  const name = template.name;
+  const url = localizedSiteUrl(templatePath(template.id), locale);
   const base = new URL(`${BASE}/`, envConfigs.app_url).href;
   const sampleVideo = new URL(
     '/media/templates/chicken-banana.mp4',
@@ -432,6 +435,7 @@ export function ChickenBananaSeries({
 
   const faqSchema = {
     '@type': 'FAQPage',
+    inLanguage: locale,
     '@id': `${url}#faq`,
     mainEntity: t('faq').map(({ q, a }) => ({
       '@type': 'Question',
@@ -489,7 +493,7 @@ export function ChickenBananaSeries({
   };
 
   return (
-    <div className="meme-series">
+    <main className="meme-series">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -507,7 +511,7 @@ export function ChickenBananaSeries({
 
       <article className="meme-wrap meme-series-body">
         <nav className="meme-detail-crumbs" aria-label={name}>
-          <Link href="/templates">Templates</Link>
+          <Link href="/templates">{site('templates')}</Link>
           <ChevronRight size={14} aria-hidden="true" />
           <span aria-current="page">{name}</span>
         </nav>
@@ -562,7 +566,7 @@ export function ChickenBananaSeries({
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={photo.src}
-                      alt={zh ? photo.zh : photo.en}
+                      alt={label([photo.en, photo.zh])}
                       width={180}
                       height={320}
                       loading="lazy"
@@ -571,7 +575,7 @@ export function ChickenBananaSeries({
                     <span>
                       {zh
                         ? `照片 ${photo.slot}：${photo.zh}`
-                        : `Photo ${photo.slot}: ${photo.en}`}
+                        : site('samplePhoto', { slot: photo.slot, title: localize(photo.en) })}
                     </span>
                   </div>
                 ))}
@@ -614,7 +618,7 @@ export function ChickenBananaSeries({
             {BEATS.map((beat) => (
               <li key={beat.time}>
                 <time dateTime={beat.time}>{beat.time}</time>
-                <span>{zh ? beat.zh : beat.en}</span>
+                <span>{label([beat.en, beat.zh])}</span>
               </li>
             ))}
           </ol>
@@ -631,7 +635,7 @@ export function ChickenBananaSeries({
             {TIMELINE.map((item) => (
               <li key={item.date}>
                 <time dateTime={item.date}>{item.date}</time>
-                <span>{zh ? item.zh : item.en}</span>
+                <span>{label([item.en, item.zh])}</span>
               </li>
             ))}
           </ol>
@@ -641,7 +645,7 @@ export function ChickenBananaSeries({
           <p>
             {t('creditsBody')}{' '}
             <Link className="meme-text-link" href="/pricing#credits">
-              Pricing <ArrowUpRight size={15} aria-hidden="true" />
+              {site('pricing')} <ArrowUpRight size={15} aria-hidden="true" />
             </Link>
           </p>
         </section>
@@ -698,6 +702,6 @@ export function ChickenBananaSeries({
           </a>
         </div>
       </article>
-    </div>
+    </main>
   );
 }

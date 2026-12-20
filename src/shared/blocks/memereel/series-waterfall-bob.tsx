@@ -1,3 +1,4 @@
+import { getSeriesText } from './content/series';
 import {
   ArrowUpRight,
   ChevronDown,
@@ -23,8 +24,9 @@ export async function WaterfallBobSeries({
   locale: string;
   template: CatalogTemplate;
 }) {
-  const t = (en: string, zh: string) => (locale === 'zh' ? zh : en);
-  const copy = getTemplateDetail(template.id, locale);
+  const { label, site } = await getSeriesText(locale);
+  const t = (en: string, zh: string) => label([en, zh]);
+  const copy = await getTemplateDetail(template.id, locale);
   const url = localizedSiteUrl(templatePath(template.id), locale);
   const portrait =
     '/media/templates/waterfall-bob-haircut/showcase-photo-1.webp';
@@ -35,10 +37,7 @@ export async function WaterfallBobSeries({
     getFalKlingV4VideoCost(tier, duration, configs);
   const cost =
     configs.fal_kling_v4_enabled === 'true'
-      ? t(
-          `For five seconds on Kling v4, budget ${price('720p')} credits at 720p or ${price('1080p')} at 1080p. `,
-          `以 Kling v4 生成 5 秒为例，720p 需要 ${price('720p')} 积分，1080p 需要 ${price('1080p')} 积分。`
-        )
+      ? site('klingCost', { standard: price('720p'), hd: price('1080p') })
       : t(
           'On December 12, 2026, five seconds on Kling v4 cost 25 credits at 720p or 30 at 1080p. ',
           '按 2026 年 12 月 12 日的费率，Kling v4 生成 5 秒视频，720p 需要 25 积分，1080p 需要 30 积分。'

@@ -46,8 +46,7 @@ export function StarterPackDialog({
   balance: number;
 }) {
   const locale = useLocale();
-  const zh = locale.startsWith('zh');
-  const t = (en: string, cn: string) => (zh ? cn : en);
+  const t = useTranslations('studio');
   const { user, configs, setIsShowSignModal } = useAppContext();
   const [loading, setLoading] = useState(false);
   const [selected, setSelected] = useState<PackId>('popular');
@@ -101,22 +100,19 @@ export function StarterPackDialog({
       });
       const payload = await response.json();
       if (!response.ok || payload.code !== 0 || !payload.data?.checkoutUrl) {
-        throw new Error(payload.message || t('Checkout failed', '创建支付失败'));
+        throw new Error(payload.message || t('checkoutFailed'));
       }
       window.location.assign(payload.data.checkoutUrl);
     } catch (e) {
       toast.error(
-        e instanceof Error ? e.message : t('Checkout failed', '创建支付失败')
+        e instanceof Error ? e.message : t('checkoutFailed')
       );
       setLoading(false);
     }
   }
 
-  const title = t('Not enough credits', '积分不足');
-  const description = t(
-    `This video needs ${costCredits} credits. Your balance is ${balance}. Pick a credit pack — you will return to this page after checkout.`,
-    `本次生成需要 ${costCredits} 积分，当前余额 ${balance}。选择一个积分包，支付后会回到本页继续。`
-  );
+  const title = t('notEnoughCredits');
+  const description = t('thisVideoNeedsCostCreditsCreditsYour', { costCredits, balance });
   const choices = (
     <PackChoices
       packs={packs}
@@ -131,18 +127,17 @@ export function StarterPackDialog({
     <>
       <Button
         className="h-11"
+        translate="no"
+        data-product-id={PACK_PRODUCT_IDS[selected]}
         disabled={loading}
         onClick={() => void buy()}
       >
         {loading
-          ? t('Redirecting to checkout…', '正在前往支付…')
-          : t(
-              `Buy ${packs[selected].name} — ${packs[selected].price}`,
-              `购买 ${packs[selected].name}（${packs[selected].price}）`
-            )}
+          ? t('redirectingToCheckout')
+          : t('buyNamePrice', { name: packs[selected].name, price: packs[selected].price })}
       </Button>
       <Button variant="outline" onClick={() => onOpenChange(false)}>
-        {t('Not now', '稍后再说')}
+        {t('notNow')}
       </Button>
     </>
   );
@@ -171,7 +166,7 @@ export function StarterPackDialog({
         <DrawerFooter className="pt-4">
           {actions}
           <DrawerClose asChild>
-            <span className="sr-only">{t('Close', '关闭')}</span>
+            <span className="sr-only">{t('close')}</span>
           </DrawerClose>
         </DrawerFooter>
       </DrawerContent>
@@ -195,10 +190,10 @@ function PackChoices({
   loading: boolean;
   compact: boolean;
   onSelect: (id: PackId) => void;
-  t: (en: string, cn: string) => string;
+  t: ReturnType<typeof useTranslations<'studio'>>;
 }) {
   return (
-    <div className="space-y-2 px-4 md:px-0" role="radiogroup" aria-label={t('Credit packs', '积分包')}>
+    <div className="space-y-2 px-4 md:px-0" role="radiogroup" aria-label={t('creditPacks')}>
       {(Object.keys(packs) as PackId[]).map((id) => {
         const pack = packs[id];
         const isSelected = selected === id;
@@ -210,7 +205,7 @@ function PackChoices({
             aria-checked={isSelected}
             disabled={loading}
             onClick={() => onSelect(id)}
-            className={`flex w-full items-center justify-between gap-3 rounded-xl border p-4 text-left transition-colors ${
+            className={`flex w-full items-center justify-between gap-3 rounded-xl border p-4 text-start transition-colors ${
               isSelected
                 ? 'border-orange-500 bg-orange-50'
                 : 'border-zinc-200 bg-white hover:border-zinc-300'
@@ -226,7 +221,7 @@ function PackChoices({
                 ) : null}
                 {id === 'popular' && !pack.badge ? (
                   <span className="rounded-full bg-orange-100 px-2 py-0.5 text-xs font-medium text-orange-700">
-                    {t('HD', '高清')}
+                    {t('hd')}
                   </span>
                 ) : null}
               </span>
@@ -237,12 +232,12 @@ function PackChoices({
                     <s className="ml-2 text-base font-medium text-zinc-500">{pack.original}</s>
                   ) : null}
                   <span className="ml-1 text-sm font-normal text-zinc-500">
-                    {t('once', '一次性')}
+                    {t('once')}
                   </span>
                 </span>
               )}
               <span className="mt-1 block text-sm text-zinc-600">
-                {t(`${pack.credits} credits · never expire`, `${pack.credits} 积分 · 永不过期`)}
+                {t('creditsCreditsNeverExpire', { credits: pack.credits })}
               </span>
               <span className="mt-0.5 block text-sm text-zinc-600">{pack.note}</span>
             </span>
@@ -253,7 +248,7 @@ function PackChoices({
                   {pack.original ? (
                     <s className="block text-sm font-medium text-zinc-500">{pack.original}</s>
                   ) : (
-                    <span className="block text-xs text-zinc-500">{t('once', '一次性')}</span>
+                    <span className="block text-xs text-zinc-500">{t('once')}</span>
                   )}
                 </span>
               ) : null}

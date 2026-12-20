@@ -1,0 +1,68 @@
+{
+  "fields": {
+    "slug": "Slug",
+    "title": "Judul",
+    "description": "Deskripsi",
+    "image": "Gambar",
+    "content": "Isi",
+    "categories": "Kategori",
+    "tags": "Tag",
+    "author_name": "Nama Pengarang",
+    "author_role": "Peran Pengarang",
+    "author_image": "Penulis Gambar",
+    "status": "Status",
+    "created_at": "Diciptakan Pada",
+    "updated_at": "Diperbarui Pada",
+    "deleted_at": "Dihapus Pada"
+  },
+  "list": {
+    "title": "Posting",
+    "crumbs": {
+      "admin": "Admin",
+      "posts": "Posting"
+    },
+    "buttons": {
+      "add": "Tambahkan Artikel",
+      "edit": "Sunting Artikel",
+      "view": "Lihat Artikel",
+      "delete": "Hapus Artikel"
+    },
+    "tabs": {
+      "all": "Semua",
+      "published": "Dipublikasikan",
+      "pending": "Tertunda",
+      "draft": "Draf",
+      "archived": "Diarsipkan"
+    }
+  },
+  "add": {
+    "title": "Tambahkan Artikel",
+    "crumbs": {
+      "admin": "Admin",
+      "posts": "Posting",
+      "add": "Tambahkan Artikel"
+    },
+    "buttons": {
+      "submit": "Tambahkan Artikel"
+    }
+  },
+  "edit": {
+    "title": "Sunting Artikel",
+    "crumbs": {
+      "admin": "Admin",
+      "posts": "Posting",
+      "edit": "Sunting Artikel"
+    },
+    "buttons": {
+      "submit": "Sunting Artikel"
+    }
+  },
+  "delete": {
+    "description": "Apakah Anda yakin ingin menghapus artikel ini? Artikel ini akan tersembunyi dari daftar admin dan halaman publik.",
+    "confirm": "Konfirmasi Penghapusan",
+    "cancel": "Batalkan",
+    "success": "Artikel dihapus",
+    "failed": "Gagal menghapus artikel",
+    "not_found": "Tidak ditemukan"
+  }
+}

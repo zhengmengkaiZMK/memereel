@@ -1,0 +1,422 @@
+{
+  "hero": {
+    "select": "보기 {name}",
+    "previous": "이전 영상",
+    "next": "다음 영상",
+    "play": "배경 영상 재생",
+    "pause": "배경 영상 일시 정지",
+    "demoClip": "데모 영상",
+    "trendClip": "추천 클립"
+  },
+  "editorial": {
+    "title": "에디터 추천",
+    "description": "티크톡, X, 기타 소셜 플랫폼에서 최근 즐겨 찾는 멤버들의 영감을 받은 멤버들의 밈 비디오 템플릿을 편집자들이 선택합니다. 템플릿을 선택하고 자신만의 사진을",
+    "all": "모든 픽스 보기"
+  },
+  "steps": {
+    "title": "어떻게 작동하는지",
+    "description": "3단계로 사진에서 짧은 비디오로.",
+    "pick": {
+      "title": "템플릿 선택",
+      "description": "<picks>에디터 추천</picks> 또는 <templates>모든 템플릿</templates>에서 원하는 영상을 선택하면 생성 화면이 열립니다."
+    },
+    "upload": {
+      "title": "귀하의 사진 추가",
+      "description": "자신, 친구, 애완동물의 명확한 사진을 JPG, PNG 또는 WebP로 업로드하십시오. 사진 크기는 10MB 이하이고 최소 300×300 픽셀이어야 합니다. 얼굴이 명확하게 보이고 배경이 깔끔한 일상 사진이 가장 좋습니다.",
+      "details": "비디오 설정은 미리 설정되어 있습니다. 다른 결과가 필요하면 생성기에서 조정할 수 있습니다."
+    },
+    "download": {
+      "title": "생성 및 다운로드",
+      "description": "MemeReel은 버전을 생성, 다운로드하고 공유 할 준비가 완료되면.",
+      "details": "생성하기 전에 크레딧 비용을 확인하십시오. 해상도와 기간에 따라 다릅니다. <pricing>가격</pricing> 자세한 내용은 여기를 참조하십시오."
+    }
+  },
+  "generator": {
+    "title": "밈 비디오 만들기",
+    "description": "템플릿을 선택하고 사진을 업로드한 다음 버전을 생성하세요.",
+    "pick": "비디오 템플릿",
+    "loading": "로드 중...",
+    "featured": "추천 템플릿"
+  },
+  "suggested": {
+    "title": "다음 템플릿 찾기",
+    "description": "영화적인 장면에서 애완동물 동영상에 이르기까지 다른 느낌을 탐험해 보세요.",
+    "all": "모든 템플릿"
+  },
+  "cta": {
+    "title": "오늘 첫 번째 밈 비디오를 만드세",
+    "description": "클립을 선택하고 사진을 추가하여 직접 만드세요.",
+    "action": "생성 시작"
+  },
+  "trends": {
+    "title": "에디터 추천 밈 영상",
+    "description": "최근 TikTok, Instagram, YouTube에서 인기를 끌고 있는 짧은 동영상 템플릿을 편집자가 선택했습니다. 좋아하는 밈을 선택하고 한 번의 단계로 자신만의 버전을 생성하세요.",
+    "picksTitle": "시도할 템플릿",
+    "picksDescription": "템플릿 사용 을 클릭하여 생성을 시작합니다.",
+    "metadata": {
+      "title": "에디터 추천 밈 영상 | MemeReel",
+      "description": "최근 TikTok, Instagram, YouTube에서 인기를 끌고 있는 짧은 동영상 템플릿을 편집자가 선택했습니다. 좋아하는 밈을 선택하고 한 번의 단계로 자신만의 버전을 생성하세요."
+    }
+  },
+  "library": {
+    "title": "밈 영상 템플릿",
+    "description": "밈 비디오 템플릿을 찾아보고, 각 장면을 미리보고, 자신의 사진을 사용하여 밈 비디오를 만들 수 있습니다.",
+    "metadata": {
+      "title": "밈 영상 템플릿 | MemeReel",
+      "description": "밈 비디오 템플릿을 찾아보고, 각 장면을 미리보고, 자신의 사진을 사용하여 밈 비디오를 만들 수 있습니다."
+    }
+  },
+  "influencer": {
+    "title": "AI 인플루언서",
+    "description": "캐릭터 이미지로 시작한 다음 짧은 비디오에 해당 캐릭터를 캐스팅하세",
+    "image": "캐릭터 이미지 생성하기",
+    "video": "캐릭터 비디오 만들기",
+    "metadata": {
+      "title": "AI 인플루언서 | MemeReel",
+      "description": "캐릭터 이미지로 시작한 다음 짧은 비디오에 해당 캐릭터를 캐스팅하세"
+    }
+  },
+  "search": "템플릿 검색",
+  "categoryLabel": "템플릿 범주",
+  "sort": "템플릿 정렬",
+  "sortLatest": "카탈로그 순서",
+  "sortDate": "최근 업로드",
+  "sortPopular": "기록된 소스 뷰에 의해",
+  "results": "템플릿 {count}개",
+  "empty": "검색에 일치하는 템플릿이 없습니다.",
+  "previewName": "미리 보기 {name}",
+  "useTemplate": "템플릿 사용",
+  "useNamedTemplate": "{name} 템플릿 사용",
+  "source": "소스",
+  "views": "소스 보기",
+  "added": "추가됨",
+  "checked": "마지막으로 확인됨",
+  "unavailable": "검증 중",
+  "sampleCard": "데모 · 템플릿 미리보기",
+  "categories": {
+    "all": "모두",
+    "pets": "애완동물",
+    "cinematic": "영화적",
+    "comedy": "코미디",
+    "style": "스타일",
+    "dance": "춤",
+    "holiday": "휴일"
+  },
+  "pricing": {
+    "title": "크레딧 및 구독",
+    "description": "크레딧 팩은 일회성 결제이며 자동 갱신되지 않습니다. 구독은 선택 사항입니다. 요금과 요금제를 비교하세요.",
+    "homeTitle": "요금",
+    "homeBilling": "크레딧 팩은 자동 갱신되지 않습니다. 구독은 선택 사항입니다. <pricing>요금 안내</pricing>에서 확인하세요.",
+    "subsTitle": "구독",
+    "subsDescription": "프로젝트에 대한 월간 또는 연간 크레딧 할당을 선택하십시오.",
+    "once": "일회성 팩",
+    "subscription": "구독",
+    "details": "모든 플랜 및 결제 옵션 보기",
+    "credits": "{count, number} 크레딧",
+    "videoCount": "기본 720p 15초 영상 약 {count}개(개당 {baseline, number}크레딧). 길이에 따라 비용이 늘어납니다. 정확한 비용은 생성 버튼에서 확인하세요.",
+    "clipAccess": "전체 템플릿 라이브러리 사용",
+    "standard": "480p 및 720p 비디오 생성만 가능",
+    "hd": "지원되는 모델에서 MemeReel 워터마크 없이 720p 및 1080p 내보내기",
+    "guideTitle": "비디오 생성 가격",
+    "guideDescription": "영상 길이와 해상도에 따라 비용이 결정됩니다. 참고 영상은 무료이며 실패하거나 취소되면 크레딧이 반환됩니다. 표는 720p 15초({baseline, number}크레딧) 기준입니다. 생성 전 실제 비용을 확인하세요.",
+    "resolution": "해상도",
+    "creditsLabel": "크레딧",
+    "estimate": "일회용 크레딧 팩 비교",
+    "faqTitle": "크레딧 팩 질문",
+    "grantOnce": "{count, number}크레딧 일회성 구매",
+    "grantMonth": "매월 {count, number}크레딧",
+    "grantYear": "매년 {count, number}크레딧",
+    "renderQueue": "표준 렌더링 대기열",
+    "buyMore": "언제든지 더 많은 크레딧을 구매하세요",
+    "usageTitle": "출력 초당 크레딧",
+    "perSecond": "초당 크레딧",
+    "fifteenSecond": "15초 동영상",
+    "packGuide": "가격은 미국 달러 기준입니다. 720p에서 1크레딧은 {seconds}초입니다(초당 {rate}, 15초당 {baseline, number}크레딧). 팩은 만료되지 않습니다. 실패 또는 취소 시 크레딧이 반환됩니다. 미사용 크레딧은 현금 환불이 불가합니다.",
+    "packName": "크레딧 팩",
+    "priceUsd": "가격 (USD)",
+    "estimateColumn": "720p / 15초 동영상",
+    "expiry": "만료일",
+    "failed": "생성 실패",
+    "noExpiry": "만료되지 않음",
+    "creditReturn": "크레딧 반환됨",
+    "listPrice": "목록 가격",
+    "salePrice": "지금"
+  },
+  "items": {
+    "never-let-her-pay": {
+      "name": "계산은 내가 할게",
+      "description": "당신의 날짜가 할 수 있기 전에 법안을 잡기 위해 부조리한 길이로 이동합니다"
+    },
+    "ba-ba-ba-dance": {
+      "name": "Ba Ba Ba 댄스",
+      "description": "도서관 한가운데에서 친구와 함께 바이러스성 바바바 그루브를 즐겨보세요."
+    },
+    "aura-farming": {
+      "name": "Aura Farming 보트 댄스",
+      "description": "경주 드래곤 보트의 앞부분에 서서 농장 심각한 오라."
+    },
+    "gta-6-jet-ski-dog": {
+      "name": "GTA 6 제트스키 강아지",
+      "description": "멋진 소년과 함께 제트 스키를 타고 바이스 시티 해안을 탐험해 보세요."
+    },
+    "santa-nice-list": {
+      "name": "산타의 착한 아이 명단",
+      "description": "산타는 자신의 눈 구체를 확인하고 좋은 목록에 당신을 찾습니다."
+    },
+    "flower-bouquet-with-face": {
+      "name": "얼굴 꽃다발",
+      "description": "꽃이 열리는 순간마다 너의 얼굴이 담긴 부케."
+    },
+    "grandpa-handles-dinner": {
+      "name": "저녁은 할아버지가 맡을게",
+      "description": "POV : 할아버지는 저녁 식사를 담당하고 거대한 물고기를 가져옵니다."
+    },
+    "first-time-fancy-cafe": {
+      "name": "고급 카페에 처음 간 날",
+      "description": "POV : 미니멀리즘 카페에 처음 방문하고 어디에 앉아 알지 못합니다."
+    },
+    "hotel-lobby": {
+      "name": "호텔 로비 듀엣",
+      "description": "두 친구, 하나의 매달린 마이크와 담백한 오렌지 세트."
+    },
+    "365-elevator-trend": {
+      "name": "365 엘리베이터 챌린지",
+      "description": "두 사람, 한 대의 엘리베이터, 그리고 365 소리에 맞춰 준비된 그때와 지금의 순간."
+    },
+    "twilight-baseball-scene": {
+      "name": "트와일라잇 야구 장면",
+      "description": "뱀파이어 사가에서 악몽 폭풍 필드 야구 장면으로 단계."
+    },
+    "sasha-la-catrina": {
+      "name": "Sasha La Catrina 변신",
+      "description": "얼굴을 숨기고 죽은 자의 날 캐트리나 룩을 완전히 드러내세요."
+    },
+    "dance-with-santa": {
+      "name": "산타와 춤추기",
+      "description": "드레스와 나무 앞에 산타와 나란히 춤을."
+    },
+    "bicep-heart": {
+      "name": "팔 근육 하트",
+      "description": "양쪽 양팔을 굽혀서 심장 모양으로 접어"
+    },
+    "gta-6-style": {
+      "name": "GTA 6 스타일",
+      "description": "컨버터블, 스피드보트, 네온 일몰이 있는 GTA 6 트레일러에서 스타가 되세요."
+    },
+    "hand-of-god": {
+      "name": "신의 손",
+      "description": "거대한 금색 손이 하늘에서 떨어져 빛으로 당신을 들어 올립니다."
+    },
+    "tiktok-dance": {
+      "name": "틱톡 댄스",
+      "description": "미러링 된 댄스 스튜디오에서 트렌드 TikTok 루틴을 손톱."
+    },
+    "vossi-bop-dance": {
+      "name": "Vossi Bop 댄스",
+      "description": "일몰에 다리에 학교 유니폼에 Vossi 밥을 수행합니다."
+    },
+    "pimpwalk-entrance": {
+      "name": "Pimpwalk 등장",
+      "description": "백스테이지 문을 통해 가장 극적인 입구를 만들어보세요."
+    },
+    "wassup-in-a-minute": {
+      "name": "Wassup 애니 변신",
+      "description": "현금의 스택을 밖으로 팬 애니메이션 캐릭터로 전환합니다."
+    },
+    "alors-on-danse": {
+      "name": "Alors On Danse 댄스",
+      "description": "누군가 노트북에서 플레이를 누르면 팀원 전원이 춤을 추기 시작합니다."
+    },
+    "bby-wow-dance": {
+      "name": "Bby Wow 파티 댄스",
+      "description": "파티에서 켜고 bby 와우 이동으로 스포트라이트를 훔치십시오."
+    },
+    "bulin-47": {
+      "name": "Bulin 47 클럽 댄스",
+      "description": "빨간 불빛이 켜진 클럽 군중 속으로 뛰어들어 보세요."
+    },
+    "burning-bridges": {
+      "name": "Burning Bridges 사무실 파티",
+      "description": "마치 직장에서 마지막 날인 것처럼 사무실 파티를 이끌고 노래를 부르세요."
+    },
+    "charlie-brown-christmas": {
+      "name": "찰리 브라운의 크리스마스",
+      "description": "눈 덮인 옥상에 손으로 그린 휴가 만화로 셀카를 켜십시오."
+    },
+    "gangstas-paradise": {
+      "name": "Gangsta’s Paradise 마법학교",
+      "description": "벨트 밖으로 갱스터의 낙원에서 후드 합창단과 어두운 성 홀."
+    },
+    "give-it-all": {
+      "name": "Give It All 거리 공연",
+      "description": "네온 극장 밖으로 마이크를 들고 나가서 너의 모든 것을 쏟아부어라."
+    },
+    "gta-5-goodbye": {
+      "name": "GTA 5 작별 장면",
+      "description": "로스 산토스에서 직접 온 팀원들과 함께 영화처럼 보이는 일몰 작별 인사를 하세요."
+    },
+    "hit-the-road-dude": {
+      "name": "Hit the Road Dude 차창 장면",
+      "description": "트럭 창문을 열고 길을 타라고 명령해"
+    },
+    "huss-huss-huss": {
+      "name": "Huss Huss Huss 댄스",
+      "description": "친구와 함께 뛰어, 회전하고 박수를 쳐 Huss Huss Huss 소리."
+    },
+    "nostalgia": {
+      "name": "NostalgIA 복고 광고",
+      "description": "POV: 당신은 마침내 어린 시절의 초콜릿 광고에 출연하게 됩니다."
+    },
+    "ozil-goal": {
+      "name": "외질 스타일 골",
+      "description": "골키퍼를 지나쳐 드리블하고 경기장 조명 아래 골을 넣으세요."
+    },
+    "pedra-do-sal": {
+      "name": "Pedra do Sal 거리 파티",
+      "description": "리우데자네이루의 붐비는 페드라 두 살 거리 파티에서 춤을 추세요."
+    },
+    "tiny-desk-outstanding": {
+      "name": "Tiny Desk 공연",
+      "description": "타이니 데스크 뒤에 있는 전설처럼 반응하세요."
+    },
+    "window-peeper": {
+      "name": "창밖에서 엿보기",
+      "description": "누군가 창문을 통해 혼자 먹는 걸 잡으면 널 찾아올 거야"
+    },
+    "shake-it-off-dance": {
+      "name": "Shake It Off Dance",
+      "description": "지하철역 Shake It Off 댄스에서 최대 3장의 사진으로 앞장서 보세요."
+    },
+    "he-wanna-pay-full-price": {
+      "name": "He Wanna Pay Full Price",
+      "description": "두 사진과 함께 SNL 전화 가게 노래의 두 판매원을 캐스트."
+    },
+    "to-me-my-x-men": {
+      "name": "To Me My X-Men",
+      "description": "종말의 트레일러에서 사이클롭스를 불러서 7명의 군인을 보내서 돌격하라고 해"
+    },
+    "wow-you-can-really-dance": {
+      "name": "Wow You Can Really Dance AI",
+      "description": "두 가수와 한 명의 비밀 가방 댄서가 함께 하는 사진과 함께 Coincidence 듀엣을 부르세요."
+    },
+    "elf-on-the-shelf": {
+      "name": "Elf on the Shelf AI",
+      "description": "스카우트 엘프를 한 장의 사진에서 살아나게 만들어 보세요. 잠자는 아이에게로 날아가서 포옹하고 머리 위에 포즈를 취합니다."
+    },
+    "chicken-banana": {
+      "name": "Chicken Banana AI",
+      "description": "두 개의 애완 동물 사진, 두 개의 의상 : 당신의 애완 동물이 일어나 크리스마스 거실에서 닭 바나나 춤을."
+    },
+    "the-box": {
+      "name": "The Box AI",
+      "description": "한 장의 사진으로 당신을 리드합니다: 주차장 댄스, 당신 뒤에 불꽃 속에서 돌아가는 차, 그리고 2020 대통령 후보의 연단."
+    },
+    "santa-gift": {
+      "name": "Santa Gift AI",
+      "description": "산타가 손을 흔들면서 크레인이 눈 덮인 굴뚝에 거대한 빨간 활을 내리치는 사진 하나."
+    },
+    "gta-6-intro": {
+      "name": "GTA 6 Intro AI",
+      "description": "팬들이 만든 바이스 시티 오프닝(일몰 밴드, 타이틀 카드, 커버 타일)에 11초 만에 최대 5명의 팀원을 끌어들여 보세요."
+    },
+    "waterfall-bob-haircut": {
+      "name": "Waterfall Bob Haircut",
+      "description": "5초짜리 카페 셀카에서 부드럽고 어깨를 드러내는 곱슬 머리를 한 장의 인물 사진과 함께 찍어보세요."
+    },
+    "headbop-ai": {
+      "name": "Headbop AI",
+      "description": "헤드폰에 있는 두 개의 컷아웃 헤드가 파스텔 이퀄라이저 위에서 리듬에 맞춰 춤을 추고 있습니다. 두 장의 사진을 업로드하면 듀오가 5초 만에 머리를 끄덕입니다."
+    }
+  },
+  "faq": {
+    "title": "자주 묻는 질문",
+    "items": [
+      {
+        "question": "바이러스 밈 비디오는 무엇입니까?",
+        "answer": "바이러스 밈 비디오는 최근 TikTok, X, Instagram 또는 YouTube와 같은 플랫폼에서 널리 퍼진 짧은 클립입니다. 사람들은 인공지능을 사용하여 인식 가능한 움직임, 샷 또는 펀치라인을 유지하고 자신, 친구 또는 애완 동물을 자신의 버전으로 캐스팅합니다. 그것은 널리 공유와 그것을 바이러스 밈 비디오를 만드는 모든 리믹스의 조합입니다."
+      },
+      {
+        "question": "MemeReel으로 비디오를 생성하는 것이 무료입니까?",
+        "answer": "템플릿을 무료로 검색하고 미리 볼 수 있습니다. 크레딧을 사용하여 생성됩니다. 계정에 사용 가능한 프로모션 크레딧을 포함합니다."
+      },
+      {
+        "question": "내가 내 자신의 프롬프트를 작성해야합니까?",
+        "answer": "템플릿을 선택하고 사진을 추가합니다. 각 템플릿에는 선택한 장면에 대한 자체 지침이 포함되어 있습니다."
+      },
+      {
+        "question": "가격은 어떻게 계산되나요?",
+        "answer": "참조 <pricing>가격 페이지의 크레딧 사용 안내</pricing> 크레딧 비용은 해상도와 클립의 길이에 따라 달라집니다. 생성하기 전에 생성기는 사용할 크레딧의 정확한 양을 보여줍니다."
+      },
+      {
+        "question": "생성에 실패하면 환불을 받을 수 있습니까?",
+        "answer": "MemeReel은 실패하거나 취소된 작업으로 기록될 때 작업에 대해 차감된 크레딧을 반환합니다."
+      },
+      {
+        "question": "MemeReel은 내 사진과 같은 개인 데이터를 저장합니까?",
+        "answer": "MemeReel은 참조 사진을 개인 저장소에 임시로 저장합니다. AI 제공자는 생성을 위해 액세스하기 위해 1 시간 후 만료되는 링크를 사용합니다. 이러한 업로드는 업로드 후 하루 만료로 설정됩니다. 제공자 복사본 및 생성 된 비디오는 자체 보유 설정을 따릅니다. <privacy>개인정보 보호정책 변경</privacy> 자세한 내용은 여기를 참조하십시오."
+      },
+      {
+        "question": "개나 고양이와 함께 동영상을 만들 수 있나요?",
+        "answer": "예. 애완동물 친화적인 템플릿을 사용해 보세요. 애완동물의 얼굴을 명확하게 보여주는 선명한 사진을 사용하세요."
+      },
+      {
+        "question": "편집자 선택은 얼마나 자주 업데이트됩니까?",
+        "answer": "팀은 소셜 플랫폼에서 매일 새로운 밈을 찾아보고 있습니다. 사진과 잘 어울리는 인기 클립을 발견하면 템플릿을 만들어 검토한 다음 준비되면 편집자 선택에 추가합니다."
+      },
+      {
+        "question": "어떤 기술적 능력이 필요합니까?",
+        "answer": "사진을 업로드할 수 있다면 MemeReel을 사용할 수 있습니다. 템플릿은 설정을 처리하고, 생성기는 출력 설정에 대한 간단한 제어를 제공합니다."
+      },
+      {
+        "question": "생성된 비디오를 다운로드할 수 있습니까?",
+        "answer": "예. 결과 패널에서 성공한 비디오를 다운로드하거나 생성 기록에서 비디오를 엽니다."
+      },
+      {
+        "question": "일회용 크레딧 팩을 취소할 수 있나요?",
+        "answer": "일회용 팩은 반복적인 요금이 없습니다. 실수로 팩을 구입한 경우 구매에 대한 지원에 문의하십시오."
+      },
+      {
+        "question": "사용되지 않은 크레딧이 만료됩니까?",
+        "answer": "일회용 팩 크레딧은 만료일이 없습니다. 구독 크레딧은 청구 기간에 따라 변경되며 다른 보너스는 자체 만료일이 있을 수 있습니다."
+      }
+    ]
+  },
+  "openTemplate": "열기 {name} 템플릿",
+  "detail": {
+    "title": "{name} AI 비디오 템플릿",
+    "metaTitle": "{name} AI 비디오 템플릿 | MemeReel",
+    "aspect": "템플릿 화면비",
+    "previewLength": "미리 보기 기간",
+    "duration": "{seconds}초",
+    "photoCount": "필수 사진",
+    "what": "{name} 템플릿이란?",
+    "how": "나만의 {name} 영상 만들기",
+    "uploadStep": "사진 선택",
+    "uploadStepMany": "사진 {count}장 선택",
+    "photoRequirements": "최대 10MB 크기의 JPG, PNG 또는 WebP 사진 1장을 사용하고 양면 크기가 최소 300픽셀이어야 합니다.",
+    "photoRequirementsMany": "업로드 {count} JPG, PNG 또는 WebP 사진. 각 파일은 최대 10MB이며 각 면의 크기는 최소 300픽셀이어야 합니다.",
+    "settingsStep": "비디오 설정하기",
+    "generateStep": "결과 생성 및 확인",
+    "source": "메뉴 보기 {platform} 글",
+    "views": "조회수 {count, number}회",
+    "related": "관련 비디오 템플릿",
+    "pricing": "크레딧은 어떻게 계산되나요?",
+    "pricingAnswer": "비용은 생성 모델, 출력 기간 및 해상도에 따라 달라집니다. 생성기에서 선택한 설정에 대한 실시간 크레딧 견적을 확인하십시오. 가격 가이드는 크레딧이 어떻게 작동하는지 설명합니다.",
+    "pricingLink": "크레딧 가격 보기",
+    "contents": "이 페이지에서",
+    "navOverview": "현장",
+    "navHow": "어떻게 만들어야 하는지",
+    "navFaq": "일반적인 질문",
+    "guide": "{name} 템플릿 가이드",
+    "create": "이 템플릿 사용",
+    "context": "장면이 작동하는 이유",
+    "ideas": "자신만의 디자인 만들기",
+    "faq": "{name} 자주 묻는 질문",
+    "settingsAnswer": "템플릿으로 시작 {aspect} 사용 가능한 옵션에서 모델, 기간 및 해상도를 선택합니다. 템플릿은 프롬프트를 제공하고 생성기는 제출하기 전에 크레딧 견적을 보여줍니다.",
+    "generateAnswer": "결과가 나타나면 다운로드하기 전에 완전히 시청하십시오.",
+    "next": "귀하의 준비를 만들기 {name} 비디오?",
+    "beats": "미리보기에서 주의해야 할 사항",
+    "previewDisclosure": "템플릿 데모는 장면과 움직임을 보여줍니다. 출력의 캐릭터 세부사항과 프레임은 사진과 모델에 따라 다릅니다.",
+    "requirements": "계정 없이 검색 및 미리보기. 작업을 생성하려면 로그인하고 제출하기 전에 표시되는 크레딧 견적을 확인하십시오. 작업에 대해 차감된 크레딧은 실패 또는 취소로 기록될 때 반환됩니다."
+  }
+}

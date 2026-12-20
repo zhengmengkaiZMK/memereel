@@ -3,9 +3,11 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 import { Link } from '@/core/i18n/navigation';
 import { envConfigs } from '@/config';
+import { locales } from '@/config/locale';
 import {
   featuredTemplateIds,
   featuredTemplatePoster,
+  homeCreatePath,
   HOME_EDITORIAL_SETTING,
   HOME_HERO_SETTING,
   parseHeroTemplateIds,
@@ -13,6 +15,7 @@ import {
 } from '@/shared/blocks/memereel/catalog';
 import { loadCatalog } from '@/shared/blocks/memereel/catalog-data';
 import { HeroReel } from '@/shared/blocks/memereel/hero-reel';
+import { HomeCreateButton } from '@/shared/blocks/memereel/home-create-button';
 import { HomeGeneratorSlot } from '@/shared/blocks/memereel/home-generator-slot';
 import {
   CreateCallout,
@@ -67,7 +70,7 @@ export default async function HomePage({ params }: HomePageProps) {
         '@id': `${origin}/#website`,
         name: 'MemeReel',
         url: origin,
-        inLanguage: ['en', 'zh'],
+        inLanguage: locales,
         publisher: { '@id': `${origin}/#organization` },
       },
     ],
@@ -89,20 +92,10 @@ export default async function HomePage({ params }: HomePageProps) {
           </h1>
           <p>{t('description')}</p>
           <div className="meme-actions">
-            <a
-              className="meme-button meme-create-cta-desktop"
-              href="#create"
-            >
+            <HomeCreateButton href={homeCreatePath}>
               <Clapperboard size={18} />
               {t('cta')}
-            </a>
-            <Link
-              className="meme-button meme-create-cta-mobile"
-              href="/templates"
-            >
-              <Clapperboard size={18} />
-              {t('cta')}
-            </Link>
+            </HomeCreateButton>
             <Link className="meme-button meme-button-plain" href="/templates">
               <LayoutGrid size={17} />
               {t('secondary')}

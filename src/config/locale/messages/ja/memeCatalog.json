@@ -1,0 +1,422 @@
+{
+  "hero": {
+    "select": "ショー {name}",
+    "previous": "前の動画",
+    "next": "次の動画",
+    "play": "背景動画を再生",
+    "pause": "背景動画を一時停止",
+    "demoClip": "デモ動画",
+    "trendClip": "特集記事"
+  },
+  "editorial": {
+    "title": "編集部のおすすめ",
+    "description": "私たちの編集者はTikTok、X、その他のソーシャルプラットフォームで最近人気のあるものにインスパイアされたミームビデオテンプレートを選んでいます。テンプレートを選んで、自分の写真を使って自分のバージョンを",
+    "all": "すべてのピックを見る"
+  },
+  "steps": {
+    "title": "仕組み",
+    "description": "写真から短いビデオに至るまでの３つのステップ。",
+    "pick": {
+      "title": "テンプレートを選択",
+      "description": "<picks>編集部のおすすめ</picks>または<templates>すべてのテンプレート</templates>から好きな動画を選ぶと、生成画面が開きます。"
+    },
+    "upload": {
+      "title": "写真を追加",
+      "description": "自分や友人、ペットの写真を JPG、PNG、WebP 形式でアップロードしてください。サイズは 10 MB 以下で、最小 300 × 300 ピクセルでなければなりません。顔が明瞭に見える日常の写真で、背景が整理されている方が最適です。",
+      "details": "動画の設定は既定です。異なる結果が必要な場合は、生成器で設定を変更できます。"
+    },
+    "download": {
+      "title": "生成とダウンロード",
+      "description": "MemeReelは、あなたのバージョンを生成し、ダウンロードし、完成したら共有する準備ができています。",
+      "details": "生成する前にクレジットコストを確認してください。解像度と持続時間によって変わります。参照 <pricing>価格</pricing> 詳細は"
+    }
+  },
+  "generator": {
+    "title": "あなたのミームビデオを作成",
+    "description": "テンプレートを選択し、写真をアップロードし、自分のバージョンを生成します。",
+    "pick": "動画テンプレート",
+    "loading": "動画生成器を読み込み中...",
+    "featured": "特集テンプレート"
+  },
+  "suggested": {
+    "title": "次のテンプレートを探す",
+    "description": "映画のシーンからペットビデオまで、異なる見方を探索してください。",
+    "all": "すべてのテンプレート"
+  },
+  "cta": {
+    "title": "今日初めてのミームビデオを作って",
+    "description": "クリップを選んで写真を追加して、自分のものにしてみよう。",
+    "action": "作成を開始"
+  },
+  "trends": {
+    "title": "編集部が選んだミーム動画",
+    "description": "編集者が選んだ、最近TikTok、Instagram、YouTubeで話題になった短いビデオテンプレート。好きなミームを選んで、一歩で自分のバージョンを作成する。",
+    "picksTitle": "試すテンプレート",
+    "picksDescription": "テンプレートを使うをクリックして作成を開始します。",
+    "metadata": {
+      "title": "編集部が選んだミーム動画 | MemeReel",
+      "description": "編集者が選んだ、最近TikTok、Instagram、YouTubeで話題になった短いビデオテンプレート。好きなミームを選んで、一歩で自分のバージョンを作成する。"
+    }
+  },
+  "library": {
+    "title": "ミーム動画テンプレート",
+    "description": "テキストを入力して、画像を選択して、テキストを表示する。",
+    "metadata": {
+      "title": "ミーム動画テンプレート | MemeReel",
+      "description": "テキストを入力して、画像を選択して、テキストを表示する。"
+    }
+  },
+  "influencer": {
+    "title": "AIインフルエンサー",
+    "description": "まずキャラクターのイメージを作り、それを短いビデオにキャストする。",
+    "image": "文字画像を作成",
+    "video": "キャラクタービデオを作成",
+    "metadata": {
+      "title": "人工知能インフルエンサー",
+      "description": "まずキャラクターのイメージを作り、それを短いビデオにキャストする。"
+    }
+  },
+  "search": "テンプレートを検索",
+  "categoryLabel": "テンプレートのカテゴリ",
+  "sort": "テンプレートのソート",
+  "sortLatest": "カタログ順",
+  "sortDate": "最新のアップロード",
+  "sortPopular": "記録されたソースビューによって",
+  "results": "テンプレート {count} 件",
+  "empty": "検索に合うテンプレートがありません。",
+  "previewName": "プレビュー {name}",
+  "useTemplate": "このテンプレートを使う",
+  "useNamedTemplate": "「{name}」を使う",
+  "source": "ソース",
+  "views": "ソースビュー",
+  "added": "追加",
+  "checked": "最後にチェックされた日",
+  "unavailable": "検証中",
+  "sampleCard": "テンプレートのプレビュー",
+  "categories": {
+    "all": "すべて",
+    "pets": "ペット",
+    "cinematic": "シネマティック",
+    "comedy": "コメディ",
+    "style": "スタイル",
+    "dance": "ダンス",
+    "holiday": "休日"
+  },
+  "pricing": {
+    "title": "クレジットと定期購入",
+    "description": "クレジットパックは買い切りで、自動更新はありません。定期購入は任意です。料金とプランをご確認ください。",
+    "homeTitle": "料金",
+    "homeBilling": "クレジットパックは自動更新されません。定期購入は任意です。詳しくは<pricing>料金</pricing>をご覧ください。",
+    "subsTitle": "購読",
+    "subsDescription": "プロジェクトの月額または年額クレジットを選択します。",
+    "once": "買い切りパック",
+    "subscription": "購読",
+    "details": "すべてのプランと支払い方法を表示",
+    "credits": "{count, number} クレジット",
+    "videoCount": "標準の720p・15秒なら約{count}本（1本{baseline, number}クレジット）。長い動画ほど料金が上がります。正確な料金は生成ボタンでご確認ください。",
+    "clipAccess": "テンプレートライブラリを使う",
+    "standard": "480pと720pのビデオ生成のみ",
+    "hd": "サポートされているモデルでは MemeReel 透かしなしで 720p と 1080p をエクスポート",
+    "guideTitle": "動画生成価格",
+    "guideDescription": "動画の長さと解像度に応じて課金されます。参照動画は無料で、生成に失敗した場合やキャンセルされた場合はクレジットが戻ります。下の表は720p、15秒（{baseline, number}クレジット）の例です。正確な料金は生成前にご確認ください。",
+    "resolution": "解像度",
+    "creditsLabel": "クレジット",
+    "estimate": "クレジットカードの一時的な比較",
+    "faqTitle": "クレジットパックの質問",
+    "grantOnce": "{count, number} クレジット（買い切り）",
+    "grantMonth": "月間{count, number}クレジット",
+    "grantYear": "年間{count, number}クレジット",
+    "renderQueue": "標準レンダリングキュー",
+    "buyMore": "いつでもクレジットを購入できます",
+    "usageTitle": "出力秒当たりのクレジット数",
+    "perSecond": "クレジット毎秒",
+    "fifteenSecond": "15秒ビデオ",
+    "packGuide": "料金は米ドル表示です。720pでは1クレジットで{seconds}秒（1秒あたり{rate}、15秒で{baseline, number}クレジット）。パックに有効期限はありません。失敗やキャンセル時はクレジットが戻ります。未使用分の現金払い戻しはできません。",
+    "packName": "クレジットパック",
+    "priceUsd": "価格 (米ドル)",
+    "estimateColumn": "720p/15秒ビデオ",
+    "expiry": "期限切れ",
+    "failed": "失敗した生成",
+    "noExpiry": "期限切れしない",
+    "creditReturn": "返還されたクレジット",
+    "listPrice": "価格表",
+    "salePrice": "ナウ"
+  },
+  "items": {
+    "never-let-her-pay": {
+      "name": "絶対に彼女に払わせない",
+      "description": "デートの前に 法案を手に入れるために どんなことにも 挑戦する"
+    },
+    "ba-ba-ba-dance": {
+      "name": "Ba Ba Ba ダンス",
+      "description": "友達と図書館で 流行りのバババグルーヴを弾いた"
+    },
+    "aura-farming": {
+      "name": "Aura Farming ボートダンス",
+      "description": "レーシングドラゴンボートの前部に立って 真剣なオーラを育てる"
+    },
+    "gta-6-jet-ski-dog": {
+      "name": "GTA 6 水上バイクと犬",
+      "description": "ジェットスキーでバイスシティの海岸を ゴーグルをかけた良い子と一緒に"
+    },
+    "santa-nice-list": {
+      "name": "サンタのよい子リスト",
+      "description": "サンタが雪の球を見て あなたを見つけた"
+    },
+    "flower-bouquet-with-face": {
+      "name": "顔の花束",
+      "description": "花は全て君の顔だ 変わっていて 甘くて 共有できる"
+    },
+    "grandpa-handles-dinner": {
+      "name": "夕食はおじいちゃんにお任せ",
+      "description": "祖父が夕食を担当し 巨大な魚を出す"
+    },
+    "first-time-fancy-cafe": {
+      "name": "初めての高級カフェ",
+      "description": "初めてミニマリストのカフェに行った時 どこに座るかわからない"
+    },
+    "hotel-lobby": {
+      "name": "ホテルロビーでデュエット",
+      "description": "２人の友達と １つの吊りマイクと オレンジのセット 二重唱を"
+    },
+    "365-elevator-trend": {
+      "name": "365 エレベーター",
+      "description": "２人とエレベーター１台 ３６５音の時代に"
+    },
+    "twilight-baseball-scene": {
+      "name": "トワイライトの野球シーン",
+      "description": "吸血鬼物語の 気分転換の野球シーンに入って"
+    },
+    "sasha-la-catrina": {
+      "name": "Sasha La Catrina 変身",
+      "description": "顔を隠して 死者の日のキャトリナの 顔を見せろ"
+    },
+    "dance-with-santa": {
+      "name": "サンタとダンス",
+      "description": "ドレスを着てサンタと共に木の前で踊れ。"
+    },
+    "bicep-heart": {
+      "name": "力こぶでハート",
+      "description": "両手を曲げてハートに折り畳め 強くて可愛い"
+    },
+    "gta-6-style": {
+      "name": "GTA 6 風",
+      "description": "コンバーチブル、スピードボート、ネオンの夕日を見ながら、自分のGTA 6トレーラーでスターになりましょう。"
+    },
+    "hand-of-god": {
+      "name": "神の手",
+      "description": "巨大な金色の手が空から下りてきて あなたを光に引き上げる"
+    },
+    "tiktok-dance": {
+      "name": "TikTok ダンス",
+      "description": "鏡像ダンススタジオで トレンドのTikTokルーチンを 釘付けにして"
+    },
+    "vossi-bop-dance": {
+      "name": "Vossi Bop ダンス",
+      "description": "夕暮れの橋で 制服でボッシボップを"
+    },
+    "pimpwalk-entrance": {
+      "name": "Pimpwalk で登場",
+      "description": "バックステージのドアから 劇的な入り口を作れ"
+    },
+    "wassup-in-a-minute": {
+      "name": "Wassup アニメ変身",
+      "description": "現金を 積み重ねるアニメキャラに"
+    },
+    "alors-on-danse": {
+      "name": "Alors On Danse ダンス",
+      "description": "誰かがラップトップでプレイを押すと クルー全員が踊り始める"
+    },
+    "bby-wow-dance": {
+      "name": "Bby Wow パーティーダンス",
+      "description": "パーティーに出てきて ビービーワウの動きで 注目を集めて"
+    },
+    "bulin-47": {
+      "name": "Bulin 47 クラブダンス",
+      "description": "ブルイン47が降りたら クラブの人々に飛び込んで"
+    },
+    "burning-bridges": {
+      "name": "Burning Bridges 社内パーティー",
+      "description": "会社のパーティーを 運営して 歌ってくれ"
+    },
+    "charlie-brown-christmas": {
+      "name": "チャーリー・ブラウンのクリスマス",
+      "description": "雪の屋根の上で手描きの休日の漫画に 自分のセルフを変えてみて"
+    },
+    "gangstas-paradise": {
+      "name": "Gangsta’s Paradise 魔法学校編",
+      "description": "暗い城のホールで ギャングの楽園を 演奏する"
+    },
+    "give-it-all": {
+      "name": "Give It All 路上ライブ",
+      "description": "ネオンシアターの外で マイクを持って あなたが持っている全てを与えて"
+    },
+    "gta-5-goodbye": {
+      "name": "GTA 5 お別れシーン",
+      "description": "映画のような夕暮れの別れ ロス・サントスから直接"
+    },
+    "hit-the-road-dude": {
+      "name": "Hit the Road Dude 車窓編",
+      "description": "トラックの窓から外に 向かって 道路に出るように言って"
+    },
+    "huss-huss-huss": {
+      "name": "Huss Huss Huss ダンス",
+      "description": "友達と一緒にジャンプし、回転し、拍手して、ハスハスハスの音に合わせて。"
+    },
+    "nostalgia": {
+      "name": "NostalgIA レトロCM",
+      "description": "あなたは やっと 子供の頃のチョコレートのコマーシャルに 出演できるのね"
+    },
+    "ozil-goal": {
+      "name": "エジル風ゴール",
+      "description": "ゴールキーパーを通り抜けて スタジアムの照明の下でゴールを決める"
+    },
+    "pedra-do-sal": {
+      "name": "Pedra do Sal 路上パーティー",
+      "description": "リオのペドラ・ド・サルの 街頭パーティーで踊って"
+    },
+    "tiny-desk-outstanding": {
+      "name": "Tiny Desk ライブ",
+      "description": "タイニーデスクの伝説のような反応だ 単純に素晴らしい"
+    },
+    "window-peeper": {
+      "name": "窓からのぞく人",
+      "description": "窓から一人で食事をしている人を見つけたら あなたを見つけるわ"
+    },
+    "shake-it-off-dance": {
+      "name": "Shake It Off Dance",
+      "description": "地下鉄の駅で シャーク・イット・オフダンスを 3枚まで撮って 前に出る"
+    },
+    "he-wanna-pay-full-price": {
+      "name": "He Wanna Pay Full Price",
+      "description": "電話店の歌の 2人のセールスマンを 2枚の写真でキャスティングした"
+    },
+    "to-me-my-x-men": {
+      "name": "To Me My X-Men",
+      "description": "サイクロプスに電話して 7人まで連れて行け"
+    },
+    "wow-you-can-really-dance": {
+      "name": "Wow You Can Really Dance AI",
+      "description": "写真と共に「偶然」のデュエットを歌え 2人の歌手と1人の秘密のブリーフケースダンサー"
+    },
+    "elf-on-the-shelf": {
+      "name": "Elf on the Shelf AI",
+      "description": "1枚の写真からスカウトエルフを生き返らせる - 眠っている子供のところに飛んで行き、抱きしめて頭にポーズをとる。"
+    },
+    "chicken-banana": {
+      "name": "Chicken Banana AI",
+      "description": "ペットの写真２枚と衣装２つ クリスマスのリビングで ペットが立ち上がって チキン・バナナを踊る"
+    },
+    "the-box": {
+      "name": "The Box AI",
+      "description": "1枚の写真で あなたはリーダーになる 駐車場のダンス 後ろから火球を飛ばす車 2020年の大統領候補者の ステージ"
+    },
+    "santa-gift": {
+      "name": "Santa Gift AI",
+      "description": "あなたの車の写真を見てみてください クレーンが雪の煙突に 赤い弓で降ろし サンタが降ろすとき"
+    },
+    "gta-6-intro": {
+      "name": "GTA 6 Intro AI",
+      "description": "ファンが作った ヴァイスシティのオープニングに 5人までスライドして 11秒でサンセットバンド タイトルカード 表紙タイル"
+    },
+    "waterfall-bob-haircut": {
+      "name": "Waterfall Bob Haircut",
+      "description": "肩をスキミングさせて 5秒のカフェセルフを １枚の肖像画で"
+    },
+    "headbop-ai": {
+      "name": "Headbop AI",
+      "description": "ヘッドホンをかけた二人のカットアウトの頭がパステル色のイコライザの上でビートに合わせてボップする。 二枚の写真をアップロードすると、デュオは５秒で一緒にノックする。"
+    }
+  },
+  "faq": {
+    "title": "よくある質問",
+    "items": [
+      {
+        "question": "『ミームのビデオはどういうものなのか?",
+        "answer": "バイラル・ミーム・ビデオは、最近TikTok、X、Instagram、YouTubeなどのプラットフォームで広く広がった短いクリップである。 人間は、認識できる動き、ショット、あるいはパンチラインを保持し、自分自身、友人、あるいはペットを自分のバージョンにキャストするためにAIを使用する。 広く共有されるということと、それらすべてのリミックスが、それをバラエティのあるミームビデオにする。"
+      },
+      {
+        "question": "MemeReelでビデオを作成するのは無料ですか？",
+        "answer": "テンプレートを無料でブラウズし、プレビューできます。生成にはクレジットが使用されます。あなたのアカウントにあるプロモーションクレジットも含まれます。"
+      },
+      {
+        "question": "私は自分でプロンプトを書く必要がありますか？",
+        "answer": "テンプレートを選択し、写真を追加します。それぞれのテンプレートには、選択したシーンに関する指示が含まれています。"
+      },
+      {
+        "question": "価格はどう計算されますか。",
+        "answer": "見て <pricing>クレジット利用ガイドの 価格ページに</pricing> クリップの解像度と長さに応じて、デフォルトの秒速を設定します。 クリップの生成前に、生成するクレジットの数を表示します。"
+      },
+      {
+        "question": "発生に失敗したら返金されますか？",
+        "answer": "MemeReel は、タスクが失敗またはキャンセルと記録されたときに、タスクに対して引き落とされたクレジットを返します。"
+      },
+      {
+        "question": "MemeReel は私の写真のような私的なデータを保存しますか？",
+        "answer": "MemeReel は、あなたの参照写真を一時的に個人のストレージに保存します。AI プロバイダは、生成のためにアクセスするために、1 時間後に失効するリンクを使用します。これらのアップロードは、アップロード後 1 日で失効します。プロバイダのコピーと生成されたビデオは、それぞれの保存設定に従います。 <privacy>プライバシーポリシー</privacy> 詳細は"
+      },
+      {
+        "question": "犬や猫とビデオを撮ってもいいの？",
+        "answer": "はい、ペットに優しいテンプレートを使って、ペットの顔が明瞭に見える鋭い写真を使ってください。"
+      },
+      {
+        "question": "編集者のピックアップはいつ更新されますか。",
+        "answer": "私たちのチームはソーシャルプラットフォームで新しいミームを毎日チェックし、写真とよく合う人気のあるクリップを見つけたら、テンプレートを作成してレビューし、準備が整ったらすぐにエディタのピックに追加します。"
+      },
+      {
+        "question": "どんな技術が必要ですか。",
+        "answer": "写真をアップロードできる場合は MemeReel を使用できます。テンプレートは設定を扱い、生成器は出力設定の簡単なコントロールを提供します。"
+      },
+      {
+        "question": "生成したビデオをダウンロードできますか？",
+        "answer": "はい。結果パネルから成功したビデオをダウンロードするか、生成履歴からビデオを開きます。"
+      },
+      {
+        "question": "クレジットカードは一度に キャンセルできますか？",
+        "answer": "1 回のパッケージには繰り返しの料金はありません。間違ってパッケージを購入した場合は、購入に関してサポートに連絡してください。"
+      },
+      {
+        "question": "未使用クレジットは有効期限がありませんか？",
+        "answer": "1 回のパッケージクレジットは有効期限がありません。サブスクリプションクレジットは請求期間に従い、他のグレードはそれぞれの有効期限があるかもしれません。"
+      }
+    ]
+  },
+  "openTemplate": "開く {name} テンプレート",
+  "detail": {
+    "title": "{name} AI 動画テンプレート",
+    "metaTitle": "{name} 動画テンプレート",
+    "aspect": "テンプレートのアスペクト比",
+    "previewLength": "プレビューの持続時間",
+    "duration": "{seconds}秒",
+    "photoCount": "必要な写真",
+    "what": "「{name}」とは？",
+    "how": "「{name}」の動画の作り方",
+    "uploadStep": "写真を選択",
+    "uploadStepMany": "写真を{count}枚選ぶ",
+    "photoRequirements": "10MBまでのJPG、PNG、WebPの写真を1枚、少なくとも両面300ピクセルを使用してください。",
+    "photoRequirementsMany": "アップロード {count} JPG, PNG, WebP の写真。ファイルは最大 10 MB で、片面が少なくとも 300 ピクセルでなければなりません。",
+    "settingsStep": "動画を設定",
+    "generateStep": "結果を生成しチェック",
+    "source": "見る {platform} あなたは 私の あの あの あの",
+    "views": "{count, number}回再生",
+    "related": "関連する動画テンプレート",
+    "pricing": "クレジットはどう計算されますか。",
+    "pricingAnswer": "費用は生成モデル、出力時間、解像度に依存します。生成器のライブクレジットの価格を確認して、選択した設定を確認してください。価格ガイドはクレジットの仕組みを説明しています。",
+    "pricingLink": "クレジット・プライシング",
+    "contents": "このページの上で",
+    "navOverview": "現場",
+    "navHow": "どうやって作るの？",
+    "navFaq": "よくある質問",
+    "guide": "{name} テンプレートガイド",
+    "create": "このテンプレートを使う",
+    "context": "なぜこのシーンがうまくいくのか",
+    "ideas": "それを自分のものにしろ",
+    "faq": "{name} よくある質問",
+    "settingsAnswer": "テンプレートから始める {aspect} フレームを作成します。 モデル、期間、解像度を選択します。テンプレートはプロンプトを提供し、生成器は提出前にクレジットの提案を表示します。",
+    "generateAnswer": "動画を作成をクリックします。結果が表示されると、ダウンロードする前に見てみてください。",
+    "next": "準備はいいか？ {name} ビデオ?",
+    "beats": "プレビューで見るべきもの",
+    "previewDisclosure": "テンプレートデモはシーンと動きを示しています。出力のキャラクターの詳細とフレームは写真とモデルによって異なります。",
+    "requirements": "アカウントなしでブラウズし、プレビューできます。生成するには、ログインして提出前に表示されるクレジットの引数を確認してください。タスクに対して引き落とされたクレジットは、失敗またはキャンセルとして記録されたときに返されます。"
+  }
+}

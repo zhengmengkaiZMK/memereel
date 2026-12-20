@@ -596,6 +596,9 @@ export function getPostDate({
   created_at: string;
   locale?: string;
 }) {
+  if (locale && locale !== 'en' && locale !== 'zh') {
+    return new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(created_at));
+  }
   return moment(created_at)
     .locale(locale || 'en')
     .format(locale === 'zh' ? 'YYYY/MM/DD' : 'MMM D, YYYY');

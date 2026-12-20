@@ -1,0 +1,45 @@
+{
+  "title": "Configurações",
+  "nav": {
+    "items": [
+      {
+        "title": "Perfil",
+        "url": "/settings/profile",
+        "icon": "User"
+      },
+      {
+        "title": "Faturamento",
+        "url": "/settings/billing",
+        "icon": "CreditCard"
+      },
+      {
+        "title": "Pagamentos",
+        "url": "/settings/payments",
+        "icon": "DollarSign"
+      }
+    ]
+  },
+  "top_nav": {
+    "items": [
+      {
+        "title": "Actividade",
+        "url": "/activity",
+        "icon": "Activity"
+      },
+      {
+        "title": "Créditos",
+        "url": "/credits",
+        "icon": "Coins"
+      },
+      {
+        "title": "Configurações",
+        "url": "/settings",
+        "icon": "Settings"
+      }
+    ]
+  },
+  "support": {
+    "label": "Precisa de ajuda?",
+    "email": "Envie um e-mail para support@memereel.io"
+  }
+}

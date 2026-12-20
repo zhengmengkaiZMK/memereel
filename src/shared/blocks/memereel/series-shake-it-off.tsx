@@ -1,5 +1,6 @@
+import { localizedSiteUrl } from '@/shared/lib/seo';
+import { getSeriesText } from './content/series';
 import { ArrowUpRight, ChevronDown, ChevronRight, ImagePlus } from 'lucide-react';
-import { getFormatter, getTranslations } from 'next-intl/server';
 
 import { Link } from '@/core/i18n/navigation';
 import { envConfigs } from '@/config';
@@ -344,7 +345,7 @@ const copy: Record<'en' | 'zh', SeriesCopy> = {
   },
 };
 
-export function ShakeItOffSeries({
+export async function ShakeItOffSeries({
   locale,
   template,
   headline,
@@ -355,12 +356,13 @@ export function ShakeItOffSeries({
   headline: string;
   summary: string;
 }>) {
+  const { localize, label, site } = await getSeriesText(locale);
   const zh = locale === 'zh';
   const t = <K extends keyof SeriesCopy>(key: K): SeriesCopy[K] =>
-    copy[zh ? 'zh' : 'en'][key];
-  const name = template.name[zh ? 1 : 0];
-  const url = new URL(templatePath(template.id), envConfigs.app_url).href;
-  const listUrl = new URL('/templates', envConfigs.app_url).href;
+    zh ? copy.zh[key] : localize(copy.en[key]);
+  const name = template.name;
+  const url = localizedSiteUrl(templatePath(template.id), locale);
+  const listUrl = localizedSiteUrl('/templates', locale);
   const base = new URL('/media/templates/shake-it-off-dance/', envConfigs.app_url)
     .href;
   const sampleVideo = new URL(
@@ -370,6 +372,7 @@ export function ShakeItOffSeries({
 
   const faqSchema = {
     '@type': 'FAQPage',
+    inLanguage: locale,
     '@id': `${url}#faq`,
     mainEntity: t('faq').map(({ q, a }) => ({
       '@type': 'Question',
@@ -386,8 +389,8 @@ export function ShakeItOffSeries({
       position: index + 1,
       item: {
         '@type': 'VideoObject',
-        name: clip.name[zh ? 1 : 0],
-        description: `${name} · ${clip.name[zh ? 1 : 0]} · ${t('listIntro')}`,
+        name: label(clip.name),
+        description: `${name} · ${label(clip.name)} · ${t('listIntro')}`,
         thumbnailUrl: `${base}${clip.slug}-poster.jpg`,
         contentUrl: `${base}${clip.slug}.mp4`,
         duration: `PT${clip.duration}S`,
@@ -401,7 +404,7 @@ export function ShakeItOffSeries({
   };
 
   return (
-    <div className="meme-series">
+    <main className="meme-series">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -419,7 +422,7 @@ export function ShakeItOffSeries({
 
       <article className="meme-wrap meme-series-body">
         <nav className="meme-detail-crumbs" aria-label={name}>
-          <Link href="/templates">Templates</Link>
+          <Link href="/templates">{site('templates')}</Link>
           <ChevronRight size={14} aria-hidden="true" />
           <span aria-current="page">{name}</span>
         </nav>
@@ -435,13 +438,13 @@ export function ShakeItOffSeries({
               <figure key={photo.src} className="meme-series-photo">
                 <img
                   src={photo.src}
-                  alt={photo.alt[zh ? 1 : 0]}
+                  alt={label(photo.alt)}
                   width={480}
                   height={720}
                   loading="lazy"
                   decoding="async"
                 />
-                <figcaption>{photo.label[zh ? 1 : 0]}</figcaption>
+                <figcaption>{label(photo.label)}</figcaption>
               </figure>
             ))}
             <figure className="meme-series-result">
@@ -475,7 +478,7 @@ export function ShakeItOffSeries({
                     0:{String(clip.duration).padStart(2, '0')}
                   </span>
                 </div>
-                <b>{clip.name[zh ? 1 : 0]}</b>
+                <b>{label(clip.name)}</b>
                 <span>
                   {clip.views} · TikTok
                   {clip.source && (
@@ -483,7 +486,7 @@ export function ShakeItOffSeries({
                       href={clip.source}
                       target="_blank"
                       rel="noreferrer"
-                      aria-label={clip.name[zh ? 1 : 0]}
+                      aria-label={label(clip.name)}
                     >
                       {' '}
                       <ArrowUpRight size={13} aria-hidden="true" />
@@ -522,7 +525,7 @@ export function ShakeItOffSeries({
             {TIMELINE.map((item) => (
               <li key={item.date}>
                 <time dateTime={item.date}>{item.date}</time>
-                <span>{zh ? item.zh : item.en}</span>
+                <span>{label([item.en, item.zh])}</span>
               </li>
             ))}
           </ol>
@@ -535,7 +538,7 @@ export function ShakeItOffSeries({
           <p>
             {t('creditsBody')}{' '}
             <Link className="meme-text-link" href="/pricing#credits">
-              Pricing <ArrowUpRight size={15} aria-hidden="true" />
+              {site('pricing')} <ArrowUpRight size={15} aria-hidden="true" />
             </Link>
           </p>
         </section>
@@ -562,6 +565,6 @@ export function ShakeItOffSeries({
           </a>
         </div>
       </article>
-    </div>
+    </main>
   );
 }

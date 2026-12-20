@@ -1,0 +1,29 @@
+{
+  "fields": {
+    "title": "Titolo",
+    "user": "Utente",
+    "status": "Stato",
+    "model": "Modello",
+    "provider": "Fornitore",
+    "created_at": "Creato a",
+    "action": "Azione"
+  },
+  "list": {
+    "title": "AI Chats",
+    "crumbs": {
+      "admin": "Amministratore",
+      "chats": "AI Chats"
+    },
+    "tabs": {
+      "all": "Tutti",
+      "pending": "In sospeso",
+      "completed": "Completato",
+      "failed": "Errore"
+    },
+    "buttons": {
+      "view": "Visualizza la chat",
+      "new": "Nuova chat"
+    },
+    "empty_message": "Nessuna chat trovata"
+  }
+}

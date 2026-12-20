@@ -563,6 +563,7 @@ export function MusicGenerator({ className, srOnlyTitle }: SongGeneratorProps) {
                   </Button>
                 ) : user ? (
                   <Button
+                    translate="no"
                     onClick={handleGenerate}
                     disabled={isGenerating}
                     className="w-full"

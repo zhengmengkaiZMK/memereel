@@ -1,0 +1,290 @@
+{
+  "metadata": {
+    "title": "크레딧 및 구독 | MemeReel",
+    "description": "크레딧 팩은 일회성 결제이며 자동 갱신되지 않습니다. 구독은 선택 사항입니다. 요금과 요금제를 비교하세요."
+  },
+  "page": {
+    "title": "크레딧 및 구독",
+    "sections": {
+      "pricing": {
+        "id": "pricing",
+        "title": "모든 종류의 프로젝트에 대한 크레딧",
+        "description": "AI 이미지 및 비디오 생성을 위한 일회성 크레딧과 반복적 요금제를 비교해 보십시오.",
+        "groups": [
+          {
+            "name": "monthly",
+            "title": "월간",
+            "is_featured": true,
+            "description": "매달 새로운 크레딧을 얻을 수 있습니다."
+          },
+          {
+            "name": "yearly",
+            "title": "연간",
+            "label": "20% 할인",
+            "description": "연간 크레딧 허용액을 일년에 한 번 지불하십시오."
+          },
+          {
+            "name": "once",
+            "title": "일회성",
+            "description": "일회용 크레딧 팩은 자동으로 갱신되지 않습니다. 구독은 선택 사항입니다."
+          }
+        ],
+        "items": [
+          {
+            "title": "Starter",
+            "description": "반복적 크레딧 할당",
+            "features": [
+              "이미지 및 비디오 생성"
+            ],
+            "interval": "month",
+            "amount": 990,
+            "currency": "USD",
+            "price": "$9.9",
+            "original_price": "",
+            "unit": " /월",
+            "is_featured": false,
+            "button": {
+              "title": "Starter 구독",
+              "url": "",
+              "icon": "RiFlashlightFill"
+            },
+            "product_id": "starter-monthly",
+            "product_name": "MemeReel Starter",
+            "credits": 90,
+            "valid_days": 30,
+            "group": "monthly",
+            "plan_name": "Starter"
+          },
+          {
+            "title": "Plus",
+            "description": "반복적 크레딧 할당",
+            "features": [
+              "이미지 및 비디오 생성"
+            ],
+            "interval": "month",
+            "amount": 1990,
+            "currency": "USD",
+            "price": "$19.9",
+            "original_price": "",
+            "unit": " /월",
+            "is_featured": false,
+            "button": {
+              "title": "Plus 구독",
+              "url": "",
+              "icon": "RiFlashlightFill"
+            },
+            "product_id": "plus-monthly",
+            "product_name": "MemeReel Plus",
+            "credits": 200,
+            "valid_days": 30,
+            "group": "monthly",
+            "plan_name": "Plus"
+          },
+          {
+            "title": "Pro",
+            "description": "반복적 크레딧 할당",
+            "features": [
+              "이미지 및 비디오 생성"
+            ],
+            "interval": "month",
+            "amount": 3990,
+            "currency": "USD",
+            "price": "$39.9",
+            "original_price": "",
+            "unit": " /월",
+            "is_featured": true,
+            "button": {
+              "title": "Pro 구독",
+              "url": "",
+              "icon": "RiFlashlightFill"
+            },
+            "product_id": "pro-monthly",
+            "product_name": "MemeReel Pro",
+            "credits": 500,
+            "valid_days": 30,
+            "group": "monthly",
+            "plan_name": "Pro"
+          },
+          {
+            "title": "Starter",
+            "description": "반복적 크레딧 할당",
+            "features": [
+              "이미지 및 비디오 생성"
+            ],
+            "interval": "year",
+            "amount": 9490,
+            "currency": "USD",
+            "price": "$94.9",
+            "original_price": "$118.8",
+            "unit": " /년",
+            "is_featured": false,
+            "button": {
+              "title": "Starter 구독",
+              "url": "",
+              "icon": "RiFlashlightFill"
+            },
+            "product_id": "starter-yearly",
+            "product_name": "MemeReel Starter",
+            "credits": 1080,
+            "valid_days": 365,
+            "group": "yearly",
+            "plan_name": "Starter"
+          },
+          {
+            "title": "Plus",
+            "description": "반복적 크레딧 할당",
+            "features": [
+              "이미지 및 비디오 생성"
+            ],
+            "interval": "year",
+            "amount": 18900,
+            "currency": "USD",
+            "price": "$189",
+            "original_price": "$238.8",
+            "unit": " /년",
+            "is_featured": false,
+            "button": {
+              "title": "Plus 구독",
+              "url": "",
+              "icon": "RiFlashlightFill"
+            },
+            "product_id": "plus-yearly",
+            "product_name": "MemeReel Plus",
+            "credits": 2400,
+            "valid_days": 365,
+            "group": "yearly",
+            "plan_name": "Plus"
+          },
+          {
+            "title": "Pro",
+            "description": "반복적 크레딧 할당",
+            "features": [
+              "이미지 및 비디오 생성"
+            ],
+            "interval": "year",
+            "amount": 37900,
+            "currency": "USD",
+            "price": "$379",
+            "original_price": "$478.8",
+            "unit": " /년",
+            "is_featured": true,
+            "button": {
+              "title": "Pro 구독",
+              "url": "",
+              "icon": "RiFlashlightFill"
+            },
+            "product_id": "pro-yearly",
+            "product_name": "MemeReel Pro",
+            "credits": 6000,
+            "valid_days": 365,
+            "group": "yearly",
+            "plan_name": "Pro"
+          },
+          {
+            "title": "Starter",
+            "description": "",
+            "features": [
+              "이미지 및 비디오 생성"
+            ],
+            "interval": "one-time",
+            "amount": 990,
+            "currency": "USD",
+            "price": "$9.9",
+            "original_price": "",
+            "unit": " 일회성",
+            "is_featured": false,
+            "button": {
+              "title": "Starter 구매",
+              "url": ""
+            },
+            "product_id": "credits-once-starter",
+            "product_name": "MemeReel Starter",
+            "credits": 90,
+            "valid_days": 0,
+            "group": "once",
+            "plan_name": "Starter"
+          },
+          {
+            "title": "Popular",
+            "description": "",
+            "features": [
+              "이미지 및 비디오 생성"
+            ],
+            "interval": "one-time",
+            "amount": 1990,
+            "currency": "USD",
+            "price": "$19.9",
+            "unit": " 일회성",
+            "is_featured": true,
+            "button": {
+              "title": "Popular 구매",
+              "url": ""
+            },
+            "product_id": "credits-once-popular",
+            "product_name": "MemeReel Popular",
+            "credits": 200,
+            "valid_days": 0,
+            "group": "once",
+            "plan_name": "Popular",
+            "label": "가장 인기 있는"
+          },
+          {
+            "title": "Creator",
+            "description": "",
+            "features": [
+              "이미지 및 비디오 생성"
+            ],
+            "interval": "one-time",
+            "amount": 3990,
+            "currency": "USD",
+            "price": "$39.9",
+            "unit": " 일회성",
+            "is_featured": false,
+            "button": {
+              "title": "Creator 구매",
+              "url": ""
+            },
+            "product_id": "credits-once-creator",
+            "product_name": "MemeReel Creator",
+            "credits": 480,
+            "valid_days": 0,
+            "group": "once",
+            "plan_name": "Creator"
+          },
+          {
+            "title": "Max",
+            "description": "",
+            "features": [
+              "이미지 및 비디오 생성"
+            ],
+            "interval": "one-time",
+            "amount": 6990,
+            "currency": "USD",
+            "price": "$69.9",
+            "original_price": "",
+            "unit": " 일회성",
+            "is_featured": false,
+            "button": {
+              "title": "Max 구매",
+              "url": ""
+            },
+            "product_id": "credits-once-max",
+            "product_name": "MemeReel Max",
+            "credits": 950,
+            "valid_days": 0,
+            "group": "once",
+            "plan_name": "Max"
+          }
+        ]
+      }
+    }
+  },
+  "messages": {
+    "current_plan": "현재 계획",
+    "processing": "처리 중…",
+    "discount": "{percent}% 할인",
+    "credits_badge": "{count, number} 크레딧",
+    "checkout_failed": "결제에 실패했습니다. 다시 시도해 주세요.",
+    "currency": "통화"
+  }
+}

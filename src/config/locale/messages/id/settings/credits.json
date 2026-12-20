@@ -1,0 +1,29 @@
+{
+  "fields": {
+    "transaction_no": "No Transaksi",
+    "description": "Deskripsi",
+    "type": "Jenis",
+    "scene": "Acara",
+    "credits": "Kredit",
+    "expires_at": "Berakhir pada",
+    "created_at": "Diciptakan Pada",
+    "action": "Aksi"
+  },
+  "list": {
+    "title": "Rekor kredit",
+    "tabs": {
+      "all": "Semua",
+      "grant": "Grant",
+      "consume": "Konsumsi"
+    }
+  },
+  "view": {
+    "title": "Saldo Kredit",
+    "buttons": {
+      "purchase": "Beli Kredit"
+    }
+  },
+  "topup": {
+    "description": "Top up kapanpun, kredit tak pernah habis."
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "header": {
+    "id": "header",
+    "brand": {
+      "title": "MemeReel",
+      "logo": {
+        "src": "/logo.svg",
+        "alt": "MemeReel",
+        "width": 64,
+        "height": 64
+      },
+      "url": "/"
+    },
+    "nav": {
+      "items": []
+    },
+    "user_nav": {
+      "show_name": true,
+      "show_credits": true,
+      "show_sign_out": true,
+      "items": [
+        {
+          "title": "الفوترة",
+          "url": "/settings/billing",
+          "icon": "CreditCard"
+        },
+        {
+          "title": "النشاط",
+          "url": "/activity",
+          "icon": "Activity"
+        }
+      ]
+    },
+    "show_sign": true,
+    "show_theme": true,
+    "show_locale": true
+  },
+  "footer": {
+    "id": "footer",
+    "brand": {
+      "title": "MemeReel",
+      "logo": {
+        "src": "/logo.svg",
+        "alt": "MemeReel",
+        "width": 64,
+        "height": 64
+      },
+      "url": "/"
+    },
+    "show_built_with": true
+  }
+}

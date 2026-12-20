@@ -1,7 +1,7 @@
 'use client';
 
 import { Volume2, VolumeX } from 'lucide-react';
-import { useLocale } from 'next-intl';
+import { useTranslations } from 'next-intl';
 
 let audiblePreview: { id: string; mute: () => void } | undefined;
 
@@ -21,14 +21,8 @@ export function PreviewSoundButton({
   muted: boolean;
   onToggle: () => void;
 }) {
-  const zh = useLocale().startsWith('zh');
-  const label = muted
-    ? zh
-      ? '开启视频声音'
-      : 'Unmute video'
-    : zh
-      ? '关闭视频声音'
-      : 'Mute video';
+  const t = useTranslations('studio');
+  const label = t(muted ? 'unmute' : 'mute');
 
   return (
     <button

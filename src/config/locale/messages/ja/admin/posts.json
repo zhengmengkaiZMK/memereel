@@ -1,0 +1,68 @@
+{
+  "fields": {
+    "slug": "スラグ",
+    "title": "タイトル",
+    "description": "説明",
+    "image": "イメージ",
+    "content": "コンテンツ",
+    "categories": "カテゴリ",
+    "tags": "タグ",
+    "author_name": "作者名",
+    "author_role": "作者の役割",
+    "author_image": "作者画像",
+    "status": "ステータス",
+    "created_at": "作成日",
+    "updated_at": "更新日時",
+    "deleted_at": "削除日時"
+  },
+  "list": {
+    "title": "投稿",
+    "crumbs": {
+      "admin": "管理者",
+      "posts": "投稿"
+    },
+    "buttons": {
+      "add": "投稿を追加",
+      "edit": "投稿を編集",
+      "view": "投稿を表示",
+      "delete": "投稿を削除"
+    },
+    "tabs": {
+      "all": "すべて",
+      "published": "発行",
+      "pending": "待ち受け中",
+      "draft": "草案",
+      "archived": "アーカイブ"
+    }
+  },
+  "add": {
+    "title": "投稿を追加",
+    "crumbs": {
+      "admin": "管理者",
+      "posts": "投稿",
+      "add": "投稿を追加"
+    },
+    "buttons": {
+      "submit": "投稿を追加"
+    }
+  },
+  "edit": {
+    "title": "投稿を編集",
+    "crumbs": {
+      "admin": "管理者",
+      "posts": "投稿",
+      "edit": "投稿を編集"
+    },
+    "buttons": {
+      "submit": "投稿を編集"
+    }
+  },
+  "delete": {
+    "description": "本当にこのポストを削除しますか？管理者リストや公開ページから削除されます。",
+    "confirm": "削除を確認",
+    "cancel": "キャンセル",
+    "success": "削除されたポスト",
+    "failed": "投稿を削除できませんでした",
+    "not_found": "ファイルが見つかりません"
+  }
+}

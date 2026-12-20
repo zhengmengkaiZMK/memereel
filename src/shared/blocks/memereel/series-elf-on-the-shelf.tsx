@@ -1,3 +1,5 @@
+import { localizedSiteUrl } from '@/shared/lib/seo';
+import { getSeriesText } from './content/series';
 import { ArrowUpRight, ChevronDown, ChevronRight, ImagePlus } from 'lucide-react';
 
 import { Link } from '@/core/i18n/navigation';
@@ -396,7 +398,7 @@ const copy: Record<'en' | 'zh', SeriesCopy> = {
 
 type SeriesCopyKeys = keyof SeriesCopy;
 
-export function ElfOnTheShelfSeries({
+export async function ElfOnTheShelfSeries({
   locale,
   template,
   headline,
@@ -407,11 +409,12 @@ export function ElfOnTheShelfSeries({
   headline: string;
   summary: string;
 }>) {
+  const { localize, label, site } = await getSeriesText(locale);
   const zh = locale === 'zh';
   const t = <K extends SeriesCopyKeys>(key: K): SeriesCopy[K] =>
-    copy[zh ? 'zh' : 'en'][key];
-  const name = template.name[zh ? 1 : 0];
-  const url = new URL(templatePath(template.id), envConfigs.app_url).href;
+    zh ? copy.zh[key] : localize(copy.en[key]);
+  const name = template.name;
+  const url = localizedSiteUrl(templatePath(template.id), locale);
   const base = new URL(
     '/media/templates/elf-on-the-shelf/',
     envConfigs.app_url
@@ -423,6 +426,7 @@ export function ElfOnTheShelfSeries({
 
   const faqSchema = {
     '@type': 'FAQPage',
+    inLanguage: locale,
     '@id': `${url}#faq`,
     mainEntity: t('faq').map(({ q, a }) => ({
       '@type': 'Question',
@@ -467,7 +471,7 @@ export function ElfOnTheShelfSeries({
   };
 
   return (
-    <div className="meme-series">
+    <main className="meme-series">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -485,7 +489,7 @@ export function ElfOnTheShelfSeries({
 
       <article className="meme-wrap meme-series-body">
         <nav className="meme-detail-crumbs" aria-label={name}>
-          <Link href="/templates">Templates</Link>
+          <Link href="/templates">{site('templates')}</Link>
           <ChevronRight size={14} aria-hidden="true" />
           <span aria-current="page">{name}</span>
         </nav>
@@ -504,7 +508,7 @@ export function ElfOnTheShelfSeries({
                 alt={
                   zh
                     ? '上传示例：shelf 小精灵挨着熟睡的孩子，手机随手拍的竖屏照片'
-                    : 'The upload example: a scout elf beside a sleeping child, an ordinary vertical phone photo'
+                    : localize('The upload example: a scout elf beside a sleeping child, an ordinary vertical phone photo')
                 }
                 width={320}
                 height={480}
@@ -533,7 +537,7 @@ export function ElfOnTheShelfSeries({
                   alt={
                     zh
                       ? `${frame.zh}（示例视频 ${frame.time} 截帧）`
-                      : `${frame.en} (frame at ${frame.time} of the example video)`
+                      : site('sampleFrame', { title: localize(frame.en), time: frame.time })
                   }
                   width={320}
                   height={480}
@@ -541,7 +545,7 @@ export function ElfOnTheShelfSeries({
                   decoding="async"
                 />
                 <span>
-                  {frame.time} · {zh ? frame.zh : frame.en}
+                  {frame.time} · {label([frame.en, frame.zh])}
                 </span>
               </li>
             ))}
@@ -592,7 +596,7 @@ export function ElfOnTheShelfSeries({
             {BEATS.map((beat) => (
               <li key={beat.time}>
                 <time dateTime={beat.time}>{beat.time}</time>
-                <span>{zh ? beat.zh : beat.en}</span>
+                <span>{label([beat.en, beat.zh])}</span>
               </li>
             ))}
           </ol>
@@ -609,7 +613,7 @@ export function ElfOnTheShelfSeries({
             {TIMELINE.map((item) => (
               <li key={item.date}>
                 <time dateTime={item.date}>{item.date}</time>
-                <span>{zh ? item.zh : item.en}</span>
+                <span>{label([item.en, item.zh])}</span>
               </li>
             ))}
           </ol>
@@ -619,7 +623,7 @@ export function ElfOnTheShelfSeries({
           <p>
             {t('creditsBody')}{' '}
             <Link className="meme-text-link" href="/pricing#credits">
-              Pricing <ArrowUpRight size={15} aria-hidden="true" />
+              {site('pricing')} <ArrowUpRight size={15} aria-hidden="true" />
             </Link>
           </p>
         </section>
@@ -676,6 +680,6 @@ export function ElfOnTheShelfSeries({
           </a>
         </div>
       </article>
-    </div>
+    </main>
   );
 }

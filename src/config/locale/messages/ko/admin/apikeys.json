@@ -1,0 +1,17 @@
+{
+  "fields": {
+    "title": "제목",
+    "key": "Key",
+    "user": "사용자",
+    "status": "상태",
+    "created_at": "생성일",
+    "action": "동작"
+  },
+  "list": {
+    "title": "API 키",
+    "crumbs": {
+      "admin": "관리자",
+      "apikeys": "API 키"
+    }
+  }
+}

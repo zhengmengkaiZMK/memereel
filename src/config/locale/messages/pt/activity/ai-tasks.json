@@ -1,0 +1,38 @@
+{
+  "fields": {
+    "title": "Título",
+    "media_type": "Tipo de mídia",
+    "provider": "Provedor",
+    "model": "Modelo",
+    "prompt": "Prompt",
+    "options": "Opções",
+    "status": "Estado",
+    "result": "Resultado",
+    "cost_credits": "Créditos usados",
+    "created_at": "Criado em",
+    "action": "Ação"
+  },
+  "list": {
+    "title": "Histórico",
+    "tabs": {
+      "all": "Todos",
+      "music": "Música",
+      "image": "Imagem",
+      "video": "Vídeo",
+      "audio": "Áudio",
+      "text": "Texto"
+    },
+    "buttons": {
+      "view": "Ver tarefa",
+      "refresh": "Atualizar tarefa"
+    },
+    "status": {
+      "generating": "A gerar",
+      "completed": "Concluído",
+      "failed": "Falhou",
+      "canceled": "Cancelado"
+    },
+    "auto_refresh": "Geração de tarefas atualizar automaticamente",
+    "empty_message": "Nenhuma tarefa encontrada"
+  }
+}

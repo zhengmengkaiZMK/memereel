@@ -1,0 +1,68 @@
+{
+  "fields": {
+    "slug": "Lesma",
+    "title": "Título",
+    "description": "Descrição",
+    "image": "Imagem",
+    "content": "Conteúdo",
+    "categories": "Categorias",
+    "tags": "Etiquetas",
+    "author_name": "Nome do autor",
+    "author_role": "Papel do autor",
+    "author_image": "Imagem do autor",
+    "status": "Estado",
+    "created_at": "Criado em",
+    "updated_at": "Atualizado em 11:00",
+    "deleted_at": "Apagado em"
+  },
+  "list": {
+    "title": "Postos",
+    "crumbs": {
+      "admin": "Administrador",
+      "posts": "Postos"
+    },
+    "buttons": {
+      "add": "Adicionar postagem",
+      "edit": "Editar postagem",
+      "view": "Ver postagem",
+      "delete": "Excluir postagem"
+    },
+    "tabs": {
+      "all": "Todos",
+      "published": "Publicado",
+      "pending": "Pendente",
+      "draft": "Projeto",
+      "archived": "Arquivado"
+    }
+  },
+  "add": {
+    "title": "Adicionar postagem",
+    "crumbs": {
+      "admin": "Administrador",
+      "posts": "Postos",
+      "add": "Adicionar postagem"
+    },
+    "buttons": {
+      "submit": "Adicionar postagem"
+    }
+  },
+  "edit": {
+    "title": "Editar postagem",
+    "crumbs": {
+      "admin": "Administrador",
+      "posts": "Postos",
+      "edit": "Editar postagem"
+    },
+    "buttons": {
+      "submit": "Editar postagem"
+    }
+  },
+  "delete": {
+    "description": "Tem certeza de que deseja excluir esta postagem? Ela será oculta da lista de administradores e das páginas públicas.",
+    "confirm": "Confirmar a eliminação",
+    "cancel": "Cancelar",
+    "success": "Post deleted by",
+    "failed": "Falha ao apagar post",
+    "not_found": "Página não encontrada"
+  }
+}

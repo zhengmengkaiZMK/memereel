@@ -3,7 +3,7 @@
 import { useRef } from 'react';
 import { TOCItems, TOCProvider } from 'fumadocs-ui/components/layout/toc';
 import { CalendarIcon, ListIcon } from 'lucide-react';
-import { useLocale, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 
 import { useArticleVideos } from '@/shared/blocks/blog/article-video';
 import { MarkdownPreview } from '@/shared/blocks/common';
@@ -17,8 +17,6 @@ import '@/config/style/docs.css';
 
 export function BlogDetail({ post }: { post: PostType }) {
   const t = useTranslations('pages.blog.messages');
-  const locale = useLocale();
-  const isZh = locale === 'zh';
   const articleRef = useRef<HTMLElement>(null);
   useArticleVideos(articleRef, post.id);
 
@@ -64,7 +62,7 @@ export function BlogDetail({ post }: { post: PostType }) {
               <div className="text-muted-foreground text-md mb-8 flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
                 {post.author_name && (
                   <span>
-                    {isZh ? '作者' : 'By'}{' '}
+                    {t('by')}{' '}
                     {post.author_url ? (
                       <Link href={post.author_url} className="text-foreground font-medium underline-offset-4 hover:underline">
                         {post.author_name}
@@ -73,19 +71,19 @@ export function BlogDetail({ post }: { post: PostType }) {
                       <span className="text-foreground font-medium">{post.author_name}</span>
                     )}
                     {post.author_name === BLOG_AUTHOR.name && (
-                      <span> · {isZh ? BLOG_AUTHOR.roleZh : BLOG_AUTHOR.role}</span>
+                      <span> · {t('editors')}</span>
                     )}
                   </span>
                 )}
                 {post.created_at && (
                   <span className="inline-flex items-center gap-2">
                     <CalendarIcon className="size-4" />
-                    <time dateTime={post.published_at || undefined}>{isZh ? '发布于' : 'Published'} {post.created_at}</time>
+                    <time dateTime={post.published_at || undefined}>{t('published')} {post.created_at}</time>
                   </span>
                 )}
                 {post.updated_at && (
                   <time dateTime={post.updated_at}>
-                    {isZh ? '更新于' : 'Updated'} {post.updated_at.slice(0, 10)}
+                    {t('updated')} {post.updated_at.slice(0, 10)}
                   </time>
                 )}
               </div>
@@ -122,11 +120,11 @@ export function BlogDetail({ post }: { post: PostType }) {
                     )
                   )}
                 </article>
-                <nav aria-label={isZh ? '相关资源' : 'Related resources'} className="mt-12 border-t pt-8">
-                  <p className="text-foreground mb-3 font-semibold">{isZh ? '相关资源' : 'Related resources'}</p>
+                <nav aria-label={t('related')} className="mt-12 border-t pt-8">
+                  <p className="text-foreground mb-3 font-semibold">{t('related')}</p>
                   <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
-                    <Link href="/blog" className="text-primary underline-offset-4 hover:underline">{isZh ? '使用教程' : 'How-to guides'}</Link>
-                    <Link href="/pricing" className="text-primary underline-offset-4 hover:underline">{isZh ? '定价' : 'Pricing'}</Link>
+                    <Link href="/blog" className="text-primary underline-offset-4 hover:underline">{t('guides')}</Link>
+                    <Link href="/pricing" className="text-primary underline-offset-4 hover:underline">{t('pricing')}</Link>
                   </div>
                 </nav>
               </div>
@@ -159,7 +157,7 @@ export function BlogDetail({ post }: { post: PostType }) {
                         )}
                         {post.author_name === BLOG_AUTHOR.name ? (
                           <p className="text-muted-foreground mb-4 text-sm">
-                            {isZh ? BLOG_AUTHOR.roleZh : BLOG_AUTHOR.role}
+                            {t('editors')}
                           </p>
                         ) : post.author_role ? (
                           <p className="text-muted-foreground mb-4 text-sm">

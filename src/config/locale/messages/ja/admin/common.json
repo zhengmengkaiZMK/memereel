@@ -1,0 +1,15 @@
+{
+  "pagination": "合計: {total}ページ: {page} / {pages}",
+  "paginationLabel": "ページング",
+  "copied": "コピー",
+  "openMenu": "メニューを開く",
+  "morePages": "ページを追加",
+  "accessDenied": "アクセス拒否",
+  "notFound": {
+    "user": "ユーザが見つかりません",
+    "post": "ファイルが見つかりません",
+    "category": "ファイルが見つかりません",
+    "role": "役割が見つかりません"
+  },
+  "markdownFile": "Markdown ファイル (.md, .markdown, または .txt) を選択してください"
+}

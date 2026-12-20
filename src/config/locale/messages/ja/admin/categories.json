@@ -1,0 +1,52 @@
+{
+  "fields": {
+    "slug": "スラグ",
+    "title": "タイトル",
+    "description": "説明",
+    "status": "ステータス",
+    "created_at": "作成日",
+    "updated_at": "更新日時"
+  },
+  "list": {
+    "title": "カテゴリ",
+    "crumbs": {
+      "admin": "管理者",
+      "categories": "カテゴリ"
+    },
+    "buttons": {
+      "add": "カテゴリを追加",
+      "edit": "カテゴリを編集",
+      "view": "カテゴリを表示",
+      "delete": "カテゴリを削除"
+    },
+    "tabs": {
+      "all": "すべて",
+      "published": "発行",
+      "pending": "待ち受け中",
+      "draft": "草案",
+      "archived": "アーカイブ"
+    }
+  },
+  "add": {
+    "title": "カテゴリを追加",
+    "crumbs": {
+      "admin": "管理者",
+      "categories": "カテゴリ",
+      "add": "カテゴリを追加"
+    },
+    "buttons": {
+      "submit": "カテゴリを追加"
+    }
+  },
+  "edit": {
+    "title": "カテゴリを編集",
+    "crumbs": {
+      "admin": "管理者",
+      "categories": "カテゴリ",
+      "edit": "カテゴリを編集"
+    },
+    "buttons": {
+      "submit": "カテゴリを編集"
+    }
+  }
+}

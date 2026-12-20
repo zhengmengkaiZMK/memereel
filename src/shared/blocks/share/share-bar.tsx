@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 
 import { detectInAppBrowser } from '@/shared/lib/share-browser';
@@ -65,6 +66,7 @@ export function VideoShareBar({
   page: 'result' | 'share';
   preset?: ShareInfo;
 }) {
+  const t = useTranslations('site.share');
   const [info, setInfo] = useState<ShareInfo | null>(preset ?? null);
   const [notice, setNotice] = useState('');
   const [manualLink, setManualLink] = useState('');
@@ -104,12 +106,12 @@ export function VideoShareBar({
     report(channel);
     if (inApp) {
       setManualLink(url);
-      setNotice('Press and hold the link to copy it.');
+      setNotice(t('manual'));
       return;
     }
     const ok = await copyText(url);
     setManualLink(ok ? '' : url);
-    setNotice(ok ? 'Link copied!' : 'Press and hold the link to copy it.');
+    setNotice(ok ? t('copied') : t('manual'));
   };
 
   const onMessages = () => {
@@ -146,8 +148,8 @@ export function VideoShareBar({
   };
 
   return (
-    <section className="meme-share-bar" aria-label="Send this video to a friend">
-      <h3>Send it to a friend</h3>
+    <section className="meme-share-bar" aria-label={t('send')}>
+      <h3>{t('send')}</h3>
       <div className="meme-share-primary">
         {PRIMARY.map((item) => (
           <button
@@ -159,7 +161,7 @@ export function VideoShareBar({
               if (item.id === 'more') void onShare();
             }}
           >
-            <span aria-hidden="true">{item.mark}</span> {item.label}
+            <span aria-hidden="true">{item.mark}</span> {t(item.id)}
           </button>
         ))}
       </div>
@@ -183,12 +185,12 @@ export function VideoShareBar({
               const payload = await response.json();
               if (response.ok && payload.code === 0) {
                 setInfo(payload.data);
-                setNotice(payload.data.enabled ? 'Sharing is on.' : 'Sharing is off. The public page is now unavailable.');
+                setNotice(payload.data.enabled ? t('enabled') : t('disabled'));
               }
             });
           }}
         >
-          {info.enabled ? 'Turn off public link' : 'Turn public link back on'}
+          {info.enabled ? t('stop') : t('restart')}
         </button>
       )}
     </section>

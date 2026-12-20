@@ -1,0 +1,49 @@
+{
+  "fields": {
+    "id": "ID",
+    "name": "Nom",
+    "title": "Titre",
+    "description": "Description",
+    "status": "Statut",
+    "sort": "Sort",
+    "created_at": "Créé à",
+    "updated_at": "Mis à jour à",
+    "permissions": "Permissions",
+    "actions": "Actions"
+  },
+  "list": {
+    "title": "Rôles",
+    "crumbs": {
+      "admin": "Admin",
+      "roles": "Rôles"
+    },
+    "buttons": {
+      "create": "Créer un rôle",
+      "edit": "Modifier le rôle",
+      "edit_permissions": "Modifier les autorisations",
+      "delete": "Supprimer le rôle"
+    }
+  },
+  "edit": {
+    "title": "Modifier le rôle",
+    "crumbs": {
+      "admin": "Admin",
+      "roles": "Rôles",
+      "edit": "Modifier le rôle"
+    },
+    "buttons": {
+      "submit": "Update"
+    }
+  },
+  "edit_permissions": {
+    "title": "Modifier les autorisations",
+    "crumbs": {
+      "admin": "Admin",
+      "roles": "Rôles",
+      "edit_permissions": "Modifier les autorisations"
+    },
+    "buttons": {
+      "submit": "Update"
+    }
+  }
+}

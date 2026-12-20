@@ -1,0 +1,37 @@
+{
+  "fields": {
+    "task_id": "タスク ID",
+    "media_type": "メディアタイプ",
+    "provider": "プロバイダー",
+    "model": "モデル",
+    "prompt": "プロンプト",
+    "options": "オプション",
+    "user": "ユーザ",
+    "status": "ステータス",
+    "cost_credits": "コストクレジット",
+    "result": "結果",
+    "created_at": "作成日",
+    "action": "アクション",
+    "scene": "シーン"
+  },
+  "list": {
+    "title": "AIタスク",
+    "crumbs": {
+      "admin": "管理者",
+      "ai-tasks": "AIタスク"
+    },
+    "tabs": {
+      "all": "すべて",
+      "music": "音楽",
+      "image": "イメージ",
+      "video": "映像",
+      "audio": "オーディオ",
+      "text": "テキスト"
+    },
+    "buttons": {
+      "view": "タスクを表示",
+      "refresh": "タスクを更新"
+    },
+    "empty_message": "タスクが見つかりません"
+  }
+}

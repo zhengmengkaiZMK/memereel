@@ -9,6 +9,8 @@ import { SignUser } from '@/shared/blocks/sign/sign-user';
 import { getAllConfigs } from '@/shared/models/config';
 
 import { BrandMark } from './brand-mark';
+import { homeCreatePath } from './catalog';
+import { HomeCreateButton } from './home-create-button';
 import { SiteNavigation } from './site-navigation';
 
 const supportEmail = 'support@memereel.io';
@@ -20,9 +22,9 @@ export async function SiteShell({ children }: { children: React.ReactNode }) {
     getAllConfigs(),
   ]);
   const banner = (
-    locale === 'zh'
-      ? configs.top_banner_text_zh || configs.top_banner_text_en
-      : configs.top_banner_text_en || configs.top_banner_text_zh
+    configs[`top_banner_text_${locale}`] ||
+    (locale === 'zh' && configs.top_banner_text_en) ||
+    (locale === 'en' && configs.top_banner_text_zh) || ''
   )?.trim();
   return (
     <div className="meme-site">
@@ -55,10 +57,10 @@ export async function SiteShell({ children }: { children: React.ReactNode }) {
                 ],
               }}
             />
-            <Link className="meme-button meme-header-create" href="/#create">
+            <HomeCreateButton header href={homeCreatePath}>
               <Zap size={15} aria-hidden="true" />
               {t('home.cta')}
-            </Link>
+            </HomeCreateButton>
           </div>
         </div>
       </header>

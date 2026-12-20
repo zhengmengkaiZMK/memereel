@@ -1,0 +1,76 @@
+{
+  "homeEditorial": {
+    "title": "Homepage Editor’s Picks",
+    "description": "Scegli i modelli video da visualizzare nella home page, che appaiono nell'ordine in cui li selezioni. Deseleziona tutte le selezioni per nascondere la sezione.",
+    "templates": "Modelli in evidenza"
+  },
+  "homeHero": {
+    "title": "Homepage Carousel",
+    "description": "Scegli tre video per il carosello della home page, verranno elencati solo i clip originali con almeno 720 pixel sul lato più corto. Per modificare l'ordine di riproduzione, deseleziona le selezioni e ricontrollali nell'ordine.",
+    "templates": "Carousel video di 3D",
+    "invalidSelection": "Seleziona esattamente tre video HD per salvare il carosello."
+  },
+  "groups": {
+    "email_auth": "Email Auth",
+    "google_auth": "Google Auth",
+    "github_auth": "Auth di Github",
+    "basic_payment": "Pagamento di base",
+    "pricing": "Pacchetti di credito una tantum",
+    "subscription_pricing": "Prezzi di abbonamento",
+    "credit_topups": "Ricarica di credito",
+    "stripe": "Striscia",
+    "creem": "Crema",
+    "paypal": "Paypal",
+    "resend": "Rimanda",
+    "r2": "Cloudflare R2",
+    "s3": "AWS S3",
+    "openrouter": "OpenRouter",
+    "replicate": "Replica",
+    "fal": "Parete",
+    "google_analytics": "Utilizzo di Google Analytics",
+    "clarity": "Chiarezza",
+    "plausible": "Plausibile",
+    "openpanel": "OpenPanel",
+    "vercel_analytics": "Vercel Analytics",
+    "adsense": "AdSense",
+    "affonso": "Affonso",
+    "promotekit": "PromoteKit",
+    "tawk": "Tawk",
+    "crisp": "Crisp",
+    "credit": "Credito",
+    "appinfo": "Informazioni sull'app",
+    "user_role": "Ruolo dell'utente",
+    "top_banner": "Top Banner 2016"
+  },
+  "pricingDescriptions": {
+    "packs": "Imposta l'importo del pagamento in centesimi e il numero di crediti per ogni pacchetto, il prezzo visualizzato segue l'importo del pagamento.",
+    "subscriptions": "Imposta l'importo e la concessione di credito per ogni abbonamento mensile e annuale.Lasciare i campi vuoti per utilizzare i valori predefiniti.",
+    "topups": "Imposta i crediti concessi per dollaro USA per le ricariche di abbonamento."
+  },
+  "edit": {
+    "title": "Impostazioni",
+    "saved": "Impostazioni salvate",
+    "crumbs": {
+      "admin": "Amministratore",
+      "settings": "Impostazioni"
+    },
+    "tabs": {
+      "general": "Generale",
+      "auth": "Autorizzazione",
+      "payment": "Pagamento",
+      "credit": "Credito",
+      "email": "Email",
+      "storage": "Stoccaggio",
+      "ai": "AI Business",
+      "multi_video_ai": "Multi-Video AI Business",
+      "ai_providers": "Fornitori di modelli",
+      "analytics": "Analisi",
+      "ads": "Annunci",
+      "affiliate": "Affiliato",
+      "customer_service": "Servizio clienti"
+    },
+    "buttons": {
+      "submit": "Salva"
+    }
+  }
+}

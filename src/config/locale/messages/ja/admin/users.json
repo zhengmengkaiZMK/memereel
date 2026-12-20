@@ -1,0 +1,96 @@
+{
+  "fields": {
+    "id": "ID",
+    "name": "ネーム",
+    "avatar": "アバター",
+    "email": "メール",
+    "email_verified": "メールが確認されました",
+    "remaining_credits": "残りのクレジット",
+    "created_at": "作成日",
+    "actions": "アクション",
+    "roles": "役割",
+    "ip": "IPアドレス",
+    "locale": "ロケール",
+    "utm_source": "UTM ソース"
+  },
+  "list": {
+    "title": "ユーザ",
+    "crumbs": {
+      "admin": "管理者",
+      "users": "ユーザ"
+    },
+    "buttons": {
+      "add": "ユーザを追加",
+      "edit": "ユーザを編集",
+      "view": "ユーザを表示",
+      "delete": "ユーザを削除",
+      "edit_roles": "役割を編集",
+      "grant_credits": "助成金",
+      "edit_credits": "クレジットを編集"
+    },
+    "search": {
+      "email": {
+        "title": "メール",
+        "placeholder": "メール"
+      }
+    }
+  },
+  "edit": {
+    "title": "ユーザを編集",
+    "crumbs": {
+      "admin": "管理者",
+      "users": "ユーザ",
+      "edit": "編集"
+    },
+    "buttons": {
+      "submit": "更新"
+    }
+  },
+  "edit_roles": {
+    "title": "役割を編集",
+    "crumbs": {
+      "admin": "管理者",
+      "users": "ユーザ",
+      "edit_roles": "役割を編集"
+    },
+    "buttons": {
+      "submit": "更新"
+    }
+  },
+  "grant_credits": {
+    "title": "助成金",
+    "crumbs": {
+      "admin": "管理者",
+      "users": "ユーザ",
+      "grant_credits": "助成金"
+    },
+    "buttons": {
+      "submit": "グラント"
+    },
+    "fields": {
+      "credits": "クレジットの額",
+      "valid_days": "クレジットの有効日",
+      "valid_days_tip": "0は 期限切れなし",
+      "description": "学位授与",
+      "description_placeholder": "行政補助金"
+    }
+  },
+  "edit_credits": {
+    "title": "クレジットを編集",
+    "crumbs": {
+      "admin": "管理者",
+      "users": "ユーザ",
+      "edit_credits": "クレジットを編集"
+    },
+    "buttons": {
+      "submit": "バランスを更新"
+    },
+    "fields": {
+      "current_credits": "経常収支",
+      "credits": "ニューバランス",
+      "credits_tip": "ユーザの総クレジットの残高をこの値に設定します。すべてのクレジットをクリアするには 0 を入力してください。差額は自動的に与えられたり消費され、クレジット帳簿に記録されます。",
+      "description": "説明",
+      "description_placeholder": "管理者のクレジットを調整"
+    }
+  }
+}

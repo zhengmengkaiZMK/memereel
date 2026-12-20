@@ -1,0 +1,76 @@
+{
+  "homeEditorial": {
+    "title": "編集者の選ぶ",
+    "description": "ホームページに表示するビデオテンプレートを選択します。チェックした順番に表示されます。すべての選択を解除するとセクションが隠されます。",
+    "templates": "特集テンプレート"
+  },
+  "homeHero": {
+    "title": "ウェブサイト カラオケ",
+    "description": "ホームページのカルーセルに使うビデオを 3 つ選択します。リストには、短い側が 720 ピクセル以上のオリジナルのクリップのみが表示されます。再生順を変更するには、選択を解除して順番をチェックしてください。",
+    "templates": "カルーセル",
+    "invalidSelection": "回転子を保存するには、正確に3つのHDビデオを選択してください。"
+  },
+  "groups": {
+    "email_auth": "メール認証",
+    "google_auth": "Google認証",
+    "github_auth": "Github Auth",
+    "basic_payment": "基本給",
+    "pricing": "クレジットカード",
+    "subscription_pricing": "購読プライシング",
+    "credit_topups": "クレジットカードの補充",
+    "stripe": "ストライプ",
+    "creem": "クリーム",
+    "paypal": "ペイパル",
+    "resend": "再送信",
+    "r2": "クラウドフラーR2",
+    "s3": "AWS S3",
+    "openrouter": "オープンルーター",
+    "replicate": "複製",
+    "fal": "壁",
+    "google_analytics": "グーグル・アナリティクス",
+    "clarity": "クリアリティ",
+    "plausible": "プラウサブル",
+    "openpanel": "オープンパネル",
+    "vercel_analytics": "ヴァーセル・アナリティクス",
+    "adsense": "アドセンス",
+    "affonso": "アフォンソ",
+    "promotekit": "プロモートキット",
+    "tawk": "タウク",
+    "crisp": "クリスプ",
+    "credit": "クレジット",
+    "appinfo": "アプリケーション情報",
+    "user_role": "ユーザの役割",
+    "top_banner": "トップバナー"
+  },
+  "pricingDescriptions": {
+    "packs": "購入金額をセントで設定し、パッケージごとのクレジット数を設定します。表示される価格は購入金額に従います。",
+    "subscriptions": "月額および年間の購読の金額とクレジットを設定します。デフォルトの値を使うには空欄にしておくことにします。",
+    "topups": "購読料の追加に対して、1 米ドルあたりのクレジットを設定します。"
+  },
+  "edit": {
+    "title": "設定",
+    "saved": "設定を保存",
+    "crumbs": {
+      "admin": "管理者",
+      "settings": "設定"
+    },
+    "tabs": {
+      "general": "一般",
+      "auth": "認証",
+      "payment": "支払い",
+      "credit": "クレジット",
+      "email": "メール",
+      "storage": "ストレージ",
+      "ai": "AIビジネス",
+      "multi_video_ai": "マルチビデオAIビジネス",
+      "ai_providers": "モデルプロバイダ",
+      "analytics": "アナリティクス",
+      "ads": "アド",
+      "affiliate": "関連会社",
+      "customer_service": "カスタマーサービス"
+    },
+    "buttons": {
+      "submit": "保存"
+    }
+  }
+}

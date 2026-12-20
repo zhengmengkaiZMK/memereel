@@ -1,0 +1,37 @@
+{
+  "fields": {
+    "task_id": "ID dell' attività",
+    "media_type": "Tipo di supporto",
+    "provider": "Fornitore",
+    "model": "Modello",
+    "prompt": "Prompt",
+    "options": "Opzioni",
+    "user": "Utente",
+    "status": "Stato",
+    "cost_credits": "Crediti di costo",
+    "result": "Risultato",
+    "created_at": "Creato a",
+    "action": "Azione",
+    "scene": "Scena"
+  },
+  "list": {
+    "title": "Attività di AI",
+    "crumbs": {
+      "admin": "Amministratore",
+      "ai-tasks": "Attività di AI"
+    },
+    "tabs": {
+      "all": "Tutti",
+      "music": "Musica",
+      "image": "Immagine",
+      "video": "Video",
+      "audio": "Audio",
+      "text": "Testo"
+    },
+    "buttons": {
+      "view": "Visualizza attività",
+      "refresh": "Aggiorna attività"
+    },
+    "empty_message": "Nessun compito trovato"
+  }
+}

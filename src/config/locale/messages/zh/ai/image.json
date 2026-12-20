@@ -40,7 +40,18 @@
     "generated_images": "图片预览",
     "ready_to_generate": "准备生成",
     "no_images_generated": "没有生成图片",
-    "ready_for_generating": "准备生成"
+    "ready_for_generating": "准备生成",
+    "generation": "图片生成超时，请重试。",
+    "generated": "图片生成成功",
+    "downloaded": "图片已下载",
+    "noOutput": "未返回生成结果，请重试。",
+    "noCredit": "积分不足，请充值后再试。",
+    "promptRequired": "请先输入提示词。",
+    "modelError": "服务商或模型配置有误。",
+    "reference": "请先上传参考图片。",
+    "downloadError": "下载失败",
+    "statusError": "暂时无法查询进度，请重试。",
+    "submitError": "生成失败，请重试。"
   },
   "facts": {
     "exampleTitle": "示例",

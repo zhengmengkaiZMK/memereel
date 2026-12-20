@@ -51,13 +51,13 @@ export default async function PaymentsPage({
       {
         name: 'status',
         title: t('fields.status'),
-        type: 'label',
+        callback: () => t('fields.paid'),
         metadata: { variant: 'outline' },
       },
       {
         name: 'paymentType',
         title: t('fields.type'),
-        type: 'label',
+        callback: (item) => t.has(`list.tabs.${item.paymentType}`) ? t(`list.tabs.${item.paymentType}`) : item.paymentType,
         metadata: { variant: 'outline' },
       },
       {

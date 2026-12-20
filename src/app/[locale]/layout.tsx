@@ -10,7 +10,7 @@ import { setRequestLocale } from 'next-intl/server';
 import NextTopLoader from 'nextjs-toploader';
 
 import { envConfigs } from '@/config';
-import { locales } from '@/config/locale';
+import { defaultLocale, locales } from '@/config/locale';
 import { readRuntimeEnv } from '@/config/site-url';
 import { routing } from '@/core/i18n/config';
 import { ThemeProvider } from '@/core/theme/provider';
@@ -64,6 +64,24 @@ const jetbrainsMono = localFont({
 });
 
 export const generateMetadata = getMetadata();
+
+// Keep cached HTML and canonical URLs independent of cookies and Accept-Language.
+// Run before paint on unprefixed document loads only. Locale links always win.
+const browserLanguage = `(() => {
+  const supported = ${JSON.stringify(locales)};
+  const { pathname, search, hash } = location;
+  if (supported.includes(pathname.split('/')[1])) return;
+  let preferred;
+  try { preferred = localStorage.getItem('locale'); } catch {}
+  if (!preferred) preferred = document.cookie.split('; ').find(value => value.startsWith('NEXT_LOCALE='))?.split('=')[1];
+  const candidates = navigator.languages?.length ? navigator.languages : [navigator.language];
+  const language = supported.includes(preferred) ? preferred : candidates
+    .map(tag => tag.toLowerCase().split(/[-_]/)[0])
+    .find(lang => supported.includes(lang));
+  if (language && language !== ${JSON.stringify(defaultLocale)}) {
+    location.replace('/' + language + (pathname === '/' ? '' : pathname) + search + hash);
+  }
+})();`;
 
 // Site-wide ISR (default 5 min): enumerating the [locale] segment lets Next
 // prerender every static-compatible page at build time and serve cached HTML
@@ -150,10 +168,14 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
+      dir={locale === 'ar' ? 'rtl' : 'ltr'}
       className={`${inter.variable} ${manrope.variable} ${merriweather.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <head>
+        {locale === defaultLocale && (
+          <script dangerouslySetInnerHTML={{ __html: browserLanguage }} />
+        )}
         <link rel="icon" href={envConfigs.app_favicon} />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />

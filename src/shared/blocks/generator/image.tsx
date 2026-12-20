@@ -355,7 +355,7 @@ export function ImageGenerator({
           Date.now() - generationStartTime > GENERATION_TIMEOUT
         ) {
           resetTaskState();
-          toast.error('Image generation timed out. Please try again.');
+          toast.error(t('generation'));
           return true;
         }
 
@@ -408,7 +408,7 @@ export function ImageGenerator({
 
         if (currentStatus === AITaskStatus.SUCCESS) {
           if (imageUrls.length === 0) {
-            toast.error('The provider returned no images. Please retry.');
+            toast.error(t('noOutput'));
           } else {
             setGeneratedImages(
               imageUrls.map((url, index) => ({
@@ -419,7 +419,7 @@ export function ImageGenerator({
                 prompt: task.prompt ?? undefined,
               }))
             );
-            toast.success('Image generated successfully');
+            toast.success(t('generated'));
           }
 
           setProgress(100);
@@ -442,7 +442,7 @@ export function ImageGenerator({
         return false;
       } catch (error: any) {
         console.error('Error polling image task:', error);
-        toast.error(`Query task failed: ${error.message}`);
+        toast.error(t('statusError'));
         resetTaskState();
 
         fetchUserCredits();
@@ -496,23 +496,23 @@ export function ImageGenerator({
     }
 
     if (remainingCredits < costCredits) {
-      toast.error('Insufficient credits. Please top up to keep creating.');
+      toast.error(t('noCredit'));
       return;
     }
 
     const trimmedPrompt = prompt.trim();
     if (!trimmedPrompt) {
-      toast.error('Please enter a prompt before generating.');
+      toast.error(t('promptRequired'));
       return;
     }
 
     if (!provider || !model) {
-      toast.error('Provider or model is not configured correctly.');
+      toast.error(t('modelError'));
       return;
     }
 
     if (!isTextToImageMode && referenceImageUrls.length === 0) {
-      toast.error('Please upload reference images before generating.');
+      toast.error(t('reference'));
       return;
     }
 
@@ -572,7 +572,7 @@ export function ImageGenerator({
               prompt: trimmedPrompt,
             }))
           );
-          toast.success('Image generated successfully');
+          toast.success(t('generated'));
           setProgress(100);
           resetTaskState();
           await fetchUserCredits();
@@ -586,7 +586,7 @@ export function ImageGenerator({
       await fetchUserCredits();
     } catch (error: any) {
       console.error('Failed to generate image:', error);
-      toast.error(`Failed to generate image: ${error.message}`);
+      toast.error(t('submitError'));
       resetTaskState();
     }
   };
@@ -615,10 +615,10 @@ export function ImageGenerator({
       link.click();
       document.body.removeChild(link);
       setTimeout(() => URL.revokeObjectURL(blobUrl), 200);
-      toast.success('Image downloaded');
+      toast.success(t('downloaded'));
     } catch (error) {
       console.error('Failed to download image:', error);
-      toast.error('Failed to download image');
+      toast.error(t('downloadError'));
     } finally {
       setDownloadingImageId(null);
     }
@@ -736,6 +736,7 @@ export function ImageGenerator({
                   <Button
                     size="lg"
                     className="w-full"
+                    translate="no"
                     onClick={handleGenerate}
                     disabled={
                       isGenerating ||

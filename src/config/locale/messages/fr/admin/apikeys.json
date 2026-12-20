@@ -1,0 +1,17 @@
+{
+  "fields": {
+    "title": "Titre",
+    "key": "Key",
+    "user": "Utilisateur",
+    "status": "Statut",
+    "created_at": "Créé à",
+    "action": "Action"
+  },
+  "list": {
+    "title": "Clés d'API",
+    "crumbs": {
+      "admin": "Admin",
+      "apikeys": "Clés d'API"
+    }
+  }
+}

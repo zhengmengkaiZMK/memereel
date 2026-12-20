@@ -1,0 +1,15 @@
+{
+  "pagination": "Total: {total}, Halaman: {page} / {pages}",
+  "paginationLabel": "paginasi",
+  "copied": "Disalin",
+  "openMenu": "Buka menu",
+  "morePages": "Lebih banyak halaman",
+  "accessDenied": "Akses ditolak",
+  "notFound": {
+    "user": "Pengguna tidak ditemukan",
+    "post": "Tidak ditemukan",
+    "category": "Kategori tidak ditemukan",
+    "role": "Peran tidak ditemukan"
+  },
+  "markdownFile": "Silakan pilih berkas Markdown (.md, .markdown, atau .txt)"
+}

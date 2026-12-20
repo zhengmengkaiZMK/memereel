@@ -42,12 +42,21 @@
     "verify_email_account_mismatch": "当前已登录 {current}，本页面等待 {expected} 的验证结果。",
     "resend_verification_countdown": "重新发送验证邮件（{seconds}秒）",
     "resend_verification_wait": "请等待 {seconds} 秒后再重新发送。",
-    "back_to_sign_in": "返回登录"
+    "back_to_sign_in": "返回登录",
+    "missing_signup": "请输入邮箱、密码和姓名。",
+    "missing_login": "请输入邮箱和密码。",
+    "missing_email": "请输入邮箱。",
+    "signin_error": "登录失败，请检查邮箱和密码。",
+    "signup_error": "注册失败，请检查邮箱和密码后重试。",
+    "popup_error": "弹窗已被拦截，正在跳转…",
+    "email_error": "验证邮件发送失败。"
   },
   "payment": {
     "choose_payment_method": "选择支付方式",
     "choose_payment_method_description": "",
-    "cancel_title": "取消"
+    "cancel_title": "取消",
+    "select_plan": "请先选择套餐。",
+    "invalid": "此支付方式不可用。"
   },
   "locale_detector": {
     "title": "检测到浏览器语言是: {locale}，是否切换？",

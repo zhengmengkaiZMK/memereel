@@ -1,3 +1,5 @@
+import { localizedSiteUrl } from '@/shared/lib/seo';
+import { getSeriesText } from './content/series';
 import { ArrowUpRight, ChevronDown, ChevronRight, ImagePlus } from 'lucide-react';
 
 import { Link } from '@/core/i18n/navigation';
@@ -371,7 +373,7 @@ const copy: Record<'en' | 'zh', SeriesCopy> = {
 
 type SeriesCopyKeys = keyof SeriesCopy;
 
-export function SantaGiftAiSeries({
+export async function SantaGiftAiSeries({
   locale,
   template,
   headline,
@@ -382,11 +384,12 @@ export function SantaGiftAiSeries({
   headline: string;
   summary: string;
 }>) {
+  const { localize, label, site } = await getSeriesText(locale);
   const zh = locale === 'zh';
   const t = <K extends SeriesCopyKeys>(key: K): SeriesCopy[K] =>
-    copy[zh ? 'zh' : 'en'][key];
-  const name = template.name[zh ? 1 : 0];
-  const url = new URL(templatePath(template.id), envConfigs.app_url).href;
+    zh ? copy.zh[key] : localize(copy.en[key]);
+  const name = template.name;
+  const url = localizedSiteUrl(templatePath(template.id), locale);
   const base = new URL(`${BASE}/`, envConfigs.app_url).href;
   const sampleVideo = new URL(
     '/media/templates/santa-gift.mp4',
@@ -396,6 +399,7 @@ export function SantaGiftAiSeries({
 
   const faqSchema = {
     '@type': 'FAQPage',
+    inLanguage: locale,
     '@id': `${url}#faq`,
     mainEntity: t('faq').map(({ q, a }) => ({
       '@type': 'Question',
@@ -440,7 +444,7 @@ export function SantaGiftAiSeries({
   };
 
   return (
-    <div className="meme-series">
+    <main className="meme-series">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -458,7 +462,7 @@ export function SantaGiftAiSeries({
 
       <article className="meme-wrap meme-series-body">
         <nav className="meme-detail-crumbs" aria-label={name}>
-          <Link href="/templates">Templates</Link>
+          <Link href="/templates">{site('templates')}</Link>
           <ChevronRight size={14} aria-hidden="true" />
           <span aria-current="page">{name}</span>
         </nav>
@@ -470,7 +474,7 @@ export function SantaGiftAiSeries({
             {BEATS.map((beat) => (
               <li key={beat.time}>
                 <time dateTime={beat.time}>{beat.time}</time>
-                <span>{zh ? beat.zh : beat.en}</span>
+                <span>{label([beat.en, beat.zh])}</span>
               </li>
             ))}
           </ol>
@@ -490,7 +494,7 @@ export function SantaGiftAiSeries({
                 alt={
                   zh
                     ? '示例视频里的礼物：系着红色绑带和蝴蝶结的黑色 SUV，你的照片会替换它'
-                    : 'The gift in the example clip: a black SUV in red straps and a bow, which your photo replaces'
+                    : localize('The gift in the example clip: a black SUV in red straps and a bow, which your photo replaces')
                 }
                 width={480}
                 height={380}
@@ -561,7 +565,7 @@ export function SantaGiftAiSeries({
             {TIMELINE.map((item) => (
               <li key={item.date}>
                 <time dateTime={item.date}>{item.date}</time>
-                <span>{zh ? item.zh : item.en}</span>
+                <span>{label([item.en, item.zh])}</span>
               </li>
             ))}
           </ol>
@@ -571,7 +575,7 @@ export function SantaGiftAiSeries({
           <p>
             {t('creditsBody')}{' '}
             <Link className="meme-text-link" href="/pricing#credits">
-              Pricing <ArrowUpRight size={15} aria-hidden="true" />
+              {site('pricing')} <ArrowUpRight size={15} aria-hidden="true" />
             </Link>
           </p>
         </section>
@@ -628,6 +632,6 @@ export function SantaGiftAiSeries({
           </a>
         </div>
       </article>
-    </div>
+    </main>
   );
 }

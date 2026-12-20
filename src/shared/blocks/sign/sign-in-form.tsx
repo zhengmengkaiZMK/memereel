@@ -65,7 +65,7 @@ export function SignInForm({
     }
 
     if (!email || !password) {
-      toast.error('email and password are required');
+      toast.error(t('missing_login'));
       return;
     }
 
@@ -119,13 +119,13 @@ export function SignInForm({
               return;
             }
 
-            toast.error(e?.error?.message || 'sign in failed');
+            toast.error(e?.error?.message || t('signin_error'));
             setLoading(false);
           },
         }
       );
     } catch (e: any) {
-      toast.error(e?.message || 'sign in failed');
+      toast.error(e?.message || t('signin_error'));
       setLoading(false);
     }
   };

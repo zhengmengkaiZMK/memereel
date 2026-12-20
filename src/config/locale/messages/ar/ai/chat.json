@@ -1,0 +1,121 @@
+{
+  "sidebar": {
+    "header": {
+      "brand": {
+        "title": "أي محادثة",
+        "logo": {
+          "src": "/logo.svg",
+          "alt": "أي محادثة"
+        },
+        "url": "/chat"
+      },
+      "show_trigger": false
+    },
+    "buttons": [
+      {
+        "title": "محادثة جديدة",
+        "icon": "Plus",
+        "url": "/chat",
+        "variant": "outline"
+      }
+    ],
+    "main_navs": [
+      {
+        "items": [
+          {
+            "title": "ألف - التاريخ",
+            "icon": "History",
+            "url": "/chat/history"
+          }
+        ]
+      }
+    ],
+    "bottom_nav": {
+      "items": []
+    },
+    "user": {
+      "nav": {
+        "items": [
+          {
+            "title": "موجز",
+            "url": "/settings/profile",
+            "icon": "User",
+            "target": "_blank"
+          }
+        ]
+      },
+      "show_email": false,
+      "show_signout": true,
+      "signout_callback": "/chat",
+      "signin_callback": "/chat"
+    },
+    "footer": {
+      "nav": {
+        "items": [
+          {
+            "title": "البيت",
+            "url": "/",
+            "icon": "Home",
+            "target": "_blank"
+          },
+          {
+            "title": "GitHub",
+            "url": "https://github.com/your-app-name",
+            "icon": "Github",
+            "target": "_blank"
+          },
+          {
+            "title": "Twitter",
+            "url": "https://twitter.com/your-app-name",
+            "icon": "RiTwitterXFill",
+            "target": "_blank"
+          },
+          {
+            "title": "Discord",
+            "url": "https://discord.gg/your-app-name",
+            "icon": "RiDiscordFill",
+            "target": "_blank"
+          },
+          {
+            "title": "البريد الإلكتروني",
+            "url": "mailto:support@your-domain.com",
+            "icon": "Mail",
+            "target": "_blank"
+          }
+        ]
+      },
+      "show_theme": true,
+      "show_locale": false
+    },
+    "variant": "sidebar"
+  },
+  "library": {
+    "title": "المكتبة",
+    "icon": "History",
+    "url": "/chat/history",
+    "more": "أكثر",
+    "actions": {
+      "edit_title": "تحرير العنوان",
+      "share": "الحصة",
+      "delete": "تحذف"
+    }
+  },
+  "generator": {
+    "title": "ماذا يمكنني أن أساعدك اليوم؟",
+    "input_placeholder": "يمكنك أن تسألني أي شيء"
+  },
+  "history": {
+    "title": "تاريخ المحادثات",
+    "description": "استعراض وإعادة زيارة محادثاتك السابقة.",
+    "empty": "لا توجد محادثات بعد",
+    "error": "فشل في تحميل المحادثات.",
+    "retry": "حاول مرة أخرى",
+    "signin": "دخل لرؤية تاريخ محادثتك",
+    "summary": "عرض {from}-{to} من {total}",
+    "perPage": "لكل صفحة",
+    "prev": "السابق",
+    "next": "التالي",
+    "open": "فتح الدردشة",
+    "untitled": "محادثة غير عنوانية"
+  }
+}

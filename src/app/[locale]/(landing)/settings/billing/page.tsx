@@ -1,5 +1,5 @@
 import moment from 'moment';
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 
 import { Empty } from '@/shared/blocks/common';
 import { PanelCard } from '@/shared/blocks/panel';
@@ -31,6 +31,7 @@ export default async function BillingPage({
   }
 
   const t = await getTranslations('settings.billing');
+  const locale = await getLocale();
 
   const currentSubscription = await getCurrentSubscription(user.id);
 
@@ -61,13 +62,15 @@ export default async function BillingPage({
           if (!item.interval || !item.intervalCount) {
             return '-';
           }
-          return <div>{`${item.intervalCount}-${item.interval}`}</div>;
+          return <div>{new Intl.NumberFormat(locale, {
+            style: 'unit', unit: item.interval, unitDisplay: 'long',
+          }).format(item.intervalCount)}</div>;
         },
       },
       {
         name: 'status',
         title: t('fields.status'),
-        type: 'label',
+        callback: (item) => t.has(`list.tabs.${item.status}`) ? t(`list.tabs.${item.status}`) : item.status,
         metadata: { variant: 'outline' },
       },
       {
@@ -231,7 +234,7 @@ export default async function BillingPage({
   return (
     <div className="space-y-8">
       <PanelCard
-        label={currentSubscription?.status}
+        label={currentSubscription && t.has(`list.tabs.${currentSubscription.status}`) ? t(`list.tabs.${currentSubscription.status}`) : currentSubscription?.status}
         title={t('view.title')}
         buttons={buttons}
         className="max-w-md"

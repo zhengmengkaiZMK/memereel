@@ -98,7 +98,7 @@ export function SocialProviders({
 
     if (!popup) {
       // Popup blocked - fall back to redirect
-      toast.error('Popup blocked. Trying redirect...');
+      toast.error(t('popup_error'));
       setLoading(false);
       await signIn.social(
         { provider, callbackURL: callbackUrl },
@@ -106,7 +106,7 @@ export function SocialProviders({
           onRequest: () => setLoading(true),
           onSuccess: () => setIsShowSignModal(false),
           onError: (e: any) => {
-            toast.error(e?.error?.message || 'Sign in failed');
+            toast.error(e?.error?.message || t('signin_error'));
             setLoading(false);
           },
         }

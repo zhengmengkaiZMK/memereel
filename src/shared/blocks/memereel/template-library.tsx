@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { ArrowUpRight, Search } from 'lucide-react';
-import { useLocale, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 
 import { Link } from '@/core/i18n/navigation';
 import { LazyVideo } from '@/shared/blocks/common/lazy-video';
@@ -21,10 +21,9 @@ type TemplateCardProps = Readonly<{
 
 function TemplateCard({ template, editorial }: TemplateCardProps) {
   const t = useTranslations('memeCatalog');
-  const zh = useLocale() === 'zh';
   const { name, description, category, trend, id, video, poster, duration } =
     template;
-  const title = name[zh ? 1 : 0];
+  const title = name;
 
   return (
     <article className="meme-template">
@@ -97,7 +96,6 @@ export function TemplateLibrary({
   initialSort,
 }: Readonly<{ templates: CatalogTemplate[]; initialSort: 'catalog' | 'latest' }>) {
   const t = useTranslations('memeCatalog');
-  const zh = useLocale() === 'zh';
   const [category, setCategory] = useState<(typeof categories)[number] | 'all'>(
     'all'
   );
@@ -109,7 +107,7 @@ export function TemplateLibrary({
     (template) =>
       (category === 'all' || template.category === category) &&
       [
-        template.name[zh ? 1 : 0],
+        template.name,
         template.description,
         t(`categories.${template.category}`),
       ].some((value) => value.toLocaleLowerCase().includes(needle))

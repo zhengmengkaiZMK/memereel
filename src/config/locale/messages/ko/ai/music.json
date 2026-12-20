@@ -1,0 +1,46 @@
+{
+  "metadata": {
+    "title": "AI 음악 스튜디오 | MemeReel",
+    "description": "구성된 모델을 사용하여 쓰여진 설명에서 오디오 트랙을 작성합니다."
+  },
+  "page": {
+    "title": "AI 음악 스튜디오",
+    "description": "구성된 모델을 사용하여 쓰여진 설명에서 오디오 트랙을 작성합니다."
+  },
+  "generator": {
+    "title": "음악 생성기",
+    "prompt": "프롬프트",
+    "prompt_placeholder": "로미오와 줄리엣의 사랑 이야기",
+    "generate": "음악 생성",
+    "loading": "로드 중...",
+    "generating": "생성 중...",
+    "sign_in_to_generate": "음악을 생성하기 위해 로그인",
+    "credits_cost": "{credits} 크레딧 비용",
+    "credits_remaining": "{credits} 남은 크레딧",
+    "buy_credits": "크레딧 구매하기",
+    "generation_progress": "생성 진행",
+    "time_cost": "이 작업은 2-3분 정도 걸릴 수 있습니다.",
+    "generated_song": "생성된 노래",
+    "ready_to_play": "플레이 준비",
+    "audio_generating": "오디오 생성 중...",
+    "generating_song": "노래 생성 중...",
+    "waiting_generation": "귀하의 걸작을 만드는 동안 기다려 주십시오",
+    "no_song_generated": "노래가 생성되지 않았습니다",
+    "downloading": "다운로드 중...",
+    "download_success": "다운로드 성공적으로 완료됨",
+    "download_failed": "오디오를 다운로드할 수 없음",
+    "form": {
+      "custom_mode": "사용자 정의 모드",
+      "title": "제목",
+      "title_placeholder": "침묵의 소리",
+      "style": "음악의 스타일",
+      "style_placeholder": "인디, 전자, 신스, 120bpm, 왜곡",
+      "instrumental": "악기",
+      "prompt": "프롬프트",
+      "prompt_placeholder": "사랑에 관한 컨트리 민요",
+      "model": "모델",
+      "lyrics": "가사",
+      "lyrics_placeholder": "자신의 가사를 작성, 최상의 결과를 위해 두 구절 (8 줄)"
+    }
+  }
+}

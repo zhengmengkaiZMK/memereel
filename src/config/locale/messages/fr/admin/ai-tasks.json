@@ -1,0 +1,37 @@
+{
+  "fields": {
+    "task_id": "ID de la tâche",
+    "media_type": "Type de média",
+    "provider": "Fournisseur",
+    "model": "Modèle",
+    "prompt": "Prompt",
+    "options": "Options",
+    "user": "Utilisateur",
+    "status": "Statut",
+    "cost_credits": "Crédits de coûts",
+    "result": "Résultat",
+    "created_at": "Créé à",
+    "action": "Action",
+    "scene": "Scène"
+  },
+  "list": {
+    "title": "Tâches d’IA",
+    "crumbs": {
+      "admin": "Admin",
+      "ai-tasks": "Tâches d’IA"
+    },
+    "tabs": {
+      "all": "Toutes",
+      "music": "Musique",
+      "image": "Image",
+      "video": "Vidéo",
+      "audio": "Audio",
+      "text": "Texte"
+    },
+    "buttons": {
+      "view": "Afficher la tâche",
+      "refresh": "Actualiser la tâche"
+    },
+    "empty_message": "Aucune tâche trouvée"
+  }
+}

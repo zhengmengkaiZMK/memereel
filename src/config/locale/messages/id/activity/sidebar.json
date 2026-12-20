@@ -1,0 +1,35 @@
+{
+  "title": "Aktivitas",
+  "nav": {
+    "items": [
+      {
+        "title": "Tugas AI",
+        "url": "/activity/ai-tasks",
+        "icon": "RiTaskLine"
+      }
+    ]
+  },
+  "top_nav": {
+    "items": [
+      {
+        "title": "Aktivitas",
+        "url": "/activity",
+        "icon": "Activity"
+      },
+      {
+        "title": "Kredit",
+        "url": "/credits",
+        "icon": "Coins"
+      },
+      {
+        "title": "Pengaturan",
+        "url": "/settings",
+        "icon": "Settings"
+      }
+    ]
+  },
+  "support": {
+    "label": "Perlu bantuan? Hubungi dukungan",
+    "email": "support@memereel.io"
+  }
+}

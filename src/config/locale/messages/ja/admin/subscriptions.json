@@ -1,0 +1,27 @@
+{
+  "fields": {
+    "subscription_no": "購読番号",
+    "user": "ユーザ",
+    "amount": "金額",
+    "interval": "Interval",
+    "provider": "プロバイダー",
+    "created_at": "作成日",
+    "current_period_start": "現在の期間の開始",
+    "current_period_end": "現在の期間の終了",
+    "status": "ステータス",
+    "description": "説明",
+    "action": "アクション"
+  },
+  "list": {
+    "title": "購読",
+    "crumbs": {
+      "admin": "管理者",
+      "subscriptions": "購読"
+    },
+    "tabs": {
+      "all": "すべて",
+      "month": "月",
+      "year": "年"
+    }
+  }
+}

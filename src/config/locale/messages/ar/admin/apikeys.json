@@ -1,0 +1,17 @@
+{
+  "fields": {
+    "title": "العنوان",
+    "key": "Key",
+    "user": "المستعمل",
+    "status": "الحالة",
+    "created_at": "أنشئ في",
+    "action": "إجراءات"
+  },
+  "list": {
+    "title": "مفاتيح API",
+    "crumbs": {
+      "admin": "الإدارية",
+      "apikeys": "مفاتيح API"
+    }
+  }
+}

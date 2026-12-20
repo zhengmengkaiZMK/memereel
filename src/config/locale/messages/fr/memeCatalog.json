@@ -1,0 +1,422 @@
+{
+  "hero": {
+    "select": "Show {name}",
+    "previous": "Vidéo précédente",
+    "next": "Vidéo suivante",
+    "play": "Lire la vidéo de fond",
+    "pause": "Suspendre la vidéo de fond",
+    "demoClip": "Vidéo de démonstration",
+    "trendClip": "Clip en vedette"
+  },
+  "editorial": {
+    "title": "Notre sélection",
+    "description": "Nos rédacteurs choisissent des modèles de vidéos meme inspirés des favoris récents sur TikTok, X et d'autres plateformes sociales.Choisissez un modèle et utilisez votre propre photo pour créer votre version.",
+    "all": "Voir tous les choix"
+  },
+  "steps": {
+    "title": "Comment ça marche",
+    "description": "D'une photo à une courte vidéo en trois étapes.",
+    "pick": {
+      "title": "Choisissez un modèle",
+      "description": "Choisissez une vidéo dans <picks>Notre sélection</picks> ou <templates>Tous les modèles</templates> pour ouvrir le générateur."
+    },
+    "upload": {
+      "title": "Ajoutez votre photo",
+      "description": "Téléchargez une photo claire de vous-même, d'un ami ou d'un animal de compagnie au format JPG, PNG ou WebP, d'une taille maximale de 10 Mo et d'une taille minimale de 300 × 300 pixels. Une photo de tous les jours avec un visage clairement visible et un arrière-plan épuré fonctionne le mieux.",
+      "details": "Les paramètres vidéo sont prédéfinis, vous pouvez les ajuster dans le générateur si vous avez besoin d'un résultat différent."
+    },
+    "download": {
+      "title": "Générer et télécharger",
+      "description": "MemeReel génère votre version, prête à télécharger et à partager une fois terminée.",
+      "details": "Vérifiez le coût du crédit avant de le générer. Il varie selon la résolution et la durée. <pricing>Prix</pricing> Pour plus de détails."
+    }
+  },
+  "generator": {
+    "title": "Créez votre meme vidéo",
+    "description": "Choisissez un modèle, téléchargez une photo et générez votre version.",
+    "pick": "Modèle de vidéo",
+    "loading": "Chargement du générateur de vidéos…",
+    "featured": "Modèles en vedette"
+  },
+  "suggested": {
+    "title": "Trouvez votre prochain modèle",
+    "description": "Explorez un look différent, des scènes cinématographiques aux vidéos d'animaux de compagnie.",
+    "all": "Tous les modèles"
+  },
+  "cta": {
+    "title": "Créez votre première vidéo meme aujourd'hui",
+    "description": "Choisissez le clip, ajoutez une photo et faites-le vôtre.",
+    "action": "Commencez à créer"
+  },
+  "trends": {
+    "title": "Mèmes vidéo sélectionnés par la rédaction",
+    "description": "Choisissez un mème que vous aimez et créez votre propre version en une seule étape, puis ajoutez-le à votre vidéo pour créer un effet de buzz.",
+    "picksTitle": "Modèles à essayer",
+    "picksDescription": "Cliquez sur Utiliser le modèle pour commencer à créer.",
+    "metadata": {
+      "title": "Mèmes vidéo sélectionnés par la rédaction | MemeReel",
+      "description": "Choisissez un mème que vous aimez et créez votre propre version en une seule étape, puis ajoutez-le à votre vidéo pour créer un effet de buzz."
+    }
+  },
+  "library": {
+    "title": "Modèles de mèmes vidéo",
+    "description": "Parcourez les modèles de vidéos de mèmes, prévisualisez chaque scène et utilisez votre propre photo pour créer une vidéo de mèmes.",
+    "metadata": {
+      "title": "Modèles de mèmes vidéo | MemeReel",
+      "description": "Parcourez les modèles de vidéos de mèmes, prévisualisez chaque scène et utilisez votre propre photo pour créer une vidéo de mèmes."
+    }
+  },
+  "influencer": {
+    "title": "AI Influencer",
+    "description": "Commencez par une image de personnage, puis incarner ce personnage dans une courte vidéo.",
+    "image": "Créer une image de personnage",
+    "video": "Faire une vidéo de personnage",
+    "metadata": {
+      "title": "AI Influencer | MemeReel",
+      "description": "Commencez par une image de personnage, puis incarner ce personnage dans une courte vidéo."
+    }
+  },
+  "search": "Rechercher un modèle",
+  "categoryLabel": "Catégories de modèles",
+  "sort": "Trier les modèles",
+  "sortLatest": "Commande de catalogue",
+  "sortDate": "Les plus récents uploads",
+  "sortPopular": "Par vues de source enregistrées",
+  "results": "Modèles trouvés : {count}",
+  "empty": "Aucun modèle ne correspond à votre recherche.",
+  "previewName": "Aperçu {name}",
+  "useTemplate": "Utiliser ce modèle",
+  "useNamedTemplate": "Utiliser le modèle {name}",
+  "source": "Source",
+  "views": "Vues de la source",
+  "added": "Ajouté",
+  "checked": "Dernière vérification",
+  "unavailable": "En attente de vérification",
+  "sampleCard": "Démo · aperçu du modèle",
+  "categories": {
+    "all": "Toutes",
+    "pets": "Animaux de compagnie",
+    "cinematic": "Cinématique",
+    "comedy": "Comédie",
+    "style": "Style",
+    "dance": "Danse",
+    "holiday": "Vacances"
+  },
+  "pricing": {
+    "title": "Crédits et abonnements",
+    "description": "Les packs de crédits ne se renouvellent pas automatiquement. L’abonnement est facultatif. Comparez les tarifs et les formules.",
+    "homeTitle": "Tarifs",
+    "homeBilling": "Les packs ne se renouvellent pas automatiquement. L’abonnement est facultatif. Consultez les <pricing>tarifs</pricing>.",
+    "subsTitle": "Abonnements",
+    "subsDescription": "Choisissez une allocation de crédit mensuelle ou annuelle pour vos projets.",
+    "once": "Packs sans abonnement",
+    "subscription": "Abonnements",
+    "details": "Voir tous les plans et options de paiement",
+    "credits": "{count, number} crédits",
+    "videoCount": "Environ {count} vidéos de 15 s en 720p ({baseline, number} crédits par vidéo). Les vidéos plus longues coûtent plus cher. Vérifiez le coût sur le bouton de génération.",
+    "clipAccess": "Utilisez la bibliothèque de modèles complète",
+    "standard": "Génération de vidéos 480p et 720p uniquement",
+    "hd": "Exportation 720p et 1080p sur les modèles pris en charge, sans filigrane MemeReel",
+    "guideTitle": "Prix de la génération vidéo",
+    "guideDescription": "Le coût dépend de la durée et de la résolution. La vidéo de référence est gratuite. Les crédits sont restitués en cas d’échec ou d’annulation. Le tableau se base sur 15 s en 720p ({baseline, number} crédits). Vérifiez le coût avant de générer.",
+    "resolution": "Résolution",
+    "creditsLabel": "Crédits",
+    "estimate": "Comparaison des packs de crédits uniques",
+    "faqTitle": "Questions sur le pack de crédit",
+    "grantOnce": "{count, number} crédits en un seul paiement",
+    "grantMonth": "{count, number} crédits par mois",
+    "grantYear": "{count, number} crédits par an",
+    "renderQueue": "File d'attente de rendu standard",
+    "buyMore": "Achetez plus de crédits à tout moment",
+    "usageTitle": "Crédits par seconde de sortie",
+    "perSecond": "Crédits par seconde",
+    "fifteenSecond": "Vidéo de 15 secondes",
+    "packGuide": "Prix en USD. En 720p, un crédit vaut {seconds} s ({rate} crédits par seconde, {baseline, number} pour 15 s). Les packs n’expirent pas. Les crédits sont restitués en cas d’échec ou d’annulation. Les crédits inutilisés ne sont pas remboursables en argent.",
+    "packName": "Pack de crédit",
+    "priceUsd": "Prix (EUR)",
+    "estimateColumn": "Vidéos 720p / 15s",
+    "expiry": "Expiration",
+    "failed": "Génération échouée",
+    "noExpiry": "N'expire jamais",
+    "creditReturn": "Crédits restitués",
+    "listPrice": "Prix de liste",
+    "salePrice": "Maintenant"
+  },
+  "items": {
+    "never-let-her-pay": {
+      "name": "C’est moi qui invite",
+      "description": "Allez jusqu'à des extrémités absurdes pour attraper la facture avant que votre date ne puisse."
+    },
+    "ba-ba-ba-dance": {
+      "name": "Danse Ba Ba Ba",
+      "description": "Frappez le groove viral ba-ba-ba avec un ami au milieu de la bibliothèque."
+    },
+    "aura-farming": {
+      "name": "Aura Farming en bateau",
+      "description": "Tenez-vous sur la proue d'un bateau dragon de course et cultivez une aura sérieuse."
+    },
+    "gta-6-jet-ski-dog": {
+      "name": "GTA 6 en jet-ski avec son chien",
+      "description": "Naviguez sur la côte de Vice City sur un jet ski avec un bon garçon en goggles."
+    },
+    "santa-nice-list": {
+      "name": "La liste des enfants sages",
+      "description": "Santa vérifie son globe de neige et vous trouve sur la belle liste."
+    },
+    "flower-bouquet-with-face": {
+      "name": "Bouquet de visages",
+      "description": "Un bouquet où chaque fleur est votre visage. Bizarre, doux et très partageable."
+    },
+    "grandpa-handles-dinner": {
+      "name": "Papi s’occupe du dîner",
+      "description": "POV: grand-père prend en charge le dîner et fait sortir un poisson géant."
+    },
+    "first-time-fancy-cafe": {
+      "name": "Première fois dans un café chic",
+      "description": "POV: votre première visite dans un café minimaliste et vous ne savez pas où vous asseoir."
+    },
+    "hotel-lobby": {
+      "name": "Duo dans le hall de l’hôtel",
+      "description": "Deux amis, un micro suspendu et un set orange audacieux. Servez le duo."
+    },
+    "365-elevator-trend": {
+      "name": "Tendance 365 dans l’ascenseur",
+      "description": "Deux personnes, un ascenseur, et un moment d’alors-contre-maintenant mis au son de 365."
+    },
+    "twilight-baseball-scene": {
+      "name": "Le baseball de Twilight",
+      "description": "Entrez dans la scène de baseball tempétueuse de la saga des vampires."
+    },
+    "sasha-la-catrina": {
+      "name": "Transformation Sasha La Catrina",
+      "description": "Cachez votre visage, puis révélez un look complet de Catrina du Jour des Morts."
+    },
+    "dance-with-santa": {
+      "name": "Danse avec le père Noël",
+      "description": "Habillez-vous et danser côte à côte avec le Père Noël devant l'arbre."
+    },
+    "bicep-heart": {
+      "name": "Cœur avec les biceps",
+      "description": "Flexionnez les deux biceps et pliez-les en forme de cœur. Fort et doux."
+    },
+    "gta-6-style": {
+      "name": "Style GTA 6",
+      "description": "Prenez la tête de votre propre trailer GTA 6, avec des cabriolets, des hors-bords et des couchers de soleil au néon."
+    },
+    "hand-of-god": {
+      "name": "Main de Dieu",
+      "description": "Des mains dorées géantes descendent du ciel et vous soulèvent dans la lumière."
+    },
+    "tiktok-dance": {
+      "name": "Danse TikTok",
+      "description": "Clouez la routine TikTok tendance dans un studio de danse en miroir."
+    },
+    "vossi-bop-dance": {
+      "name": "Danse Vossi Bop",
+      "description": "Faites le Vossi Bop en uniforme scolaire sur un pont au coucher du soleil."
+    },
+    "pimpwalk-entrance": {
+      "name": "Entrée Pimpwalk",
+      "description": "Faites l'entrée la plus spectaculaire par une porte de coulisse."
+    },
+    "wassup-in-a-minute": {
+      "name": "Transformation anime Wassup",
+      "description": "Transformez-vous en un personnage d'anime éventaillant une pile d'argent."
+    },
+    "alors-on-danse": {
+      "name": "Danse Alors On Danse",
+      "description": "Quelqu’un appuie sur le play sur l’ordinateur portable et toute l’équipe commence à danser."
+    },
+    "bby-wow-dance": {
+      "name": "Danse Bby Wow",
+      "description": "Rendez-vous à la fête et volez les projecteurs avec les mouvements bby wow."
+    },
+    "bulin-47": {
+      "name": "Bulin 47 en boîte",
+      "description": "Plongez dans la foule de clubs éclairés en rouge lorsque le rythme Bulin 47 tombe."
+    },
+    "burning-bridges": {
+      "name": "Burning Bridges au bureau",
+      "description": "Menez la fête au bureau en chantant comme si c'était votre dernier jour au travail."
+    },
+    "charlie-brown-christmas": {
+      "name": "Le Noël de Charlie Brown",
+      "description": "Transformez votre selfie en un dessin animé de vacances dessiné à la main sur un toit enneigé."
+    },
+    "gangstas-paradise": {
+      "name": "Gangsta’s Paradise à l’école de magie",
+      "description": "Découvrez Gangsta's Paradise dans une salle sombre de château avec un chœur à capuche."
+    },
+    "give-it-all": {
+      "name": "Give It All dans la rue",
+      "description": "Prenez le micro devant un théâtre au néon et donnez-lui tout ce que vous avez."
+    },
+    "gta-5-goodbye": {
+      "name": "Adieux à GTA 5",
+      "description": "Un adieu cinématographique au coucher du soleil avec votre équipage, tout droit sorti de Los Santos."
+    },
+    "hit-the-road-dude": {
+      "name": "Hit the Road Dude en voiture",
+      "description": "Penchez-vous par la fenêtre du camion et dites-leur de prendre la route."
+    },
+    "huss-huss-huss": {
+      "name": "Danse Huss Huss Huss",
+      "description": "Sautez, tournez et applaudissez au son de Huss Huss Huss avec un ami."
+    },
+    "nostalgia": {
+      "name": "Pub rétro NostalgIA",
+      "description": "POV: vous avez enfin la chance de jouer dans cette publicité pour le chocolat de votre enfance."
+    },
+    "ozil-goal": {
+      "name": "But à la Özil",
+      "description": "Dribblez le gardien et marquez un but sous les lumières du stade."
+    },
+    "pedra-do-sal": {
+      "name": "Fête à Pedra do Sal",
+      "description": "Dansez à travers la fête de rue bondé Pedra do Sal à Rio."
+    },
+    "tiny-desk-outstanding": {
+      "name": "Concert Tiny Desk",
+      "description": "Réagissez comme une légende derrière le Tiny Desk. Tout simplement exceptionnel."
+    },
+    "window-peeper": {
+      "name": "Regard par la fenêtre",
+      "description": "Attrapez quelqu'un qui mange seul par la fenêtre, puis ils vous repérent."
+    },
+    "shake-it-off-dance": {
+      "name": "Shake It Off Dance",
+      "description": "Prenez la première place dans la danse Shake It Off de la station de métro avec jusqu'à trois photos."
+    },
+    "he-wanna-pay-full-price": {
+      "name": "He Wanna Pay Full Price",
+      "description": "Cast les deux vendeurs du chant de magasin de téléphone SNL avec deux photos."
+    },
+    "to-me-my-x-men": {
+      "name": "To Me My X-Men",
+      "description": "Faites l'appel du Cyclope depuis la bande-annonce de Doomsday et envoyez jusqu'à sept de vos hommes courir."
+    },
+    "wow-you-can-really-dance": {
+      "name": "Wow You Can Really Dance AI",
+      "description": "Chantez le duo Coincidence avec vos photos — deux chanteurs, un danseur secret."
+    },
+    "elf-on-the-shelf": {
+      "name": "Elf on the Shelf AI",
+      "description": "Faites vivre votre elfe éclaireur à partir d'une photo - il vole vers votre enfant endormi, les embrasse et pose sur leur tête."
+    },
+    "chicken-banana": {
+      "name": "Chicken Banana AI",
+      "description": "Deux photos d'animaux, deux costumes : vos animaux se lèvent et dansent la Poule Banane dans un salon de Noël."
+    },
+    "the-box": {
+      "name": "The Box AI",
+      "description": "Une photo vous fait prendre la tête : une danse sur un parking, une voiture qui se retourne en boule de feu derrière vous, puis le podium du candidat à la présidence de 2020."
+    },
+    "santa-gift": {
+      "name": "Santa Gift AI",
+      "description": "Une photo de votre voiture : une grue l’abaisse dans un arc rouge géant sur une cheminée enneigée pendant que le Père Noël l’agite vers le bas."
+    },
+    "gta-6-intro": {
+      "name": "GTA 6 Intro AI",
+      "description": "Glissez jusqu'à cinq de vos personnages dans l'ouverture de Vice City créée par les fans - bandeau du coucher du soleil, carte de titre, tuiles de couverture - en onze secondes."
+    },
+    "waterfall-bob-haircut": {
+      "name": "Waterfall Bob Haircut",
+      "description": "Essayez un bob doux et délicat dans un selfie de cinq secondes avec un portrait."
+    },
+    "headbop-ai": {
+      "name": "Headbop AI",
+      "description": "Deux têtes découpées dans des écouteurs bop sur le rythme sur un égaliseur pastel - téléchargez deux photos et votre duo hoche la tête en cinq secondes."
+    }
+  },
+  "faq": {
+    "title": "Questions fréquemment posées",
+    "items": [
+      {
+        "question": "Qu'est-ce qu'une vidéo virale ?",
+        "answer": "Une vidéo virale est un court clip qui s’est récemment largement répandu sur des plateformes comme TikTok, X, Instagram ou YouTube. Les gens utilisent l'IA pour garder un mouvement, un coup ou une ligne de force reconnaissable et se projeter, un ami ou un animal de compagnie dans leur propre version. C’est la combinaison du partage généralisé et de tous ces remixes qui en fait une vidéo virale."
+      },
+      {
+        "question": "Est-ce gratuit de générer une vidéo avec MemeReel ?",
+        "answer": "La génération utilise des crédits, y compris les crédits promotionnels disponibles sur votre compte, et vous pouvez les utiliser pour créer des modèles personnalisés."
+      },
+      {
+        "question": "Dois-je écrire mes propres instructions ?",
+        "answer": "Choisissez un modèle et ajoutez votre photo, chaque modèle est livré avec ses propres instructions pour la scène sélectionnée."
+      },
+      {
+        "question": "Comment le prix est-il calculé ?",
+        "answer": "Voir la vidéo <pricing>Guide d'utilisation des crédits sur la page des tarifs</pricing> Le coût des crédits dépend de la résolution et de la durée de votre clip. Avant de générer, le générateur vous indique exactement le nombre de crédits qu'il utilisera."
+      },
+      {
+        "question": "Est-ce que je serai remboursé si la génération échoue ?",
+        "answer": "MemeReel retourne les crédits déduits pour une tâche lorsqu'elle est enregistrée comme échouée ou annulée."
+      },
+      {
+        "question": "MemeReel stocke-t-il des données privées telles que mes photos ?",
+        "answer": "MemeReel stocke temporairement votre photo de référence dans un stockage privé. Le fournisseur d'IA utilise un lien qui expire après une heure pour y accéder pour la génération. Ces téléchargements sont définis pour expirer un jour après le téléchargement. Les copies du fournisseur et les vidéos générées suivent leurs propres paramètres de rétention. <privacy>Politique de confidentialité</privacy> Pour plus de détails."
+      },
+      {
+        "question": "Puis-je faire une vidéo avec mon chien ou mon chat ?",
+        "answer": "Essayez un modèle adapté aux animaux de compagnie et utilisez une photo nette qui montre clairement le visage de votre animal."
+      },
+      {
+        "question": "À quelle fréquence les Choix de l’éditeur sont-ils mis à jour ?",
+        "answer": "Notre équipe vérifie quotidiennement les réseaux sociaux pour trouver les mèmes émergents. Lorsque nous détectons un clip populaire qui fonctionne bien avec une photo, nous créons et examinons un modèle. Nous l’ajoutons ensuite à nos coups de cœur dès qu’il est prêt."
+      },
+      {
+        "question": "De quelles compétences techniques ai-je besoin?",
+        "answer": "Si vous pouvez télécharger une photo, vous pouvez utiliser MemeReel, le modèle gère la configuration et le générateur offre des contrôles simples pour les paramètres de sortie."
+      },
+      {
+        "question": "Puis-je télécharger ma vidéo générée ?",
+        "answer": "Oui, téléchargez une vidéo réussie à partir du panneau de résultats ou ouvrez la vidéo à partir de votre historique de génération."
+      },
+      {
+        "question": "Puis-je annuler un pack de crédits unique ?",
+        "answer": "Si vous avez acheté un pack par erreur, contactez le support à propos de votre achat et nous vous aiderons à résoudre le problème."
+      },
+      {
+        "question": "Les crédits inutilisés expirent-ils ?",
+        "answer": "Les crédits d'abonnement suivent la période de facturation, et d'autres subventions peuvent avoir leur propre date d'expiration."
+      }
+    ]
+  },
+  "openTemplate": "Ouvert {name} template",
+  "detail": {
+    "title": "{name} AI Vidéo Modèle",
+    "metaTitle": "{name} Modèle de vidéo AI | MemeReel",
+    "aspect": "Rapport d'aspect du modèle",
+    "previewLength": "Durée de l'aperçu",
+    "duration": "{seconds} s",
+    "photoCount": "Les photos requises",
+    "what": "Qu’est-ce que le modèle {name} ?",
+    "how": "Créez votre vidéo {name}",
+    "uploadStep": "Choisissez une photo",
+    "uploadStepMany": "Choisissez {count} photos",
+    "photoRequirements": "Utilisez une photo JPG, PNG ou WebP, jusqu'à 10 Mo et au moins 300 pixels de chaque côté.",
+    "photoRequirementsMany": "Télécharger {count} Chaque fichier peut avoir une taille maximale de 10 Mo et chaque côté doit avoir au moins 300 pixels.",
+    "settingsStep": "Configurez votre vidéo",
+    "generateStep": "Générer et vérifier le résultat",
+    "source": "Voir la vidéo {platform} postes",
+    "views": "{count, number} vues",
+    "related": "Modèles vidéo associés",
+    "pricing": "Comment les crédits sont-ils calculés?",
+    "pricingAnswer": "Le coût dépend du modèle de génération, de la durée de sortie et de la résolution. Vérifiez le devis en direct dans le générateur pour les paramètres que vous avez sélectionnés.",
+    "pricingLink": "Voir la tarification du crédit",
+    "contents": "Sur cette page",
+    "navOverview": "La scène",
+    "navHow": "Comment le faire",
+    "navFaq": "Questions fréquentes",
+    "guide": "{name} Guide du modèle",
+    "create": "Utilisez ce modèle",
+    "context": "Pourquoi la scène fonctionne",
+    "ideas": "Faites-le votre propre",
+    "faq": "{name} FAQ",
+    "settingsAnswer": "Commencez avec le modèle {aspect} Choisissez le modèle, la durée et la résolution parmi les options disponibles. Le modèle fournit l'invite et le générateur affiche votre devis de crédit avant de soumettre.",
+    "generateAnswer": "Cliquez sur Générer la vidéo. Lorsque le résultat apparaît, regardez-le avant de le télécharger.",
+    "next": "Prêt à faire votre choix {name} Une vidéo ?",
+    "beats": "À quoi faire attention dans l'aperçu",
+    "previewDisclosure": "Les détails des personnages et le cadrage dans votre sortie varient en fonction de la photo et du modèle, et peuvent être modifiés à tout moment.",
+    "requirements": "Pour générer, vous connecter et confirmer le devis de crédit affiché avant de soumettre, cliquez sur le bouton « Crédits ». Les crédits déduits pour une tâche sont retournés lorsque celle-ci est enregistrée comme échouée ou annulée."
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "fields": {
+    "order_no": "順番番号",
+    "user": "ユーザ",
+    "amount": "金額",
+    "product": "プロダクト",
+    "description": "説明",
+    "type": "種類",
+    "provider": "プロバイダー",
+    "created_at": "作成日",
+    "status": "ステータス",
+    "action": "アクション"
+  },
+  "list": {
+    "title": "支払い履歴",
+    "crumbs": {
+      "admin": "管理者",
+      "payments": "支払い履歴"
+    },
+    "tabs": {
+      "all": "すべて",
+      "subscription": "購読",
+      "one-time": "ワンタイム"
+    },
+    "filters": {
+      "status": {
+        "title": "ステータス",
+        "options": {
+          "all": "すべて",
+          "paid": "支払い",
+          "created": "作成日",
+          "failed": "失敗"
+        }
+      },
+      "provider": {
+        "title": "プロバイダー",
+        "options": {
+          "all": "すべて",
+          "stripe": "ストライプ",
+          "creem": "クリーム",
+          "lemonsqueezy": "レモンスキージー",
+          "paypal": "ペイパル"
+        }
+      }
+    },
+    "search": {
+      "order_no": {
+        "title": "順番番号",
+        "placeholder": "順番番号"
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "title": "Kredit",
+  "nav": {
+    "items": [
+      {
+        "title": "Lihat",
+        "url": "/credits",
+        "icon": "Coins"
+      },
+      {
+        "title": "Beli kredit",
+        "url": "/credits/topup",
+        "icon": "ShoppingCart"
+      }
+    ]
+  },
+  "top_nav": {
+    "items": [
+      {
+        "title": "Aktivitas",
+        "url": "/activity",
+        "icon": "Activity"
+      },
+      {
+        "title": "Kredit",
+        "url": "/credits",
+        "icon": "Coins"
+      },
+      {
+        "title": "Pengaturan",
+        "url": "/settings",
+        "icon": "Settings"
+      }
+    ]
+  },
+  "support": {
+    "label": "Perlu bantuan? Hubungi dukungan",
+    "email": "support@memereel.io"
+  }
+}

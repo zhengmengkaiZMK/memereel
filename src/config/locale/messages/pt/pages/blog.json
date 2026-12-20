@@ -1,0 +1,29 @@
+{
+  "metadata": {
+    "title": "O Diário MemeReel | MemeReel",
+    "description": "Notas práticas sobre o planejamento de cenas curtas, preparação de fotos e trabalho com mídia de IA."
+  },
+  "page": {
+    "title": "O Diário MemeReel",
+    "sections": {
+      "blog": {
+        "id": "blog",
+        "title": "The MemeReel Journal",
+        "description": "Notas práticas sobre o planejamento de cenas curtas, preparação de fotos e trabalho com mídia de IA."
+      }
+    }
+  },
+  "messages": {
+    "all": "Todos",
+    "no_content": "Sem conteúdo",
+    "crumb": "Blog",
+    "toc": "Tabela de conteúdos",
+    "by": "Por",
+    "published": "Publicado",
+    "updated": "Atualizado",
+    "related": "Recursos relacionados",
+    "guides": "Guias de como fazer",
+    "pricing": "Preços",
+    "editors": "Equipe editorial"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "metadata": {
+    "title": "Studio immagini IA | MemeReel",
+    "description": "Genera un'immagine dal testo o usa una foto di origine per guidare una nuova composizione."
+  },
+  "page": {
+    "title": "Studio immagini IA",
+    "description": "Genera un'immagine dal testo o usa una foto di origine per guidare una nuova composizione."
+  },
+  "generator": {
+    "title": "Generatore di immagini",
+    "description": "Genera immagini con modelli AI, supporta testo-immagine e immagine-immagine.",
+    "tabs": {
+      "text-to-image": "Testo a immagine",
+      "image-to-image": "Immagine a immagine"
+    },
+    "form": {
+      "provider": "Fornitore",
+      "model": "Modello",
+      "select_provider": "Seleziona il provider",
+      "select_model": "Seleziona il modello",
+      "prompt": "Prompt",
+      "prompt_placeholder": "Descrivi i dettagli dell'immagine, come colore, forma, consistenza, ecc.",
+      "reference_image": "Immagine di riferimento",
+      "reference_image_placeholder": "Carica immagini di riferimento, supporta più immagini",
+      "reference_image_one": "Carica una foto di riferimento, fino a 5 MB",
+      "some_images_failed_to_upload": "Alcune immagini non sono state caricate, per favore eliminale e ricaricale",
+      "prompt_too_long": "Il messaggio è troppo lungo, si prega di eliminare alcuni contenuti"
+    },
+    "download": "Scarica",
+    "generate": "Generare immagini",
+    "checking_account": "Verifica account…",
+    "loading": "Ancora una volta...",
+    "generating": "Generazione in corso…",
+    "sign_in_to_generate": "Accedi per generare immagine",
+    "credits_cost": "Costo {credits} crediti",
+    "credits_remaining": "Restanti {credits} crediti",
+    "buy_credits": "Acquistare i crediti",
+    "progress": "Progresso",
+    "generated_images": "Anteprima dell'immagine",
+    "ready_to_generate": "Pronto a generare",
+    "ready_for_generating": "Pronto per la generazione",
+    "no_images_generated": "Nessuna immagine generata",
+    "generation": "Tempo di generazione dell'immagine scaduto. Riprovare.",
+    "generated": "Immagine generata con successo",
+    "downloaded": "Immagine scaricata",
+    "noOutput": "Il provider non ha restituito alcuna immagine. Riprova.",
+    "noCredit": "Crediti insufficienti. Si prega di ricaricare per continuare a creare.",
+    "promptRequired": "Si prega di inserire un prompt prima di generare.",
+    "modelError": "Il provider o il modello non è configurato correttamente.",
+    "reference": "Si prega di caricare le immagini di riferimento prima di generare.",
+    "downloadError": "Impossibile scaricare l'immagine",
+    "statusError": "Impossibile verificare lo stato di avanzamento. Riprova.",
+    "submitError": "Generazione non riuscita. Si prega di riprovare."
+  },
+  "facts": {
+    "exampleTitle": "Esempio",
+    "inputLabel": "Input",
+    "outputLabel": "Uscita",
+    "input": "Testo all’immagine. Prompt: “Crea un bouquet di fiori avvolti in cui ogni fiore è il volto della stessa persona.I volti guardano verso la fotocamera su uno sfondo rosa tenue.”",
+    "outputCaption": "Pubblicato ancora per quella scena: Bouquet di fiori con volti. Una esecuzione di testo-immagine restituisce una nuova immagine scaricabile per il prompt. Non sostituisce questo file di modello. Per creare questo meme da una foto, apri il modello.",
+    "outputAlt": "Mazzo di fiori ancora, con un volto in ogni fiore",
+    "templateLink": "Bouquet di fiori con modelli di volti",
+    "scopeTitle": "Cosa supporta questa pagina",
+    "scope": [
+      "Testo a immagine, o immagine a immagine con una foto di riferimento.",
+      "Il modello abilitato è GPT Image. Il modulo elenca solo i modelli configurati.",
+      "Ogni foto di riferimento in questa pagina può avere una dimensione massima di 5 MB."
+    ],
+    "priceTitle": "Crediti e limiti",
+    "price": [
+      "Accedi prima di generare.",
+      "Testo a immagine costa 2 crediti. Immagine a immagine costa 4 crediti.",
+      "Se il saldo è inferiore al costo, la generazione non inizia.",
+      "Un'attività non riuscita o annullata restituisce i crediti che ha utilizzato.",
+      "I pacchetti di crediti una tantum non si rinnovano automaticamente. Gli abbonamenti sono facoltativi."
+    ],
+    "pricingLink": "Prezzi"
+  }
+}

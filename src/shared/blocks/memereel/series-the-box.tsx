@@ -1,3 +1,5 @@
+import { localizedSiteUrl } from '@/shared/lib/seo';
+import { getSeriesText } from './content/series';
 import { ArrowUpRight, ChevronDown, ChevronRight, ImagePlus } from 'lucide-react';
 
 import { Link } from '@/core/i18n/navigation';
@@ -390,7 +392,7 @@ const copy: Record<'en' | 'zh', SeriesCopy> = {
 
 type SeriesCopyKeys = keyof SeriesCopy;
 
-export function TheBoxSeries({
+export async function TheBoxSeries({
   locale,
   template,
   headline,
@@ -401,11 +403,12 @@ export function TheBoxSeries({
   headline: string;
   summary: string;
 }>) {
+  const { localize, label, site } = await getSeriesText(locale);
   const zh = locale === 'zh';
   const t = <K extends SeriesCopyKeys>(key: K): SeriesCopy[K] =>
-    copy[zh ? 'zh' : 'en'][key];
-  const name = template.name[zh ? 1 : 0];
-  const url = new URL(templatePath(template.id), envConfigs.app_url).href;
+    zh ? copy.zh[key] : localize(copy.en[key]);
+  const name = template.name;
+  const url = localizedSiteUrl(templatePath(template.id), locale);
   const base = new URL(`${BASE}/`, envConfigs.app_url).href;
   const sampleVideo = new URL(
     '/media/templates/the-box.mp4',
@@ -414,6 +417,7 @@ export function TheBoxSeries({
 
   const faqSchema = {
     '@type': 'FAQPage',
+    inLanguage: locale,
     '@id': `${url}#faq`,
     mainEntity: t('faq').map(({ q, a }) => ({
       '@type': 'Question',
@@ -458,7 +462,7 @@ export function TheBoxSeries({
   };
 
   return (
-    <div className="meme-series">
+    <main className="meme-series">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -476,7 +480,7 @@ export function TheBoxSeries({
 
       <article className="meme-wrap meme-series-body">
         <nav className="meme-detail-crumbs" aria-label={name}>
-          <Link href="/templates">Templates</Link>
+          <Link href="/templates">{site('templates')}</Link>
           <ChevronRight size={14} aria-hidden="true" />
           <span aria-current="page">{name}</span>
         </nav>
@@ -495,7 +499,7 @@ export function TheBoxSeries({
                 alt={
                   zh
                     ? '上传示例：主角的正面头肩照片，脸部清晰'
-                    : 'The upload example: a front-facing head-and-shoulders photo of the lead with a clear face'
+                    : localize('The upload example: a front-facing head-and-shoulders photo of the lead with a clear face')
                 }
                 width={360}
                 height={480}
@@ -524,7 +528,7 @@ export function TheBoxSeries({
                   alt={
                     zh
                       ? `${scene.zh}（示例视频 ${scene.time} 截帧）`
-                      : `${scene.en} (frame at ${scene.time} of the example video)`
+                      : site('sampleFrame', { title: localize(scene.en), time: scene.time })
                   }
                   width={640}
                   height={360}
@@ -532,7 +536,7 @@ export function TheBoxSeries({
                   decoding="async"
                 />
                 <span>
-                  {scene.time} · {zh ? scene.zh : scene.en}
+                  {scene.time} · {label([scene.en, scene.zh])}
                 </span>
               </li>
             ))}
@@ -547,7 +551,7 @@ export function TheBoxSeries({
             {SHOTS.map((shot) => (
               <li key={shot.time}>
                 <time dateTime={shot.time}>{shot.time}</time>
-                <span>{zh ? shot.zh : shot.en}</span>
+                <span>{label([shot.en, shot.zh])}</span>
               </li>
             ))}
           </ol>
@@ -600,7 +604,7 @@ export function TheBoxSeries({
             {TIMELINE.map((item) => (
               <li key={item.date}>
                 <time dateTime={item.date}>{item.date}</time>
-                <span>{zh ? item.zh : item.en}</span>
+                <span>{label([item.en, item.zh])}</span>
               </li>
             ))}
           </ol>
@@ -610,7 +614,7 @@ export function TheBoxSeries({
           <p>
             {t('creditsBody')}{' '}
             <Link className="meme-text-link" href="/pricing#credits">
-              Pricing <ArrowUpRight size={15} aria-hidden="true" />
+              {site('pricing')} <ArrowUpRight size={15} aria-hidden="true" />
             </Link>
           </p>
         </section>
@@ -667,6 +671,6 @@ export function TheBoxSeries({
           </a>
         </div>
       </article>
-    </div>
+    </main>
   );
 }

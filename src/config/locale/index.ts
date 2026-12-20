@@ -1,11 +1,18 @@
 import { envConfigs } from '..';
 
-export const localeNames: any = {
+export const localeNames: Record<string, string> = {
   en: 'English',
   zh: '中文',
+  ja: '日本語',
+  ko: '한국어',
+  it: 'Italiano',
+  fr: 'Français',
+  pt: 'Português',
+  ar: 'العربية',
+  id: 'Bahasa Indonesia',
 };
 
-export const locales = ['en', 'zh'];
+export const locales = Object.keys(localeNames);
 
 export const defaultLocale = envConfigs.locale;
 
@@ -18,6 +25,7 @@ export const localeMessagesRootPath = '@/config/locale/messages';
 export const localeMessagesPaths = [
   'common',
   'site',
+  'studio',
   'memeCatalog',
   'landing',
   'showcases',

@@ -1,0 +1,18 @@
+{
+  "fields": {
+    "email": "البريد الإلكتروني",
+    "name": "الاسم",
+    "avatar": "صورة"
+  },
+  "edit": {
+    "title": "موجز",
+    "description": "تحديث ملفك الشخصي",
+    "crumbs": {
+      "settings": "الإعدادات",
+      "profile": "موجز"
+    },
+    "buttons": {
+      "submit": "حفظ"
+    }
+  }
+}

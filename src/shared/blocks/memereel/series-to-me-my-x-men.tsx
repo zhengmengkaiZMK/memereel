@@ -1,3 +1,5 @@
+import { localizedSiteUrl } from '@/shared/lib/seo';
+import { getSeriesText } from './content/series';
 import { ArrowUpRight, ChevronDown, ChevronRight, ImagePlus } from 'lucide-react';
 
 import { Link } from '@/core/i18n/navigation';
@@ -403,7 +405,7 @@ const copy: Record<'en' | 'zh', SeriesCopy> = {
 
 type SeriesCopyKeys = keyof SeriesCopy;
 
-export function ToMeMyXMenSeries({
+export async function ToMeMyXMenSeries({
   locale,
   template,
   headline,
@@ -414,11 +416,12 @@ export function ToMeMyXMenSeries({
   headline: string;
   summary: string;
 }>) {
+  const { localize, label, site } = await getSeriesText(locale);
   const zh = locale === 'zh';
   const t = <K extends SeriesCopyKeys>(key: K): SeriesCopy[K] =>
-    copy[zh ? 'zh' : 'en'][key];
-  const name = template.name[zh ? 1 : 0];
-  const url = new URL(templatePath(template.id), envConfigs.app_url).href;
+    zh ? copy.zh[key] : localize(copy.en[key]);
+  const name = template.name;
+  const url = localizedSiteUrl(templatePath(template.id), locale);
   const base = new URL(
     '/media/templates/to-me-my-x-men/',
     envConfigs.app_url
@@ -430,6 +433,7 @@ export function ToMeMyXMenSeries({
 
   const faqSchema = {
     '@type': 'FAQPage',
+    inLanguage: locale,
     '@id': `${url}#faq`,
     mainEntity: t('faq').map(({ q, a }) => ({
       '@type': 'Question',
@@ -446,8 +450,8 @@ export function ToMeMyXMenSeries({
       position: index + 1,
       item: {
         '@type': 'VideoObject',
-        name: clip.name[zh ? 1 : 0],
-        description: `${name} · ${clip.name[zh ? 1 : 0]} · ${t('listIntro')}`,
+        name: label(clip.name),
+        description: `${name} · ${label(clip.name)} · ${t('listIntro')}`,
         thumbnailUrl: `${base}${clip.slug}-poster.jpg`,
         contentUrl: `${base}${clip.slug}.mp4`,
         duration: `PT${clip.duration}S`,
@@ -461,7 +465,7 @@ export function ToMeMyXMenSeries({
   };
 
   return (
-    <div className="meme-series">
+    <main className="meme-series">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -479,7 +483,7 @@ export function ToMeMyXMenSeries({
 
       <article className="meme-wrap meme-series-body">
         <nav className="meme-detail-crumbs" aria-label={name}>
-          <Link href="/templates">Templates</Link>
+          <Link href="/templates">{site('templates')}</Link>
           <ChevronRight size={14} aria-hidden="true" />
           <span aria-current="page">{name}</span>
         </nav>
@@ -511,13 +515,13 @@ export function ToMeMyXMenSeries({
               <li key={photo.src} className="meme-series-photo">
                 <img
                   src={photo.src}
-                  alt={photo.alt[zh ? 1 : 0]}
+                  alt={label(photo.alt)}
                   width={320}
                   height={480}
                   loading="lazy"
                   decoding="async"
                 />
-                <span>{photo.label[zh ? 1 : 0]}</span>
+                <span>{label(photo.label)}</span>
               </li>
             ))}
           </ul>
@@ -554,7 +558,7 @@ export function ToMeMyXMenSeries({
                     0:{String(clip.duration).padStart(2, '0')}
                   </span>
                 </div>
-                <b>{clip.name[zh ? 1 : 0]}</b>
+                <b>{label(clip.name)}</b>
                 <span>
                   {clip.views} · TikTok
                   {clip.source && (
@@ -562,7 +566,7 @@ export function ToMeMyXMenSeries({
                       href={clip.source}
                       target="_blank"
                       rel="noreferrer"
-                      aria-label={clip.name[zh ? 1 : 0]}
+                      aria-label={label(clip.name)}
                     >
                       {' '}
                       <ArrowUpRight size={13} aria-hidden="true" />
@@ -601,7 +605,7 @@ export function ToMeMyXMenSeries({
             {TIMELINE.map((item) => (
               <li key={item.date}>
                 <time dateTime={item.date}>{item.date}</time>
-                <span>{zh ? item.zh : item.en}</span>
+                <span>{label([item.en, item.zh])}</span>
               </li>
             ))}
           </ol>
@@ -611,7 +615,7 @@ export function ToMeMyXMenSeries({
           <p>
             {t('creditsBody')}{' '}
             <Link className="meme-text-link" href="/pricing#credits">
-              Pricing <ArrowUpRight size={15} aria-hidden="true" />
+              {site('pricing')} <ArrowUpRight size={15} aria-hidden="true" />
             </Link>
           </p>
         </section>
@@ -638,6 +642,6 @@ export function ToMeMyXMenSeries({
           </a>
         </div>
       </article>
-    </div>
+    </main>
   );
 }

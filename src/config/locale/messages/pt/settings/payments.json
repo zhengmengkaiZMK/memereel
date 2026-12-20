@@ -1,0 +1,31 @@
+{
+  "fields": {
+    "order_no": "Número da ordem",
+    "user": "Utilizador",
+    "amount": "Montante",
+    "product_name": "Nome do produto",
+    "price": "Preço",
+    "paid_amount": "Montante pago",
+    "discount_amount": "Montante de desconto",
+    "description": "Descrição",
+    "type": "Tipo",
+    "provider": "Provedor",
+    "created_at": "Criado em",
+    "status": "Estado",
+    "action": "Ação",
+    "actions": {
+      "view_invoice": "Ver a fatura"
+    },
+    "paid": "Pago"
+  },
+  "list": {
+    "title": "Pagamentos",
+    "description": "Ver os seus pagamentos",
+    "tabs": {
+      "all": "Todos",
+      "one-time": "Único",
+      "subscription": "Subscrição",
+      "renew": "Renovar"
+    }
+  }
+}

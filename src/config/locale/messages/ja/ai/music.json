@@ -1,0 +1,46 @@
+{
+  "metadata": {
+    "title": "AI音楽スタジオ | MemeReel",
+    "description": "設定したモデルを用いて書かれた記述からオーディオトラックを作成します。"
+  },
+  "page": {
+    "title": "AI音楽スタジオ",
+    "description": "設定したモデルを用いて書かれた記述からオーディオトラックを作成します。"
+  },
+  "generator": {
+    "title": "音楽生成器",
+    "prompt": "プロンプト",
+    "prompt_placeholder": "ロミオとジュリエットの恋愛物語",
+    "generate": "音楽を生成",
+    "loading": "読み込み中...",
+    "generating": "生成中...",
+    "sign_in_to_generate": "音楽を生成するためにログイン",
+    "credits_cost": "{credits} クレジットコストは",
+    "credits_remaining": "{credits} 残りクレジット",
+    "buy_credits": "クレジットを購入",
+    "generation_progress": "ジェネレーション・プログレス",
+    "time_cost": "2〜3分かかるかもしれない...",
+    "generated_song": "ジェネレート・ソング",
+    "ready_to_play": "レディ・トゥ・プレイ",
+    "audio_generating": "オーディオを生成中...",
+    "generating_song": "曲を生成中...",
+    "waiting_generation": "作品を作成する間、お待ちください",
+    "no_song_generated": "曲が生成されていません",
+    "downloading": "ダウンロード中...",
+    "download_success": "ダウンロード完了",
+    "download_failed": "オーディオをダウンロードできませんでした",
+    "form": {
+      "custom_mode": "カスタムモード",
+      "title": "タイトル",
+      "title_placeholder": "サイレンス・サウンド",
+      "style": "音楽のスタイル",
+      "style_placeholder": "インディ・エレクトロニック・シンセ・120bpm・ディストレート",
+      "instrumental": "インストゥルメンタル",
+      "prompt": "プロンプト",
+      "prompt_placeholder": "愛の歌",
+      "model": "モデル",
+      "lyrics": "歌詞",
+      "lyrics_placeholder": "歌詞を書いてみてください。最良の結果は 2 行 (8 行) です"
+    }
+  }
+}

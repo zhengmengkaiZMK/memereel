@@ -1,0 +1,31 @@
+{
+  "fields": {
+    "order_no": "No. urutan",
+    "user": "Pengguna",
+    "amount": "Jumlah",
+    "product_name": "Nama produk",
+    "price": "Harga",
+    "paid_amount": "Jumlah Dibayar",
+    "discount_amount": "Jumlah Diskon",
+    "description": "Deskripsi",
+    "type": "Jenis",
+    "provider": "Penyedia",
+    "created_at": "Diciptakan Pada",
+    "status": "Status",
+    "action": "Aksi",
+    "actions": {
+      "view_invoice": "Lihat Invoice"
+    },
+    "paid": "Lunas"
+  },
+  "list": {
+    "title": "Pembayaran",
+    "description": "Lihat pembayaran Anda",
+    "tabs": {
+      "all": "Semua",
+      "one-time": "Satu-waktu",
+      "subscription": "Langganan",
+      "renew": "Perbarui"
+    }
+  }
+}

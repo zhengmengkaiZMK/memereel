@@ -1,0 +1,145 @@
+{
+  "header": {
+    "brand": {
+      "title": "MemeReel",
+      "logo": {
+        "src": "/logo.svg",
+        "alt": "MemeReel"
+      },
+      "url": "/admin"
+    },
+    "show_trigger": false
+  },
+  "main_navs": [
+    {
+      "items": [
+        {
+          "title": "概要",
+          "url": "/admin",
+          "icon": "LayoutDashboard"
+        }
+      ]
+    },
+    {
+      "title": "スタジオ&コンテンツ",
+      "items": [
+        {
+          "title": "AIタスク",
+          "url": "/admin/ai-tasks",
+          "icon": "Brain"
+        },
+        {
+          "title": "共有統計",
+          "url": "/admin/shares",
+          "icon": "Share2"
+        },
+        {
+          "title": "AIチャット",
+          "url": "/admin/chats",
+          "icon": "MessageCircle"
+        },
+        {
+          "title": "投稿",
+          "url": "/admin/posts",
+          "icon": "FileText"
+        },
+        {
+          "title": "カテゴリ",
+          "url": "/admin/categories",
+          "icon": "Folder"
+        }
+      ]
+    },
+    {
+      "title": "支払いとクレジット",
+      "items": [
+        {
+          "title": "支払い履歴",
+          "url": "/admin/payments",
+          "icon": "DollarSign"
+        },
+        {
+          "title": "購読",
+          "url": "/admin/subscriptions",
+          "icon": "CreditCard"
+        },
+        {
+          "title": "クレジット",
+          "url": "/admin/credits",
+          "icon": "Coins"
+        }
+      ]
+    },
+    {
+      "title": "ユーザと権限",
+      "items": [
+        {
+          "title": "ユーザ",
+          "url": "/admin/users",
+          "icon": "User"
+        },
+        {
+          "title": "役割",
+          "url": "/admin/roles",
+          "icon": "Users"
+        },
+        {
+          "title": "権限",
+          "url": "/admin/permissions",
+          "icon": "ShieldCheck"
+        }
+      ]
+    },
+    {
+      "title": "システム",
+      "items": [
+        {
+          "title": "設定",
+          "url": "/admin/settings/general",
+          "icon": "Settings"
+        },
+        {
+          "title": "APIキー",
+          "url": "/admin/apikeys",
+          "icon": "Key"
+        }
+      ]
+    }
+  ],
+  "user": {
+    "nav": {
+      "items": [
+        {
+          "title": "プロファイル",
+          "url": "/settings/profile",
+          "icon": "User",
+          "target": "_blank"
+        }
+      ]
+    },
+    "show_email": false,
+    "show_signout": true,
+    "signout_callback": "/"
+  },
+  "footer": {
+    "nav": {
+      "items": [
+        {
+          "title": "サイトを見る",
+          "url": "/",
+          "icon": "ExternalLink",
+          "target": "_blank"
+        }
+      ]
+    }
+  },
+  "variant": "sidebar",
+  "workspace": {
+    "overview": "概要",
+    "admin": "行政",
+    "description": "1つのワークスペースから生成、コンテンツ、支払い、アクセスを管理します。",
+    "site": "サイトを見る",
+    "sections": "このページの上で",
+    "empty": "あなたの役割には追加の管理セクションはありません。"
+  }
+}

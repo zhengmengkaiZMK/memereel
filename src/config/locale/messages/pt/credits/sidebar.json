@@ -1,0 +1,40 @@
+{
+  "title": "Créditos",
+  "nav": {
+    "items": [
+      {
+        "title": "Visão geral",
+        "url": "/credits",
+        "icon": "Coins"
+      },
+      {
+        "title": "Comprar créditos de jogo",
+        "url": "/credits/topup",
+        "icon": "ShoppingCart"
+      }
+    ]
+  },
+  "top_nav": {
+    "items": [
+      {
+        "title": "Actividade",
+        "url": "/activity",
+        "icon": "Activity"
+      },
+      {
+        "title": "Créditos",
+        "url": "/credits",
+        "icon": "Coins"
+      },
+      {
+        "title": "Configurações",
+        "url": "/settings",
+        "icon": "Settings"
+      }
+    ]
+  },
+  "support": {
+    "label": "Precisa de ajuda?",
+    "email": "Envie um e-mail para support@memereel.io"
+  }
+}

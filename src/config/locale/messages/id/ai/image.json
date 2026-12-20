@@ -1,0 +1,80 @@
+{
+  "metadata": {
+    "title": "Studio gambar AI | MemeReel",
+    "description": "Buat gambar dari teks atau gunakan foto sumber untuk memandu komposisi baru."
+  },
+  "page": {
+    "title": "Studio gambar AI",
+    "description": "Buat gambar dari teks atau gunakan foto sumber untuk memandu komposisi baru."
+  },
+  "generator": {
+    "title": "Generator Gambar",
+    "description": "Menciptakan gambar dengan model AI, mendukung teks-ke-gambar dan gambar-ke-gambar.",
+    "tabs": {
+      "text-to-image": "Teks ke Gambar",
+      "image-to-image": "Gambar ke Gambar"
+    },
+    "form": {
+      "provider": "Penyedia",
+      "model": "Model",
+      "select_provider": "Pilih Provider",
+      "select_model": "Pilih Model",
+      "prompt": "Prompt",
+      "prompt_placeholder": "Deskripsikan rincian gambar, seperti warna, bentuk, tekstur, dll.",
+      "reference_image": "Gambar Referensi",
+      "reference_image_placeholder": "Unggah gambar referensi, mendukung banyak gambar",
+      "reference_image_one": "Unggah satu foto referensi, hingga 5 MB",
+      "some_images_failed_to_upload": "Beberapa gambar gagal diunggah, silakan hapus dan unggah lagi",
+      "prompt_too_long": "Prompt terlalu panjang, silakan hapus beberapa isi"
+    },
+    "download": "Unduh",
+    "generate": "Buat Gambar",
+    "checking_account": "Memeriksa akun…",
+    "loading": "Memuat...",
+    "generating": "Sedang membuat…",
+    "sign_in_to_generate": "Log Masuk untuk Membuat Gambar",
+    "credits_cost": "Biaya {credits} kredits",
+    "credits_remaining": "Sisa {credits} kredits",
+    "buy_credits": "Beli Kredit",
+    "progress": "Progres",
+    "generated_images": "Pralihat Gambar",
+    "ready_to_generate": "Siap untuk Digenerasikan",
+    "ready_for_generating": "Siap untuk Digenerasi",
+    "no_images_generated": "Tidak ada gambar yang dihasilkan",
+    "generation": "Generasi gambar melewati waktu. Silakan coba lagi.",
+    "generated": "Gambar berhasil dihasilkan",
+    "downloaded": "Gambar diunduh",
+    "noOutput": "Provider tidak mengembalikan gambar. Silakan coba lagi.",
+    "noCredit": "Kredit tidak cukup. Silakan isi ulang untuk terus menciptakan.",
+    "promptRequired": "Silakan masukkan sebuah prompt sebelum menghasilkan.",
+    "modelError": "Provider atau model tidak dikonfigurasi dengan benar.",
+    "reference": "Silakan unggah gambar referensi sebelum menghasilkan.",
+    "downloadError": "Gagal mengunduh gambar",
+    "statusError": "Tidak dapat memeriksa kemajuan. Silakan coba lagi.",
+    "submitError": "Generasi gagal. Silakan coba lagi."
+  },
+  "facts": {
+    "exampleTitle": "Contoh",
+    "inputLabel": "Input",
+    "outputLabel": "Keluaran",
+    "input": "Teks ke gambar. Prompt: \"Buat bunga yang dibungkus di mana setiap bunga adalah wajah orang yang sama. Wajah-wajah itu menatap ke arah kamera dengan latar belakang merah muda lembut.\"",
+    "outputCaption": "Dipublikasikan untuk adegan itu: Bunga Buket Dengan Wajah. Teks-ke-gambar berjalan mengembalikan gambar baru yang dapat diunduh untuk prompt Anda. Ini tidak menggantikan berkas template ini. Untuk membuat meme ini dari foto, buka template.",
+    "outputAlt": "Bunga bunga masih, dengan wajah di setiap bunga",
+    "templateLink": "Bunga Buket Dengan Wajah template",
+    "scopeTitle": "Apa yang didukung halaman ini",
+    "scope": [
+      "Teks ke gambar, atau gambar ke gambar dengan satu foto referensi.",
+      "Model yang diaktifkan adalah GPT Image. Formulir hanya menampilkan model yang telah dikonfigurasi.",
+      "Setiap foto referensi pada halaman ini dapat mencapai 5 MB."
+    ],
+    "priceTitle": "Kredit dan batas",
+    "price": [
+      "Log masuk sebelum menghasilkan.",
+      "Teks ke gambar membutuhkan 2 kredit. Gambar ke gambar membutuhkan 4 kredit.",
+      "Jika saldo Anda di bawah biaya, generasi tidak dimulai.",
+      "Tugas yang gagal atau dibatalkan mengembalikan kredit yang digunakan.",
+      "Paket kredit satu kali tidak diperbarui secara otomatis. Langganan adalah opsi."
+    ],
+    "pricingLink": "Harga"
+  }
+}

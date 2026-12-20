@@ -125,8 +125,12 @@ class Page(HTMLParser):
             self.named_links.setdefault(self.link, []).append(data.strip())
 
 
+LANGUAGES = ('en', 'zh', 'ja', 'ko', 'it', 'fr', 'pt', 'ar', 'id')
+MULTILINGUAL = ('/', '/templates', '/trends', '/pricing')
+
+
 def locale_path(path, locale):
-    return path if locale == "en" else "/zh" + ("" if path == "/" else path)
+    return path if locale == "en" else "/" + locale + ("" if path == "/" else path)
 
 
 def indexable_page(base, url, expected_alternates=None):
@@ -146,7 +150,8 @@ def indexable_page(base, url, expected_alternates=None):
     assert page.title and page.headings and len(" ".join(page.main).strip()) >= 40, (
         f"{path} lacks server-rendered title, heading or body"
     )
-    assert page.lang == ("zh" if path == "/zh" or path.startswith("/zh/") else "en"), path
+    prefix = path.split("/")[1]
+    assert page.lang == (prefix if prefix in LANGUAGES else "en"), path
     assert not any(
         "/api/storage/reference/" in link or re.search(r"[?&](?:sig|token|x-amz-signature)=", link, re.I)
         for link in page.links
@@ -203,20 +208,22 @@ def check_site(base, all_sitemap):
         assert not location.query and not location.fragment, url
         assert not re.search(r"/(?:api|admin|settings|activity|credits|checkout|sign-in|p)(?:/|$)", location.path), url
         assert entry.find(SITEMAP + "lastmod") is None, f"Review change date for {url}"
-        for bot in ("Googlebot", "OAI-SearchBot"):
+        for bot in ("Googlebot", "OAI-SearchBot", "ClaudeBot", "PerplexityBot"):
             assert robots.can_fetch(bot, url), f"{bot} blocked from {url}"
         urls[url] = {
             node.attrib["hreflang"]: node.attrib["href"]
             for node in entry.findall(XHTML + "link")
         }
     for url, alternates in urls.items():
-        assert set(alternates) == {"en", "zh", "x-default"}, url
+        public_path = urlsplit(alternates["en"]).path
+        languages = LANGUAGES if public_path in MULTILINGUAL else ("en", "zh")
+        assert set(alternates) == {*languages, "x-default"}, url
         assert alternates["en"] == alternates["x-default"], url
         assert url in alternates.values(), url
         for translated in alternates.values():
             assert urls.get(translated) == alternates, f"Invalid reciprocal sitemap alternate for {url}"
 
-    paths = [locale_path(path, locale) for path in PUBLIC for locale in ("en", "zh")]
+    paths = [locale_path(path, locale) for path in PUBLIC for locale in (LANGUAGES if path in MULTILINGUAL else ("en", "zh"))]
     assert all(ORIGIN + path in urls for path in paths), "Missing reviewed public page in sitemap"
     targets = list(urls) if all_sitemap else [ORIGIN + path for path in paths]
     with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
@@ -254,7 +261,7 @@ def check_site(base, all_sitemap):
         for value in [*NOINDEX, "/blog?page=9&pageSize=6"]:
             clean = path(value).split("?")[0]
             assert ORIGIN + clean not in urls or "?" in value
-            for bot in ("Googlebot", "OAI-SearchBot"):
+            for bot in ("Googlebot", "OAI-SearchBot", "ClaudeBot", "PerplexityBot"):
                 assert robots.can_fetch(bot, ORIGIN + path(value)), "Crawler cannot read noindex"
             status, headers, body = checked(base + path(value))
             page = Page(body.decode())

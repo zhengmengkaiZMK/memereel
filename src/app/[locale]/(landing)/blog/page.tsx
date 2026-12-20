@@ -53,8 +53,9 @@ export default async function BlogPage({
 
   try {
     const { page: pageNum, pageSize } = await searchParams;
-    const page = pageNum || 1;
-    const limit = pageSize || 30;
+    // Query values are strings at runtime. SQLite omits a non-numeric LIMIT.
+    const page = Math.max(1, Math.floor(Number(pageNum)) || 1);
+    const limit = Math.min(100, Math.max(1, Math.floor(Number(pageSize)) || 30));
 
     const { posts: allPosts, categories: allCategories } =
       await getPostsAndCategories({

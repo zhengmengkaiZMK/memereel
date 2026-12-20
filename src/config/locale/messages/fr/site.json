@@ -1,0 +1,74 @@
+{
+  "imageGenerator": "Générateur d'images",
+  "videoGenerator": "Générateur de vidéo",
+  "navigation": "Menu de navigation principal",
+  "video": "Studio vidéo",
+  "image": "Image Studio",
+  "pricing": "Tarifs",
+  "blog": "Blog",
+  "activity": "Historique",
+  "account": "Compte",
+  "resources": "1. Ressources",
+  "docs": "Guide",
+  "reference": "Studio de référence",
+  "privacy": "Politique de confidentialité",
+  "terms": "Conditions d'utilisation",
+  "footer": {
+    "tools": "Outils de création",
+    "latestTemplates": "Les derniers modèles",
+    "support": "Appui",
+    "help": "Questions à propos de MemeReel? Envoyez-nous un e-mail à tout moment.",
+    "legal": "Juridique"
+  },
+  "home": {
+    "title": "Générateur de mèmes vidéo par IA | MemeReel",
+    "headline": "Transformez votre photo en",
+    "accent": "mème vidéo avec l’IA",
+    "description": "Choisissez un modèle, importez une photo et créez votre mème vidéo. Chaque scène est déjà configurée. Il ne vous reste qu’à télécharger le résultat.",
+    "cta": "Créer maintenant",
+    "secondary": "Voir les modèles",
+    "metadata": {
+      "title": "Générateur de mèmes vidéo par IA | MemeReel",
+      "description": "Choisissez un modèle, importez une photo et créez votre mème vidéo. Chaque scène est déjà configurée. Il ne vous reste qu’à télécharger le résultat."
+    }
+  },
+  "subscriptions": {
+    "title": "Abonnements à MemeReel",
+    "description": "Comparez les allocations de crédit récurrentes pour les vidéos et images AI."
+  },
+  "referenceStudio": {
+    "title": "Référence Vidéo Studio | MemeReel",
+    "description": "Utilisez le mouvement d’un élément configuré comme guide pour une vidéo mettant en vedette votre propre sujet."
+  },
+  "trends": "Notre sélection",
+  "templates": "Tous les modèles",
+  "influencer": "AI Influencer",
+  "menu": "Ouvrir le menu",
+  "signInHistory": "Connectez-vous pour voir votre historique de génération.",
+  "klingCost": "Avec Kling v4, 5 secondes coûtent {standard} crédits en 720p ou {hd} en 1080p. ",
+  "sampleFrame": "{title} (cadre à {time} (voir l'exemple de vidéo)",
+  "samplePhoto": "Photo {slot}: {title}",
+  "notFound": "Page non trouvée -",
+  "backHome": "Retour à la page d'accueil",
+  "accessDenied": "Accès refusé",
+  "share": {
+    "cp": "Copie",
+    "sms": "Messages",
+    "more": "Part",
+    "send": "Envoyer à un ami",
+    "manual": "Appuyez longuement sur le lien pour le copier.",
+    "copied": "Le lien a été copié !",
+    "enabled": "Le partage est activé.",
+    "disabled": "Le partage est désactivé. La page publique est maintenant indisponible.",
+    "stop": "Désactiver le lien public",
+    "restart": "Réactiver le lien public",
+    "mine": "Faire mon propre",
+    "save": "Ouvrez cette page dans Safari ou Chrome, ou appuyez longuement sur la vidéo pour l'enregistrer.",
+    "unavailable": "Cette vidéo n'est plus disponible.",
+    "create": "Créez votre propre vidéo meme",
+    "title": "J'ai fait une vidéo amusante",
+    "named": "J'ai fait un plaisir {name} vidéo",
+    "lead": "J'ai fait cette vidéo sur MemeReel avec ma propre photo, c'est vraiment amusant — regardez-la, puis faites la vôtre et envoyez-la à un ami.",
+    "copy": "Regardez-le, puis faites le vôtre avec votre photo"
+  }
+}

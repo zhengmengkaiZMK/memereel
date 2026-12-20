@@ -1,3 +1,5 @@
+import { localizedSiteUrl } from '@/shared/lib/seo';
+import { getSeriesText } from './content/series';
 import { ArrowUpRight, ChevronDown, ChevronRight, ImagePlus } from 'lucide-react';
 
 import { Link } from '@/core/i18n/navigation';
@@ -469,7 +471,7 @@ const copy: Record<'en' | 'zh', SeriesCopy> = {
 
 type SeriesCopyKeys = keyof SeriesCopy;
 
-export function Gta6IntroSeries({
+export async function Gta6IntroSeries({
   locale,
   template,
   headline,
@@ -480,15 +482,17 @@ export function Gta6IntroSeries({
   headline: string;
   summary: string;
 }>) {
+  const { localize, label, site } = await getSeriesText(locale);
   const zh = locale === 'zh';
   const t = <K extends SeriesCopyKeys>(key: K): SeriesCopy[K] =>
-    copy[zh ? 'zh' : 'en'][key];
-  const name = template.name[zh ? 1 : 0];
-  const url = new URL(templatePath(template.id), envConfigs.app_url).href;
+    zh ? copy.zh[key] : localize(copy.en[key]);
+  const name = template.name;
+  const url = localizedSiteUrl(templatePath(template.id), locale);
   const base = new URL(`${BASE}/`, envConfigs.app_url).href;
 
   const faqSchema = {
     '@type': 'FAQPage',
+    inLanguage: locale,
     '@id': `${url}#faq`,
     mainEntity: t('faq').map(({ q, a }) => ({
       '@type': 'Question',
@@ -505,8 +509,8 @@ export function Gta6IntroSeries({
       position: index + 1,
       item: {
         '@type': 'VideoObject',
-        name: clip.name[zh ? 1 : 0],
-        description: `${name} · ${clip.name[zh ? 1 : 0]} · ${t('listIntro')}`,
+        name: label(clip.name),
+        description: `${name} · ${label(clip.name)} · ${t('listIntro')}`,
         thumbnailUrl: `${base}${clip.slug}-poster.jpg`,
         contentUrl: `${base}${clip.slug}.mp4`,
         duration: 'PT11S',
@@ -520,7 +524,7 @@ export function Gta6IntroSeries({
   };
 
   return (
-    <div className="meme-series">
+    <main className="meme-series">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -538,7 +542,7 @@ export function Gta6IntroSeries({
 
       <article className="meme-wrap meme-series-body">
         <nav className="meme-detail-crumbs" aria-label={name}>
-          <Link href="/templates">Templates</Link>
+          <Link href="/templates">{site('templates')}</Link>
           <ChevronRight size={14} aria-hidden="true" />
           <span aria-current="page">{name}</span>
         </nav>
@@ -554,13 +558,13 @@ export function Gta6IntroSeries({
               <li key={photo.src} className="meme-series-photo">
                 <img
                   src={photo.src}
-                  alt={photo.alt[zh ? 1 : 0]}
+                  alt={label(photo.alt)}
                   width={520}
                   height={720}
                   loading="lazy"
                   decoding="async"
                 />
-                <span>{photo.label[zh ? 1 : 0]}</span>
+                <span>{label(photo.label)}</span>
               </li>
             ))}
           </ul>
@@ -579,7 +583,7 @@ export function Gta6IntroSeries({
               <li key={frame.src} className="meme-series-photo">
                 <img
                   src={frame.src}
-                  alt={frame.alt[zh ? 1 : 0]}
+                  alt={label(frame.alt)}
                   width={854}
                   height={480}
                   loading="lazy"
@@ -641,7 +645,7 @@ export function Gta6IntroSeries({
                   />
                   <span className="meme-template-duration">0:11</span>
                 </div>
-                <b>{clip.name[zh ? 1 : 0]}</b>
+                <b>{label(clip.name)}</b>
                 <span>
                   {clip.views} · TikTok
                   {clip.source && (
@@ -649,7 +653,7 @@ export function Gta6IntroSeries({
                       href={clip.source}
                       target="_blank"
                       rel="noreferrer"
-                      aria-label={clip.name[zh ? 1 : 0]}
+                      aria-label={label(clip.name)}
                     >
                       {' '}
                       <ArrowUpRight size={13} aria-hidden="true" />
@@ -688,7 +692,7 @@ export function Gta6IntroSeries({
             {TIMELINE.map((item) => (
               <li key={item.date}>
                 <time dateTime={item.date}>{item.date}</time>
-                <span>{zh ? item.zh : item.en}</span>
+                <span>{label([item.en, item.zh])}</span>
               </li>
             ))}
           </ol>
@@ -698,7 +702,7 @@ export function Gta6IntroSeries({
           <p>
             {t('creditsBody')}{' '}
             <Link className="meme-text-link" href="/pricing#credits">
-              Pricing <ArrowUpRight size={15} aria-hidden="true" />
+              {site('pricing')} <ArrowUpRight size={15} aria-hidden="true" />
             </Link>
           </p>
         </section>
@@ -725,6 +729,6 @@ export function Gta6IntroSeries({
           </a>
         </div>
       </article>
-    </div>
+    </main>
   );
 }

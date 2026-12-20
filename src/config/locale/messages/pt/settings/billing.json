@@ -1,0 +1,59 @@
+{
+  "fields": {
+    "subscription_no": "Número de assinatura",
+    "interval": "Periodicidade",
+    "provider": "Provedor",
+    "current_period": "Período corrente",
+    "plan": "Plano",
+    "status": "Estado",
+    "amount": "Montante",
+    "created_at": "Criado em",
+    "end_time": "Hora de fim",
+    "action": "Ação"
+  },
+  "view": {
+    "title": "Plano atual",
+    "tip": "Sua assinatura será renovada em {date}.",
+    "end_tip": "Sua assinatura termina em {date}.",
+    "no_subscription": "Nenhum plano",
+    "buttons": {
+      "adjust": "Alterar plano",
+      "subscribe": "Subscrever",
+      "manage": "Gerenciar a assinatura",
+      "cancel": "Cancelar a subscrição"
+    }
+  },
+  "list": {
+    "title": "Histórico de Assinaturas",
+    "tabs": {
+      "all": "Todos",
+      "active": "Ativo",
+      "pending_cancel": "Pending Cancelar a reserva",
+      "canceled": "Cancelado",
+      "trialing": "Julgamento",
+      "paused": "Em pausa",
+      "expired": "Expirado"
+    }
+  },
+  "cancel": {
+    "title": "Cancelar a subscrição",
+    "description": "Tem a certeza de que pretende cancelar a sua subscrição? A sua subscrição permanece ativa até ao final do período de faturação atual. Após esse período, não serão efetuadas mais cobranças.",
+    "fields": {
+      "subscription_no": "Número de assinatura",
+      "subscription_amount": "Montante da subscrição",
+      "interval_cycle": "Ciclo de intervalo",
+      "subscription_created_at": "Assinatura criada em",
+      "current_period": "Período corrente",
+      "start_at": "Começar em",
+      "end_at": "Terminar em"
+    },
+    "crumbs": {
+      "settings": "Configurações",
+      "billing": "Faturamento",
+      "cancel": "Cancelar a subscrição"
+    },
+    "buttons": {
+      "confirm_cancel": "Confirmar Cancelar"
+    }
+  }
+}

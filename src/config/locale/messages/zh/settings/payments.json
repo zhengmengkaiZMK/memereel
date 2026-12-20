@@ -15,7 +15,8 @@
     "action": "操作",
     "actions": {
       "view_invoice": "查看发票"
-    }
+    },
+    "paid": "已付款"
   },
   "list": {
     "title": "支付",

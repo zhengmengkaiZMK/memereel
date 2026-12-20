@@ -1,0 +1,46 @@
+{
+  "metadata": {
+    "title": "Studio musical IA | MemeReel",
+    "description": "Composez une piste audio à partir d'une description écrite avec un modèle configuré."
+  },
+  "page": {
+    "title": "Studio musical IA",
+    "description": "Composez une piste audio à partir d'une description écrite avec un modèle configuré."
+  },
+  "generator": {
+    "title": "Générateur de musique",
+    "prompt": "Prompt",
+    "prompt_placeholder": "Une histoire d'amour de Roméo et Juliette",
+    "generate": "Générer de la musique",
+    "loading": "En savoir plus...",
+    "generating": "En cours de génération...",
+    "sign_in_to_generate": "Connectez-vous pour générer de la musique",
+    "credits_cost": "{credits} Coût des crédits",
+    "credits_remaining": "{credits} solde des crédits",
+    "buy_credits": "Acheter des crédits",
+    "generation_progress": "Génération Progress",
+    "time_cost": "Cela peut prendre jusqu'à 2-3 minutes...",
+    "generated_song": "Chanson générée",
+    "ready_to_play": "Prêt à jouer",
+    "audio_generating": "Génération de l'audio...",
+    "generating_song": "En cours de génération...",
+    "waiting_generation": "Veuillez patienter pendant que nous créons votre chef-d'œuvre",
+    "no_song_generated": "Aucune chanson générée",
+    "downloading": "En savoir plus...",
+    "download_success": "Téléchargement terminé avec succès",
+    "download_failed": "Échec du téléchargement de l'audio",
+    "form": {
+      "custom_mode": "Mode personnalisé",
+      "title": "Titre",
+      "title_placeholder": "Le son du silence",
+      "style": "Style de musique",
+      "style_placeholder": "indie, électronique, synthés, 120bpm, distorted",
+      "instrumental": "Instrumental",
+      "prompt": "Prompt",
+      "prompt_placeholder": "Une chanson folklorique sur l'amour",
+      "model": "Modèle",
+      "lyrics": "Paroles",
+      "lyrics_placeholder": "Écrivez vos propres paroles, deux vers (8 lignes) pour le meilleur résultat"
+    }
+  }
+}

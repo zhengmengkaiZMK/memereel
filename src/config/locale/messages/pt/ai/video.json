@@ -1,0 +1,94 @@
+{
+  "metadata": {
+    "title": "Estúdio de vídeo com IA | MemeReel",
+    "description": "Crie um clipe curto a partir de um prompt de texto ou de uma foto.Use vídeo de referência com modelos compatíveis."
+  },
+  "page": {
+    "title": "Estúdio de vídeo com IA",
+    "description": "Crie um clipe curto a partir de um prompt de texto ou de uma foto.Use vídeo de referência com modelos compatíveis."
+  },
+  "generator": {
+    "title": "Gerador de vídeo",
+    "description": "Gere vídeos com modelos de IA, suporte texto-para-vídeo, imagem-para-vídeo e vídeo-para-vídeo.",
+    "tabs": {
+      "text-to-video": "Texto para vídeo",
+      "image-to-video": "Imagem para vídeo",
+      "video-to-video": "Vídeo para Vídeo"
+    },
+    "form": {
+      "provider": "Provedor",
+      "model": "Modelo",
+      "select_provider": "Selecione o provedor",
+      "select_model": "Selecione o modelo",
+      "prompt": "Prompt",
+      "prompt_placeholder": "Descreva o conteúdo do vídeo, como cena, ação, estilo, etc.",
+      "reference_image": "Imagem de referência",
+      "reference_image_placeholder": "Carregar uma imagem de referência para geração de vídeo",
+      "reference_images_r2v": "O R2V suporta 1 a 7 imagens de referência. {image1}, {image2} Este modo não bloqueia o primeiro quadro, mas permite que o usuário selecione o primeiro quadro.",
+      "reference_video": "URL do vídeo de referência",
+      "reference_video_placeholder": "Digite o URL do vídeo de referência",
+      "reference_video_file": "Vídeo de referência",
+      "reference_video_file_hint": "Carregue um clipe MP4, MOV ou WebM, o modelo segue o movimento e substitui a pessoa pela sua foto.",
+      "uploading_video": "Carregando o vídeo…",
+      "auto_ratio": "Auto",
+      "no_models": "Nenhum modelo de vídeo está configurado ainda.",
+      "some_images_failed_to_upload": "Imagem falhou ao carregar, por favor apague e carregue novamente",
+      "duration": "Duração",
+      "aspect_ratio": "Proporção de aspecto",
+      "resolution": "Resolução",
+      "prompt_too_long": "O prompt é muito longo, por favor, exclua algum conteúdo"
+    },
+    "download": "Baixar",
+    "generate": "Gerar vídeo",
+    "checking_account": "Verificando conta…",
+    "loading": "Ainda não...",
+    "generating": "Gerando…",
+    "sign_in_to_generate": "Faça login para gerar vídeo",
+    "credits_cost": "Custo {credits} créditos",
+    "credits_remaining": "Restante {credits} créditos",
+    "buy_credits": "Comprar créditos",
+    "progress": "Progresso",
+    "generated_videos": "Visualização de vídeo",
+    "ready_to_generate": "Pronto para gerar",
+    "ready_for_generating": "Pronto para gerar",
+    "no_videos_generated": "Nenhum vídeo gerado",
+    "generation": "Tempo limite de geração de vídeo expirou. Tente novamente.",
+    "generated": "Vídeo gerado com sucesso",
+    "downloaded": "Vídeo baixado",
+    "noOutput": "O provedor não retornou nenhum vídeo. Tente novamente.",
+    "noCredit": "Créditos insuficientes. Por favor, reabasteça para continuar criando.",
+    "promptRequired": "Por favor, insira um prompt antes de gerar.",
+    "modelError": "O provedor ou modelo não está configurado corretamente.",
+    "reference": "Por favor, carregue uma imagem de referência antes de gerar.",
+    "downloadError": "Falha ao baixar o vídeo",
+    "videoUrl": "Por favor, forneça um URL de vídeo de referência antes de gerar.",
+    "statusError": "Não foi possível verificar o progresso. Tente novamente.",
+    "submitError": "Por favor, tente novamente mais tarde.",
+    "tooMany": "Por favor, não carregue mais do que {max} imagens de referência."
+  },
+  "facts": {
+    "exampleTitle": "Exemplo",
+    "inputLabel": "Entrada",
+    "outputLabel": "Saída",
+    "input": "Texto para vídeo, vertical 9:16. Prompt: “Faça o sujeito carregado como um encontro que nunca deixará seu parceiro pagar. Siga-os por um restaurante aconchegante enquanto eles se apressam para interceptar a conta de maneiras cada vez mais dramáticas.”",
+    "outputCaption": "Clip publicado para esse prompt: Nunca Deixe Ela Pagar, 11 segundos, vertical. Nesta página você escreve seu próprio prompt e recebe um novo clipe.Para fazer este meme a partir de uma foto, abra o modelo.",
+    "templateLink": "Nunca deixe que ela pague",
+    "scopeTitle": "O que esta página suporta",
+    "scope": [
+      "Carregue uma foto e um clipe de referência, escreva um prompt e escolha duração, proporção e resolução.",
+      "O formulário lista os modelos de referência que estão ligados: Kling v4 Reference, Wan 3.0 Reference e Kling O3 Pro Reference.",
+      "O vídeo de texto para vídeo e o vídeo somente de foto aparecem depois que um modelo de retransmissão de vídeo é configurado.",
+      "As fotos de referência nesta página podem ter até 10 MB e os clipes de referência podem ser em MP4, MOV ou WebM."
+    ],
+    "priceTitle": "Créditos e limites",
+    "price": [
+      "Faça login antes de gerar.",
+      "O texto para vídeo custa 6 créditos e o vídeo para vídeo custa 10 créditos, a menos que o modelo de referência selecionado seja cobrado por segundo.",
+      "A conversão de imagem para vídeo é cobrada de acordo com a resolução e a duração. Nas taxas padrão, 720p por 8 segundos custa 10 créditos.O botão gerar mostra o custo exato antes de enviar.",
+      "Se o seu saldo estiver abaixo do custo, a geração não começa.",
+      "Uma tarefa com falha ou cancelada retorna os créditos que usou.",
+      "Os pacotes de crédito únicos não se renovam automaticamente. As assinaturas são opcionais."
+    ],
+    "pricingLink": "Preços"
+  }
+}

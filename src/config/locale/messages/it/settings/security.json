@@ -1,0 +1,32 @@
+{
+  "fields": {
+    "email": "Email",
+    "password": "Password",
+    "new_password": "Nuova password",
+    "confirm_password": "Conferma la password"
+  },
+  "reset_password": {
+    "title": "Reset password -",
+    "description": "Resetta la tua password",
+    "tip": "Ti invieremo un'email per reimpostare la tua password.",
+    "crumbs": {
+      "settings": "Impostazioni",
+      "security": "Sicurezza"
+    },
+    "buttons": {
+      "submit": "Salva"
+    }
+  },
+  "delete_account": {
+    "title": "Eliminare l'account",
+    "description": "Elimina il tuo account",
+    "tip": "Sei sicuro di voler eliminare il tuo account? Questa azione non può essere annullata.",
+    "crumbs": {
+      "settings": "Impostazioni",
+      "security": "Sicurezza"
+    },
+    "buttons": {
+      "submit": "Cancella"
+    }
+  }
+}

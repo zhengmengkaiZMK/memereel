@@ -1,0 +1,29 @@
+{
+  "fields": {
+    "transaction_no": "No de transaction",
+    "description": "Description",
+    "type": "Type",
+    "scene": "Scène",
+    "credits": "Crédits",
+    "expires_at": "Expire à",
+    "created_at": "Créé à",
+    "action": "Action"
+  },
+  "list": {
+    "title": "Crédits Records",
+    "tabs": {
+      "all": "Toutes",
+      "grant": "Grant",
+      "consume": "Consommation"
+    }
+  },
+  "view": {
+    "title": "Solde des crédits",
+    "buttons": {
+      "purchase": "Acheter des crédits"
+    }
+  },
+  "topup": {
+    "description": "Rechargez à tout moment. Les crédits n'expirent jamais."
+  }
+}

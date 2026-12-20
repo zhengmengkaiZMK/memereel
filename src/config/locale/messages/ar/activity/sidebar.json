@@ -1,0 +1,35 @@
+{
+  "title": "النشاط",
+  "nav": {
+    "items": [
+      {
+        "title": "مهام الذكاء الاصطناعي",
+        "url": "/activity/ai-tasks",
+        "icon": "RiTaskLine"
+      }
+    ]
+  },
+  "top_nav": {
+    "items": [
+      {
+        "title": "النشاط",
+        "url": "/activity",
+        "icon": "Activity"
+      },
+      {
+        "title": "الأرصدة الدائنة",
+        "url": "/credits",
+        "icon": "Coins"
+      },
+      {
+        "title": "الإعدادات",
+        "url": "/settings",
+        "icon": "Settings"
+      }
+    ]
+  },
+  "support": {
+    "label": "هل تحتاج إلى مساعدة؟",
+    "email": "البريد الإلكتروني: support@memereel.io"
+  }
+}

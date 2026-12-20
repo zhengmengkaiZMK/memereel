@@ -1,0 +1,53 @@
+{
+  "fields": {
+    "order_no": "Ordine n.",
+    "user": "Utente",
+    "amount": "Importo",
+    "product": "Prodotto",
+    "description": "Descrizione",
+    "type": "Tipo",
+    "provider": "Fornitore",
+    "created_at": "Creato a",
+    "status": "Stato",
+    "action": "Azione"
+  },
+  "list": {
+    "title": "Pagamenti",
+    "crumbs": {
+      "admin": "Amministratore",
+      "payments": "Pagamenti"
+    },
+    "tabs": {
+      "all": "Tutti",
+      "subscription": "Abbonamento",
+      "one-time": "Una volta"
+    },
+    "filters": {
+      "status": {
+        "title": "Stato",
+        "options": {
+          "all": "Tutti",
+          "paid": "Pagato",
+          "created": "Creato",
+          "failed": "Errore"
+        }
+      },
+      "provider": {
+        "title": "Fornitore",
+        "options": {
+          "all": "Tutti",
+          "stripe": "Striscia",
+          "creem": "Crema",
+          "lemonsqueezy": "Lemonsqueezy",
+          "paypal": "Paypal"
+        }
+      }
+    },
+    "search": {
+      "order_no": {
+        "title": "Ordine n.",
+        "placeholder": "Ordine n."
+      }
+    }
+  }
+}

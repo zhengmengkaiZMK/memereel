@@ -1,0 +1,59 @@
+{
+  "fields": {
+    "subscription_no": "No d’abonnement",
+    "interval": "Périodicité",
+    "provider": "Fournisseur",
+    "current_period": "Période en cours",
+    "plan": "Plan",
+    "status": "Statut",
+    "amount": "Montant",
+    "created_at": "Créé à",
+    "end_time": "Heure de fin",
+    "action": "Action"
+  },
+  "view": {
+    "title": "Formule actuelle",
+    "tip": "Votre abonnement sera renouvelé le {date}.",
+    "end_tip": "Votre abonnement prendra fin le {date}.",
+    "no_subscription": "Pas de plan",
+    "buttons": {
+      "adjust": "Changer de formule",
+      "subscribe": "S'abonner",
+      "manage": "Gérer l'abonnement",
+      "cancel": "Annuler l'abonnement"
+    }
+  },
+  "list": {
+    "title": "Historique des abonnements",
+    "tabs": {
+      "all": "Toutes",
+      "active": "Actif",
+      "pending_cancel": "En attente Annuler",
+      "canceled": "Annulé",
+      "trialing": "Procès",
+      "paused": "En pause",
+      "expired": "Expiré"
+    }
+  },
+  "cancel": {
+    "title": "Annuler l'abonnement",
+    "description": "Vous souhaitez résilier votre abonnement ? Votre abonnement reste actif jusqu'à la fin de la période de facturation en cours. Aucun frais ne vous sera facturé après cette date.",
+    "fields": {
+      "subscription_no": "No d’abonnement",
+      "subscription_amount": "Montant de l'abonnement",
+      "interval_cycle": "Cycle d'intervalle",
+      "subscription_created_at": "Abonnement créé à",
+      "current_period": "Période en cours",
+      "start_at": "Commencer à",
+      "end_at": "Fin à"
+    },
+    "crumbs": {
+      "settings": "Paramètres",
+      "billing": "Facturation",
+      "cancel": "Annuler l'abonnement"
+    },
+    "buttons": {
+      "confirm_cancel": "Confirmer Annuler"
+    }
+  }
+}

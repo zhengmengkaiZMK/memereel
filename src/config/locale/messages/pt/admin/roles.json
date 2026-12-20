@@ -1,0 +1,49 @@
+{
+  "fields": {
+    "id": "ID",
+    "name": "Nome",
+    "title": "Título",
+    "description": "Descrição",
+    "status": "Estado",
+    "sort": "Ordenar",
+    "created_at": "Criado em",
+    "updated_at": "Atualizado em 11:00",
+    "permissions": "Permissões",
+    "actions": "Acções"
+  },
+  "list": {
+    "title": "Funções",
+    "crumbs": {
+      "admin": "Administrador",
+      "roles": "Funções"
+    },
+    "buttons": {
+      "create": "Criar uma função",
+      "edit": "Editar função",
+      "edit_permissions": "Editar permissões",
+      "delete": "Apagar Função"
+    }
+  },
+  "edit": {
+    "title": "Editar função",
+    "crumbs": {
+      "admin": "Administrador",
+      "roles": "Funções",
+      "edit": "Editar função"
+    },
+    "buttons": {
+      "submit": "Atualização"
+    }
+  },
+  "edit_permissions": {
+    "title": "Editar permissões",
+    "crumbs": {
+      "admin": "Administrador",
+      "roles": "Funções",
+      "edit_permissions": "Editar permissões"
+    },
+    "buttons": {
+      "submit": "Atualização"
+    }
+  }
+}

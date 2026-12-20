@@ -1,3 +1,20 @@
+import { locales } from '@/config/locale';
+
+// Language support and editorial approval for search are separate. Keep the
+// existing English/Chinese corpus indexed while long-form translations are reviewed.
+const multilingualPages = new Set(['/', '/templates', '/pricing', '/trends']);
+
+// Individually reviewed detail pages opened for all languages, matched by
+// exact route path so promoting one page never affects its neighbours.
+const multilingualPagePaths = new Set(['/templates/to-me-my-x-men-ai-template']);
+
+export function indexableLocales(path: string): string[] {
+  if (multilingualPages.has(path) || multilingualPagePaths.has(path)) {
+    return locales;
+  }
+  return ['en', 'zh'];
+}
+
 // Routes with reviewed, complete English and Chinese public content.
 export const bilingualIndexablePages = [
   '/',

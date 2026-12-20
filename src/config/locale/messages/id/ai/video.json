@@ -1,0 +1,94 @@
+{
+  "metadata": {
+    "title": "Studio video AI | MemeReel",
+    "description": "Buat klip pendek dari prompt teks atau foto. Gunakan video referensi dengan model kompatibel."
+  },
+  "page": {
+    "title": "Studio video AI",
+    "description": "Buat klip pendek dari prompt teks atau foto. Gunakan video referensi dengan model kompatibel."
+  },
+  "generator": {
+    "title": "Generator Video",
+    "description": "Menciptakan video dengan model AI, mendukung teks-ke-video, gambar-ke-video dan video-ke-video.",
+    "tabs": {
+      "text-to-video": "Teks ke Video",
+      "image-to-video": "Gambar ke Video",
+      "video-to-video": "Video ke Video"
+    },
+    "form": {
+      "provider": "Penyedia",
+      "model": "Model",
+      "select_provider": "Pilih Provider",
+      "select_model": "Pilih Model",
+      "prompt": "Prompt",
+      "prompt_placeholder": "Deskripsikan konten video, seperti adegan, aksi, gaya, dll",
+      "reference_image": "Gambar Referensi",
+      "reference_image_placeholder": "Unggah gambar referensi untuk penciptaan video",
+      "reference_images_r2v": "R2V mendukung 1–7 gambar referensi. Gunakan {image1}, {image2} dalam urutan tampilan untuk mengidentifikasi karakter atau objek. Mode ini tidak mengunci bingkai pertama.",
+      "reference_video": "URL Referensi Video",
+      "reference_video_placeholder": "Masukkan URL video referensi",
+      "reference_video_file": "Referensi video",
+      "reference_video_file_hint": "Unggah klip MP4, MOV, atau WebM. Model mengikuti pergerakannya dan menggantikan orang dengan foto Anda.",
+      "uploading_video": "Memuat video...",
+      "auto_ratio": "Auto",
+      "no_models": "Belum ada model video yang dikonfigurasi.",
+      "some_images_failed_to_upload": "Gambar gagal diunggah, silakan hapus dan unggah lagi",
+      "duration": "Durasi",
+      "aspect_ratio": "Rasio Aspek",
+      "resolution": "Resolusi",
+      "prompt_too_long": "Prompt terlalu panjang, silakan hapus beberapa isi"
+    },
+    "download": "Unduh",
+    "generate": "Buat video",
+    "checking_account": "Memeriksa akun…",
+    "loading": "Memuat...",
+    "generating": "Sedang membuat…",
+    "sign_in_to_generate": "Log Masuk untuk Membuat Video",
+    "credits_cost": "Biaya {credits} kredits",
+    "credits_remaining": "Sisa {credits} kredits",
+    "buy_credits": "Beli Kredit",
+    "progress": "Progres",
+    "generated_videos": "Pralihat Video",
+    "ready_to_generate": "Siap untuk Digenerasikan",
+    "ready_for_generating": "Siap untuk Digenerasi",
+    "no_videos_generated": "Tidak ada video yang dihasilkan",
+    "generation": "Generasi video melewati waktu. Silakan coba lagi.",
+    "generated": "Video berhasil dihasilkan",
+    "downloaded": "Video diunduh",
+    "noOutput": "Provider tidak mengembalikan video. Silakan coba lagi.",
+    "noCredit": "Kredit tidak cukup. Silakan isi ulang untuk terus menciptakan.",
+    "promptRequired": "Silakan masukkan sebuah prompt sebelum menghasilkan.",
+    "modelError": "Provider atau model tidak dikonfigurasi dengan benar.",
+    "reference": "Silakan unggah gambar referensi sebelum menghasilkan.",
+    "downloadError": "Gagal mengunduh video",
+    "videoUrl": "Silakan berikan URL video referensi sebelum menghasilkan.",
+    "statusError": "Tidak dapat memeriksa kemajuan. Silakan coba lagi.",
+    "submitError": "Generasi gagal. Silakan coba lagi.",
+    "tooMany": "Silakan unggah tidak lebih dari {max} gambar referensi."
+  },
+  "facts": {
+    "exampleTitle": "Contoh",
+    "inputLabel": "Input",
+    "outputLabel": "Keluaran",
+    "input": "Teks ke video, vertikal 9:16. Prompt: “Anda akan melihat subjek yang diunggah sebagai seorang yang tidak akan pernah membiarkan pasangannya membayar. Ikuti mereka melalui restoran yang nyaman saat mereka bergegas untuk mencegat tagihan dengan cara yang semakin dramatis.”",
+    "outputCaption": "Dipublikasikan klip untuk prompt itu: Jangan Biarkan Dia Membayar, 11 detik, vertikal. Di halaman ini Anda menulis prompt Anda sendiri dan menerima klip baru. Untuk membuat meme ini dari foto, buka template.",
+    "templateLink": "Jangan biarkan dia membayar template",
+    "scopeTitle": "Apa yang didukung halaman ini",
+    "scope": [
+      "Unggah foto dan klip referensi, tuliskan prompt, lalu pilih durasi, rasio, dan resolusi.",
+      "Formulir tersebut memuat daftar model referensi yang diaktifkan: Kling v4 Reference, Wan 3.0 Reference, dan Kling O3 Pro Reference.",
+      "Teks-ke-video dan foto-hanya video muncul setelah model relay video dikonfigurasi.",
+      "Foto referensi pada halaman ini dapat berukuran hingga 10 MB. Klip referensi dapat MP4, MOV, atau WebM."
+    ],
+    "priceTitle": "Kredit dan batas",
+    "price": [
+      "Log masuk sebelum menghasilkan.",
+      "Teks ke video membutuhkan 6 kredit. Video ke video membutuhkan 10 kredit, kecuali model referensi yang dipilih dihitung per detik.",
+      "Gambar ke video dihitung dari resolusi dan durasi. Pada tingkat default, 720p selama 8 detik membutuhkan 10 kredit. Tombol buat menunjukkan biaya tepat sebelum Anda mengirim.",
+      "Jika saldo Anda di bawah biaya, generasi tidak dimulai.",
+      "Tugas yang gagal atau dibatalkan mengembalikan kredit yang digunakan.",
+      "Paket kredit satu kali tidak diperbarui secara otomatis. Langganan adalah opsi."
+    ],
+    "pricingLink": "Harga"
+  }
+}

@@ -1,3 +1,5 @@
+import { getTranslations } from 'next-intl/server';
+import { Link } from '@/core/i18n/navigation';
 import type { Metadata } from 'next';
 
 import { CANONICAL_SITE_ORIGIN } from '@/config/site-url';
@@ -67,14 +69,15 @@ export default async function PublicSharePage({
   const share = isShareId(id) ? await loadShare(id) : null;
   const channel = normalizeChannel(query.s);
   if (!share) {
+    const t = await getTranslations('site.share');
     return (
       <main className="meme-share-page">
-        <a className="meme-brand meme-share-brand" href="/">
+        <Link className="meme-brand meme-share-brand" href="/">
           <BrandMark className="meme-brand-mark" />
           <span>Meme<span className="meme-brand-accent">Reel</span></span>
-        </a>
-        <h1>This video is no longer available.</h1>
-        <a className="meme-share-cta" href="/templates">Make your own meme video</a>
+        </Link>
+        <h1>{t('unavailable')}</h1>
+        <Link className="meme-share-cta" href="/templates">{t('create')}</Link>
       </main>
     );
   }

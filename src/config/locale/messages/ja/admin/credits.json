@@ -1,0 +1,27 @@
+{
+  "fields": {
+    "transaction_no": "トランザクション番号",
+    "user": "ユーザ",
+    "amount": "金額",
+    "remaining": "残り",
+    "type": "種類",
+    "scene": "シーン",
+    "description": "説明",
+    "created_at": "作成日",
+    "expires_at": "失効日",
+    "metadata": "メタデータ",
+    "action": "アクション"
+  },
+  "list": {
+    "title": "クレジット",
+    "crumbs": {
+      "admin": "管理者",
+      "credits": "クレジット"
+    },
+    "tabs": {
+      "all": "すべて",
+      "grant": "グラント",
+      "consume": "消費"
+    }
+  }
+}

@@ -1,3 +1,5 @@
+import { localizedSiteUrl } from '@/shared/lib/seo';
+import { getSeriesText } from './content/series';
 import { ArrowUpRight, ChevronDown, ChevronRight, ImagePlus } from 'lucide-react';
 
 import { Link } from '@/core/i18n/navigation';
@@ -300,7 +302,7 @@ const copy: Record<'en' | 'zh', SeriesCopy> = {
   },
 };
 
-export function HeWannaPayFullPriceSeries({
+export async function HeWannaPayFullPriceSeries({
   locale,
   template,
   headline,
@@ -311,11 +313,12 @@ export function HeWannaPayFullPriceSeries({
   headline: string;
   summary: string;
 }>) {
+  const { localize, label, site } = await getSeriesText(locale);
   const zh = locale === 'zh';
   const t = <K extends keyof SeriesCopy>(key: K): SeriesCopy[K] =>
-    copy[zh ? 'zh' : 'en'][key];
-  const name = template.name[zh ? 1 : 0];
-  const url = new URL(templatePath(template.id), envConfigs.app_url).href;
+    zh ? copy.zh[key] : localize(copy.en[key]);
+  const name = template.name;
+  const url = localizedSiteUrl(templatePath(template.id), locale);
   const base = new URL(
     '/media/templates/he-wanna-pay-full-price/',
     envConfigs.app_url
@@ -327,6 +330,7 @@ export function HeWannaPayFullPriceSeries({
 
   const faqSchema = {
     '@type': 'FAQPage',
+    inLanguage: locale,
     '@id': `${url}#faq`,
     mainEntity: t('faq').map(({ q, a }) => ({
       '@type': 'Question',
@@ -350,7 +354,7 @@ export function HeWannaPayFullPriceSeries({
   };
 
   return (
-    <div className="meme-series">
+    <main className="meme-series">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -368,7 +372,7 @@ export function HeWannaPayFullPriceSeries({
 
       <article className="meme-wrap meme-series-body">
         <nav className="meme-detail-crumbs" aria-label={name}>
-          <Link href="/templates">Templates</Link>
+          <Link href="/templates">{site('templates')}</Link>
           <ChevronRight size={14} aria-hidden="true" />
           <span aria-current="page">{name}</span>
         </nav>
@@ -384,13 +388,13 @@ export function HeWannaPayFullPriceSeries({
               <figure key={photo.src} className="meme-series-photo">
                 <img
                   src={photo.src}
-                  alt={photo.alt[zh ? 1 : 0]}
+                  alt={label(photo.alt)}
                   width={480}
                   height={720}
                   loading="lazy"
                   decoding="async"
                 />
-                <figcaption>{photo.label[zh ? 1 : 0]}</figcaption>
+                <figcaption>{label(photo.label)}</figcaption>
               </figure>
             ))}
             <figure className="meme-series-result">
@@ -449,7 +453,7 @@ export function HeWannaPayFullPriceSeries({
             {TIMELINE.map((item) => (
               <li key={item.date}>
                 <time dateTime={item.date}>{item.date}</time>
-                <span>{zh ? item.zh : item.en}</span>
+                <span>{label([item.en, item.zh])}</span>
               </li>
             ))}
           </ol>
@@ -462,7 +466,7 @@ export function HeWannaPayFullPriceSeries({
           <p>
             {t('creditsBody')}{' '}
             <Link className="meme-text-link" href="/pricing#credits">
-              Pricing <ArrowUpRight size={15} aria-hidden="true" />
+              {site('pricing')} <ArrowUpRight size={15} aria-hidden="true" />
             </Link>
           </p>
         </section>
@@ -489,6 +493,6 @@ export function HeWannaPayFullPriceSeries({
           </a>
         </div>
       </article>
-    </div>
+    </main>
   );
 }

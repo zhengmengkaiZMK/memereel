@@ -1,0 +1,15 @@
+{
+  "pagination": "المجموع: 100 100 {total}الصفحة: {page} / {pages}",
+  "paginationLabel": "الصفحات",
+  "copied": "نُسخت",
+  "openMenu": "فتح القائمة",
+  "morePages": "صفحات إضافية",
+  "accessDenied": "منع الوصول",
+  "notFound": {
+    "user": "لم يوجد مستخدم",
+    "post": "لم يعثر على الوظيفة",
+    "category": "لم يتم العثور على الفئة",
+    "role": "لم يُعثر على الدور"
+  },
+  "markdownFile": "يرجى اختيار ملف Markdown (.md أو .markdown أو .txt)"
+}

@@ -1,0 +1,29 @@
+{
+  "fields": {
+    "transaction_no": "Nº da transação",
+    "description": "Descrição",
+    "type": "Tipo",
+    "scene": "Cena",
+    "credits": "Créditos",
+    "expires_at": "Expira em",
+    "created_at": "Criado em",
+    "action": "Ação"
+  },
+  "list": {
+    "title": "Créditos Records (em inglês)",
+    "tabs": {
+      "all": "Todos",
+      "grant": "Subvenção",
+      "consume": "Consumir"
+    }
+  },
+  "view": {
+    "title": "Saldo de Créditos",
+    "buttons": {
+      "purchase": "Comprar créditos"
+    }
+  },
+  "topup": {
+    "description": "Recarregar a qualquer momento. Créditos nunca expiram."
+  }
+}

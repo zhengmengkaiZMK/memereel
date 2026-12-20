@@ -1,3 +1,4 @@
+import { localeNames, locales } from '@/config/locale';
 import { getLocale, getTranslations } from 'next-intl/server';
 
 import {
@@ -375,7 +376,7 @@ function applyTemplateName(title: string, names: Map<string, string>, locale: st
 }
 
 async function localizedTemplateNames(locale: string) {
-  if (locale !== 'zh' && locale !== 'en') return new Map<string, string>();
+  if (!locales.includes(locale)) return new Map<string, string>();
   const catalog = await getTranslations('memeCatalog');
   return new Map(Object.values(catalogFamilies).map((id) => [id, catalog(`items.${id}.name`)]));
 }
@@ -924,6 +925,13 @@ function buildSettings(): Setting[] {
       tab: 'general',
       tip: 'leave empty to use the default text from the language file. HTML (e.g. links) is supported.',
     },
+    ...locales.filter((code) => code !== 'en' && code !== 'zh').map((code) => ({
+      name: `top_banner_text_${code}`,
+      title: `Banner Text (${localeNames[code]})`,
+      type: 'textarea',
+      group: 'top_banner',
+      tab: 'general',
+    })),
     {
       name: 'email_auth_enabled',
       title: 'Enabled',

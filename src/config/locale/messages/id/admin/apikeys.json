@@ -1,0 +1,17 @@
+{
+  "fields": {
+    "title": "Judul",
+    "key": "Key",
+    "user": "Pengguna",
+    "status": "Status",
+    "created_at": "Diciptakan Pada",
+    "action": "Aksi"
+  },
+  "list": {
+    "title": "Kunci API",
+    "crumbs": {
+      "admin": "Admin",
+      "apikeys": "Kunci API"
+    }
+  }
+}

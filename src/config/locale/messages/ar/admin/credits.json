@@ -1,0 +1,27 @@
+{
+  "fields": {
+    "transaction_no": "رقم المعاملة",
+    "user": "المستعمل",
+    "amount": "المبلغ",
+    "remaining": "المتبقي",
+    "type": "النوع",
+    "scene": "المشهد",
+    "description": "وصف المشروع",
+    "created_at": "أنشئ في",
+    "expires_at": "تنتهي في",
+    "metadata": "البيانات الوصفية",
+    "action": "إجراءات"
+  },
+  "list": {
+    "title": "الأرصدة الدائنة",
+    "crumbs": {
+      "admin": "الإدارية",
+      "credits": "الأرصدة الدائنة"
+    },
+    "tabs": {
+      "all": "جميع الوظائف",
+      "grant": "المنحة",
+      "consume": "الاستهلاك"
+    }
+  }
+}

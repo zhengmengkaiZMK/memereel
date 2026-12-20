@@ -1,0 +1,59 @@
+{
+  "fields": {
+    "subscription_no": "رقم الاشتراك",
+    "interval": "دورة الفوترة",
+    "provider": "مقدّم الخدمة",
+    "current_period": "الفترة الحالية",
+    "plan": "الخطة",
+    "status": "الحالة",
+    "amount": "المبلغ",
+    "created_at": "أنشئ في",
+    "end_time": "وقت الانتهاء",
+    "action": "إجراءات"
+  },
+  "view": {
+    "title": "الخطة الحالية",
+    "tip": "سيتجدد اشتراكك تلقائيًا في {date}.",
+    "end_tip": "سينتهي اشتراكك في {date}.",
+    "no_subscription": "لا توجد خطة",
+    "buttons": {
+      "adjust": "تغيير الخطة",
+      "subscribe": "اشترك",
+      "manage": "إدارة الاشتراك",
+      "cancel": "إلغاء الاشتراك"
+    }
+  },
+  "list": {
+    "title": "تاريخ الاشتراكات",
+    "tabs": {
+      "all": "جميع الوظائف",
+      "active": "نشطة",
+      "pending_cancel": "قيد النظر",
+      "canceled": "الملغاة",
+      "trialing": "المحاكمة",
+      "paused": "معلقة",
+      "expired": "انتهى أجلها"
+    }
+  },
+  "cancel": {
+    "title": "إلغاء الاشتراك",
+    "description": "هل أنت متأكد من أنك تريد إلغاء اشتراكك؟ يظل اشتراكك نشطاً حتى نهاية فترة الفاتورة الحالية، ولن يتم تحميل أي رسوم أخرى بعد ذلك.",
+    "fields": {
+      "subscription_no": "رقم الاشتراك",
+      "subscription_amount": "مبلغ الاشتراك",
+      "interval_cycle": "دورة الفترات الفاصلة",
+      "subscription_created_at": "الاشتراك المنشأ في",
+      "current_period": "الفترة الحالية",
+      "start_at": "ابدأ من",
+      "end_at": "تنتهي في"
+    },
+    "crumbs": {
+      "settings": "الإعدادات",
+      "billing": "الفوترة",
+      "cancel": "إلغاء الاشتراك"
+    },
+    "buttons": {
+      "confirm_cancel": "تأكيد إلغاء"
+    }
+  }
+}

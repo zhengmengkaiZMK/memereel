@@ -1,0 +1,46 @@
+{
+  "metadata": {
+    "title": "Studio musik AI | MemeReel",
+    "description": "Komposisi trek audio dari deskripsi tertulis dengan model yang dikonfigurasi."
+  },
+  "page": {
+    "title": "Studio musik AI",
+    "description": "Komposisi trek audio dari deskripsi tertulis dengan model yang dikonfigurasi."
+  },
+  "generator": {
+    "title": "Generator Musik",
+    "prompt": "Prompt",
+    "prompt_placeholder": "Kisah cinta Romeo dan Juliet",
+    "generate": "Buat Musik",
+    "loading": "Memuat...",
+    "generating": "Membuat...",
+    "sign_in_to_generate": "Log Masuk untuk Membuat Musik",
+    "credits_cost": "{credits} kredit biaya",
+    "credits_remaining": "{credits} kredit tersisa",
+    "buy_credits": "Beli Kredit",
+    "generation_progress": "Progres Generasi",
+    "time_cost": "Ini bisa memakan waktu 2-3 menit...",
+    "generated_song": "Lagu Yang Dihasilkan",
+    "ready_to_play": "Siap untuk dimainkan",
+    "audio_generating": "Membuat audio...",
+    "generating_song": "Membuat Lagu...",
+    "waiting_generation": "Tolong tunggu sementara kami membuat karyamu",
+    "no_song_generated": "Tak Ada Lagu Yang Dihasilkan",
+    "downloading": "Mengunduh...",
+    "download_success": "Unduh selesai dengan sukses",
+    "download_failed": "Gagal mengunduh audio",
+    "form": {
+      "custom_mode": "Mode Ubah",
+      "title": "Judul",
+      "title_placeholder": "Suara Kesunyian",
+      "style": "Gaya Musik",
+      "style_placeholder": "indie, elektronik, synths, 120bpm, distorsi",
+      "instrumental": "Instrumental",
+      "prompt": "Prompt",
+      "prompt_placeholder": "Sebuah lagu rakyat tentang cinta",
+      "model": "Model",
+      "lyrics": "Lirik",
+      "lyrics_placeholder": "Tulis lirik sendiri, dua ayat (8 baris) untuk hasil terbaik"
+    }
+  }
+}

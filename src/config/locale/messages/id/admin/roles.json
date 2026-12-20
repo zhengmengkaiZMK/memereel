@@ -1,0 +1,49 @@
+{
+  "fields": {
+    "id": "ID",
+    "name": "Nama",
+    "title": "Judul",
+    "description": "Deskripsi",
+    "status": "Status",
+    "sort": "Isi",
+    "created_at": "Diciptakan Pada",
+    "updated_at": "Diperbarui Pada",
+    "permissions": "Keizinan",
+    "actions": "Aksi"
+  },
+  "list": {
+    "title": "Peran",
+    "crumbs": {
+      "admin": "Admin",
+      "roles": "Peran"
+    },
+    "buttons": {
+      "create": "Buat Peran",
+      "edit": "Sunting Peran",
+      "edit_permissions": "Keizinan Edit",
+      "delete": "Hapus Peran"
+    }
+  },
+  "edit": {
+    "title": "Sunting Peran",
+    "crumbs": {
+      "admin": "Admin",
+      "roles": "Peran",
+      "edit": "Sunting Peran"
+    },
+    "buttons": {
+      "submit": "Update"
+    }
+  },
+  "edit_permissions": {
+    "title": "Keizinan Edit",
+    "crumbs": {
+      "admin": "Admin",
+      "roles": "Peran",
+      "edit_permissions": "Keizinan Edit"
+    },
+    "buttons": {
+      "submit": "Update"
+    }
+  }
+}

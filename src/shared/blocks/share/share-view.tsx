@@ -1,5 +1,7 @@
 'use client';
 
+import { useLocale, useTranslations } from 'next-intl';
+import { Link } from '@/core/i18n/navigation';
 import { useEffect, useRef, useState } from 'react';
 
 import { BrandMark } from '@/shared/blocks/memereel/brand-mark';
@@ -23,7 +25,15 @@ export function ShareVideoPage({
   const played = useRef(false);
   const inApp = typeof navigator !== 'undefined' && detectInAppBrowser(navigator.userAgent);
   const portrait = aspectRatio === '9:16' || aspectRatio === '3:4';
-  const intro = shareIntro(templateName);
+  const site = useTranslations('site');
+  const studio = useTranslations('studio');
+  const locale = useLocale();
+  const title = templateName === 'meme' ? site('share.title') : site('share.named', { name: templateName });
+  const intro = locale === 'en' ? shareIntro(templateName) : {
+    title,
+    lead: site('share.lead'),
+    copy: `${title} · MemeReel 😂 ${site('share.copy')} 👇`,
+  };
   const makeHref = `${templatePath}?from=share&sid=${encodeURIComponent(shareId)}&s=${encodeURIComponent(channel)}`;
   const media = `/api/share/${shareId}/media`;
 
@@ -38,10 +48,10 @@ export function ShareVideoPage({
 
   return (
     <main className="meme-share-page">
-      <a className="meme-brand meme-share-brand" href="/">
+      <Link className="meme-brand meme-share-brand" href="/">
         <BrandMark className="meme-brand-mark" />
         <span>Meme<span className="meme-brand-accent">Reel</span></span>
-      </a>
+      </Link>
       <div className="meme-share-player" data-aspect={portrait ? '9:16' : 'wide'}>
         <video
           src={media}
@@ -63,7 +73,7 @@ export function ShareVideoPage({
       </div>
       <h1>{intro.title}</h1>
       <p className="meme-share-lead">{intro.lead}</p>
-      <a
+      <Link
         className="meme-share-cta"
         href={makeHref}
         onClick={() => {
@@ -75,8 +85,8 @@ export function ShareVideoPage({
           });
         }}
       >
-        Make my own ✨
-      </a>
+        {site('share.mine')} ✨
+      </Link>
       <button
         className="meme-share-download"
         type="button"
@@ -88,7 +98,7 @@ export function ShareVideoPage({
             body: JSON.stringify({ event: 'share_download_click', shareId, channel, page: 'share' }),
           });
           if (inApp) {
-            setNotice('Open this page in Safari or Chrome, or press and hold the video to save it.');
+            setNotice(site('share.save'));
             return;
           }
           const link = document.createElement('a');
@@ -97,7 +107,7 @@ export function ShareVideoPage({
           link.click();
         }}
       >
-        Download
+        {studio('download')}
       </button>
       {notice && <p className="meme-share-notice">{notice}</p>}
       <VideoShareBar
@@ -112,7 +122,7 @@ export function ShareVideoPage({
         }}
       />
       <footer>
-        <a href="/templates">Browse templates</a>
+        <Link href="/templates">{site('home.secondary')}</Link>
       </footer>
     </main>
   );

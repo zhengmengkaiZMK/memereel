@@ -1,3 +1,5 @@
+import { localizedSiteUrl } from '@/shared/lib/seo';
+import { getSeriesText } from './content/series';
 import { ArrowUpRight, ChevronDown, ChevronRight, ImagePlus } from 'lucide-react';
 
 import { Link } from '@/core/i18n/navigation';
@@ -397,7 +399,7 @@ const copy: Record<'en' | 'zh', SeriesCopy> = {
 
 type SeriesCopyKeys = keyof SeriesCopy;
 
-export function WowYouCanReallyDanceSeries({
+export async function WowYouCanReallyDanceSeries({
   locale,
   template,
   headline,
@@ -408,11 +410,12 @@ export function WowYouCanReallyDanceSeries({
   headline: string;
   summary: string;
 }>) {
+  const { localize, label, site } = await getSeriesText(locale);
   const zh = locale === 'zh';
   const t = <K extends SeriesCopyKeys>(key: K): SeriesCopy[K] =>
-    copy[zh ? 'zh' : 'en'][key];
-  const name = template.name[zh ? 1 : 0];
-  const url = new URL(templatePath(template.id), envConfigs.app_url).href;
+    zh ? copy.zh[key] : localize(copy.en[key]);
+  const name = template.name;
+  const url = localizedSiteUrl(templatePath(template.id), locale);
   const base = new URL(
     '/media/templates/wow-you-can-really-dance/',
     envConfigs.app_url
@@ -424,6 +427,7 @@ export function WowYouCanReallyDanceSeries({
 
   const faqSchema = {
     '@type': 'FAQPage',
+    inLanguage: locale,
     '@id': `${url}#faq`,
     mainEntity: t('faq').map(({ q, a }) => ({
       '@type': 'Question',
@@ -468,7 +472,7 @@ export function WowYouCanReallyDanceSeries({
   };
 
   return (
-    <div className="meme-series">
+    <main className="meme-series">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -486,7 +490,7 @@ export function WowYouCanReallyDanceSeries({
 
       <article className="meme-wrap meme-series-body">
         <nav className="meme-detail-crumbs" aria-label={name}>
-          <Link href="/templates">Templates</Link>
+          <Link href="/templates">{site('templates')}</Link>
           <ChevronRight size={14} aria-hidden="true" />
           <span aria-current="page">{name}</span>
         </nav>
@@ -502,13 +506,13 @@ export function WowYouCanReallyDanceSeries({
               <li key={photo.src} className="meme-series-photo">
                 <img
                   src={photo.src}
-                  alt={photo.alt[zh ? 1 : 0]}
+                  alt={label(photo.alt)}
                   width={320}
                   height={480}
                   loading="lazy"
                   decoding="async"
                 />
-                <span>{photo.label[zh ? 1 : 0]}</span>
+                <span>{label(photo.label)}</span>
               </li>
             ))}
           </ul>
@@ -532,7 +536,7 @@ export function WowYouCanReallyDanceSeries({
             {SHOTS.map((shot) => (
               <li key={shot.time}>
                 <time dateTime={shot.time}>{shot.time}</time>
-                <span>{zh ? shot.zh : shot.en}</span>
+                <span>{label([shot.en, shot.zh])}</span>
               </li>
             ))}
           </ol>
@@ -615,7 +619,7 @@ export function WowYouCanReallyDanceSeries({
             {TIMELINE.map((item) => (
               <li key={item.date}>
                 <time dateTime={item.date}>{item.date}</time>
-                <span>{zh ? item.zh : item.en}</span>
+                <span>{label([item.en, item.zh])}</span>
               </li>
             ))}
           </ol>
@@ -625,7 +629,7 @@ export function WowYouCanReallyDanceSeries({
           <p>
             {t('creditsBody')}{' '}
             <Link className="meme-text-link" href="/pricing#credits">
-              Pricing <ArrowUpRight size={15} aria-hidden="true" />
+              {site('pricing')} <ArrowUpRight size={15} aria-hidden="true" />
             </Link>
           </p>
         </section>
@@ -652,6 +656,6 @@ export function WowYouCanReallyDanceSeries({
           </a>
         </div>
       </article>
-    </div>
+    </main>
   );
 }

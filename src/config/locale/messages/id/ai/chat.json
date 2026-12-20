@@ -1,0 +1,121 @@
+{
+  "sidebar": {
+    "header": {
+      "brand": {
+        "title": "KirimAny Chat",
+        "logo": {
+          "src": "/logo.svg",
+          "alt": "KirimAny Chat"
+        },
+        "url": "/chat"
+      },
+      "show_trigger": false
+    },
+    "buttons": [
+      {
+        "title": "Percakapan Baru",
+        "icon": "Plus",
+        "url": "/chat",
+        "variant": "outline"
+      }
+    ],
+    "main_navs": [
+      {
+        "items": [
+          {
+            "title": "Sejarah",
+            "icon": "History",
+            "url": "/chat/history"
+          }
+        ]
+      }
+    ],
+    "bottom_nav": {
+      "items": []
+    },
+    "user": {
+      "nav": {
+        "items": [
+          {
+            "title": "Profil",
+            "url": "/settings/profile",
+            "icon": "User",
+            "target": "_blank"
+          }
+        ]
+      },
+      "show_email": false,
+      "show_signout": true,
+      "signout_callback": "/chat",
+      "signin_callback": "/chat"
+    },
+    "footer": {
+      "nav": {
+        "items": [
+          {
+            "title": "Rumah",
+            "url": "/",
+            "icon": "Home",
+            "target": "_blank"
+          },
+          {
+            "title": "GitHub",
+            "url": "https://github.com/your-app-name",
+            "icon": "Github",
+            "target": "_blank"
+          },
+          {
+            "title": "Twitter",
+            "url": "https://twitter.com/your-app-name",
+            "icon": "RiTwitterXFill",
+            "target": "_blank"
+          },
+          {
+            "title": "Discord",
+            "url": "https://discord.gg/your-app-name",
+            "icon": "RiDiscordFill",
+            "target": "_blank"
+          },
+          {
+            "title": "Email",
+            "url": "mailto:support@your-domain.com",
+            "icon": "Mail",
+            "target": "_blank"
+          }
+        ]
+      },
+      "show_theme": true,
+      "show_locale": false
+    },
+    "variant": "sidebar"
+  },
+  "library": {
+    "title": "Pustaka",
+    "icon": "History",
+    "url": "/chat/history",
+    "more": "Lebih",
+    "actions": {
+      "edit_title": "Sunting Judul",
+      "share": "Bagikan",
+      "delete": "Hapus"
+    }
+  },
+  "generator": {
+    "title": "Apa yang bisa saya bantu hari ini?",
+    "input_placeholder": "Kau bisa bertanya apapun padaku"
+  },
+  "history": {
+    "title": "Sejarah obrolan",
+    "description": "Lihat dan kunjungi ulang percakapan sebelumnya.",
+    "empty": "Belum ada percakapan.",
+    "error": "Gagal memuat percakapan.",
+    "retry": "Coba lagi",
+    "signin": "Log masuk untuk melihat sejarah obrolan Anda.",
+    "summary": "Tampilkan {from}-{to} dari {total}",
+    "perPage": "Per halaman",
+    "prev": "Sebelumnya",
+    "next": "Berikutnya",
+    "open": "Buka obrolan",
+    "untitled": "Percakapan tanpa judul"
+  }
+}

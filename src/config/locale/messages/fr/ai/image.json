@@ -1,0 +1,80 @@
+{
+  "metadata": {
+    "title": "Studio d’images IA | MemeReel",
+    "description": "Générez une image à partir de texte ou utilisez une photo source pour guider une nouvelle composition."
+  },
+  "page": {
+    "title": "Studio d’images IA",
+    "description": "Générez une image à partir de texte ou utilisez une photo source pour guider une nouvelle composition."
+  },
+  "generator": {
+    "title": "Générateur d'images",
+    "description": "Générer des images avec des modèles d'IA, prendre en charge le texte-à-image et image-à-image.",
+    "tabs": {
+      "text-to-image": "Texte à l'image",
+      "image-to-image": "Image à image"
+    },
+    "form": {
+      "provider": "Fournisseur",
+      "model": "Modèle",
+      "select_provider": "Sélectionner un fournisseur",
+      "select_model": "Sélectionner un modèle",
+      "prompt": "Prompt",
+      "prompt_placeholder": "Décrivez les détails de l'image, tels que la couleur, la forme, la texture, etc.",
+      "reference_image": "Image de référence",
+      "reference_image_placeholder": "Télécharger des images de référence, prendre en charge plusieurs images",
+      "reference_image_one": "Téléchargez une photo de référence, jusqu'à 5 Mo",
+      "some_images_failed_to_upload": "Certaines images n'ont pas pu être téléchargées, veuillez les supprimer et les télécharger à nouveau",
+      "prompt_too_long": "L'invite est trop longue, veuillez supprimer du contenu"
+    },
+    "download": "Télécharger",
+    "generate": "Générer des images",
+    "checking_account": "Vérification du compte…",
+    "loading": "En savoir plus...",
+    "generating": "Génération en cours…",
+    "sign_in_to_generate": "Connectez-vous pour générer une image",
+    "credits_cost": "Coût {credits} crédits",
+    "credits_remaining": "Restants {credits} crédits",
+    "buy_credits": "Acheter des crédits",
+    "progress": "Progrès",
+    "generated_images": "Aperçu de l'image",
+    "ready_to_generate": "Prêt à générer",
+    "ready_for_generating": "Prêt pour la génération",
+    "no_images_generated": "Aucune image générée",
+    "generation": "La génération de l'image a dépassé le délai.",
+    "generated": "Image générée avec succès",
+    "downloaded": "Image téléchargée",
+    "noOutput": "Le fournisseur n'a retourné aucune image. Veuillez réessayer.",
+    "noCredit": "Crédits insuffisants. Veuillez recharger pour continuer à créer.",
+    "promptRequired": "Veuillez entrer une invite avant de générer.",
+    "modelError": "Le fournisseur ou le modèle n'est pas configuré correctement.",
+    "reference": "Veuillez télécharger les images de référence avant de générer.",
+    "downloadError": "Télécharger l'image",
+    "statusError": "Impossible de vérifier la progression. Veuillez réessayer.",
+    "submitError": "La génération a échoué. Veuillez réessayer."
+  },
+  "facts": {
+    "exampleTitle": "Exemple",
+    "inputLabel": "Entrées",
+    "outputLabel": "Produit",
+    "input": "Texte à l’image. Invite : « Faites un bouquet de fleurs enveloppé où chaque fleur représente le visage de la même personne. Les visages sont tournés vers la caméra sur un fond rose doux. »",
+    "outputCaption": "Une exécution de texte-à-image retourne une nouvelle image téléchargeable pour votre invite. Elle ne remplace pas ce fichier de modèle. Pour créer ce mème à partir d'une photo, ouvrez le modèle.",
+    "outputAlt": "Bouquet de fleurs encore, avec un visage dans chaque fleur",
+    "templateLink": "Bouquet de fleurs avec des visages modèle",
+    "scopeTitle": "Ce que cette page prend en charge",
+    "scope": [
+      "Texte à l'image, ou image à l'image avec une photo de référence.",
+      "Le modèle activé est GPT Image. Le formulaire répertorie uniquement les modèles configurés.",
+      "Chaque photo de référence sur cette page peut avoir une taille maximale de 5 Mo."
+    ],
+    "priceTitle": "Crédits et limites",
+    "price": [
+      "Connectez-vous avant de générer.",
+      "Texte à l'image coûte 2 crédits. Image à l'image coûte 4 crédits.",
+      "Si votre solde est inférieur au coût, la génération ne démarre pas.",
+      "Une tâche échouée ou annulée renvoie les crédits qu'elle a utilisés.",
+      "Les packs de crédits uniques ne se renouvellent pas automatiquement. Les abonnements sont facultatifs."
+    ],
+    "pricingLink": "Prix"
+  }
+}

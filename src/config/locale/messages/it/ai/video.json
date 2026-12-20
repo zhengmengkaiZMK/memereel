@@ -1,0 +1,94 @@
+{
+  "metadata": {
+    "title": "Studio video IA | MemeReel",
+    "description": "Crea un breve clip da un prompt di testo o da una foto. Utilizza video di riferimento con modelli compatibili."
+  },
+  "page": {
+    "title": "Studio video IA",
+    "description": "Crea un breve clip da un prompt di testo o da una foto. Utilizza video di riferimento con modelli compatibili."
+  },
+  "generator": {
+    "title": "Generatore di video",
+    "description": "Genera video con modelli AI, supporta testo-video, immagine-video e video-video.",
+    "tabs": {
+      "text-to-video": "Testo a Video",
+      "image-to-video": "Immagine a Video",
+      "video-to-video": "Video a Video"
+    },
+    "form": {
+      "provider": "Fornitore",
+      "model": "Modello",
+      "select_provider": "Seleziona il provider",
+      "select_model": "Seleziona il modello",
+      "prompt": "Prompt",
+      "prompt_placeholder": "Descrivi il contenuto del video, come scena, azione, stile, ecc.",
+      "reference_image": "Immagine di riferimento",
+      "reference_image_placeholder": "Carica un'immagine di riferimento per la generazione di video",
+      "reference_images_r2v": "R2V supporta 1-7 immagini di riferimento. Uso {image1}, {image2} Questa modalità non blocca il primo fotogramma, ma consente di visualizzare i fotogrammi successivi.",
+      "reference_video": "URL del video di riferimento",
+      "reference_video_placeholder": "Inserisci l'URL del video di riferimento",
+      "reference_video_file": "Video di riferimento",
+      "reference_video_file_hint": "Carica una clip MP4, MOV o WebM e il modello seguirà il suo movimento e sostituirà la persona con la tua foto.",
+      "uploading_video": "Caricamento in corso...",
+      "auto_ratio": "Auto",
+      "no_models": "Nessun modello video è ancora configurato.",
+      "some_images_failed_to_upload": "L'immagine non è riuscita a caricarsi, per favore eliminala e ricaricala",
+      "duration": "Durata",
+      "aspect_ratio": "Rapporto di aspetto",
+      "resolution": "Risoluzione",
+      "prompt_too_long": "Il messaggio è troppo lungo, si prega di eliminare alcuni contenuti"
+    },
+    "download": "Scarica",
+    "generate": "Genera video",
+    "checking_account": "Verifica account…",
+    "loading": "Ancora una volta...",
+    "generating": "Generazione in corso…",
+    "sign_in_to_generate": "Accedi per generare video",
+    "credits_cost": "Costo {credits} crediti",
+    "credits_remaining": "Restanti {credits} crediti",
+    "buy_credits": "Acquistare i crediti",
+    "progress": "Progresso",
+    "generated_videos": "Anteprima del video",
+    "ready_to_generate": "Pronto a generare",
+    "ready_for_generating": "Pronto per la generazione",
+    "no_videos_generated": "Nessun video generato",
+    "generation": "Tempo di generazione del video scaduto. Riprovare.",
+    "generated": "Video generato con successo",
+    "downloaded": "Video scaricato 1000 volte",
+    "noOutput": "Il provider non ha restituito alcun video. Riprova.",
+    "noCredit": "Crediti insufficienti. Si prega di ricaricare per continuare a creare.",
+    "promptRequired": "Si prega di inserire un prompt prima di generare.",
+    "modelError": "Il provider o il modello non è configurato correttamente.",
+    "reference": "Si prega di caricare un'immagine di riferimento prima di generare.",
+    "downloadError": "Non è stato possibile scaricare il video",
+    "videoUrl": "Si prega di fornire un URL del video di riferimento prima di generare.",
+    "statusError": "Impossibile verificare lo stato di avanzamento. Riprova.",
+    "submitError": "Generazione non riuscita. Si prega di riprovare.",
+    "tooMany": "Si prega di caricare non più di {max} Immagini di riferimento."
+  },
+  "facts": {
+    "exampleTitle": "Esempio",
+    "inputLabel": "Input",
+    "outputLabel": "Uscita",
+    "input": "Testo al video, verticale 9:16. Prompt: “Interpreta il soggetto caricato come un uomo che non lascerà mai il suo partner pagare. Seguilo in un accogliente ristorante mentre si precipita a intercettare il conto in modi sempre più drammatici”.",
+    "outputCaption": "Clippa pubblicata per questo memo: Never Let Her Pay, 11 secondi, verticale. In questa pagina puoi scrivere il tuo memo e ricevere una nuova clip.Per creare questo meme da una foto, apri il template.",
+    "templateLink": "Non lasciarla pagare template",
+    "scopeTitle": "Cosa supporta questa pagina",
+    "scope": [
+      "Carica una foto e una clip di riferimento, scrivi un prompt, quindi scegli durata, rapporto e risoluzione.",
+      "Il modulo elenca i modelli di riferimento che sono attivati: Kling v4 Reference, Wan 3.0 Reference e Kling O3 Pro Reference.",
+      "Dopo la configurazione di un modello di relay video, vengono visualizzati i video da testo a video e da foto.",
+      "Le foto di riferimento in questa pagina possono avere una dimensione massima di 10 MB e possono essere in formato MP4, MOV o WebM."
+    ],
+    "priceTitle": "Crediti e limiti",
+    "price": [
+      "Accedi prima di generare.",
+      "Il costo del testo in video è di 6 crediti, mentre quello del video in video è di 10 crediti, a meno che il modello di riferimento selezionato non sia fatturato al secondo.",
+      "Il costo della conversione da immagine a video dipende dalla risoluzione e dalla durata. Con le tariffe predefinite, 720p per 8 secondi costa 10 crediti, mentre il pulsante di generazione mostra il costo esatto prima di inviare.",
+      "Se il saldo è inferiore al costo, la generazione non inizia.",
+      "Un'attività non riuscita o annullata restituisce i crediti che ha utilizzato.",
+      "I pacchetti di crediti una tantum non si rinnovano automaticamente. Gli abbonamenti sono facoltativi."
+    ],
+    "pricingLink": "Prezzi"
+  }
+}

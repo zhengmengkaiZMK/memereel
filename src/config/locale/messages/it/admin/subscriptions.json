@@ -1,0 +1,27 @@
+{
+  "fields": {
+    "subscription_no": "Numero di abbonamento",
+    "user": "Utente",
+    "amount": "Importo",
+    "interval": "Interval",
+    "provider": "Fornitore",
+    "created_at": "Creato a",
+    "current_period_start": "Inizio del periodo corrente",
+    "current_period_end": "Fine del periodo corrente",
+    "status": "Stato",
+    "description": "Descrizione",
+    "action": "Azione"
+  },
+  "list": {
+    "title": "Abbonamenti",
+    "crumbs": {
+      "admin": "Amministratore",
+      "subscriptions": "Abbonamenti"
+    },
+    "tabs": {
+      "all": "Tutti",
+      "month": "Mese",
+      "year": "Anno"
+    }
+  }
+}

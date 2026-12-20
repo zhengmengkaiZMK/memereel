@@ -1,0 +1,68 @@
+{
+  "fields": {
+    "slug": "Slug",
+    "title": "Titre",
+    "description": "Description",
+    "image": "Image",
+    "content": "Contenu",
+    "categories": "Catégories",
+    "tags": "Tags",
+    "author_name": "Nom de l'auteur",
+    "author_role": "Rôle de l'auteur",
+    "author_image": "Image de l'auteur",
+    "status": "Statut",
+    "created_at": "Créé à",
+    "updated_at": "Mis à jour à",
+    "deleted_at": "Supprimé à"
+  },
+  "list": {
+    "title": "Postes",
+    "crumbs": {
+      "admin": "Admin",
+      "posts": "Postes"
+    },
+    "buttons": {
+      "add": "Ajouter un post",
+      "edit": "Modifier le post",
+      "view": "Voir le post",
+      "delete": "Supprimer le poste"
+    },
+    "tabs": {
+      "all": "Toutes",
+      "published": "Publié",
+      "pending": "En attente",
+      "draft": "Draft",
+      "archived": "Archivé"
+    }
+  },
+  "add": {
+    "title": "Ajouter un post",
+    "crumbs": {
+      "admin": "Admin",
+      "posts": "Postes",
+      "add": "Ajouter un post"
+    },
+    "buttons": {
+      "submit": "Ajouter un post"
+    }
+  },
+  "edit": {
+    "title": "Modifier le post",
+    "crumbs": {
+      "admin": "Admin",
+      "posts": "Postes",
+      "edit": "Modifier le post"
+    },
+    "buttons": {
+      "submit": "Modifier le post"
+    }
+  },
+  "delete": {
+    "description": "Etes-vous sûr de vouloir supprimer ce message ?Il sera caché de la liste des administrateurs et des pages publiques.",
+    "confirm": "Confirmer la suppression",
+    "cancel": "Annuler",
+    "success": "Post supprimé",
+    "failed": "Échec de suppression de l'article",
+    "not_found": "Page non trouvée"
+  }
+}

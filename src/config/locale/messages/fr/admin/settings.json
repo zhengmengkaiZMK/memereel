@@ -1,0 +1,76 @@
+{
+  "homeEditorial": {
+    "title": "Choix de l’éditeur",
+    "description": "Choisissez les modèles de vidéos à afficher sur la page d'accueil, ils apparaissent dans l'ordre dans lequel vous les cochez. Désélectionnez toutes les sélections pour masquer la section.",
+    "templates": "Modèles en vedette"
+  },
+  "homeHero": {
+    "title": "Page d'accueil Carousel",
+    "description": "Choisissez trois vidéos pour le carrousel de la page d'accueil. Seuls les clips originaux avec au moins 720 pixels sur le côté le plus court sont répertoriés.Pour modifier l'ordre de lecture, désélectionnez les sélections et cochez-les à nouveau dans l'ordre.",
+    "templates": "Vidéos de Carousel",
+    "invalidSelection": "Sélectionnez exactement trois vidéos HD pour enregistrer le carrousel."
+  },
+  "groups": {
+    "email_auth": "Email Auth",
+    "google_auth": "Google Auth",
+    "github_auth": "Auth de Github",
+    "basic_payment": "Paiement de base",
+    "pricing": "Packs de crédits uniques",
+    "subscription_pricing": "Prix des abonnements",
+    "credit_topups": "Recharges de crédit",
+    "stripe": "Stripe",
+    "creem": "Creem",
+    "paypal": "Paypal",
+    "resend": "Renvoyer",
+    "r2": "Cloudflare R2",
+    "s3": "AWS S3",
+    "openrouter": "OpenRouter",
+    "replicate": "Répliquer",
+    "fal": "Fal",
+    "google_analytics": "Utilisation de Google Analytics",
+    "clarity": "Clarté",
+    "plausible": "Plausible",
+    "openpanel": "OpenPanel",
+    "vercel_analytics": "Vercel Analytics",
+    "adsense": "Adsense",
+    "affonso": "Affonso",
+    "promotekit": "PromoteKit",
+    "tawk": "Tawk",
+    "crisp": "Crisp",
+    "credit": "Crédit",
+    "appinfo": "App Info",
+    "user_role": "Rôle de l'utilisateur",
+    "top_banner": "Bannière du haut"
+  },
+  "pricingDescriptions": {
+    "packs": "Définissez le montant de la commande en cents et le nombre de crédits pour chaque pack, le prix affiché suit le montant de la commande.",
+    "subscriptions": "Définissez le montant et le crédit accordé pour chaque abonnement mensuel et annuel.Laissez les champs vides pour utiliser les valeurs par défaut intégrées.",
+    "topups": "Définissez les crédits accordés par dollar américain pour les recharges d'abonnement."
+  },
+  "edit": {
+    "title": "Paramètres",
+    "saved": "Paramètres sauvegardés",
+    "crumbs": {
+      "admin": "Admin",
+      "settings": "Paramètres"
+    },
+    "tabs": {
+      "general": "Généralités",
+      "auth": "Auth",
+      "payment": "Paiement",
+      "credit": "Crédit",
+      "email": "Email",
+      "storage": "Stockage",
+      "ai": "AI Business",
+      "multi_video_ai": "Multi-Vidéo AI Entreprise",
+      "ai_providers": "Fournisseurs de modèles",
+      "analytics": "Analyse",
+      "ads": "Annonces",
+      "affiliate": "Affilié",
+      "customer_service": "Service à la clientèle"
+    },
+    "buttons": {
+      "submit": "Enregistrer"
+    }
+  }
+}

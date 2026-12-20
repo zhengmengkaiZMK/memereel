@@ -1,0 +1,145 @@
+{
+  "header": {
+    "brand": {
+      "title": "MemeReel",
+      "logo": {
+        "src": "/logo.svg",
+        "alt": "MemeReel"
+      },
+      "url": "/admin"
+    },
+    "show_trigger": false
+  },
+  "main_navs": [
+    {
+      "items": [
+        {
+          "title": "개요",
+          "url": "/admin",
+          "icon": "LayoutDashboard"
+        }
+      ]
+    },
+    {
+      "title": "스튜디오 & 콘텐츠",
+      "items": [
+        {
+          "title": "AI 작업",
+          "url": "/admin/ai-tasks",
+          "icon": "Brain"
+        },
+        {
+          "title": "공유 통계",
+          "url": "/admin/shares",
+          "icon": "Share2"
+        },
+        {
+          "title": "AI 채팅",
+          "url": "/admin/chats",
+          "icon": "MessageCircle"
+        },
+        {
+          "title": "게시물",
+          "url": "/admin/posts",
+          "icon": "FileText"
+        },
+        {
+          "title": "범주",
+          "url": "/admin/categories",
+          "icon": "Folder"
+        }
+      ]
+    },
+    {
+      "title": "결제 & 크레딧",
+      "items": [
+        {
+          "title": "결제 내역",
+          "url": "/admin/payments",
+          "icon": "DollarSign"
+        },
+        {
+          "title": "구독",
+          "url": "/admin/subscriptions",
+          "icon": "CreditCard"
+        },
+        {
+          "title": "크레딧",
+          "url": "/admin/credits",
+          "icon": "Coins"
+        }
+      ]
+    },
+    {
+      "title": "사용자 & 권한",
+      "items": [
+        {
+          "title": "사용자",
+          "url": "/admin/users",
+          "icon": "User"
+        },
+        {
+          "title": "역할",
+          "url": "/admin/roles",
+          "icon": "Users"
+        },
+        {
+          "title": "권한",
+          "url": "/admin/permissions",
+          "icon": "ShieldCheck"
+        }
+      ]
+    },
+    {
+      "title": "시스템",
+      "items": [
+        {
+          "title": "설정",
+          "url": "/admin/settings/general",
+          "icon": "Settings"
+        },
+        {
+          "title": "API 키",
+          "url": "/admin/apikeys",
+          "icon": "Key"
+        }
+      ]
+    }
+  ],
+  "user": {
+    "nav": {
+      "items": [
+        {
+          "title": "프로필",
+          "url": "/settings/profile",
+          "icon": "User",
+          "target": "_blank"
+        }
+      ]
+    },
+    "show_email": false,
+    "show_signout": true,
+    "signout_callback": "/"
+  },
+  "footer": {
+    "nav": {
+      "items": [
+        {
+          "title": "사이트 보기",
+          "url": "/",
+          "icon": "ExternalLink",
+          "target": "_blank"
+        }
+      ]
+    }
+  },
+  "variant": "sidebar",
+  "workspace": {
+    "overview": "개요",
+    "admin": "관리",
+    "description": "하나의 워크스페이스에서 생성, 콘텐츠, 결제 및 액세스를 관리합니다.",
+    "site": "사이트 보기",
+    "sections": "이 페이지에서",
+    "empty": "귀하의 역할에는 추가 관리 섹션이 없습니다."
+  }
+}

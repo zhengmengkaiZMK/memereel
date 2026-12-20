@@ -1,0 +1,145 @@
+{
+  "header": {
+    "brand": {
+      "title": "MemeReel",
+      "logo": {
+        "src": "/logo.svg",
+        "alt": "MemeReel"
+      },
+      "url": "/admin"
+    },
+    "show_trigger": false
+  },
+  "main_navs": [
+    {
+      "items": [
+        {
+          "title": "Lihat",
+          "url": "/admin",
+          "icon": "LayoutDashboard"
+        }
+      ]
+    },
+    {
+      "title": "Studio & Konten",
+      "items": [
+        {
+          "title": "Tugas AI",
+          "url": "/admin/ai-tasks",
+          "icon": "Brain"
+        },
+        {
+          "title": "Bagikan statistik",
+          "url": "/admin/shares",
+          "icon": "Share2"
+        },
+        {
+          "title": "AI chats",
+          "url": "/admin/chats",
+          "icon": "MessageCircle"
+        },
+        {
+          "title": "Posting",
+          "url": "/admin/posts",
+          "icon": "FileText"
+        },
+        {
+          "title": "Kategori",
+          "url": "/admin/categories",
+          "icon": "Folder"
+        }
+      ]
+    },
+    {
+      "title": "Pembayaran & Kredit",
+      "items": [
+        {
+          "title": "Pembayaran",
+          "url": "/admin/payments",
+          "icon": "DollarSign"
+        },
+        {
+          "title": "Langganan",
+          "url": "/admin/subscriptions",
+          "icon": "CreditCard"
+        },
+        {
+          "title": "Kredit",
+          "url": "/admin/credits",
+          "icon": "Coins"
+        }
+      ]
+    },
+    {
+      "title": "Pengguna & Keizinan",
+      "items": [
+        {
+          "title": "Pengguna",
+          "url": "/admin/users",
+          "icon": "User"
+        },
+        {
+          "title": "Peran",
+          "url": "/admin/roles",
+          "icon": "Users"
+        },
+        {
+          "title": "Keizinan",
+          "url": "/admin/permissions",
+          "icon": "ShieldCheck"
+        }
+      ]
+    },
+    {
+      "title": "Sistem",
+      "items": [
+        {
+          "title": "Pengaturan",
+          "url": "/admin/settings/general",
+          "icon": "Settings"
+        },
+        {
+          "title": "Kunci API",
+          "url": "/admin/apikeys",
+          "icon": "Key"
+        }
+      ]
+    }
+  ],
+  "user": {
+    "nav": {
+      "items": [
+        {
+          "title": "Profil",
+          "url": "/settings/profile",
+          "icon": "User",
+          "target": "_blank"
+        }
+      ]
+    },
+    "show_email": false,
+    "show_signout": true,
+    "signout_callback": "/"
+  },
+  "footer": {
+    "nav": {
+      "items": [
+        {
+          "title": "Lihat situs",
+          "url": "/",
+          "icon": "ExternalLink",
+          "target": "_blank"
+        }
+      ]
+    }
+  },
+  "variant": "sidebar",
+  "workspace": {
+    "overview": "Lihat",
+    "admin": "Administrasi",
+    "description": "Manage generasi, konten, pembayaran, dan akses dari satu workspace.",
+    "site": "Lihat situs",
+    "sections": "Pada halaman ini",
+    "empty": "Peran Anda tidak memiliki bagian manajemen tambahan."
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "fields": {
+    "id": "ID",
+    "name": "Nome",
+    "avatar": "Avatar",
+    "email": "Correio electrónico",
+    "email_verified": "Email verificado",
+    "remaining_credits": "Créditos restantes",
+    "created_at": "Criado em",
+    "actions": "Acções",
+    "roles": "Funções",
+    "ip": "IP",
+    "locale": "Local",
+    "utm_source": "Fonte de UTM"
+  },
+  "list": {
+    "title": "Utilizadores",
+    "crumbs": {
+      "admin": "Administrador",
+      "users": "Utilizadores"
+    },
+    "buttons": {
+      "add": "Adicionar um usuário",
+      "edit": "Editar o usuário",
+      "view": "Ver usuário",
+      "delete": "Excluir o usuário",
+      "edit_roles": "Editar funções",
+      "grant_credits": "Créditos de subvenção",
+      "edit_credits": "Edite os créditos"
+    },
+    "search": {
+      "email": {
+        "title": "Correio electrónico",
+        "placeholder": "Correio electrónico"
+      }
+    }
+  },
+  "edit": {
+    "title": "Editar o usuário",
+    "crumbs": {
+      "admin": "Administrador",
+      "users": "Utilizadores",
+      "edit": "Editar"
+    },
+    "buttons": {
+      "submit": "Atualização"
+    }
+  },
+  "edit_roles": {
+    "title": "Editar funções",
+    "crumbs": {
+      "admin": "Administrador",
+      "users": "Utilizadores",
+      "edit_roles": "Editar funções"
+    },
+    "buttons": {
+      "submit": "Atualização"
+    }
+  },
+  "grant_credits": {
+    "title": "Créditos de subvenção",
+    "crumbs": {
+      "admin": "Administrador",
+      "users": "Utilizadores",
+      "grant_credits": "Créditos de subvenção"
+    },
+    "buttons": {
+      "submit": "Subvenção"
+    },
+    "fields": {
+      "credits": "Montante de Créditos",
+      "valid_days": "Dias válidos dos créditos",
+      "valid_days_tip": "0 significa sem expiração",
+      "description": "Descrição do Grant",
+      "description_placeholder": "Admin grant credits"
+    }
+  },
+  "edit_credits": {
+    "title": "Edite os créditos",
+    "crumbs": {
+      "admin": "Administrador",
+      "users": "Utilizadores",
+      "edit_credits": "Edite os créditos"
+    },
+    "buttons": {
+      "submit": "Atualizar o saldo"
+    },
+    "fields": {
+      "current_credits": "Saldo de conta corrente",
+      "credits": "New Balance WL574",
+      "credits_tip": "Defina o saldo total de créditos do usuário para este valor.Introduza 0 para limpar todos os créditos. A diferença é concedida ou consumida automaticamente e registrada no livro de créditos.",
+      "description": "Descrição",
+      "description_placeholder": "Admin ajustar créditos"
+    }
+  }
+}

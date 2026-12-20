@@ -1,0 +1,74 @@
+{
+  "imageGenerator": "이미지 생성기",
+  "videoGenerator": "비디오 생성기",
+  "navigation": "메인 네비게이션",
+  "video": "비디오 스튜디오",
+  "image": "이미지 스튜디오",
+  "pricing": "요금",
+  "blog": "블로그",
+  "activity": "생성 기록",
+  "account": "계정",
+  "resources": "자원",
+  "docs": "가이드",
+  "reference": "레퍼런스 스튜디오",
+  "privacy": "개인정보 보호정책 변경",
+  "terms": "서비스 약관",
+  "footer": {
+    "tools": "작성 도구",
+    "latestTemplates": "최신 템플릿",
+    "support": "지원",
+    "help": "MemeReel에 대해 질문이 있으신가요?",
+    "legal": "법률"
+  },
+  "home": {
+    "title": "AI 밈 영상 생성기 | MemeReel",
+    "headline": "내 사진으로",
+    "accent": "AI 밈 영상 만들기",
+    "description": "템플릿을 고르고 사진을 올리세요. 장면별 설정이 준비되어 있어 바로 나만의 밈 영상을 만들고 다운로드할 수 있어요.",
+    "cta": "지금 만들기",
+    "secondary": "템플릿 둘러보기",
+    "metadata": {
+      "title": "AI 밈 영상 생성기 | MemeReel",
+      "description": "템플릿을 고르고 사진을 올리세요. 장면별 설정이 준비되어 있어 바로 나만의 밈 영상을 만들고 다운로드할 수 있어요."
+    }
+  },
+  "subscriptions": {
+    "title": "MemeReel 구독",
+    "description": "AI 비디오 및 이미지에 대한 반복적인 크레딧 할당을 비교합니다."
+  },
+  "referenceStudio": {
+    "title": "참조 비디오 스튜디오 | MemeReel",
+    "description": "구성된 클립의 모션을 자신의 피사체를 담은 비디오의 안내로 사용합니다."
+  },
+  "trends": "에디터 추천",
+  "templates": "모든 템플릿",
+  "influencer": "AI 인플루언서",
+  "menu": "메뉴 열기",
+  "signInHistory": "로그인하여 생성 기록을 확인하세요.",
+  "klingCost": "Kling v4로 5초 영상 생성 시 720p는 {standard}크레딧, 1080p는 {hd}크레딧입니다. ",
+  "sampleFrame": "{title} (프레임은 {time} 예제 비디오)",
+  "samplePhoto": "사진 {slot}: {title}",
+  "notFound": "페이지를 찾을 수 없습니다.",
+  "backHome": "홈으로 돌아가기",
+  "accessDenied": "접근 거부됨",
+  "share": {
+    "cp": "복사",
+    "sms": "메시지",
+    "more": "공유",
+    "send": "친구에게 전송하기",
+    "manual": "링크를 길게 눌러 복사합니다.",
+    "copied": "링크 복사!",
+    "enabled": "공유가 켜져 있습니다.",
+    "disabled": "공유가 꺼져 있습니다. 공개 페이지를 이제 사용할 수 없습니다.",
+    "stop": "공개 링크 끄기",
+    "restart": "공개 링크 다시 켜기",
+    "mine": "내가 만드는",
+    "save": "Safari 또는 Chrome에서 이 페이지를 열거나 비디오를 길게 눌러 저장하십시오.",
+    "unavailable": "이 비디오는 더 이상 사용할 수 없습니다.",
+    "create": "자신만의 밈 비디오를 만드세요",
+    "title": "재미있는 비디오를 만들었어요",
+    "named": "난 재미있었어 {name} 비디오",
+    "lead": "내가 내 자신의 사진 MemeReel에이 비디오를 만들었습니다. 그것은 정말 재미 밝혀졌다 - 그것을보고, 당신의 자신을 만들고 친구에게 보내.",
+    "copy": "보고, 사진으로 자신만의 패키지를 만들어보세요"
+  }
+}

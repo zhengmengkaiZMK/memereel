@@ -1,0 +1,27 @@
+{
+  "fields": {
+    "subscription_no": "No d’abonnement",
+    "user": "Utilisateur",
+    "amount": "Montant",
+    "interval": "Interval",
+    "provider": "Fournisseur",
+    "created_at": "Créé à",
+    "current_period_start": "Début de la période en cours",
+    "current_period_end": "Fin de la période en cours",
+    "status": "Statut",
+    "description": "Description",
+    "action": "Action"
+  },
+  "list": {
+    "title": "Abonnements",
+    "crumbs": {
+      "admin": "Admin",
+      "subscriptions": "Abonnements"
+    },
+    "tabs": {
+      "all": "Toutes",
+      "month": "Mois",
+      "year": "Année"
+    }
+  }
+}

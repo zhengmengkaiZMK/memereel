@@ -1,0 +1,27 @@
+{
+  "fields": {
+    "transaction_no": "트랜잭션 번호",
+    "user": "사용자",
+    "amount": "금액",
+    "remaining": "남은 시간",
+    "type": "유형",
+    "scene": "장면",
+    "description": "설명",
+    "created_at": "생성일",
+    "expires_at": "만료일",
+    "metadata": "메타데이터",
+    "action": "동작"
+  },
+  "list": {
+    "title": "크레딧",
+    "crumbs": {
+      "admin": "관리자",
+      "credits": "크레딧"
+    },
+    "tabs": {
+      "all": "모두",
+      "grant": "허가",
+      "consume": "소비"
+    }
+  }
+}

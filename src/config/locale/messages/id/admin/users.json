@@ -1,0 +1,96 @@
+{
+  "fields": {
+    "id": "ID",
+    "name": "Nama",
+    "avatar": "Avatar",
+    "email": "Email",
+    "email_verified": "Surel Diverifikasi",
+    "remaining_credits": "Kredit yang tersisa",
+    "created_at": "Diciptakan Pada",
+    "actions": "Aksi",
+    "roles": "Peran",
+    "ip": "IP",
+    "locale": "Lokal",
+    "utm_source": "Sumber UTM"
+  },
+  "list": {
+    "title": "Pengguna",
+    "crumbs": {
+      "admin": "Admin",
+      "users": "Pengguna"
+    },
+    "buttons": {
+      "add": "Tambah Pengguna",
+      "edit": "Sunting Pengguna",
+      "view": "Lihat Pengguna",
+      "delete": "Hapus Pengguna",
+      "edit_roles": "Sunting Peran",
+      "grant_credits": "Grant Credits",
+      "edit_credits": "Sunting Kredit"
+    },
+    "search": {
+      "email": {
+        "title": "Email",
+        "placeholder": "Email"
+      }
+    }
+  },
+  "edit": {
+    "title": "Sunting Pengguna",
+    "crumbs": {
+      "admin": "Admin",
+      "users": "Pengguna",
+      "edit": "Edit"
+    },
+    "buttons": {
+      "submit": "Update"
+    }
+  },
+  "edit_roles": {
+    "title": "Sunting Peran",
+    "crumbs": {
+      "admin": "Admin",
+      "users": "Pengguna",
+      "edit_roles": "Sunting Peran"
+    },
+    "buttons": {
+      "submit": "Update"
+    }
+  },
+  "grant_credits": {
+    "title": "Grant Credits",
+    "crumbs": {
+      "admin": "Admin",
+      "users": "Pengguna",
+      "grant_credits": "Grant Credits"
+    },
+    "buttons": {
+      "submit": "Grant"
+    },
+    "fields": {
+      "credits": "Jumlah Kredit",
+      "valid_days": "Hari yang berlaku",
+      "valid_days_tip": "0 berarti tidak ada batas waktu",
+      "description": "Kredit Deskripsi",
+      "description_placeholder": "Admin grant credits"
+    }
+  },
+  "edit_credits": {
+    "title": "Sunting Kredit",
+    "crumbs": {
+      "admin": "Admin",
+      "users": "Pengguna",
+      "edit_credits": "Sunting Kredit"
+    },
+    "buttons": {
+      "submit": "Perbarui Saldo"
+    },
+    "fields": {
+      "current_credits": "Saldo saat ini",
+      "credits": "New Balance",
+      "credits_tip": "Tetapkan saldo kredit total pengguna ke nilai ini. Masukkan 0 untuk menghapus semua kredit. Perbedaan diberikan atau dikonsumsi secara otomatis dan tercatat dalam buku besar kredit.",
+      "description": "Deskripsi",
+      "description_placeholder": "Admin mengatur kredit"
+    }
+  }
+}

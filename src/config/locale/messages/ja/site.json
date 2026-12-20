@@ -1,0 +1,74 @@
+{
+  "imageGenerator": "イメージ生成",
+  "videoGenerator": "動画生成",
+  "navigation": "メインナビゲーション",
+  "video": "ビデオスタジオ",
+  "image": "イメージ・スタジオ",
+  "pricing": "料金",
+  "blog": "ブログ",
+  "activity": "生成履歴",
+  "account": "アカウント",
+  "resources": "リソース",
+  "docs": "ガイド",
+  "reference": "レファレンス・スタジオ",
+  "privacy": "プライバシーポリシー",
+  "terms": "サービス条件",
+  "footer": {
+    "tools": "作成ツール",
+    "latestTemplates": "最新のテンプレート",
+    "support": "サポート",
+    "help": "MemeReel に関する質問は、いつでもメールしてください。",
+    "legal": "法律"
+  },
+  "home": {
+    "title": "AIミーム動画生成ツール | MemeReel",
+    "headline": "写真1枚から",
+    "accent": "AIミーム動画を作ろう",
+    "description": "テンプレートを選んで写真をアップロードするだけ。シーンの設定は済んでいるので、そのまま動画を生成してダウンロードできます。",
+    "cta": "今すぐ作成",
+    "secondary": "テンプレートを見る",
+    "metadata": {
+      "title": "AIミーム動画生成ツール | MemeReel",
+      "description": "テンプレートを選んで写真をアップロードするだけ。シーンの設定は済んでいるので、そのまま動画を生成してダウンロードできます。"
+    }
+  },
+  "subscriptions": {
+    "title": "MemeReel の購読者",
+    "description": "AIビデオと画像の繰り返しクレジット割当を比較した。"
+  },
+  "referenceStudio": {
+    "title": "参考ビデオスタジオ",
+    "description": "設定したクリップの動きを自分のテーマを持つビデオのガイドとして使用します。"
+  },
+  "trends": "編集部のおすすめ",
+  "templates": "すべてのテンプレート",
+  "influencer": "AIインフルエンサー",
+  "menu": "メニューを開く",
+  "signInHistory": "生成履歴を見るにはログインしてください。",
+  "klingCost": "Kling v4で5秒の動画を作る場合、720pで{standard}クレジット、1080pで{hd}クレジットです。",
+  "sampleFrame": "{title} ここで あなたが {time} 例のビデオの中で",
+  "samplePhoto": "写真 {slot}: {title}",
+  "notFound": "ページが見つかりません",
+  "backHome": "バック・トゥ・ホーム",
+  "accessDenied": "アクセス拒否",
+  "share": {
+    "cp": "コピー",
+    "sms": "メッセージ",
+    "more": "共有",
+    "send": "友達に送る",
+    "manual": "リンクを押して保持してコピーします。",
+    "copied": "リンクコピー！",
+    "enabled": "共有はオン",
+    "disabled": "共有は無効です。公開ページは利用できません。",
+    "stop": "パブリックリンクを無効にする",
+    "restart": "パブリックリンクを再起動",
+    "mine": "私のものを作れ",
+    "save": "SafariやChromeでこのページを開くか、ビデオを押し続けて保存してください。",
+    "unavailable": "このビデオはもはや利用できません。",
+    "create": "自分のミームビデオを作成",
+    "title": "面白いビデオを作ったんだ",
+    "named": "楽しかった {name} 映像",
+    "lead": "MemeReel で自分の写真を使ってこのビデオを作りました。とても楽しかったです。見て、自分のビデオを作って友達に送ってください。",
+    "copy": "見て、自分の写真で作って"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "fields": {
+    "id": "ID",
+    "code": "Kode",
+    "title": "Judul",
+    "resource": "Sumber Daya",
+    "action": "Aksi",
+    "description": "Deskripsi",
+    "created_at": "Diciptakan Pada",
+    "updated_at": "Diperbarui Pada"
+  },
+  "list": {
+    "title": "Keizinan",
+    "crumbs": {
+      "admin": "Admin",
+      "permissions": "Keizinan"
+    }
+  }
+}

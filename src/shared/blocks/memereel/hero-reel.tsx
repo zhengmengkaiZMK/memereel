@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
-import { useLocale, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 
 import { LazyVideo, mediaHold } from '@/shared/blocks/common/lazy-video';
 import {
@@ -37,7 +37,6 @@ const startVisiblePreview = `(() => {
 
 export function HeroReel({ clips }: HeroReelProps) {
   const t = useTranslations('memeCatalog.hero');
-  const isChinese = useLocale() === 'zh';
   const [active, setActive] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(true);
@@ -196,7 +195,7 @@ export function HeroReel({ clips }: HeroReelProps) {
                 type="button"
                 className="meme-film-select"
                 aria-pressed={index === active}
-                aria-label={t('select', { name: item.name[isChinese ? 1 : 0] })}
+                aria-label={t('select', { name: item.name })}
                 onClick={() => {
                   muteHero();
                   setActive(index);
@@ -209,7 +208,7 @@ export function HeroReel({ clips }: HeroReelProps) {
           <span>
             <i />
             {clip.trend ? t('trendClip') : t('demoClip')} ·{' '}
-            {clip.name[isChinese ? 1 : 0]}
+            {clip.name}
           </span>
           <div>
             <button

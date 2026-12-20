@@ -1,4 +1,5 @@
 // .source folder will be generated when you run `next dev`
+import { locales } from '@/config/locale';
 import { createElement } from 'react';
 import { docs, logs, pages, posts } from '@/.source';
 import type { I18nConfig } from 'fumadocs-core/i18n';
@@ -7,7 +8,7 @@ import { icons } from 'lucide-react';
 
 export const i18n: I18nConfig = {
   defaultLanguage: 'en',
-  languages: ['en', 'zh'],
+  languages: locales,
 };
 
 const iconHelper = (icon: string | undefined) => {
