@@ -326,6 +326,10 @@
     "headbop-ai": {
       "name": "Headbop AI",
       "description": "两个白边抠图头像戴着耳机跟节拍点头，粉彩均衡器做背景——上传两张照片，五秒生成你们的双人点头视频。"
+    },
+    "olivia-la-flaca-2": {
+      "name": "Olivia La Flaca 2",
+      "description": "El Chavo del 8 风格的爆火派对合唱——最多上传六张照片，你们一行人进入 30 秒的 AI 重制派对，带原声。"
     }
   },
   "faq": {

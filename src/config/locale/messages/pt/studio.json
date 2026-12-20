@@ -147,5 +147,11 @@
   "preview": "Abrir a visualização",
   "result": "Resultado gerado",
   "openOriginal": "Abrir arquivo original",
-  "loadError": "Não foi possível carregar a mídia. O link pode ter expirado. Tente abrir o arquivo original."
+  "loadError": "Não foi possível carregar a mídia. O link pode ter expirado. Tente abrir o arquivo original.",
+  "oliviaLeadSingerBlueSuit": "Cantor principal — terno azul-claro e boné xadrez",
+  "oliviaWhiteBlazerBucketHat": "Convidado da festa — blazer branco e bucket hat",
+  "oliviaGreyVestFedora": "Convidado da festa — colete cinza e chapéu fedora",
+  "oliviaColorblockCapFriend": "Amigo da festa — boné colorblock e colete puff",
+  "oliviaBlueBlazerYoungFriend": "Jovem amigo — blazer azul e camiseta preta",
+  "oliviaCloseUpYoungFriend": "Jovem amigo — o sorriso em close"
 }

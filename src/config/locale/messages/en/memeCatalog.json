@@ -326,6 +326,10 @@
     "headbop-ai": {
       "name": "Headbop AI",
       "description": "Two cut-out heads in headphones bop to the beat over a pastel equalizer — upload two photos and your duo nods along in five seconds."
+    },
+    "olivia-la-flaca-2": {
+      "name": "Olivia La Flaca 2",
+      "description": "The viral El Chavo del 8-style party singalong — upload up to six photos and your crew takes the party in a 30-second AI remake with the original audio."
     }
   },
   "faq": {

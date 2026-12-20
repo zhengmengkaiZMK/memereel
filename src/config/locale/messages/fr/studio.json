@@ -147,5 +147,11 @@
   "preview": "Ouvrir l'aperçu",
   "result": "Résultat généré",
   "openOriginal": "Ouvrir le fichier original",
-  "loadError": "Le lien peut avoir expiré. Essayez d'ouvrir le fichier original, puis de le télécharger."
+  "loadError": "Le lien peut avoir expiré. Essayez d'ouvrir le fichier original, puis de le télécharger.",
+  "oliviaLeadSingerBlueSuit": "Chanteur principal — costume bleu clair et casquette à carreaux",
+  "oliviaWhiteBlazerBucketHat": "Invité de la fête — blazer blanc et bob",
+  "oliviaGreyVestFedora": "Invité de la fête — gilet gris et fedora",
+  "oliviaColorblockCapFriend": "Ami de la fête — casquette colorblock et gilet matelassé",
+  "oliviaBlueBlazerYoungFriend": "Jeune ami — blazer bleu et T-shirt noir",
+  "oliviaCloseUpYoungFriend": "Jeune ami — le sourire en gros plan"
 }

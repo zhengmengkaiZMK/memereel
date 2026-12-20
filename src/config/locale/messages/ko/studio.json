@@ -147,5 +147,11 @@
   "preview": "미리 보기 열기",
   "result": "생성된 결과",
   "openOriginal": "원본 파일 열기",
-  "loadError": "미디어를 불러올 수 없습니다. 링크가 만료되었을 수 있습니다. 원본 파일을 열어 보십시오."
+  "loadError": "미디어를 불러올 수 없습니다. 링크가 만료되었을 수 있습니다. 원본 파일을 열어 보십시오.",
+  "oliviaLeadSingerBlueSuit": "리드 싱어 — 하늘색 정장과 체크 모자",
+  "oliviaWhiteBlazerBucketHat": "파티 게스트 — 화이트 블레이저와 버킷햇",
+  "oliviaGreyVestFedora": "파티 게스트 — 그레이 조끼와 페도라",
+  "oliviaColorblockCapFriend": "파티 친구 — 컬러블록 캡와 패딩 조끼",
+  "oliviaBlueBlazerYoungFriend": "젊은 친구 — 블루 블레이저와 검은 티셔츠",
+  "oliviaCloseUpYoungFriend": "젊은 친구 — 클로즈업 미소"
 }

@@ -407,6 +407,19 @@ const templates = [
     prompt:
       'Recreate the reference video shot for shot: two cut-out head-and-shoulder portraits with thin white sticker edges bob their heads side to side on every beat of an upbeat track, over a mint-to-purple pastel gradient with floating music notes, sparkles, stars and a row of pastel equalizer bars along the bottom. The subject of photo 1 takes the left head, the subject of photo 2 takes the right head. Each head keeps the exact face, hairstyle, skin tone, glasses and any accessories from its photo so the person is recognisable at once; keep the white sticker outline, the gentle head-bob motion, the floating notes, the equalizer bars and the original sound exactly as in the reference. No text, no watermark.',
   },
+  {
+    id: 'olivia-la-flaca-2',
+    category: 'comedy',
+    duration: 30,
+    // The parody sample is 900×720 (5:4); 'auto' keeps the output on the
+    // reference video's own frame instead of forcing 16:9 or 1:1.
+    aspectRatio: 'auto',
+    // The singalong rides the song's own party audio — the dialog offers
+    // exactly 30s and nothing else.
+    fixedDuration: true,
+    prompt:
+      'Recreate the reference video shot for shot: a handheld one-take party singalong in a white room with square ceiling lights, where a crew of friends in party outfits and chunky chains lift red plastic cups and sing along to the song. The subjects of photos 1-6 take the places of the six party guests in the order they appear: photo 1 is the lead singer in the light-blue suit and plaid cap, photo 2 the man in the white blazer and bucket hat, photo 3 the man in the grey vest and fedora, photo 4 the friend in the colorblock cap and puffer vest, photo 5 the young friend in the blue blazer and black tee, photo 6 the second young friend seen in a close-up grin. Every face keeps the exact features from its photo — face shape, eyes, eyebrows, nose, lips, skin tone, age, hair, beard, moustache and glasses — so each person is recognisable at once, and keeps the outfit, chain and place from the reference video. The camera swings, gestures, red cups, timing and the original party audio stay exactly as in the reference. Never morph or drift back to the original faces. No text, no watermark.',
+  },
 ] as const satisfies readonly {
   id: string;
   category: Category;
@@ -652,6 +665,17 @@ const photoUploads: Record<
     labels: [
       'head1BopsOnTheLeft',
       'head2BopsOnTheRight',
+    ],
+  },
+  'olivia-la-flaca-2': {
+    slots: 6,
+    labels: [
+      'oliviaLeadSingerBlueSuit',
+      'oliviaWhiteBlazerBucketHat',
+      'oliviaGreyVestFedora',
+      'oliviaColorblockCapFriend',
+      'oliviaBlueBlazerYoungFriend',
+      'oliviaCloseUpYoungFriend',
     ],
   },
   'wassup-in-a-minute': {

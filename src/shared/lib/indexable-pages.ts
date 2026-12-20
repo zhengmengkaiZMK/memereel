@@ -49,6 +49,8 @@ export const indexableBlogArticles = [
   'why-the-waterfall-bob-haircut-trend-went-viral',
   'make-a-headbop-ai-video',
   'why-the-headbop-ai-trend-went-viral',
+  'make-a-olivia-la-flaca-2-video',
+  'why-the-olivia-la-flaca-2-trend-went-viral',
 ] as const;
 
 export function isIndexableBlogArticle(slug: string) {

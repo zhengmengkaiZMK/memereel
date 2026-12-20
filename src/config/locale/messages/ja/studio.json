@@ -147,5 +147,11 @@
   "preview": "プレビューを開く",
   "result": "生成結果",
   "openOriginal": "オリジナルのファイルを開く",
-  "loadError": "メディアを読み込めませんでした。リンクは有効期限が切れたのかもしれません。元のファイルを開いてみてください。"
+  "loadError": "メディアを読み込めませんでした。リンクは有効期限が切れたのかもしれません。元のファイルを開いてみてください。",
+  "oliviaLeadSingerBlueSuit": "リードシンガー — 水色スーツとチェックキャップ",
+  "oliviaWhiteBlazerBucketHat": "パーティーゲスト — 白ブレザーとバケットハット",
+  "oliviaGreyVestFedora": "パーティーゲスト — グレーベストと中折れ帽",
+  "oliviaColorblockCapFriend": "パーティーの友人 — カラーブロックキャップとベスト",
+  "oliviaBlueBlazerYoungFriend": "若い友人 — ブルーのブレザーと黒T",
+  "oliviaCloseUpYoungFriend": "若い友人 — 接写の笑顔"
 }

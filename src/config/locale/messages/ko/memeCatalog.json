@@ -326,6 +326,10 @@
     "headbop-ai": {
       "name": "Headbop AI",
       "description": "헤드폰에 있는 두 개의 컷아웃 헤드가 파스텔 이퀄라이저 위에서 리듬에 맞춰 춤을 추고 있습니다. 두 장의 사진을 업로드하면 듀오가 5초 만에 머리를 끄덕입니다."
+    },
+    "olivia-la-flaca-2": {
+      "name": "Olivia La Flaca 2",
+      "description": "El Chavo del 8 스타일의 바이럴 파티 합창 — 사진을 최대 6장 업로드하면 여러분 그룹이 원본 오디오와 함께 30초짜리 AI 리메이크 파티에 등장합니다."
     }
   },
   "faq": {

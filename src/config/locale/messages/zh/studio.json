@@ -147,5 +147,11 @@
   "preview": "打开预览",
   "result": "生成结果",
   "openOriginal": "打开原文件",
-  "loadError": "媒体加载失败，链接可能已过期，请尝试打开原文件。"
+  "loadError": "媒体加载失败，链接可能已过期，请尝试打开原文件。",
+  "oliviaLeadSingerBlueSuit": "主唱——浅蓝西装和格纹帽",
+  "oliviaWhiteBlazerBucketHat": "派对客人——白西装和桶帽",
+  "oliviaGreyVestFedora": "派对客人——灰背心和礼帽",
+  "oliviaColorblockCapFriend": "派对朋友——彩块帽和羽绒背心",
+  "oliviaBlueBlazerYoungFriend": "年轻朋友——蓝西装、黑T恤",
+  "oliviaCloseUpYoungFriend": "年轻朋友——特写笑容"
 }

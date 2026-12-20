@@ -770,7 +770,13 @@ export function TemplateGenerator({
                   if (!busy && !uploading[index]) void upload(event.dataTransfer.files[0], index);
                 }}
               >
-                <input className="sr-only" type="file" accept="image/jpeg,image/png,image/webp" disabled={uploading[index]} onChange={(event) => { void upload(event.target.files?.[0], index); event.target.value = ''; }} />
+                {/* The input covers the whole card as an invisible layer so
+                    taps activate it directly. Relying on label→input click
+                    forwarding breaks on real iOS Safari (taps die silently),
+                    and programmatic input.click() can lose user activation
+                    under WebKit — a native, direct tap is the only path that
+                    works on every browser. */}
+                <input className="up-input" type="file" accept="image/jpeg,image/png,image/webp" disabled={uploading[index]} onChange={(event) => { void upload(event.target.files?.[0], index); event.target.value = ''; }} />
                 <span className="up-ph">
                   {images[index] ? <img src={images[index]!} alt={text('referencePhoto')} /> : hint ? <img src={hint} alt={text('examplePhoto')} /> : <ImagePlus size={27} aria-hidden="true" />}
                 </span>

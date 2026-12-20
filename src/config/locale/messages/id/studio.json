@@ -147,5 +147,11 @@
   "preview": "Buka pratinjau",
   "result": "Hasil yang dihasilkan",
   "openOriginal": "Buka berkas asli",
-  "loadError": "Media tidak dapat dimuat. Pautan mungkin sudah habis masa berlakunya. Coba buka berkas aslinya."
+  "loadError": "Media tidak dapat dimuat. Pautan mungkin sudah habis masa berlakunya. Coba buka berkas aslinya.",
+  "oliviaLeadSingerBlueSuit": "Penyanyi utama — jas biru muda & topi kotak-kotak",
+  "oliviaWhiteBlazerBucketHat": "Tamu pesta — blazer putih & bucket hat",
+  "oliviaGreyVestFedora": "Tamu pesta — rompi abu-abu & fedora",
+  "oliviaColorblockCapFriend": "Teman pesta — topi colorblock & rompi puffer",
+  "oliviaBlueBlazerYoungFriend": "Teman muda — blazer biru dan kaos hitam",
+  "oliviaCloseUpYoungFriend": "Teman muda — senyum dalam close-up"
 }

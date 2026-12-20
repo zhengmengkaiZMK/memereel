@@ -147,5 +147,11 @@
   "preview": "Apri l'anteprima",
   "result": "Risultato generato",
   "openOriginal": "Apri il file originale",
-  "loadError": "Il link potrebbe essere scaduto. Prova ad aprire il file originale."
+  "loadError": "Il link potrebbe essere scaduto. Prova ad aprire il file originale.",
+  "oliviaLeadSingerBlueSuit": "Cantante solista — abito azzurro e cappello a quadri",
+  "oliviaWhiteBlazerBucketHat": "Ospite della festa — blazer bianco e bucket hat",
+  "oliviaGreyVestFedora": "Ospite della festa — gilet grigio e fedora",
+  "oliviaColorblockCapFriend": "Amico della festa — cappello colorblock e gilet imbottito",
+  "oliviaBlueBlazerYoungFriend": "Giovane amico — blazer blu e T-shirt nera",
+  "oliviaCloseUpYoungFriend": "Giovane amico — il sorriso in primo piano"
 }
