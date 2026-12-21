@@ -408,6 +408,19 @@ const templates = [
       'Recreate the reference video shot for shot: two cut-out head-and-shoulder portraits with thin white sticker edges bob their heads side to side on every beat of an upbeat track, over a mint-to-purple pastel gradient with floating music notes, sparkles, stars and a row of pastel equalizer bars along the bottom. The subject of photo 1 takes the left head, the subject of photo 2 takes the right head. Each head keeps the exact face, hairstyle, skin tone, glasses and any accessories from its photo so the person is recognisable at once; keep the white sticker outline, the gentle head-bob motion, the floating notes, the equalizer bars and the original sound exactly as in the reference. No text, no watermark.',
   },
   {
+    id: 'love-actually-dance',
+    category: 'dance',
+    duration: 30,
+    // The remake sample is a vertical 9:16 phone frame; 'auto' keeps the
+    // output on the reference video's own frame instead of forcing 16:9.
+    aspectRatio: 'auto',
+    // The dance follows the reference's shot sequence and its sound — the
+    // dialog offers exactly 30s and nothing else.
+    fixedDuration: true,
+    prompt:
+      'Recreate the reference video shot for shot: a cinematic remake of the famous prime-minister dance in a grand period house — the same suite, the same wrought-iron staircase, the dark-teal corridor, the white room and the mural-wall close-up, with the same shot order, cuts, timing, camera angles, light and moves. The only change: the dark-haired man in the white shirt and black trousers who dances through every shot is now the subject of photo 1. Photo 1 is the only reference for the dancer; the reference video is only for the moves, the camera, the cuts, the house and the light. Copy the exact face from photo 1 — face shape, eyes, eyebrows, nose, mouth, skin tone, age, hair color and hairstyle, and any beard, moustache or glasses — and keep the gender and build. The dancer wears the white long-sleeved dress shirt and black trousers from the reference, never the clothes from the photo. No beard or stubble unless the photo shows it. The same real person in every frame, also from behind and in every spin. Never morph, never drift back to the original dancer\'s face. Keep the original party audio. No text, no watermark.',
+  },
+  {
     id: 'olivia-la-flaca-2',
     category: 'comedy',
     duration: 30,
@@ -665,6 +678,12 @@ const photoUploads: Record<
     labels: [
       'head1BopsOnTheLeft',
       'head2BopsOnTheRight',
+    ],
+  },
+  'love-actually-dance': {
+    slots: 1,
+    labels: [
+      'loveActuallyDancer',
     ],
   },
   'olivia-la-flaca-2': {

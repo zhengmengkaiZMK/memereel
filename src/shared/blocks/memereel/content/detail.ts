@@ -157,6 +157,7 @@ export const relatedTemplateIds = {
   'waterfall-bob-haircut': ['sasha-la-catrina', '365-elevator-trend', 'hotel-lobby'],
   'headbop-ai': ['bby-wow-dance', 'chicken-banana', 'gta-6-intro'],
   'olivia-la-flaca-2': ['to-me-my-x-men', 'chicken-banana', 'wow-you-can-really-dance'],
+  'love-actually-dance': ['wow-you-can-really-dance', 'shake-it-off-dance', 'headbop-ai'],
 } satisfies Record<TemplateId, readonly [TemplateId, TemplateId, TemplateId]>;
 
 // References for cultural and creative context. Social posts and view counts

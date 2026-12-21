@@ -330,6 +330,10 @@
     "olivia-la-flaca-2": {
       "name": "Olivia La Flaca 2",
       "description": "El Chavo del 8風のバズったパーティー合唱。最大6枚の写真をアップロードすると、仲間が30秒のAIリメイクパーティーに登場。オリジナル音声付き。"
+    },
+    "love-actually-dance": {
+      "name": "Love Actually Dance",
+      "description": "あの有名な首相ダンスのリメイク——写真1枚で、30秒のAI動画の中を回転階段から踊り抜け、クローズアップでカメラを指さします。"
     }
   },
   "faq": {

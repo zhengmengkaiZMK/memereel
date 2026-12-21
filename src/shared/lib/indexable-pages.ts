@@ -8,9 +8,20 @@ const multilingualPages = new Set(['/', '/templates', '/pricing', '/trends']);
 // exact route path so promoting one page never affects its neighbours.
 const multilingualPagePaths = new Set(['/templates/to-me-my-x-men-ai-template']);
 
+// Pages opened for English only — every other language stays noindex until
+// they are explicitly promoted. Matched by exact route path as well.
+const englishOnlyPagePaths = new Set([
+  '/templates/love-actually-dance-ai-template',
+  '/blog/make-a-love-actually-dance-video',
+  '/blog/why-the-love-actually-dance-trend-went-viral',
+]);
+
 export function indexableLocales(path: string): string[] {
   if (multilingualPages.has(path) || multilingualPagePaths.has(path)) {
     return locales;
+  }
+  if (englishOnlyPagePaths.has(path)) {
+    return ['en'];
   }
   return ['en', 'zh'];
 }
@@ -51,6 +62,8 @@ export const indexableBlogArticles = [
   'why-the-headbop-ai-trend-went-viral',
   'make-a-olivia-la-flaca-2-video',
   'why-the-olivia-la-flaca-2-trend-went-viral',
+  'make-a-love-actually-dance-video',
+  'why-the-love-actually-dance-trend-went-viral',
 ] as const;
 
 export function isIndexableBlogArticle(slug: string) {
