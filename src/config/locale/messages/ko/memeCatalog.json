@@ -334,6 +334,10 @@
     "love-actually-dance": {
       "name": "Love Actually Dance",
       "description": "유명한 총리 댄스 리메이크 — 사진 한 장으로 30초 AI 영상에서 회전 계단을 춤으로 내려가고 홀을 지나 클로즈업에서 카메라를 가리킵니다."
+    },
+    "we-dont-dance": {
+      "name": "We Don't Dance AI",
+      "description": "바이럴 UK 드릴 리메이크 — 사진 한 장으로 크루, 파란 연기, 노래가 있는 14초 야드 클립의 리드 래퍼가 됩니다."
     }
   },
   "faq": {

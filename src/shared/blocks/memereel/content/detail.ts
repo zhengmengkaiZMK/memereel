@@ -158,6 +158,7 @@ export const relatedTemplateIds = {
   'headbop-ai': ['bby-wow-dance', 'chicken-banana', 'gta-6-intro'],
   'olivia-la-flaca-2': ['to-me-my-x-men', 'chicken-banana', 'wow-you-can-really-dance'],
   'love-actually-dance': ['wow-you-can-really-dance', 'shake-it-off-dance', 'headbop-ai'],
+  'we-dont-dance': ['the-box', 'gangstas-paradise', 'headbop-ai'],
 } satisfies Record<TemplateId, readonly [TemplateId, TemplateId, TemplateId]>;
 
 // References for cultural and creative context. Social posts and view counts
@@ -261,6 +262,13 @@ export const contextSources: Partial<
     name: [
       'Instagram · @yapayzekatasarliyor, the reel the trend started from, not licensed site footage',
       'Instagram · @yapayzekatasarliyor，这个趋势起源的那条 Reel，不是本站授权素材',
+    ],
+  },
+  'we-dont-dance': {
+    url: 'https://www.youtube.com/watch?v=H-Dd5DBLxyk',
+    name: [
+      'GRM Daily · M24 x Stickz, We Don’t Dance, the 2019 video the trend remakes, not licensed site footage',
+      'GRM Daily · M24 x Stickz《We Don’t Dance》，这个趋势复刻的 2019 年原片，不是本站授权素材',
     ],
   },
 };

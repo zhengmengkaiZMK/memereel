@@ -334,6 +334,10 @@
     "love-actually-dance": {
       "name": "Love Actually Dance",
       "description": "The famous prime-minister-dance remake — upload one photo and you dance down the staircase, through the halls and into the close-up in a 30-second AI video."
+    },
+    "we-dont-dance": {
+      "name": "We Don't Dance AI",
+      "description": "The viral UK drill remake — upload one photo and you take the lead rapper's place in a 14-second yard clip with the crew, the blue smoke and the song."
     }
   },
   "faq": {

@@ -334,6 +334,10 @@
     "love-actually-dance": {
       "name": "Love Actually Dance",
       "description": "大名鼎鼎的首相之舞复刻——上传一张照片，你就能在 30 秒 AI 视频里舞下旋转楼梯、穿过大厅、在特写里指向镜头。"
+    },
+    "we-dont-dance": {
+      "name": "We Don't Dance AI",
+      "description": "爆火英式 drill 复刻——上传一张照片，你就能在 14 秒货场片段里接过主唱位置，队友、蓝色烟雾和歌曲都在。"
     }
   },
   "faq": {

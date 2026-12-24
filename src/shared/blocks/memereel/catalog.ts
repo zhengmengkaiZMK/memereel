@@ -433,6 +433,18 @@ const templates = [
     prompt:
       'Recreate the reference video shot for shot: a handheld one-take party singalong in a white room with square ceiling lights, where a crew of friends in party outfits and chunky chains lift red plastic cups and sing along to the song. The subjects of photos 1-6 take the places of the six party guests in the order they appear: photo 1 is the lead singer in the light-blue suit and plaid cap, photo 2 the man in the white blazer and bucket hat, photo 3 the man in the grey vest and fedora, photo 4 the friend in the colorblock cap and puffer vest, photo 5 the young friend in the blue blazer and black tee, photo 6 the second young friend seen in a close-up grin. Every face keeps the exact features from its photo — face shape, eyes, eyebrows, nose, lips, skin tone, age, hair, beard, moustache and glasses — so each person is recognisable at once, and keeps the outfit, chain and place from the reference video. The camera swings, gestures, red cups, timing and the original party audio stay exactly as in the reference. Never morph or drift back to the original faces. No text, no watermark.',
   },
+  {
+    id: 'we-dont-dance',
+    category: 'comedy',
+    duration: 14,
+    // The yard sample is a wide 16:9 drill clip; keep the output on that frame.
+    aspectRatio: '16:9',
+    // The remake follows the 14-second yard sample and its song — the dialog
+    // offers exactly 14s and nothing else.
+    fixedDuration: true,
+    prompt:
+      'Recreate the reference video shot for shot: a wide 16:9 UK drill clip in a sunny container yard. The lead in the checked shirt and bow tie raps into the lens, a friend stands at his shoulder, the crew lines up on both sides, blue cartoon smoke fills the frame, and the clip ends on a solo waist-up shot against a metal wall. The only change: that lead is now the subject of photo 1. Photo 1 is the only reference for the lead; the reference video is only for the moves, mouth shapes, camera, cuts, yard and light. Copy the exact face from photo 1 — face shape, eyes, eyebrows, nose, mouth, skin tone, age, hair and any beard or glasses — and keep the gender and build. The lead keeps the checked shirt and bow tie from the reference. The friend and the crew stay as filmed. The same person in every shot, including the solo ending. Never morph back to the original lead. Keep the original song. No text, no watermark.',
+  },
 ] as const satisfies readonly {
   id: string;
   category: Category;
@@ -695,6 +707,12 @@ const photoUploads: Record<
       'oliviaColorblockCapFriend',
       'oliviaBlueBlazerYoungFriend',
       'oliviaCloseUpYoungFriend',
+    ],
+  },
+  'we-dont-dance': {
+    slots: 1,
+    labels: [
+      'weDontDanceLead',
     ],
   },
   'wassup-in-a-minute': {

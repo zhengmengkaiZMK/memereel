@@ -14,6 +14,9 @@ const englishOnlyPagePaths = new Set([
   '/templates/love-actually-dance-ai-template',
   '/blog/make-a-love-actually-dance-video',
   '/blog/why-the-love-actually-dance-trend-went-viral',
+  '/templates/we-dont-dance-ai-template',
+  '/blog/make-a-we-dont-dance-ai-video',
+  '/blog/why-the-we-dont-dance-ai-trend-went-viral',
 ]);
 
 export function indexableLocales(path: string): string[] {
@@ -64,6 +67,8 @@ export const indexableBlogArticles = [
   'why-the-olivia-la-flaca-2-trend-went-viral',
   'make-a-love-actually-dance-video',
   'why-the-love-actually-dance-trend-went-viral',
+  'make-a-we-dont-dance-ai-video',
+  'why-the-we-dont-dance-ai-trend-went-viral',
 ] as const;
 
 export function isIndexableBlogArticle(slug: string) {

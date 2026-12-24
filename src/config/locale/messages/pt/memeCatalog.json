@@ -334,6 +334,10 @@
     "love-actually-dance": {
       "name": "Love Actually Dance",
       "description": "O famoso remake da dança do primeiro-ministro — envie uma foto e dance escada abaixo, atravesse os salões e termine em close em um vídeo de IA de 30 segundos."
+    },
+    "we-dont-dance": {
+      "name": "We Don't Dance AI",
+      "description": "O remake viral de drill do Reino Unido — envie uma foto e ocupe o lugar do rapper principal num clip de 14 segundos no pátio, com a crew, o fumo azul e a música."
     }
   },
   "faq": {

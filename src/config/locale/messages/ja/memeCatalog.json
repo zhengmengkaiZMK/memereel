@@ -334,6 +334,10 @@
     "love-actually-dance": {
       "name": "Love Actually Dance",
       "description": "あの有名な首相ダンスのリメイク——写真1枚で、30秒のAI動画の中を回転階段から踊り抜け、クローズアップでカメラを指さします。"
+    },
+    "we-dont-dance": {
+      "name": "We Don't Dance AI",
+      "description": "バズったUKドリルのリメイク——写真1枚で、クルーと青い煙と曲が入った14秒のヤード映像のリードになります。"
     }
   },
   "faq": {
