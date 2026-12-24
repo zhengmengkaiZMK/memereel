@@ -144,12 +144,12 @@
     "guideBody": "미리보기와 생성된 비디오는 별도로 표시됩니다. 선택한 모델에 대해 표시된 오디오 옵션을 확인하고 출력을 공유하기 전에 듣습니다. 자르기에 댄서의 무게 변화와 팔 움직임을 볼 수 있는 충분한 공간을 남겨주십시오."
   },
   "pimpwalk-entrance": {
-    "metaTitle": "Pimpwalk 등장 – AI 밈 영상 생성기",
-    "headline": "Pimpwalk 등장 영상 만들기",
-    "summary": "접근과 입구가 주요 행동인 자신감있는 워크인 밈을 만드십시오.",
-    "scene": "Pimpwalk Entrance는 두 장의 사진을 찍습니다. 첫 번째 사진은 들어오는 사람이고, 두 번째 사진은 문을 열고 있는 사람입니다.",
-    "guideTitle": "프레임에서 산책을 유지하는 방법",
-    "guideBody": "캐릭터가 촬영에 들어갈 수 있는 공간을 주세요. 수직 간격을 위해 자르는 경우, 첫 번째 발걸음이 여전히 나타나고 발이 잘라지지 않았는지 확인하십시오. 클로즈업은 표정을 보여주지만 입구 전체를 잃을 수 있습니다."
+    "metaTitle": "Pimpwalk Entrance AI 영상 템플릿",
+    "headline": "Pimpwalk Entrance: 옥상으로 걸어 나오기",
+    "summary": "Pimpwalk Entrance는 15초 옥상 워크입니다. 사진 한 장이 문에서 나와 낮게 swagger로 걷고 빨간 카드를 드는 사람이 됩니다. 친구들은 양쪽에서 박수를 칩니다.",
+    "scene": "Pimpwalk Entrance는 사진 한 장입니다. 걸어 나오는 사람입니다. 친구, 열린 문, 빨간 카드, 전화는 촬영된 그대로 남습니다.",
+    "guideTitle": "Pimpwalk Entrance의 걸음을 화면에 남기는 방법",
+    "guideBody": "문 앞의 한 걸음, 낮은 걸음, 웅크림, 카드로 얼굴을 가리는 박자를 보세요. 발이 잘리면 걸음이 사라집니다. 카드가 사라지면 끝도 사라집니다."
   },
   "wassup-in-a-minute": {
     "metaTitle": "Wassup 애니 변신 – AI 밈 영상 생성기",

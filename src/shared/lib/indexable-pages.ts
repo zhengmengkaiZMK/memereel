@@ -20,6 +20,7 @@ const englishOnlyPagePaths = new Set([
   '/templates/what-makes-you-beautiful-ai-template',
   '/blog/make-a-what-makes-you-beautiful-ai-video',
   '/blog/why-the-what-makes-you-beautiful-ai-trend-went-viral',
+  '/templates/pimpwalk-entrance-ai-template',
 ]);
 
 export function indexableLocales(path: string): string[] {

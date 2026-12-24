@@ -144,12 +144,12 @@
     "guideBody": "L’aperçu et la vidéo générée sont séparés. Vérifiez les options audio affichées pour le modèle que vous avez sélectionné et écoutez la sortie avant de la partager.Laissez suffisamment d’espace dans le recadrage pour voir les changements de poids du danseur et les mouvements des bras."
   },
   "pimpwalk-entrance": {
-    "metaTitle": "Entrée Pimpwalk – Générateur de mèmes vidéo par IA",
-    "headline": "Créer une vidéo Entrée Pimpwalk",
-    "summary": "Créez un mème de walk-in confiant où l’approche et l’entrée sont l’action principale.",
-    "scene": "Pimpwalk Entrance prend deux photos: la personne qui entre et la personne qui tient la porte, l’action principale étant l’approche et l’attitude de l’entrée.",
-    "guideTitle": "Comment garder la promenade dans le cadre",
-    "guideBody": "Si vous recadrez pour une perche verticale, vérifiez que les premiers pas apparaissent encore et que les pieds ne sont pas coupés. Un gros plan peut montrer l'expression mais perdre toute l'entrée, alors que si vous recadrez pour une perche horizontale, vous pouvez voir les premiers pas apparaître mais que les pieds ne sont pas coupés."
+    "metaTitle": "Modèle vidéo IA Pimpwalk Entrance",
+    "headline": "Pimpwalk Entrance : sortir sur le toit",
+    "summary": "Pimpwalk Entrance est la marche de 15 secondes sur le toit : une photo devient la personne qui sort de la porte, s’abaisse dans le swagger et lève une carte rouge pendant que les amis applaudissent.",
+    "scene": "Pimpwalk Entrance prend une photo : la personne qui sort. Les amis, la porte ouverte, la carte rouge et le téléphone restent tels que filmés.",
+    "guideTitle": "Comment garder la marche de Pimpwalk Entrance dans le cadre",
+    "guideBody": "Regardez le pas sur le seuil, la marche basse, l’accroupissement et le moment où la carte couvre le visage. Si vous coupez les pieds, la marche disparaît. Si le gros plan perd la carte, la fin disparaît."
   },
   "wassup-in-a-minute": {
     "metaTitle": "Transformation anime Wassup – Générateur de mèmes vidéo par IA",

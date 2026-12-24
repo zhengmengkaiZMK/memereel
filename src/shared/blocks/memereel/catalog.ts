@@ -163,10 +163,12 @@ const templates = [
   {
     id: 'pimpwalk-entrance',
     category: 'comedy',
-    duration: 11,
+    duration: 15,
     aspectRatio: '9:16',
+    // The rooftop sample is 15 seconds; the dialog offers exactly that length.
+    fixedDuration: true,
     prompt:
-      'Cast the uploaded subject making a slow, swaggering pimpwalk entrance through a backstage door while a friend bows dramatically to welcome them.',
+      'Use the reference video for the person\'s motion, the camera, the rooftop layout, the crowd atmosphere and the audio, and keep all of that unchanged. Only replace the person in the reference video with the person in the reference photo: replace the lead who walks out of the door with the person in reference photo 1, in every shot the lead appears. If a photo slot is empty, keep the original face from the reference video. The friends clapping on both sides keep their original faces. The lead keeps the exact facial features, hairstyle and clothing from the photo, and wears the clothes from their own photo. Keep the red card and black phone from the reference. Everything else stays unchanged.',
   },
   {
     id: 'wassup-in-a-minute',
@@ -593,10 +595,9 @@ const photoUploads: Record<
     ],
   },
   'pimpwalk-entrance': {
-    slots: 2,
+    slots: 1,
     labels: [
       'whoWalksIn',
-      'whoHoldsTheDoor',
     ],
   },
   'alors-on-danse': {

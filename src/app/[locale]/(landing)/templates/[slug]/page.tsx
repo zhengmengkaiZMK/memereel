@@ -37,6 +37,7 @@ import { OliviaLaFlaca2Series } from '@/shared/blocks/memereel/series-olivia-la-
 import { LoveActuallyDanceSeries } from '@/shared/blocks/memereel/series-love-actually-dance';
 import { WeDontDanceSeries } from '@/shared/blocks/memereel/series-we-dont-dance';
 import { WhatMakesYouBeautifulSeries } from '@/shared/blocks/memereel/series-what-makes-you-beautiful';
+import { PimpwalkEntranceSeries } from '@/shared/blocks/memereel/series-pimpwalk-entrance';
 import { localizedSiteUrl, getMetadata } from '@/shared/lib/seo';
 
 type RouteProps = Readonly<{
@@ -75,7 +76,9 @@ export async function generateMetadata({ params }: RouteProps) {
           ? "We Don't Dance AI"
           : template.id === 'what-makes-you-beautiful'
             ? 'What Makes You Beautiful AI'
-            : undefined,
+            : template.id === 'pimpwalk-entrance'
+              ? 'Pimpwalk Entrance'
+              : undefined,
     canonicalUrl: templatePath(template.id),
     imageUrl: template.posterLarge,
   })({ params });
@@ -238,6 +241,17 @@ export default async function TemplatePage({ params }: RouteProps) {
     const seriesCopy = await getTemplateDetail(template.id, locale);
     return (
       <WhatMakesYouBeautifulSeries
+        locale={locale}
+        template={template}
+        headline={seriesCopy.headline}
+        summary={seriesCopy.summary}
+      />
+    );
+  }
+  if (template.id === 'pimpwalk-entrance') {
+    const seriesCopy = await getTemplateDetail(template.id, locale);
+    return (
+      <PimpwalkEntranceSeries
         locale={locale}
         template={template}
         headline={seriesCopy.headline}

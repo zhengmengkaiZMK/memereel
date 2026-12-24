@@ -144,12 +144,12 @@
     "guideBody": "预览和生成的视频是分开的。看你所选模型显示的音频选项，分享前先听成片。裁切时留够空间，让人看见重心移动和手臂动作。原曲是否包含，以生成器里实际给出的选项为准，页面不另行承诺。"
   },
   "pimpwalk-entrance": {
-    "metaTitle": "Pimpwalk 入场 AI 视频模板",
-    "headline": "Pimpwalk 入场：自信走来",
-    "summary": "做一个自信走入画面的梗，主要动作是走近和入场的姿态。",
-    "scene": "Pimpwalk 入场收两张照片：进门的人，和拉门的人。主要看角色怎么走近，以及入场时的态度。",
-    "guideTitle": "怎样让这段走路留在画面里",
-    "guideBody": "给角色留出走入镜头的空间。如果裁成竖屏，确认最初几步还在，脚没有被切掉。特写也许能看见表情，但会丢掉整段入场。"
+    "metaTitle": "Pimpwalk Entrance AI 视频模板",
+    "headline": "Pimpwalk Entrance：走上天台",
+    "summary": "Pimpwalk Entrance 是 15 秒天台走：一张照片变成走出门口的人，压低身子大摇大摆走过来，再举起红卡，朋友在两边鼓掌。",
+    "scene": "Pimpwalk Entrance 收一张照片：走出门口的人。朋友、开着的门、红卡和手机都保持原片模样。",
+    "guideTitle": "怎样让 Pimpwalk Entrance 的这段走留在画面里",
+    "guideBody": "看出门那一步、压低的走、下蹲和红卡挡脸。裁掉脚，这段走就没了。近景如果丢掉红卡，结尾也就没了。"
   },
   "wassup-in-a-minute": {
     "metaTitle": "Wassup in a Minute 动漫变身模板",

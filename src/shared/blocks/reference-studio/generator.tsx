@@ -226,11 +226,7 @@ export function TemplateGenerator({
         : isFalRef
           ? (model.provider === 'baidu' ? [3, 5, 8] : [3, 5, 8, 10, 12, 15])
           : isOmni ? [4, 6, 8, 10] : [8, 12, 15];
-  // Pimpwalk's walk-in reads in a short clip. Kling v4 accepts 3 seconds;
-  // other templates keep the shared duration list.
-  const durationOptions = template.id === 'pimpwalk-entrance' && !activeVariant?.duration && (isFalV4 || isBaiduSeedance || isFalWan || isFalRef || isOmni || isFalHappyWan)
-    ? [...new Set([3, ...baseDurationOptions])].sort((a, b) => a - b)
-    : baseDurationOptions;
+  const durationOptions = baseDurationOptions;
   const ratioOptions = (isFalWan || isBaiduSeedance || isFalHappyWan)
     ? ['adaptive', '16:9', '9:16', '1:1']
     : isFalRef || isFalV4 ? ['auto', '16:9', '9:16', '1:1'] : isOmni ? ['16:9', '9:16'] : ['16:9', '9:16', '1:1'];
