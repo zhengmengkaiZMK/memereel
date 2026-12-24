@@ -21,6 +21,8 @@ const englishOnlyPagePaths = new Set([
   '/blog/make-a-what-makes-you-beautiful-ai-video',
   '/blog/why-the-what-makes-you-beautiful-ai-trend-went-viral',
   '/templates/pimpwalk-entrance-ai-template',
+  '/blog/make-a-pimpwalk-entrance-ai-video',
+  '/blog/why-the-pimpwalk-entrance-ai-trend-went-viral',
 ]);
 
 export function indexableLocales(path: string): string[] {
@@ -75,6 +77,8 @@ export const indexableBlogArticles = [
   'why-the-we-dont-dance-ai-trend-went-viral',
   'make-a-what-makes-you-beautiful-ai-video',
   'why-the-what-makes-you-beautiful-ai-trend-went-viral',
+  'make-a-pimpwalk-entrance-ai-video',
+  'why-the-pimpwalk-entrance-ai-trend-went-viral',
 ] as const;
 
 export function isIndexableBlogArticle(slug: string) {

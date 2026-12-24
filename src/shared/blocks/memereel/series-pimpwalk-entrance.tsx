@@ -16,7 +16,6 @@ import { TemplateStudio } from '@/shared/blocks/memereel/template-studio';
 const BASE = '/media/templates/pimpwalk-entrance';
 const SAMPLE_VIDEO = `${BASE}/pimpwalk-entrance.mp4`;
 const SAMPLE_POSTER = `${BASE}/pimpwalk-entrance-large.webp`;
-const CARD_VIDEO = `${BASE}/pimpwalk-entrance-card.mp4`;
 
 type BeatFrame = {
   src: string;
@@ -132,10 +131,6 @@ type SeriesCopy = {
   resultCaption: string;
   tutorialHeading: string;
   tutorial: readonly { h: string; p: string }[];
-  listHeading: string;
-  listIntro: string;
-  listClip: string;
-  listNote: string;
   storyHeading: string;
   originTitle: string;
   originBody: string;
@@ -212,12 +207,6 @@ const copy: Record<'en' | 'zh', SeriesCopy> = {
         p: 'When the file is ready, watch the doorway step, the low walk, the crouch, and the beat where the red card covers the face. If the original face is still there, swap in a sharper still and run again. Failed renders are refunded.',
       },
     ],
-    listHeading: 'Pimpwalk Entrance video template',
-    listIntro:
-      'This series holds one sample: the 15-second rooftop walk. That is the cut the generator follows. Play it once with the sound on before you upload.',
-    listClip: 'Rooftop deck · 15 seconds · one lead',
-    listNote:
-      'This clip is a trend-reference rendition produced for this page. It is not licensed site footage and is not affiliated with or endorsed by TikTok or the creators of the public trend. The effect runs on a user-uploaded photo.',
     storyHeading: 'Where Pimpwalk Entrance comes from',
     originTitle: 'A door joke that became an AI walk',
     originBody:
@@ -364,12 +353,6 @@ const copy: Record<'en' | 'zh', SeriesCopy> = {
         p: '文件出来后，看出门那一步、压低的走、下蹲，以及红卡挡脸那一拍。如果原来的脸还在，换一张更清晰的再跑。失败的生成会退还积分。',
       },
     ],
-    listHeading: 'Pimpwalk Entrance 视频模板',
-    listIntro:
-      '这个系列只有一条示例：15 秒天台走。生成器跟的就是这一刀。上传前先开声音看一遍。',
-    listClip: '天台木地板 · 15 秒 · 一位主角',
-    listNote:
-      '这条片子是为本页制作的趋势参考成片。它不是本站授权素材，也与 TikTok 或公开趋势的创作者无关，未获其认可。效果使用用户上传的照片。',
     storyHeading: 'Pimpwalk Entrance 从哪来',
     originTitle: '一个门口玩笑，后来变成 AI 走秀',
     originBody:
@@ -621,27 +604,6 @@ export async function PimpwalkEntranceSeries({
               </li>
             ))}
           </ol>
-        </section>
-
-        <section className="meme-series-section" aria-labelledby="series-list">
-          <h2 id="series-list">{t('listHeading')}</h2>
-          <p>{t('listIntro')}</p>
-          <ul className="meme-series-list">
-            <li className="meme-series-clip">
-              <div className="meme-sample-media">
-                <LazyVideo
-                  src={CARD_VIDEO}
-                  poster={SAMPLE_POSTER}
-                  quality="card"
-                  sound
-                />
-                <span className="meme-template-duration">0:15</span>
-              </div>
-              <b>{name}</b>
-              <span>{t('listClip')}</span>
-            </li>
-          </ul>
-          <p className="meme-series-note">{t('listNote')}</p>
         </section>
 
         <section className="meme-series-section" aria-labelledby="series-story">
