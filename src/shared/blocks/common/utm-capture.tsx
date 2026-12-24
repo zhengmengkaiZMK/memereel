@@ -1,50 +1,62 @@
 'use client';
 
 import { useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 
 import { getCookie, setCookie } from '@/shared/lib/cookie';
+import {
+  resolveUtmSource,
+  UTM_COOKIE_DAYS,
+  UTM_COOKIE_NAME,
+} from '@/shared/lib/utm';
 
-const COOKIE_NAME = 'utm_source';
-const COOKIE_DAYS = 30;
+const ENTRY_REFERRER_KEY = 'mr_entry_referrer';
 
-function sanitizeUtmSource(value: string) {
-  const decoded = (() => {
+function readEntryReferrer(): string {
+  if (typeof window === 'undefined') return '';
+  if (document.referrer) {
     try {
-      return decodeURIComponent(value);
+      const refHost = new URL(document.referrer).hostname.replace(/^www\./, '');
+      const curHost = window.location.hostname.replace(/^www\./, '');
+      if (refHost && refHost !== curHost) {
+        return document.referrer;
+      }
     } catch {
-      return value;
+      // ignore invalid referrer
     }
-  })();
-
-  return decoded
-    .trim()
-    .replace(/[^\w\-.:]/g, '') // allow a-zA-Z0-9_ - . :
-    .slice(0, 100);
+  }
+  try {
+    return window.sessionStorage.getItem(ENTRY_REFERRER_KEY) || '';
+  } catch {
+    return '';
+  }
 }
 
 /**
- * Capture utm_source from landing URL and persist in cookie.
- * This enables server-side signup to save it into the user table.
+ * Capture first-touch acquisition source from landing URL params or external
+ * referrer and persist in cookie so server-side signup saves it into `user.utm_source`.
  */
 export function UtmCapture() {
+  const pathname = usePathname();
+
   useEffect(() => {
-    // Don’t overwrite if already captured.
-    if (getCookie(COOKIE_NAME)) return;
+    try {
+      // First touch wins: don't overwrite if already captured.
+      if (getCookie(UTM_COOKIE_NAME)) return;
 
-    const params = new URLSearchParams(window.location.search);
-    // utm_source first; `ref` is the legacy shape used by directory listings
-    // (Product Hunt, legit.show). Those links should move to utm_source because
-    // Google treats ?ref= as a separate URL, while it folds utm_* into the
-    // canonical one. Reading `ref` here keeps attribution intact during the switch.
-    const utmSource = params.get('utm_source') || params.get('ref');
-    if (!utmSource) return;
+      const source = resolveUtmSource({
+        search: window.location.search,
+        referrer: readEntryReferrer(),
+        currentHost: window.location.hostname,
+      });
+      if (!source) return;
 
-    const sanitized = sanitizeUtmSource(utmSource);
-    if (!sanitized) return;
-
-    // Store encoded to keep cookie safe.
-    setCookie(COOKIE_NAME, encodeURIComponent(sanitized), COOKIE_DAYS);
-  }, []);
+      // Store encoded to keep cookie safe.
+      setCookie(UTM_COOKIE_NAME, encodeURIComponent(source), UTM_COOKIE_DAYS);
+    } catch {
+      // Attribution capture must never interfere with page rendering or flows.
+    }
+  }, [pathname]);
 
   return null;
 }

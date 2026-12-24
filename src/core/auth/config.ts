@@ -1,3 +1,4 @@
+import { cookies } from 'next/headers';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
 import { oneTap } from 'better-auth/plugins';
 import { getLocale } from 'next-intl/server';
@@ -14,6 +15,7 @@ import {
 } from '@/shared/lib/cookie';
 import { getUuid } from '@/shared/lib/hash';
 import { getClientIp } from '@/shared/lib/ip';
+import { sanitizeUtmSource, UTM_COOKIE_NAME } from '@/shared/lib/utm';
 import { grantCreditsForNewUser } from '@/shared/models/credit';
 import { getEmailService } from '@/shared/services/email';
 import { grantRoleForNewUser } from '@/shared/services/rbac';
@@ -95,7 +97,11 @@ export async function getAuthOptions(configs: Record<string, string>) {
               if (ip) {
                 user.ip = ip;
               }
+            } catch {
+              // best-effort only
+            }
 
+            try {
               // Prefer NEXT_LOCALE cookie (next-intl). Fallback to accept-language.
               const localeFromCookie = getCookieFromCtx(ctx, 'NEXT_LOCALE');
 
@@ -110,26 +116,35 @@ export async function getAuthOptions(configs: Record<string, string>) {
               if (locale && typeof locale === 'string') {
                 user.locale = locale.slice(0, 20);
               }
+            } catch {
+              // best-effort only
+            }
 
+            try {
               // Only set on first creation; never overwrite later.
-              if (user?.utmSource) return user;
+              if (!user?.utmSource) {
+                let raw = getCookieFromCtx(ctx, UTM_COOKIE_NAME);
+                if (!raw) {
+                  try {
+                    const jar = await cookies();
+                    raw = jar.get(UTM_COOKIE_NAME)?.value;
+                  } catch {
+                    // ignore outside request scope
+                  }
+                }
 
-              const raw = getCookieFromCtx(ctx, 'utm_source');
-              if (!raw || typeof raw !== 'string') return user;
-
-              // Keep it small & safe.
-              const decoded = decodeURIComponent(raw).trim();
-              const sanitized = decoded
-                .replace(/[^\w\-.:]/g, '') // allow a-zA-Z0-9_ - . :
-                .slice(0, 100);
-
-              if (sanitized) {
-                user.utmSource = sanitized;
+                if (raw && typeof raw === 'string') {
+                  const sanitized = sanitizeUtmSource(raw);
+                  if (sanitized) {
+                    user.utmSource = sanitized;
+                  }
+                }
               }
             } catch {
               // best-effort only
             }
-            return user;
+
+            return { data: user };
           },
           after: async (user: any) => {
             try {

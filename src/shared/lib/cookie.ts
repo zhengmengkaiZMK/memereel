@@ -38,7 +38,10 @@ export function setCookie(name: string, value: string, days?: number): void {
     expires = `; expires=${date.toUTCString()}`;
   }
 
-  document.cookie = `${name}=${value}${expires}; path=/`;
+  const isHttps =
+    typeof window !== 'undefined' && window.location.protocol === 'https:';
+  const secure = isHttps ? '; Secure' : '';
+  document.cookie = `${name}=${value}${expires}; path=/; SameSite=Lax${secure}`;
 }
 
 /**

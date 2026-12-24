@@ -67,7 +67,18 @@ export const generateMetadata = getMetadata();
 
 // Keep cached HTML and canonical URLs independent of cookies and Accept-Language.
 // Run before paint on unprefixed document loads only. Locale links always win.
+// Also stash external document.referrer in sessionStorage before location.replace(),
+// because client-side redirect turns document.referrer into our own origin on the target page.
 const browserLanguage = `(() => {
+  try {
+    if (document.referrer) {
+      const refHost = new URL(document.referrer).hostname.replace(/^www\\./, '');
+      const curHost = location.hostname.replace(/^www\\./, '');
+      if (refHost && refHost !== curHost && !sessionStorage.getItem('mr_entry_referrer')) {
+        sessionStorage.setItem('mr_entry_referrer', document.referrer);
+      }
+    }
+  } catch {}
   const supported = ${JSON.stringify(locales)};
   const { pathname, search, hash } = location;
   if (supported.includes(pathname.split('/')[1])) return;
