@@ -390,5 +390,13 @@
     "scene": "Un remake large du clip drill « We Don't Dance » de 2019 : le lead rappe face à l'objectif, un ami se tient à l'épaule, l'équipe s'aligne dans une cour de conteneurs ensoleillée, une fumée bleue cartoon remplit le cadre, et le clip se termine sur un plan solo à mi-corps. We Don't Dance AI conserve les plans, les coupes, l'équipe et la chanson, et ne remplace que le lead par la personne de votre photo.",
     "guideTitle": "Comment choisir une photo qui correspond au lead",
     "guideBody": "Une photo nette, une personne, visage visible, de face ou de trois quarts, bien éclairée, au moins 300 × 300 pixels. La photo 1 devient le rappeur principal — le final solo montre le visage en grand, donc la netteté compte le plus. Les animaux fonctionnent aussi : ils gardent leur museau et prennent le rôle du lead."
+  },
+  "what-makes-you-beautiful": {
+    "metaTitle": "What Makes You Beautiful AI Générateur vidéo",
+    "headline": "What Makes You Beautiful AI : mettez cinq visages dans la voiture",
+    "summary": "Téléchargez cinq photos et What Makes You Beautiful AI installe votre groupe dans le karaoké viral sur autoroute — passager avant, conducteur et trois à l’arrière. Trente secondes, cadre large de l’habitacle, avec la chanson déjà dans le fichier.",
+    "scene": "Un remake large du karaoké en voiture : cinq chanteurs hurlent le refrain sur une autoroute ensoleillée, avec des coupes entre le plan large, le conducteur, la banquette et le gros plan du passager. What Makes You Beautiful AI garde les plans, les coupes, les costumes, la voiture et la chanson, et ne change que les cinq visages.",
+    "guideTitle": "Comment choisir cinq photos adaptées aux places",
+    "guideBody": "Une personne par photo, visage visible, de face ou de trois quarts, bonne lumière, au moins 300 × 300 pixels. La photo 1 est le passager de gauche, la photo 2 le conducteur de droite, les photos 3–5 la banquette de gauche à droite. Les costumes restent ceux de l’échantillon, donc un visage net compte plus que les vêtements."
   }
 }

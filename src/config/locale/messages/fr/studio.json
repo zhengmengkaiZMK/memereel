@@ -155,5 +155,10 @@
   "oliviaBlueBlazerYoungFriend": "Jeune ami — blazer bleu et T-shirt noir",
   "oliviaCloseUpYoungFriend": "Jeune ami — le sourire en gros plan",
   "loveActuallyDancer": "Le danseur — chemise blanche, pantalon noir",
-  "weDontDanceLead": "Le rappeur principal — le visage qui prend le micro"
+  "weDontDanceLead": "Le rappeur principal — le visage qui prend le micro",
+  "wmybFrontPassenger": "Passager avant — place de gauche, premier gros plan",
+  "wmybDriver": "Conducteur — place de droite au volant",
+  "wmybBackLeft": "Banquette arrière, gauche",
+  "wmybBackMiddle": "Banquette arrière, milieu",
+  "wmybBackRight": "Banquette arrière, droite"
 }

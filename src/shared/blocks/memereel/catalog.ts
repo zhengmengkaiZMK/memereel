@@ -445,6 +445,19 @@ const templates = [
     prompt:
       'Recreate the reference video shot for shot: a wide 16:9 UK drill clip in a sunny container yard. The lead in the checked shirt and bow tie raps into the lens, a friend stands at his shoulder, the crew lines up on both sides, blue cartoon smoke fills the frame, and the clip ends on a solo waist-up shot against a metal wall. The only change: that lead is now the subject of photo 1. Photo 1 is the only reference for the lead; the reference video is only for the moves, mouth shapes, camera, cuts, yard and light. Copy the exact face from photo 1 — face shape, eyes, eyebrows, nose, mouth, skin tone, age, hair and any beard or glasses — and keep the gender and build. The lead keeps the checked shirt and bow tie from the reference. The friend and the crew stay as filmed. The same person in every shot, including the solo ending. Never morph back to the original lead. Keep the original song. No text, no watermark.',
   },
+  {
+    id: 'what-makes-you-beautiful',
+    category: 'comedy',
+    duration: 30,
+    // The car sample is 1500×720 (25:12); 'auto' keeps the output on the
+    // reference video's own frame instead of forcing 16:9.
+    aspectRatio: 'auto',
+    // The remake follows the 30-second highway sample and its song — the
+    // dialog offers exactly 30s and nothing else.
+    fixedDuration: true,
+    prompt:
+      'Recreate the reference video shot for shot: a wide car-karaoke clip on a sunny highway, filmed from inside the cabin. Five singers stay in their seats: the front passenger on the left, the driver on the right, and three in the back — left, middle and right. The only change: those five faces are now the subjects of photos 1 to 5, in that seat order. Photo 1 is the front passenger, photo 2 the driver, photo 3 the back-left singer, photo 4 the back-middle singer, photo 5 the back-right singer. Each photo is the only reference for that seat; the reference video is only for the moves, mouth shapes, camera, cuts, car and light. Copy the exact face from each photo — face shape, eyes, eyebrows, nose, mouth, skin tone, age, hair and any beard or glasses — and keep the costume, seat and place from the reference. Never mix the five faces, never drift back to the original singers. Keep the original song. No text, no watermark.',
+  },
 ] as const satisfies readonly {
   id: string;
   category: Category;
@@ -713,6 +726,16 @@ const photoUploads: Record<
     slots: 1,
     labels: [
       'weDontDanceLead',
+    ],
+  },
+  'what-makes-you-beautiful': {
+    slots: 5,
+    labels: [
+      'wmybFrontPassenger',
+      'wmybDriver',
+      'wmybBackLeft',
+      'wmybBackMiddle',
+      'wmybBackRight',
     ],
   },
   'wassup-in-a-minute': {

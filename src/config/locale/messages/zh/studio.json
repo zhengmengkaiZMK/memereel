@@ -155,5 +155,10 @@
   "oliviaBlueBlazerYoungFriend": "年轻朋友——蓝西装、黑T恤",
   "oliviaCloseUpYoungFriend": "年轻朋友——特写笑容",
   "loveActuallyDancer": "舞者——白衬衫、黑长裤",
-  "weDontDanceLead": "主唱——接过麦克风的那张脸"
+  "weDontDanceLead": "主唱——接过麦克风的那张脸",
+  "wmybFrontPassenger": "副驾驶——左侧座位，第一个特写",
+  "wmybDriver": "司机——右侧方向盘座位",
+  "wmybBackLeft": "后排左侧",
+  "wmybBackMiddle": "后排中间",
+  "wmybBackRight": "后排右侧"
 }

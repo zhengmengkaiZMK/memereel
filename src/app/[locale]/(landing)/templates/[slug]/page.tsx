@@ -36,6 +36,7 @@ import { HeadbopAiSeries } from '@/shared/blocks/memereel/series-headbop-ai';
 import { OliviaLaFlaca2Series } from '@/shared/blocks/memereel/series-olivia-la-flaca-2';
 import { LoveActuallyDanceSeries } from '@/shared/blocks/memereel/series-love-actually-dance';
 import { WeDontDanceSeries } from '@/shared/blocks/memereel/series-we-dont-dance';
+import { WhatMakesYouBeautifulSeries } from '@/shared/blocks/memereel/series-what-makes-you-beautiful';
 import { localizedSiteUrl, getMetadata } from '@/shared/lib/seo';
 
 type RouteProps = Readonly<{
@@ -72,7 +73,9 @@ export async function generateMetadata({ params }: RouteProps) {
         ? 'Waterfall Bob Haircut'
         : template.id === 'we-dont-dance'
           ? "We Don't Dance AI"
-          : undefined,
+          : template.id === 'what-makes-you-beautiful'
+            ? 'What Makes You Beautiful AI'
+            : undefined,
     canonicalUrl: templatePath(template.id),
     imageUrl: template.posterLarge,
   })({ params });
@@ -224,6 +227,17 @@ export default async function TemplatePage({ params }: RouteProps) {
     const seriesCopy = await getTemplateDetail(template.id, locale);
     return (
       <WeDontDanceSeries
+        locale={locale}
+        template={template}
+        headline={seriesCopy.headline}
+        summary={seriesCopy.summary}
+      />
+    );
+  }
+  if (template.id === 'what-makes-you-beautiful') {
+    const seriesCopy = await getTemplateDetail(template.id, locale);
+    return (
+      <WhatMakesYouBeautifulSeries
         locale={locale}
         template={template}
         headline={seriesCopy.headline}

@@ -159,6 +159,11 @@ export const relatedTemplateIds = {
   'olivia-la-flaca-2': ['to-me-my-x-men', 'chicken-banana', 'wow-you-can-really-dance'],
   'love-actually-dance': ['wow-you-can-really-dance', 'shake-it-off-dance', 'headbop-ai'],
   'we-dont-dance': ['the-box', 'gangstas-paradise', 'headbop-ai'],
+  'what-makes-you-beautiful': [
+    'olivia-la-flaca-2',
+    'wow-you-can-really-dance',
+    'to-me-my-x-men',
+  ],
 } satisfies Record<TemplateId, readonly [TemplateId, TemplateId, TemplateId]>;
 
 // References for cultural and creative context. Social posts and view counts
@@ -269,6 +274,13 @@ export const contextSources: Partial<
     name: [
       'GRM Daily · M24 x Stickz, We Don’t Dance, the 2019 video the trend remakes, not licensed site footage',
       'GRM Daily · M24 x Stickz《We Don’t Dance》，这个趋势复刻的 2019 年原片，不是本站授权素材',
+    ],
+  },
+  'what-makes-you-beautiful': {
+    url: 'https://www.youtube.com/watch?v=329xjDM7YaE',
+    name: [
+      'The Late Late Show · One Direction Carpool Karaoke, the 2015 car singalong the trend remakes, not licensed site footage',
+      '深夜秀 · One Direction 拼车卡拉 OK，这个趋势复刻的 2015 年车内合唱，不是本站授权素材',
     ],
   },
 };

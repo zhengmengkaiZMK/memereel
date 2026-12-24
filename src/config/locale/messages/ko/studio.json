@@ -155,5 +155,10 @@
   "oliviaBlueBlazerYoungFriend": "젊은 친구 — 블루 블레이저와 검은 티셔츠",
   "oliviaCloseUpYoungFriend": "젊은 친구 — 클로즈업 미소",
   "loveActuallyDancer": "댄서 — 화이트 셔츠, 블랙 팬츠",
-  "weDontDanceLead": "리드 래퍼 — 마이크를 잡는 얼굴"
+  "weDontDanceLead": "리드 래퍼 — 마이크를 잡는 얼굴",
+  "wmybFrontPassenger": "조수석 — 왼쪽 자리, 첫 클로즈업",
+  "wmybDriver": "운전석 — 오른쪽 핸들 자리",
+  "wmybBackLeft": "뒷좌석 왼쪽",
+  "wmybBackMiddle": "뒷좌석 가운데",
+  "wmybBackRight": "뒷좌석 오른쪽"
 }

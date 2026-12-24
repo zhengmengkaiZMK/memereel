@@ -1507,6 +1507,19 @@ html:has(.meme-site, .meme-admin, .meme-auth) {
 .meme-series-clip .meme-sample-media { position: relative; border-radius: .55rem; overflow: hidden; border: 1px solid var(--meme-line); background: var(--meme-paper); aspect-ratio: 9 / 16; }
 .meme-series-list-wide .meme-sample-media,
 .meme-series-list-pair .meme-sample-media { aspect-ratio: 16 / 9; }
+.meme-series-ultra .meme-sample-media,
+.meme-series-list-ultra .meme-sample-media { aspect-ratio: 25 / 12; }
+.meme-series-seats { list-style: none; margin: .8rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .6rem; }
+.meme-series-seats .meme-series-photo { display: grid; gap: .3rem; }
+.meme-series-seats .meme-series-photo img { width: 100%; height: auto; border-radius: .5rem; border: 1px solid var(--meme-line); background: var(--meme-paper); }
+.meme-series-seats .meme-series-photo span { color: var(--meme-muted); font-size: .74rem; line-height: 1.35; }
+.meme-series-result-ultra { margin: .9rem 0 0; display: grid; gap: .4rem; }
+.meme-series-result-ultra .meme-sample-media { border-radius: .55rem; overflow: hidden; border: 1px solid var(--meme-accent); background: var(--meme-paper); aspect-ratio: 25 / 12; }
+.meme-series-result-ultra .meme-sample-media video, .meme-series-result-ultra .meme-sample-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.meme-series-result-ultra figcaption { color: var(--meme-muted); font-size: .78rem; line-height: 1.45; }
+.meme-series-list-ultra { grid-template-columns: minmax(0, 640px); }
+@media (max-width: 900px) { .meme-series-seats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .meme-series-seats { grid-template-columns: 1fr 1fr; } }
 .meme-series-clip .meme-sample-media video, .meme-series-clip .meme-sample-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .meme-series-clip .meme-template-duration { top: .45rem; right: .45rem; }
 .meme-series-clip b { font-size: .86rem; line-height: 1.3; }
