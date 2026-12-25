@@ -215,7 +215,9 @@ export function TemplateGenerator({
     : [5, 10, 15];
   const baseDurationOptions = activeVariant?.duration
     ? [activeVariant.duration]
-    : fixedClip
+    : template.durationOptions?.length
+      ? [...template.durationOptions]
+      : fixedClip
       ? [fixedClip]
       : isFalV4 || isBaiduSeedance
       ? [...new Set([5, 10, 15, 20, 30, ...clipDuration])].sort((a, b) => a - b)

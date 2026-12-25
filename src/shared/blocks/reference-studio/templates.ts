@@ -8,6 +8,8 @@ export interface TemplateDef {
   preferredDuration?: number;
   /** Lock the dialog to exactly preferredDuration (clip-length templates). */
   fixedDuration?: boolean;
+  /** Explicit dialog duration choices; wins over the fixed/fallback ladder. */
+  durationOptions?: readonly number[];
   slots?: 1 | 2 | 3 | 4 | 5 | 6 | 7;
   /** Localized names in upload order. */
   uploadLabels?: readonly string[];

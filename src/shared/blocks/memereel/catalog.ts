@@ -416,9 +416,10 @@ const templates = [
     // The remake sample is a vertical 9:16 phone frame; 'auto' keeps the
     // output on the reference video's own frame instead of forcing 16:9.
     aspectRatio: 'auto',
-    // The dance follows the reference's shot sequence and its sound — the
-    // dialog offers exactly 30s and nothing else.
+    // The dance follows the reference's shot sequence and its sound. The
+    // dialog offers 30s (full remake) and a temporary 5s quick option.
     fixedDuration: true,
+    durationOptions: [5, 30],
     prompt:
       'Recreate the reference video shot for shot: a cinematic remake of the famous prime-minister dance in a grand period house — the same suite, the same wrought-iron staircase, the dark-teal corridor, the white room and the mural-wall close-up, with the same shot order, cuts, timing, camera angles, light and moves. The only change: the dark-haired man in the white shirt and black trousers who dances through every shot is now the subject of photo 1. Photo 1 is the only reference for the dancer; the reference video is only for the moves, the camera, the cuts, the house and the light. Copy the exact face from photo 1 — face shape, eyes, eyebrows, nose, mouth, skin tone, age, hair color and hairstyle, and any beard, moustache or glasses — and keep the gender and build. The dancer wears the white long-sleeved dress shirt and black trousers from the reference, never the clothes from the photo. No beard or stubble unless the photo shows it. The same real person in every frame, also from behind and in every spin. Never morph, never drift back to the original dancer\'s face. Keep the original party audio. No text, no watermark.',
   },
@@ -466,6 +467,7 @@ const templates = [
   duration: number;
   aspectRatio: '9:16' | '16:9' | '1:1' | 'auto';
   fixedDuration?: boolean;
+  durationOptions?: readonly number[];
   prompt: string;
 }[];
 
@@ -775,6 +777,8 @@ export function getMemeCatalog({
   // omits the key — collect it from the rest spread instead of destructuring.
   return templates.map(({ id, category, prompt, duration, aspectRatio, ...rest }) => {
     const fixedDuration = (rest as { fixedDuration?: boolean }).fixedDuration;
+    const durationOptions = (rest as { durationOptions?: readonly number[] })
+      .durationOptions;
     const family = id.replaceAll('-', '_');
     const base = `/media/templates/${id}`;
     const poster = `${base}.webp`;
@@ -816,6 +820,7 @@ export function getMemeCatalog({
         aspectRatio,
         preferredDuration: duration,
         fixedDuration,
+        durationOptions,
         slots: photos?.slots ?? 1,
         uploadLabels: photos?.labels.map((key) => studio(key)),
       },
