@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 import { loadCatalog } from '@/shared/blocks/memereel/catalog-data';
@@ -11,21 +12,15 @@ export const generateMetadata = getMetadata({
 
 export default async function TemplatesPage({
   params,
-  searchParams,
 }: Readonly<{
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ sort?: string | string[] }>;
 }>) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const [t, templates, { sort }] = await Promise.all([
+  const [t, templates] = await Promise.all([
     getTranslations('memeCatalog.library'),
     loadCatalog(locale),
-    searchParams,
   ]);
-  // Newest uploads first by default; `?sort=catalog` opts back into the
-  // original catalog order.
-  const initialSort = sort === 'catalog' ? 'catalog' : 'latest';
 
   return (
     <main className="meme-wrap meme-library">
@@ -33,7 +28,9 @@ export default async function TemplatesPage({
         <h1>{t('title')}</h1>
         <p>{t('description')}</p>
       </div>
-      <TemplateLibrary key={initialSort} templates={templates} initialSort={initialSort} />
+      <Suspense fallback={<TemplateLibrary templates={templates} initialSort="latest" />}>
+        <TemplateLibrary templates={templates} initialSort="latest" syncSortFromUrl />
+      </Suspense>
     </main>
   );
 }

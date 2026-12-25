@@ -22,7 +22,7 @@ export default async function TrendsPage({
   const [t, catalog, configs] = await Promise.all([
     getTranslations('memeCatalog.trends'),
     loadCatalog(locale),
-    getAllConfigs(true),
+    getAllConfigs(),
   ]);
   // Same curated selection as the homepage row; before anything is picked in
   // the admin, fall back to the first catalog entries.

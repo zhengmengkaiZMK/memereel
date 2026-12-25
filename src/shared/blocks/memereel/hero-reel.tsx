@@ -42,6 +42,7 @@ export function HeroReel({ clips }: HeroReelProps) {
   const [muted, setMuted] = useState(true);
   const [inView, setInView] = useState(false);
   const [ready, setReady] = useState(false);
+  const [frameReady, setFrameReady] = useState(false);
   const media = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const soundId = useId();
@@ -51,6 +52,10 @@ export function HeroReel({ clips }: HeroReelProps) {
   const mediaSrc = clip.heroVideo;
 
   useEffect(() => () => releasePreviewSound(soundId), [soundId]);
+
+  useEffect(() => {
+    setFrameReady(false);
+  }, [mediaSrc]);
 
   useEffect(() => {
     const container = media.current;
@@ -89,7 +94,10 @@ export function HeroReel({ clips }: HeroReelProps) {
         player.muted = true;
         setMuted(true);
       }
-      if (player.getAttribute('src')) {
+      // Keep buffered video frames when paused or scrolled briefly off-screen
+      // so resuming or scrolling back to the hero plays immediately without
+      // re-downloading the MP4. Only abort if nothing has decoded yet.
+      if (player.getAttribute('src') && player.readyState < 2) {
         player.removeAttribute('src');
         player.load();
       }
@@ -130,6 +138,8 @@ export function HeroReel({ clips }: HeroReelProps) {
     if (!player) return;
     claimPreviewSound(soundId, muteHero);
     player.muted = false;
+    player.defaultMuted = false;
+    if (player.volume === 0) player.volume = 1;
     if (player.getAttribute('src') !== mediaSrc) player.src = mediaSrc;
     setMuted(false);
     setPlaying(true);
@@ -160,6 +170,16 @@ export function HeroReel({ clips }: HeroReelProps) {
         aria-hidden="true"
         style={{ backgroundImage: `url("${clip.posterLarge}")` }}
       >
+        {!frameReady && (
+          <img
+            className="meme-hero-poster"
+            src={clip.posterLarge}
+            alt=""
+            loading="eager"
+            decoding="async"
+            fetchPriority="high"
+          />
+        )}
         <video
           ref={video}
           data-initial-preview={clips[0].heroVideo}
@@ -168,7 +188,10 @@ export function HeroReel({ clips }: HeroReelProps) {
           playsInline
           preload="none"
           suppressHydrationWarning
-          onPlaying={prefetchNext}
+          onPlaying={() => {
+            setFrameReady(true);
+            prefetchNext();
+          }}
           onEnded={() => advance(1)}
           onError={() => {
             if (!muted) muteHero();

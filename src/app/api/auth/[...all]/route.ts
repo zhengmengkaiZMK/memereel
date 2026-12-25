@@ -4,10 +4,40 @@ import { getAuth } from '@/core/auth';
 import { isCloudflareWorker } from '@/shared/lib/env';
 import { enforceMinIntervalRateLimit } from '@/shared/lib/rate-limit';
 
+function isGetSessionPath(request: Request): boolean {
+  try {
+    return new URL(request.url).pathname.endsWith('/api/auth/get-session');
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Fast path for anonymous visitors checking `/api/auth/get-session`:
+ * better-auth always identifies sessions via a `better-auth.session_token`
+ * cookie (optionally prefixed with `__Secure-` / `__Host-`). When no
+ * better-auth cookie is sent at all, skip D1 config loading and betterAuth()
+ * initialization (~1.3s on Workers) and return `null` directly.
+ */
+function fastAnonymousSessionResponse(request: Request): Response | null {
+  if (!isGetSessionPath(request)) return null;
+  // Let requests with bearer auth or any better-auth cookie run through full auth.
+  if (request.headers.get('authorization')) return null;
+  const cookie = request.headers.get('cookie') || '';
+  if (/better-auth\./i.test(cookie)) return null;
+
+  return new Response('null', {
+    status: 200,
+    headers: {
+      'Content-Type': 'application/json',
+      'Cache-Control': 'private, no-store',
+    },
+  });
+}
+
 function maybeRateLimitGetSession(request: Request): Response | null {
-  const url = new URL(request.url);
   // better-auth session endpoint is served under this catch-all route.
-  if (isCloudflareWorker || !url.pathname.endsWith('/api/auth/get-session')) {
+  if (isCloudflareWorker || !isGetSessionPath(request)) {
     return null;
   }
 
@@ -34,6 +64,11 @@ export async function POST(request: Request) {
 }
 
 export async function GET(request: Request) {
+  const fastAnonymous = fastAnonymousSessionResponse(request);
+  if (fastAnonymous) {
+    return fastAnonymous;
+  }
+
   const limited = maybeRateLimitGetSession(request);
   if (limited) {
     return limited;

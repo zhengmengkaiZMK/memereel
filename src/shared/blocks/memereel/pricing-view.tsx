@@ -29,8 +29,8 @@ export async function PricingView({
   const [t, pricing, allPlans, configs, user] = await Promise.all([
     getTranslations('memeCatalog.pricing'),
     getTranslations('pages.pricing'),
-    getPricingPlans(locale),
-    getAllConfigs(true),
+    getPricingPlans(locale, { fresh: !home }),
+    getAllConfigs(!home),
     home ? undefined : getUserInfo(),
   ]);
   const currentSubscription = user

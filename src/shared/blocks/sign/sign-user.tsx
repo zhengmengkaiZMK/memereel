@@ -124,13 +124,25 @@ export function SignUser({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sessionUser?.id, (sessionUser as any)?.email, user?.id, isPending]);
 
-  // Fallback: if the session cookie is present but useSession lags, do a single refresh.
+  // Fallback: only re-check once after an auth redirect/callback or when the
+  // session cookie may have just been set and useSession() lagged. Avoid firing
+  // a redundant second `/api/auth/get-session` on every anonymous page view.
   useEffect(() => {
     if (typeof window === 'undefined') return;
     if (didFallbackSyncRef.current) return;
     // Only run when useSession is done but still no user.
     if (isPending) return;
     if (sessionUser || user) return;
+
+    const params = new URLSearchParams(window.location.search);
+    const maybeJustSignedIn =
+      params.has('code') ||
+      params.has('state') ||
+      params.get('auth') === '1' ||
+      params.get('checkout') === 'success' ||
+      params.get('payment') === 'success' ||
+      /better-auth\./i.test(document.cookie);
+    if (!maybeJustSignedIn) return;
 
     didFallbackSyncRef.current = true;
     void (async () => {

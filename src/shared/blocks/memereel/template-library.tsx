@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { ArrowUpRight, Search } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
@@ -28,14 +29,6 @@ function TemplateCard({ template, editorial }: TemplateCardProps) {
   return (
     <article className="meme-template">
       <div className="meme-template-media">
-        <img
-          className="meme-template-backdrop"
-          src={poster}
-          alt=""
-          aria-hidden="true"
-          loading="lazy"
-          decoding="async"
-        />
         <LazyVideo src={video} poster={poster} quality="card" sound />
         <span className="meme-template-label">
           {t(`categories.${category}`)}
@@ -91,10 +84,26 @@ export function TemplateGrid({
   );
 }
 
+function SortUrlSync({
+  onSort,
+}: Readonly<{ onSort: (next: 'catalog' | 'latest') => void }>) {
+  const searchParams = useSearchParams();
+  const sortParam = searchParams.get('sort');
+  useEffect(() => {
+    if (sortParam === 'catalog') onSort('catalog');
+  }, [sortParam, onSort]);
+  return null;
+}
+
 export function TemplateLibrary({
   templates,
   initialSort,
-}: Readonly<{ templates: CatalogTemplate[]; initialSort: 'catalog' | 'latest' }>) {
+  syncSortFromUrl = false,
+}: Readonly<{
+  templates: CatalogTemplate[];
+  initialSort: 'catalog' | 'latest';
+  syncSortFromUrl?: boolean;
+}>) {
   const t = useTranslations('memeCatalog');
   const [category, setCategory] = useState<(typeof categories)[number] | 'all'>(
     'all'
@@ -114,6 +123,7 @@ export function TemplateLibrary({
   );
   return (
     <>
+      {syncSortFromUrl ? <SortUrlSync onSort={setSort} /> : null}
       <div className="meme-library-tools">
         <label className="meme-search">
           <Search size={17} aria-hidden="true" />

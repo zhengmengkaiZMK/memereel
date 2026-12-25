@@ -42,7 +42,7 @@ export default async function HomePage({ params }: HomePageProps) {
     getTranslations('site.home'),
     getTranslations('memeCatalog'),
     loadCatalog(locale),
-    getAllConfigs(true),
+    getAllConfigs(),
   ]);
   const heroSelection = parseHeroTemplateIds(configs[HOME_HERO_SETTING]);
   const featured = (heroSelection.length ? heroSelection : featuredTemplateIds)

@@ -191,81 +191,128 @@ export async function backfillLocalFalVideo(
 }
 
 const localHeaders = {
-  'Cache-Control': 'private, no-store',
+  'Cache-Control': 'private, max-age=3600',
   'Referrer-Policy': 'no-referrer',
   'X-Content-Type-Options': 'nosniff',
   'X-Robots-Tag': 'noindex, nofollow, nosnippet',
 };
 
+export type ServeLocalFalVideoOptions = {
+  cacheControl?: string;
+  contentDisposition?: string;
+  robotsTag?: string;
+};
+
 /**
  * Serve the archived copy of a generated video with player-friendly
- * semantics (HEAD probe, open-ended range → 200 full body, seek → 206 via
+ * semantics (HEAD probe, full 200, and true 206 Partial Content via single
  * R2 ranged read). Returns null when no archive exists so callers fall back
  * to the provider proxy.
  */
 export async function serveLocalFalVideo(
   request: Request,
   taskId: string,
-  index: number
+  index: number,
+  options?: ServeLocalFalVideoOptions
 ): Promise<Response | null> {
   const bucket = getPrivateImageBucket();
   if (!bucket) return null;
   const key = localFalVideoKey(taskId, index);
-  let size = 0;
-  try {
-    size = (await bucket.head(key))?.size ?? 0;
-  } catch {
-    return null;
-  }
-  if (!size) return null;
 
   const headers = new Headers(localHeaders);
+  if (options?.cacheControl) headers.set('Cache-Control', options.cacheControl);
+  if (options?.robotsTag) headers.set('X-Robots-Tag', options.robotsTag);
+  if (options?.contentDisposition) {
+    headers.set('Content-Disposition', options.contentDisposition);
+  }
   headers.set('Content-Type', 'video/mp4');
   headers.set('Accept-Ranges', 'bytes');
 
   if (request.method === 'HEAD') {
-    headers.set('Content-Length', String(size));
-    return new Response(null, { status: 200, headers });
+    try {
+      const head = await bucket.head(key);
+      if (!head?.size) return null;
+      headers.set('Content-Length', String(head.size));
+      if (head.httpEtag) headers.set('ETag', head.httpEtag);
+      return new Response(null, { status: 200, headers });
+    } catch {
+      return null;
+    }
   }
 
   const range = request.headers.get('Range');
-  const partial =
-    !!range && range !== 'bytes=0-' && /^bytes=(?:\d+-\d*|-\d+)$/.test(range);
-  if (!partial) {
-    const obj = await bucket.get(key);
-    if (!obj) return null;
-    headers.set('Content-Length', String(size));
-    return new Response(obj.body, { status: 200, headers });
+  const hasRange = !!range && /^bytes=(?:\d+-\d*|-\d+)$/.test(range);
+
+  if (!hasRange) {
+    try {
+      const obj = await bucket.get(key);
+      if (!obj || !obj.size) return null;
+      headers.set('Content-Length', String(obj.size));
+      if (obj.httpEtag) headers.set('ETag', obj.httpEtag);
+      return new Response(obj.body, { status: 200, headers });
+    } catch {
+      return null;
+    }
   }
 
-  const match = /^bytes=(\d+)?-(\d+)?$/.exec(range!);
-  if (!match) {
-    headers.set('Content-Range', `bytes */${size}`);
-    return new Response(null, { status: 416, headers });
+  const match = /^bytes=(\d+)?-(\d+)?$/.exec(range);
+  if (!match || (match[1] === undefined && match[2] === undefined)) {
+    return null;
   }
   const [, rawStart, rawEnd] = match;
-  let offset: number;
-  let length: number | undefined;
-  if (rawStart === undefined) {
-    // suffix form "bytes=-N"
-    const suffix = rawEnd !== undefined ? parseInt(rawEnd) : 0;
-    offset = Math.max(0, size - suffix);
-    length = suffix || undefined;
-  } else {
-    offset = parseInt(rawStart);
-    length = rawEnd !== undefined ? parseInt(rawEnd) - offset + 1 : undefined;
-  }
-  if (offset >= size) {
-    headers.set('Content-Range', `bytes */${size}`);
-    return new Response(null, { status: 416, headers });
-  }
 
   try {
-    const obj = await bucket.get(key, { range: { offset, length } });
-    if (!obj) return null;
-    const endByte = Math.min(size - 1, offset + (length ?? size - offset) - 1);
+    let r2Range: { offset?: number; length?: number; suffix?: number };
+    if (rawStart === undefined) {
+      const suffix = parseInt(rawEnd!, 10);
+      if (!Number.isFinite(suffix) || suffix <= 0) {
+        const head = await bucket.head(key);
+        if (!head?.size) return null;
+        headers.set('Content-Range', `bytes */${head.size}`);
+        return new Response(null, { status: 416, headers });
+      }
+      r2Range = { suffix };
+    } else {
+      const offset = parseInt(rawStart, 10);
+      const end = rawEnd !== undefined ? parseInt(rawEnd, 10) : undefined;
+      if (end !== undefined && end < offset) {
+        const head = await bucket.head(key);
+        if (!head?.size) return null;
+        headers.set('Content-Range', `bytes */${head.size}`);
+        return new Response(null, { status: 416, headers });
+      }
+      r2Range = {
+        offset,
+        length: end !== undefined ? end - offset + 1 : undefined,
+      };
+    }
+
+    const obj = await bucket.get(key, { range: r2Range });
+    if (!obj || !obj.size) return null;
+
+    const size = obj.size;
+    let offset: number;
+    let endByte: number;
+    if (rawStart === undefined) {
+      const suffix = parseInt(rawEnd!, 10);
+      offset = Math.max(0, size - suffix);
+      endByte = size - 1;
+    } else {
+      offset = parseInt(rawStart, 10);
+      if (offset >= size) {
+        await obj.body?.cancel().catch(() => undefined);
+        headers.set('Content-Range', `bytes */${size}`);
+        return new Response(null, { status: 416, headers });
+      }
+      endByte =
+        rawEnd !== undefined
+          ? Math.min(size - 1, parseInt(rawEnd, 10))
+          : size - 1;
+    }
+
     headers.set('Content-Length', String(endByte - offset + 1));
     headers.set('Content-Range', `bytes ${offset}-${endByte}/${size}`);
+    if (obj.httpEtag) headers.set('ETag', obj.httpEtag);
     return new Response(obj.body, { status: 206, headers });
   } catch (error) {
     console.error('[fal-video] local range read failed', {

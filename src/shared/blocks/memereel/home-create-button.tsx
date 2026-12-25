@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, type ReactNode } from 'react';
+import { type ReactNode } from 'react';
 
 import { Link, usePathname } from '@/core/i18n/navigation';
 import { useAppContext } from '@/shared/contexts/app';
@@ -15,9 +15,7 @@ export function HomeCreateButton({
   header?: boolean;
 }) {
   const pathname = usePathname();
-  const { user, isCheckSign, setIsShowSignModal } = useAppContext();
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  const { user, setIsShowSignModal } = useAppContext();
 
   const className = header ? 'meme-button meme-header-create' : 'meme-button';
   if (header && pathname !== '/') {
@@ -40,7 +38,6 @@ export function HomeCreateButton({
     <button
       type="button"
       className={className}
-      disabled={!mounted || isCheckSign}
       aria-haspopup="dialog"
       onClick={() => setIsShowSignModal(true, 'sign-in')}
     >

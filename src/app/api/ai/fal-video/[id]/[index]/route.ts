@@ -1,5 +1,8 @@
+import { getCloudflareContext } from '@opennextjs/cloudflare';
+
 import { PERMISSIONS } from '@/core/rbac';
 import { falVideoResponse } from '@/extensions/ai/fal-video-cdn';
+import { isCloudflareWorker } from '@/shared/lib/env';
 import { findAITaskById } from '@/shared/models/ai_task';
 import { getAllConfigs } from '@/shared/models/config';
 import { getUserInfo } from '@/shared/models/user';
@@ -12,6 +15,18 @@ import {
 import { hasAllPermissions } from '@/shared/services/rbac';
 
 export const dynamic = 'force-dynamic';
+
+function scheduleArchive(task: Promise<unknown>) {
+  if (isCloudflareWorker) {
+    try {
+      getCloudflareContext().ctx.waitUntil(task.catch(() => undefined));
+      return;
+    } catch {
+      // fall through
+    }
+  }
+  void task.catch(() => undefined);
+}
 
 const privateHeaders = {
   'Cache-Control': 'private, no-store',
@@ -126,10 +141,10 @@ async function handle(
       if (contentRange) headers.set('Content-Range', contentRange);
       return new Response(bytes, { status: 206, headers });
     }
-    // Full-body response: archive the clip into our own R2 so playback and
-    // shares keep working after fal deletes the CDN file. Partial (206)
-    // responses must never overwrite the archive.
-    await writeLocalFalVideo(task.id, indexNum, bytes);
+    // Full-body response: archive the clip into our own R2 in the background so
+    // the player receives the video immediately without waiting for the R2 PUT.
+    // Partial (206) responses must never overwrite the archive.
+    scheduleArchive(writeLocalFalVideo(task.id, indexNum, bytes));
     return new Response(bytes, { status: 200, headers });
   } catch (error) {
     console.error(

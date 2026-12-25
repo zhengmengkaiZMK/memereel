@@ -88,37 +88,52 @@ export const AppContextProvider = ({ children }: { children: ReactNode }) => {
   // show payment modal
   const [isShowPaymentModal, setIsShowPaymentModal] = useState(false);
 
-  const fetchConfigs = useCallback(async () => {
-    setConfigsStatus((s) => (s === 'ready' ? 'ready' : 'loading'));
-    // A request that never settles must not leave callers in 'loading' forever:
-    // give up after 10s and report it. Prices are shown from these settings.
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 10000);
-    try {
-      const resp = await fetch('/api/config/get-configs', {
-        method: 'POST',
-        signal: controller.signal,
-      });
-      if (!resp.ok) {
-        throw new Error(`fetch failed with status: ${resp.status}`);
-      }
-      const { code, message, data } = await resp.json();
-      if (code !== 0) {
-        throw new Error(message);
-      }
+  // Deduplicate concurrent calls (e.g. SignUser + TemplateGenerator mounting together)
+  // and skip re-fetching if configs are already loaded.
+  const configsInFlightRef = useRef<Promise<void> | null>(null);
+  const configsLoadedRef = useRef(false);
 
-      setConfigs(data ?? {});
-      setConfigsStatus('ready');
-    } catch (e) {
-      // 'ready' wins over 'error': once real settings are in, a later failed
-      // refresh must not blank out a price that is already correct.
-      setConfigsStatus((s) => (s === 'ready' ? 'ready' : 'error'));
-      if (process.env.NODE_ENV !== 'production') {
-        console.log('fetch configs failed:', e);
+  const fetchConfigs = useCallback(async () => {
+    if (configsLoadedRef.current) return;
+    if (configsInFlightRef.current) return configsInFlightRef.current;
+
+    const task = (async () => {
+      setConfigsStatus((s) => (s === 'ready' ? 'ready' : 'loading'));
+      // A request that never settles must not leave callers in 'loading' forever:
+      // give up after 10s and report it. Prices are shown from these settings.
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 10000);
+      try {
+        const resp = await fetch('/api/config/get-configs', {
+          method: 'POST',
+          signal: controller.signal,
+        });
+        if (!resp.ok) {
+          throw new Error(`fetch failed with status: ${resp.status}`);
+        }
+        const { code, message, data } = await resp.json();
+        if (code !== 0) {
+          throw new Error(message);
+        }
+
+        configsLoadedRef.current = true;
+        setConfigs(data ?? {});
+        setConfigsStatus('ready');
+      } catch (e) {
+        // 'ready' wins over 'error': once real settings are in, a later failed
+        // refresh must not blank out a price that is already correct.
+        setConfigsStatus((s) => (s === 'ready' ? 'ready' : 'error'));
+        if (process.env.NODE_ENV !== 'production') {
+          console.log('fetch configs failed:', e);
+        }
+      } finally {
+        clearTimeout(timer);
+        configsInFlightRef.current = null;
       }
-    } finally {
-      clearTimeout(timer);
-    }
+    })();
+
+    configsInFlightRef.current = task;
+    return task;
   }, []);
 
   const fetchUserCredits = useCallback(async () => {
