@@ -33,6 +33,7 @@ export async function generateMetadata({
   return {
     title: `${post.title} | ${t('title')}`,
     description: post.description,
+    keywords: post.keywords || undefined,
     alternates: {
       canonical: canonicalUrl,
       languages: indexable ? getLanguageAlternates(path) : undefined,
@@ -81,6 +82,7 @@ export default async function BlogDetailPage({
     '@type': 'BlogPosting',
     headline: post.title,
     description: post.description,
+    keywords: post.keywords || undefined,
     image: new URL(post.image || envConfigs.app_preview_image, envConfigs.app_url).href,
     datePublished: isoDate,
     dateModified: modifiedDate,

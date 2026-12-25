@@ -23,6 +23,8 @@ PUBLIC = [
     "/", "/templates", *TEMPLATES, "/trends", "/pricing", "/privacy-policy",
     "/terms-of-service", "/ai-video-generator", "/ai-image-generator", "/docs",
     "/blog", "/blog/plan-a-short-ai-scene", "/updates",
+    "/tools/gilla-pfp-maker", "/blog/how-to-make-gilla-pfp",
+    "/blog/why-gilla-pfp-maker-went-viral",
 ]
 NOINDEX = ["/subscribe", "/ai-influencer", "/reference-studio", "/ai-music-generator"]
 SITEMAP = "{http://www.sitemaps.org/schemas/sitemap/0.9}"

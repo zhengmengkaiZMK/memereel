@@ -273,12 +273,43 @@ export function TemplateGenerator({
   const imageCacheKey = `memereel-reference-images:${template.id}`;
   useEffect(() => {
     try {
+      const applySlotZero = (src: string) => {
+        setImages((prev) => {
+          const next = prev.length >= totalSlots ? [...prev] : [...defaultImages];
+          next[0] = src;
+          return next;
+        });
+        setCustom((prev) => {
+          const next = prev.length >= totalSlots ? [...prev] : defaultImages.map(() => false);
+          next[0] = true;
+          return next;
+        });
+      };
+
+      const search = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
+      if (search?.get('from') === 'gilla-pfp-maker') {
+        const handoffRaw = sessionStorage.getItem('memereel-tool-character-handoff');
+        if (handoffRaw) {
+          const handoff = JSON.parse(handoffRaw) as { image?: string };
+          if (typeof handoff?.image === 'string' && handoff.image) {
+            applySlotZero(handoff.image);
+            return;
+          }
+        }
+      }
+
       const raw = sessionStorage.getItem(imageCacheKey);
       if (!raw) return;
       const saved = JSON.parse(raw) as { images?: (string | null)[]; custom?: boolean[] };
       if (Array.isArray(saved.images) && saved.images.some(Boolean)) {
-        setImages(saved.images);
-        if (Array.isArray(saved.custom)) setCustom(saved.custom);
+        const paddedImages = [...saved.images];
+        while (paddedImages.length < totalSlots) paddedImages.push(null);
+        setImages(paddedImages);
+        if (Array.isArray(saved.custom)) {
+          const paddedCustom = [...saved.custom];
+          while (paddedCustom.length < totalSlots) paddedCustom.push(false);
+          setCustom(paddedCustom);
+        }
       }
     } catch {
       // ignore restore errors
@@ -535,7 +566,10 @@ export function TemplateGenerator({
     if (/^https?:\/\//.test(src)) return src;
     if (uploadedCache.current[src]) return uploadedCache.current[src];
     const blob = await (await fetch(src)).blob();
-    const file = new File([blob], `${template.id}-${src.endsWith('-a.jpg') ? 'a' : 'b'}.jpg`, { type: blob.type || 'image/jpeg' });
+    const mime = blob.type || (src.startsWith('data:image/png') ? 'image/png' : 'image/jpeg');
+    const ext = mime === 'image/png' ? 'png' : mime === 'image/webp' ? 'webp' : 'jpg';
+    const suffix = src.endsWith('-a.jpg') ? 'a' : src.startsWith('data:image/') ? 'pfp' : 'b';
+    const file = new File([blob], `${template.id}-${suffix}.${ext}`, { type: mime });
     const body = new FormData(); body.append('files', file);
     const response = await fetch('/api/storage/upload-image', { method: 'POST', body });
     const payload = await response.json();

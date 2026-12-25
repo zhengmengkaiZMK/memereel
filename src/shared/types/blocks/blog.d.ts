@@ -18,6 +18,7 @@ export interface Post {
   slug?: string;
   title?: string;
   description?: string;
+  keywords?: string;
   image?: string;
   content?: string;
   created_at?: string;

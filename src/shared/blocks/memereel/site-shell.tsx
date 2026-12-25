@@ -84,6 +84,7 @@ export async function SiteShell({ children }: { children: React.ReactNode }) {
           <nav aria-labelledby="footer-tools">
             <h2 id="footer-tools">{t('footer.tools')}</h2>
             <ul>
+              <li><Link href="/tools/gilla-pfp-maker">{t('gillaPfpMaker')}</Link></li>
               <li><Link href="/ai-image-generator">{t('imageGenerator')}</Link></li>
               <li><Link href="/ai-video-generator">{t('videoGenerator')}</Link></li>
               <li><Link href="/ai-influencer">{t('influencer')}</Link></li>

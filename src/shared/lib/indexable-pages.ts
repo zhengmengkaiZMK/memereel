@@ -45,6 +45,7 @@ export const bilingualIndexablePages = [
   '/terms-of-service',
   '/ai-video-generator',
   '/ai-image-generator',
+  '/tools/gilla-pfp-maker',
   '/blog',
   '/docs',
   '/updates',
@@ -79,6 +80,8 @@ export const indexableBlogArticles = [
   'why-the-what-makes-you-beautiful-ai-trend-went-viral',
   'make-a-pimpwalk-entrance-ai-video',
   'why-the-pimpwalk-entrance-ai-trend-went-viral',
+  'how-to-make-gilla-pfp',
+  'why-gilla-pfp-maker-went-viral',
 ] as const;
 
 export function isIndexableBlogArticle(slug: string) {
