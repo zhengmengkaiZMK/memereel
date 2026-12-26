@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { RiGithubFill, RiGoogleFill } from 'react-icons/ri';
 import { toast } from 'sonner';
 
-import { signIn, useSession } from '@/core/auth/client';
+import { authClient, signIn, useSession } from '@/core/auth/client';
 import { defaultLocale } from '@/config/locale';
 import { Button } from '@/shared/components/ui/button';
 import { useAppContext } from '@/shared/contexts/app';
@@ -49,15 +49,52 @@ export function SocialProviders({
     popupRef.current = null;
   }, []);
 
-  const handleAuthCallback = useCallback(() => {
-    cleanupPopup();
-    if (signModalMode) {
-      // Keep the generator, selected photo and settings mounted during OAuth.
-      refetch();
-    } else {
-      window.location.reload();
+  const waitForAuthenticatedSession = useCallback(async () => {
+    // The OAuth callback response sets the session cookie before rendering
+    // /auth-callback, but some browsers expose that cookie to the opener a
+    // little later. Retry the read so the main page never treats a completed
+    // OAuth flow as anonymous just because the first read was early.
+    for (let attempt = 0; attempt < 8; attempt += 1) {
+      if (attempt > 0) {
+        await new Promise((resolve) => setTimeout(resolve, 1000));
+      }
+
+      try {
+        const result: any = await authClient.getSession();
+        const session = result?.data ?? result;
+        if (session?.user) {
+          return session;
+        }
+      } catch {
+        // Continue retrying. A transient session read failure should not
+        // reopen the sign-in flow after OAuth already completed.
+      }
     }
-  }, [cleanupPopup, refetch, signModalMode]);
+
+    return null;
+  }, []);
+
+  const handleAuthCallback = useCallback(async () => {
+    cleanupPopup();
+
+    const session = await waitForAuthenticatedSession();
+    if (session) {
+      if (signModalMode) {
+        // Keep the generator, selected photo and settings mounted during OAuth.
+        setIsShowSignModal(false);
+        refetch();
+      } else {
+        window.location.reload();
+      }
+      return;
+    }
+
+    // Let the user retry if the provider callback did not produce a readable
+    // session after the retry window. This avoids leaving a permanently
+    // disabled sign-in button in the modal.
+    setLoading(false);
+    refetch();
+  }, [cleanupPopup, refetch, setIsShowSignModal, signModalMode, waitForAuthenticatedSession]);
 
   // Listen for localStorage event from the popup callback page
   // (works even when COOP blocks window.opener / postMessage)

@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 
+import { usePathname } from '@/core/i18n/navigation';
 import { Button } from '@/shared/components/ui/button';
 import {
   Dialog,
@@ -70,7 +71,20 @@ function useKeyboardAvoidHeight(active: boolean) {
 export function SignModal({ callbackUrl = '/' }: { callbackUrl?: string }) {
   const t = useTranslations('common.sign');
   const { signModalMode, setIsShowSignModal } = useAppContext();
+  const pathname = usePathname();
   const mode = signModalMode ?? 'sign-in';
+
+  // Keep the user on the page where the modal was opened. This also protects
+  // callers that omit callbackUrl, while preserving an explicitly supplied
+  // destination such as a checkout return page.
+  // Better Auth rejects hash fragments in callbackURL, so keep the page and
+  // query string here. The page itself remains the return destination.
+  const currentLocation =
+    typeof window !== 'undefined'
+      ? `${pathname || '/'}${window.location.search}`
+      : pathname || '/';
+  const effectiveCallbackUrl =
+    callbackUrl && callbackUrl !== '/' ? callbackUrl : currentLocation;
 
   const isDesktop = useMediaQuery('(min-width: 768px)');
 
@@ -85,12 +99,12 @@ export function SignModal({ callbackUrl = '/' }: { callbackUrl?: string }) {
   const formContent =
     mode === 'sign-in' ? (
       <SignInForm
-        callbackUrl={callbackUrl}
+        callbackUrl={effectiveCallbackUrl}
         onSwitchToSignUp={() => setIsShowSignModal(true, 'sign-up')}
       />
     ) : (
       <SignUpForm
-        callbackUrl={callbackUrl}
+        callbackUrl={effectiveCallbackUrl}
         onSwitchToSignIn={() => setIsShowSignModal(true, 'sign-in')}
       />
     );

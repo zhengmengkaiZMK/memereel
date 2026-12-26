@@ -12,6 +12,10 @@ import { Button } from '@/shared/components/ui/button';
 import { Input } from '@/shared/components/ui/input';
 import { Label } from '@/shared/components/ui/label';
 import { useAppContext } from '@/shared/contexts/app';
+import {
+  isInvalidEmailPasswordError,
+  signUpFromLoginForm,
+} from '@/shared/lib/auth-auto-signup';
 
 import { SocialProviders } from './social-providers';
 
@@ -49,14 +53,18 @@ export function SignInForm({
     }
   }
 
-  const base = locale !== defaultLocale ? `/${locale}` : '';
-  const stripLocalePrefix = (path: string) => {
-    if (!path?.startsWith('/')) return '/';
-    if (locale === defaultLocale) return path;
-    if (path === `/${locale}`) return '/';
-    if (path.startsWith(`/${locale}/`))
-      return path.slice(locale.length + 1) || '/';
-    return path;
+  const completeSignIn = async () => {
+    try {
+      const res: any = await authClient.getSession();
+      const freshUser = res?.data?.user ?? res?.user ?? null;
+      if (freshUser) {
+        setUser(freshUser);
+        fetchUserInfo();
+      }
+    } catch {}
+    setIsShowSignModal(false);
+    setLoading(false);
+    router.refresh();
   };
 
   const handleSignIn = async () => {
@@ -86,37 +94,21 @@ export function SignInForm({
           onResponse: (ctx) => {
             // Do NOT reset loading here; navigation may not have completed yet.
           },
-          onSuccess: async () => {
-            try {
-              const res: any = await authClient.getSession();
-              const freshUser = res?.data?.user ?? res?.user ?? null;
-              if (freshUser) {
-                setUser(freshUser);
-                fetchUserInfo();
-              }
-            } catch {}
-            setIsShowSignModal(false);
-            setLoading(false);
-            router.refresh();
-          },
-          onError: (e: any) => {
-            const status = e?.error?.status;
-            if (status === 403 && e?.error?.code === 'EMAIL_NOT_VERIFIED' &&
-                configs.email_verification_enabled === 'true') {
-              const normalizedCallbackUrl = stripLocalePrefix(callbackUrl);
-              const verifyPath = `/verify-email?sent=1&email=${encodeURIComponent(
-                email
-              )}&callbackUrl=${encodeURIComponent(normalizedCallbackUrl)}`;
-
-              // Send verification email with callback to verify page.
-              void authClient.sendVerificationEmail({
-                email,
-                callbackURL: `${base}${verifyPath}`,
-              });
-
-              // i18n router will prefix locale automatically; do NOT include locale here.
-              router.push(verifyPath);
-              return;
+          onSuccess: completeSignIn,
+          onError: async (e: any) => {
+            if (isInvalidEmailPasswordError(e)) {
+              try {
+                await signUpFromLoginForm({
+                  email,
+                  password,
+                  onSuccess: completeSignIn,
+                  onError: () => {
+                    toast.error(t('signin_error'));
+                    setLoading(false);
+                  },
+                });
+                return;
+              } catch {}
             }
 
             toast.error(e?.error?.message || t('signin_error'));

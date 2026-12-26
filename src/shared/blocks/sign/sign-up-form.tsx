@@ -6,7 +6,7 @@ import { Loader2 } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 
-import { authClient, signUp } from '@/core/auth/client';
+import { signUp } from '@/core/auth/client';
 import { defaultLocale } from '@/config/locale';
 import { Button } from '@/shared/components/ui/button';
 import { Input } from '@/shared/components/ui/input';
@@ -41,8 +41,6 @@ export function SignUpForm({
   const isEmailAuthEnabled =
     configs.email_auth_enabled !== 'false' ||
     (!isGoogleAuthEnabled && !isGithubAuthEnabled);
-  const emailVerificationEnabled =
-    configs.email_verification_enabled === 'true';
 
   if (callbackUrl) {
     if (
@@ -53,16 +51,6 @@ export function SignUpForm({
       callbackUrl = `/${locale}${callbackUrl}`;
     }
   }
-
-  const base = locale !== defaultLocale ? `/${locale}` : '';
-  const stripLocalePrefix = (path: string) => {
-    if (!path?.startsWith('/')) return '/';
-    if (locale === defaultLocale) return path;
-    if (path === `/${locale}`) return '/';
-    if (path.startsWith(`/${locale}/`))
-      return path.slice(locale.length + 1) || '/';
-    return path;
-  };
 
   const reportAffiliate = ({
     userEmail,
@@ -113,25 +101,11 @@ export function SignUpForm({
             reportAffiliate({ userEmail: email });
             track('signup_complete', {
               method: 'email',
-              verification_required: emailVerificationEnabled,
+              verification_required: false,
             });
-
-            if (emailVerificationEnabled) {
-              const normalizedCallbackUrl = stripLocalePrefix(callbackUrl);
-              const verifyPath = `/verify-email?sent=1&email=${encodeURIComponent(
-                email
-              )}&callbackUrl=${encodeURIComponent(normalizedCallbackUrl)}`;
-
-              void authClient.sendVerificationEmail({
-                email,
-                callbackURL: `${base}${normalizedCallbackUrl || '/'}`,
-              });
-
-              setIsShowSignModal(false);
-              router.push(`${base}${verifyPath}`);
-            }
-            // Better Auth refreshes useSession after this callback returns.
-            // The provider closes the dialog when the signed-in user arrives.
+            setIsShowSignModal(false);
+            setLoading(false);
+            router.refresh();
           },
           onError: (e: any) => {
             track('signup_failed', {
@@ -186,11 +160,6 @@ export function SignUpForm({
                 }}
                 value={email}
               />
-              {emailVerificationEnabled && (
-                <p className="text-amber-600 text-xs">
-                  {t('email_verification_hint')}
-                </p>
-              )}
             </div>
 
             <div className="grid gap-2">

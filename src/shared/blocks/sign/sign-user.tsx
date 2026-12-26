@@ -48,8 +48,10 @@ export function SignUser({
   const t = useTranslations('common.sign');
   const router = useRouter();
   const pathname = usePathname();
+  // Better Auth callbackURL accepts the path and query string, while hash
+  // fragments are rejected. The current page remains the return destination.
   const callbackUrl = keepReturnLocation && typeof window !== 'undefined'
-    ? `${pathname || '/'}${window.location.search}${window.location.hash}`
+    ? `${pathname || '/'}${window.location.search}`
     : pathname || '/';
   const isMobile = useIsMobile();
 

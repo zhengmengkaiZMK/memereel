@@ -941,15 +941,6 @@ function buildSettings(): Setting[] {
       tab: 'auth',
     },
     {
-      name: 'email_verification_enabled',
-      title: 'Email Verification Required',
-      type: 'switch',
-      value: 'false',
-      group: 'email_auth',
-      tab: 'auth',
-      tip: 'Require users to verify their email before they can sign in. Requires a configured email provider (e.g. Resend).',
-    },
-    {
       name: 'google_auth_enabled',
       title: 'Auth Enabled',
       type: 'switch',
@@ -2190,7 +2181,6 @@ export const publicSettingNames = [
   'baidu_seedance_enabled',
   'baidu_seedance_title',
   'email_auth_enabled',
-  'email_verification_enabled',
   'google_auth_enabled',
   'google_one_tap_enabled',
   'google_client_id',
